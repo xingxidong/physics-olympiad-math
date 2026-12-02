@@ -1,0 +1,682 @@
+\chapter{偏振的复向量与厄米矩阵}
+\section{Jones矢量与偏振椭圆}\label{th:o4jones}
+\label{edition:sec:9-1}
+\begin{problem}
+同频正交分量怎样在一周期内描出偏振椭圆？
+\end{problem}
+\begin{solution}[推导]
+在均匀各向同性介质中，平面波为横波。取传播方向$+z$，固定相位约定$\exp[i(kz-\omega t)]$，省略公共相位后的Jones矢量为
+\[
+ \vct e=\begin{pmatrix}a\\b\ee^{\mathrm{i}\delta}\end{pmatrix},\quad a,b\geq0.
+\]
+某固定位置以$\omega t$为时间变量，可写$E_x=a\cos\omega t$、$E_y=b\cos(\omega t-\delta)$。Jones矢量只适用于确定的完全偏振分量；自然光由统计平均描述，可用两正交方向的等强度非相干分量表示。
+
+若$\delta=0$或$\pi$，两分量同相或反相，末端沿直线运动。若$a=b$且$\delta=\pm\pi/2$，轨迹为圆。一般情形为椭圆。取$a=b,\delta=\pi/2$时，在$t=0$电场沿$+x$，随后转向$+y$。从$+z$端朝光源看、且把$x$向右$y$向上画在纸上，此旋转为逆时针；换观察方向会改变名称，故以下均以这个时序说明旋向。
+
+\Diagram{fig:o4states}{同一观察约定下的线、圆和椭圆轨迹}{\begin{scope}[xshift=-3cm]\draw[axis](-1.1,0)--(1.2,0);\draw[axis](0,-1.1)--(0,1.2);\draw[physMain,very thick](-.8,-.8)--(.8,.8);\node[below]at(0,-1.3){线};\end{scope}\draw[axis](-1.1,0)--(1.2,0);\draw[axis](0,-1.1)--(0,1.2);\draw[curve](0,0)circle(.9);\draw[->](.9,0)arc(0:50:.9);\node[below]at(0,-1.3){圆};\begin{scope}[xshift=3cm]\draw[axis](-1.1,0)--(1.2,0);\draw[axis](0,-1.1)--(0,1.2);\draw[curve,rotate=25](0,0)ellipse(1 and .5);\node[below]at(0,-1.3){椭圆};\end{scope}}
+
+取同一组不等振幅 $a,b$，只改变相差 $\delta$，可得到图~\ref{fig:o4phasefamily}的八条轨迹。$\cos\delta$ 改变符号时，椭圆倾斜方向改变。比较 $\delta$ 与 $2\pi-\delta$，两轨迹形状相同，随时间走过各点的次序相反。
+\Diagram{fig:o4phasefamily}{固定 $a>b>0$，八种相差下的轨迹与时间方向}{
+ \foreach \row/\offset in{0/0,1/180}{
+  \foreach \col/\dname in{0/{0},1/{\pi/4},2/{\pi/2},3/{3\pi/4}}{
+   \begin{scope}[shift={({2.75*\col},{-2.55*\row})}]
+    \pgfmathtruncatemacro{\phase}{45*\col+\offset}
+    \draw[axis](-1.18,0)--(1.25,0);\draw[axis](0,-.85)--(0,.94);
+    \draw[curve,domain=0:360,samples=100]plot({cos(\x)},{.68*cos(\x-\phase)});
+    \draw[->,thick,domain=35:58,samples=100]plot({cos(\x)},{.68*cos(\x-\phase)});
+    \ifnum\row=0
+      \node[below]at(0,-.94){$\delta=\dname$};
+    \else
+      \ifnum\col=0\node[below]at(0,-.94){$\delta=\pi$};\fi
+      \ifnum\col=1\node[below]at(0,-.94){$\delta=5\pi/4$};\fi
+      \ifnum\col=2\node[below]at(0,-.94){$\delta=3\pi/2$};\fi
+      \ifnum\col=3\node[below]at(0,-.94){$\delta=7\pi/4$};\fi
+    \fi
+   \end{scope}
+  }
+ }
+}
+
+\subsection{消元方程与主轴}\label{th:o4ellipse}
+由$E_x/a=\cos\omega t$和$E_y/b=\cos\omega t\cos\delta+\sin\omega t\sin\delta$消去时间，得
+\begin{equation}\label{eq:o4ellipse}
+ \frac{E_x^2}{a^2}+\frac{E_y^2}{b^2}
+ -\frac{2E_xE_y\cos\delta}{ab}=\sin^2\delta.
+\end{equation}
+若$a$或$b$为零，应直接回到参数式，避免除零。设主轴相对$x$转角为$\psi$，令$E_\xi=E_x\cos\psi+E_y\sin\psi$、$E_\eta=-E_x\sin\psi+E_y\cos\psi$。对一个周期取平均，$\langle E_x^2\rangle=a^2/2$、$\langle E_y^2\rangle=b^2/2$、$\langle E_xE_y\rangle=ab\cos\delta/2$，于是
+\[
+ 2\langle E_\xi E_\eta\rangle
+ =ab\cos\delta\cos2\psi+\frac{b^2-a^2}{2}\sin2\psi.
+\]
+非退化椭圆的两主轴分量相差$\pm\pi/2$，其相关平均为零；令右边为零得到
+\[
+ \tan2\psi=\frac{2ab\cos\delta}{a^2-b^2}.
+\]
+实际应由$\operatorname{atan2}(2ab\cos\delta,a^2-b^2)$确定$2\psi$。半轴平方是矩阵$2\langle\vct E\vct E^{\mathsf{T}}\rangle$的两个本征值$\Lambda$，其方程为
+\[
+ (a^2-\Lambda)(b^2-\Lambda)-a^2b^2\cos^2\delta=0,
+ \qquad \Lambda^2-(a^2+b^2)\Lambda+a^2b^2\sin^2\delta=0.
+\]
+解这个二次方程，长短半轴平方分别为
+\[
+ A_\pm^2=\frac{a^2+b^2\pm\sqrt{(a^2-b^2)^2+4a^2b^2\cos^2\delta}}2.
+\]
+时间参数轨迹的最大、最小场强平方分别给出沿椭圆两条主轴的半轴平方。只有$\cos\delta=0$或特殊对称情形，坐标轴才直接就是椭圆主轴。
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o4ellipse}\hypertarget{edq-109}{}
+Jones矢量为$(2,\ee^{\mathrm{i}\pi/3})^{\mathsf{T}}E_0$。求椭圆方程、主轴方向、半轴及旋转时序。
+\Diagram{fig:o4ellipseq}{两正交分量的振幅和相位差}{\draw[axis](-2.5,0)--(2.7,0)node[right]{$E_x/E_0$};\draw[axis](0,-1.5)--(0,1.7)node[above]{$E_y/E_0$};\draw[guide](-2,-1)rectangle(2,1);\node[above]at(1.5,2.3){$a=2,\ b=1,\ \delta=\pi/3$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-109}{}
+采用实场$\operatorname{Re}(\vct E\ee^{-\mathrm{i}\omega t})$。图\ref{fig:o4ellipseq}中$X=E_x/E_0=2\cos\omega t$、$Y=E_y/E_0=\cos(\omega t-\pi/3)$。由$Y=X/4+(\sqrt3/2)\sin\omega t$消去时间，
+\[
+ (Y-X/4)^2=\tfrac34(1-X^2/4)
+ \quad\Longrightarrow\quad X^2/4+Y^2-XY/2=3/4.
+\]
+二次型矩阵为$Q=\bigl(\begin{smallmatrix}1/4&-1/4\\-1/4&1\end{smallmatrix}\bigr)$，其特征方程$\lambda^2-(5/4)\lambda+3/16=0$，得$\lambda_\pm=(5\pm\sqrt{13})/8$。
+\Diagram{fig:o4ellipsea}{倾斜椭圆的长短轴；箭头表示由参数方程确定的运动方向}{\draw[axis](-2.5,0)--(2.7,0)node[right]{$X$};\draw[axis](0,-1.6)--(0,1.8)node[above]{$Y$};\draw[curve,domain=0:360,samples=100]plot({2*cos(\x)},{cos(\x-60)});\draw[guide](-2.1,-.636)--(2.1,.636);\draw[guide](-.4,1.32)--(.4,-1.32);\draw[->,thick](2,.5)--(1.97,.643);}
+图\ref{fig:o4ellipsea}的半轴平方为右侧常数$3/4$除以相应特征值，故长短半轴分别满足
+\[
+ A^2/E_0^2=(5+\sqrt{13})/2,\qquad
+ B^2/E_0^2=(5-\sqrt{13})/2.
+\]
+长轴对应较小的二次型特征值。旋转坐标消去交叉项给$\tan2\psi=2/3$；结合较小特征值的特征向量，取$\psi=\tfrac12\arctan(2/3)=16.85^\circ$，而非相差$90^\circ$的短轴方向。
+
+判断旋向须回到时间参数：$t=0$处$(X,Y)=(2,1/2)$，$\dot X=0$、$\dot Y=(\sqrt3/2)\omega>0$，所以电场从右侧向上运动，与图中箭头一致。几何方程只含$\cos\delta$和$\sin^2\delta$，对$\delta$与$-\delta$给出同一几何轨迹，旋向须由时间参数确定。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+椭圆半轴的单位与电场相同，相对相位无量纲。相位差趋零时，轨迹缩为一条线段。两个分量相差四分之一周期时，某分量取极值的瞬间另一个分量过零；若再把较小振幅逐渐降至零，椭圆的短轴也随之消失，长轴沿余下分量。
+\end{limitcheck}
+\begin{olympiadext}
+正交场分量为 $2E_0\cos\omega t$ 和 $E_0\cos(\omega t+\pi/2)$，求椭圆半轴并写出从正 $x$ 端开始的运动方向。（提示：在 $t=0$ 求 $E_y$ 的时间导数，在电场随时间变化的平面内追踪箭头端点，同时标出两个半轴分别沿哪一条坐标轴，见图~\ref{edition:variant:9-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-2.4,0)--(2.6,0)node[right]{$E_x$};\draw[axis](0,-1.3)--(0,1.45)node[above]{$E_y$};\draw[physMain](0,0) ellipse(2 and 1);\draw[vecKin](2,0)arc(0:-32:2 and 1);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{自然光、部分偏振与检偏}\label{th:o4partial}
+\label{edition:sec:9-2}
+\begin{problem}
+旋转线检偏器时，亮暗变化能揭示哪些偏振信息？
+\end{problem}
+\begin{solution}[推导]
+理想线偏振片透过轴单位矢量$\vct p$，其Jones矩阵为$P=\vct p\vct p^{\mathsf{T}}$。线偏振入射与轴成$\theta$时，振幅乘$\cos\theta$，光强满足马吕斯定律$I=I_0\cos^2\theta$。自然光在任意正交方向平均等分能量，故理想偏振片透过$I_0/2$，与透过轴角无关。
+
+圆偏振经过线偏振片也透过一半，与转角无关，但出射变成线偏振。椭圆偏振转动检偏器一般有非零最大和最小值，分别正比$A_+^2,A_-^2$。自然光叠加线偏振光时，$I(\theta)=I_u/2+I_p\cos^2(\theta-\theta_0)$，所以$I_{\max}=I_u/2+I_p$、$I_{\min}=I_u/2$，偏振度$I_p/(I_u+I_p)=(I_{\max}-I_{\min})/(I_{\max}+I_{\min})$。
+
+若光中含圆偏振分量，旋转单个线偏振片得到的只是线偏振调制度。完整偏振度还需测量圆偏振信息。定义强度单位一致的斯托克斯量$S_0=\langle|E_x|^2+|E_y|^2\rangle$、$S_1=\langle|E_x|^2-|E_y|^2\rangle$、$S_2=2\operatorname{Re}\langle E_x^*E_y\rangle$、$S_3=2\operatorname{Im}\langle E_x^*E_y\rangle$，则完全偏振$S_1^2+S_2^2+S_3^2=S_0^2$；一般偏振度为$\sqrt{S_1^2+S_2^2+S_3^2}/S_0$。
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o4malus}\hypertarget{edq-110}{}
+两理想偏振片透过轴正交，自然光先经过第一片，再在中间插入轴与第一片成$\theta$角的第三片。求透过强度及最优角度。
+\Diagram{fig:o4malusq}{三片顺序为$0,\theta,\pi/2$}{\foreach\x/\t in{0/0,2/\theta,4/{\pi/2}}{\draw[curve](\x,-1)--(\x,1);\node[above]at(\x,1){$\t$};}\draw[axis](-1,0)--(5,0)node[right]{光};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-110}{}
+图\ref{fig:o4malusq}中，自然光的横向偏振方向均匀分布，第一片透过强度为$I_0\langle\cos^2\varphi\rangle=I_0/2$。它之后的光沿第一片轴线偏振，不再是自然光。中间片与该轴成$\theta$角，透过场投影乘$\cos\theta$，强度乘$\cos^2\theta$；\textbf{最后片与中间轴夹角为$\pi/2-\theta$，再乘$\sin^2\theta$，故}
+\[
+ I=\frac{I_0}{2}\cos^2\theta\sin^2\theta
+ =\frac{I_0}{8}\sin^22\theta.
+\]
+\Diagram{fig:o4malusa}{逐次投影同时改变出射光强与偏振方向}{\draw[axis](0,0)--(2.2,0)node[right]{$P_1$};\draw[axis](0,0)--(1.6,1.6)node[right]{$P_2$};\draw[axis](0,0)--(0,2.2)node[above]{$P_3$};\draw[guide](2,0)--(1,1)--(0,1);}
+图\ref{fig:o4malusa}按传播次序标为$P_1,P_2,P_3$，中间插入片为$P_2$，末片为$P_3$。由$\sin^22\theta\leq1$，最大透过强度为$I_0/8$，取$\theta=\pi/4$模$\pi/2$；在$0\leq\theta\leq\pi/2$内唯一最优角为45度。
+
+取最优角度45度时，三片之后的强度依次为 $I_1=I_0/2$、$I_2=I_0/4$、$I_3=I_0/8$。只保留首尾两片时，透射轴正交，末片的投影为零。加入中间片后，偏振沿45度方向投影到末片的透射轴，每一片仍吸收未通过的分量。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+透射强度与入射强度同量纲。无偏振光的理想线检偏读数与器件方位无关。当线偏振分量趋零时，旋转一周的最高与最低读数趋于相等；当自然光分量趋零时，转至消光位置的最小读数也趋零，总入射强度等于最高读数。
+\end{limitcheck}
+\begin{olympiadext}
+线偏振光与自然光非相干叠加，旋转理想检偏器，最大、最小读数为 $9,3$。求两种入射强度及线偏振度。（提示：极小时只剩自然光的一半，极大与极小之差来自线偏振光，见图~\ref{edition:variant:9-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$\alpha/(1^\circ)$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$I$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((3+6*cos((0+(180-(0))*\x/4.4))^2)-(0))/((10)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$180$};\node[left] at (0,2) {$10$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{单轴晶体中的普通光与非普通光}\label{th:o4crystal}
+\label{edition:sec:9-3}
+\begin{problem}
+在单轴晶体中，波法线选哪一方向会使两种相速度相同？
+\end{problem}
+\begin{solution}[推导]
+各向异性介质的线性关系为$\vct D=\varepsilon_0\boldsymbol\varepsilon\vct E$，主轴系中介电张量可对角化。一般$\vct D$与$\vct E$不平行。无自由电荷仍要求$\vct k\cdot\vct D=0$；$\vct E$ 的方向还取决于介电张量。
+
+单轴晶体取光轴为$z$，$\boldsymbol\varepsilon=\operatorname{diag}(n_o^2,n_o^2,n_e^2)$，这里$n_e$是传播方向垂直光轴时的非普通主折射率。波矢与光轴夹角为$\vartheta$。普通光电场垂直由$\vct k$和光轴张成的主截面，折射率恒为$n_o$。非普通光的$\vct D$在主截面内并垂直$\vct k$，其色散曲面为
+\[
+ \frac{k_x^2}{n_e^2}+\frac{k_z^2}{n_o^2}=\frac{\omega^2}{c^2},
+\]
+所以有效折射率
+\[
+ \frac1{n_{e,\rm eff}^2(\vartheta)}=
+ \frac{\cos^2\vartheta}{n_o^2}+\frac{\sin^2\vartheta}{n_e^2}.
+\]
+沿光轴两种波简并，都为$n_o$；垂直光轴时分别为$n_o,n_e$。非普通光的能流方向由群速度或坡印廷矢量决定，一般不平行于波矢，产生走离。相位匹配用波矢，光线方向与光束分离则要用能流，这两个方向在各向异性介质中可以分开。
+
+\Diagram{fig:o4crystal}{波矢与位移矢量垂直，电场和能流可偏斜}{\draw[axis](-.3,0)--(3.4,0)node[right]{$x$};\draw[axis](0,-.3)--(0,3.3)node[above]{光轴$z$};\draw[axis](0,0)--(2,2.4)node[right]{$\vct k$};\draw[axis](0,0)--(-1.8,1.5)node[left]{$\vct D_e$};\draw[axis](0,0)--(-1,1.9)node[above]{$\vct E_e$};\draw[guide](0,0)--(2.85,1.5)node[right]{$\vct S_e$};}
+\end{solution}
+\begin{limitcheck}
+主折射率无量纲。沿光轴传播时两种波的相折射率均为普通光折射率。折射率椭球变成球面时，任一通过球心的截面皆为等半径圆，两种相速度处处简并；当传播方向与光轴垂直时，两个主折射率之差可以完整测出。
+\end{limitcheck}
+\begin{olympiadext}
+负单轴晶体满足 $n_e<n_o$。从光轴逐渐转向垂直方向，求非常波相折射率的取值范围，指出在哪一端相速度最大。（提示：看折射率椭球被垂直于波法线的平面截出的轴长，见图~\ref{edition:variant:9-3}，原图~\ref{fig:o4crystal}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.3,0)--(3.4,0)node[right]{$x$};\draw[axis](0,-.3)--(0,3.3)node[above]{光轴$z$};\draw[axis](0,0)--(2,2.4)node[right]{$\vct k$};\draw[axis](0,0)--(-1.8,1.5)node[left]{$\vct D_e$};\draw[axis](0,0)--(-1,1.9)node[above]{$\vct E_e$};\draw[guide](0,0)--(2.85,1.5)node[right]{$\vct S_e$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-3}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{波片及偏振态变换}\label{th:o4plates}
+\label{edition:sec:9-4}
+\begin{problem}
+波片转过某角度后，出射的线偏振方向会转过多少？
+\end{problem}
+\begin{solution}[推导]
+波片正常入射，两个本征偏振轴在片面内，取快轴折射率$n_f$、慢轴$n_s>n_f$，厚度$h$。删去共同相位$\exp(ik_0n_fh)$后，Jones矩阵为$J=\operatorname{diag}(1,\ee^{\mathrm{i}\delta})$，$\delta=2\pi(n_s-n_f)h/\lambda_0$。四分之一波片$\delta=\pi/2$模$2\pi$；半波片$\delta=\pi$模$2\pi$。共同相位不影响单束偏振，但在干涉仪中仍可能影响两臂相位。
+
+如果波片快轴相对实验室$x$转角$\alpha$，先用$R(-\alpha)$把分量投到快慢轴，再乘对角矩阵，最后转回：$J(\alpha)=R(\alpha)\operatorname{diag}(1,\ee^{\mathrm{i}\delta})R(-\alpha)$，其中$R(\alpha)=\bigl(\begin{smallmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{smallmatrix}\bigr)$。矩阵顺序代表实际操作，交换两片的顺序一般改变结果。
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o4quarter}\hypertarget{edq-111}{}
+线偏振入射与四分之一波片快轴成$\theta$，求输出Jones矢量、椭圆轴及旋转方向，特别讨论$\theta=45^\circ$。
+\Diagram{fig:o4quarterq}{输入线偏振在快慢轴上的投影}{\draw[axis](0,0)--(3,0)node[right]{快$x$};\draw[axis](0,0)--(0,2.8)node[above]{慢$y$};\draw[axis](0,0)--(2,2)node[right]{输入};\node at(.9,.35){$\theta$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-111}{}
+图\ref{fig:o4quarterq}输入为$E_0(\cos\theta,\sin\theta)^{\mathsf{T}}$，输出为$E_0(\cos\theta,\mathrm{i}\sin\theta)^{\mathsf{T}}$。两个分量正交相差$\pi/2$，所以主轴就是快慢轴，半轴绝对值$E_0|\cos\theta|$和$E_0|\sin\theta|$。
+\Diagram{fig:o4quartera}{45度输入产生圆偏振，固定位置由$+x$转向$+y$}{\draw[axis](-1.5,0)--(1.7,0)node[right]{$x$};\draw[axis](0,-1.5)--(0,1.7)node[above]{$y$};\draw[curve](0,0)circle(1.1);\draw[->,thick](1.1,0)arc(0:65:1.1);\node[right]at(2,.5){$(1,i)/\sqrt2$};}
+若$0<\theta<\pi/2$，固定位置$t=0$电场沿$+x$，随时间向$+y$转，图\ref{fig:o4quartera}按此方向画箭头。$\theta=45^\circ$为圆；$\theta=0,90^\circ$仍是线偏振。把片转90度等效交换快慢轴，会反转圆偏振旋向。两主轴上入射分量等幅时，四分之一波延迟才使出射轨迹成为圆。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o4half}\hypertarget{edq-112}{}
+入射线偏振方向相对实验室$x$为$\theta$，半波片快轴方向为$\alpha$。求出射偏振方向，并求将偏振方向由10度转到70度的快轴位置。
+\Diagram{fig:o4halfq}{半波片快轴与输入偏振的夹角}{\draw[axis](0,0)--(3,0)node[right]{$x$};\draw[axis](0,0)--(2.5,1)node[right]{$\theta$};\draw[guide](0,0)--(1.6,2.5)node[above]{$\alpha$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-112}{}
+在图\ref{fig:o4halfq}的快慢轴基底，输入为$(\cos(\theta-\alpha),\sin(\theta-\alpha))$。半波片把慢轴分量反号，成为$(\cos(\theta-\alpha),-\sin(\theta-\alpha))$，这仍是线偏振，方向在快轴另一侧。
+\Diagram{fig:o4halfa}{半波片把输入方向关于快轴作镜面对称}{\draw[axis](0,0)--(3,0)node[right]{$x$};\draw[axis](0,0)--(2.8,.49)node[right]{10度};\draw[guide](0,0)--(2.3,1.93)node[right]{快轴40度};\draw[axis](0,0)--(1.03,2.82)node[above]{70度};}
+转回实验室，输出方向$\theta_o=2\alpha-\theta$模$\pi$。故图\ref{fig:o4halfa}可取$\alpha=40^\circ$；快轴再转90度得到同一线偏振方向但共同相位可能不同。半波片旋转$\Delta\alpha$，输出线偏振方向转$2\Delta\alpha$。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o4identify}\hypertarget{edq-113}{}
+未知光可能为完全线、圆、椭圆偏振，或自然光。给出理想线偏振片和可转四分之一波片的鉴别程序，说明部分偏振光需要怎样补充。
+\Diagram{fig:o4identifyq}{先测线检偏响应，再加入可转波片}{\draw[axis](-1,0)--(6,0);\draw[curve](0,-1)--(0,1);\draw[curve](2,-1)--(2,1);\draw[curve](4,-1)--(4,1);\node[above]at(0,1){波片};\node[above]at(2,1){检偏器};\node[above]at(4,1){功率计};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-113}{}
+先移去图\ref{fig:o4identifyq}的波片，转检偏器：周期变化且能消光为完全线偏振；透射强度随角度变化且最小值大于零时，入射光可能为完全椭圆偏振或部分偏振；透射强度恒定时，圆偏振与自然光都符合测量结果。
+\Diagram{fig:o4identifya}{波片把相位信息转成可由线检偏器测出的强度差}{\draw[curve](0,0)rectangle(2.2,1.2);\node at(1.1,.6){相位差};\draw[->](2.3,.6)--(3.3,.6);\draw[curve](3.5,0)rectangle(6,1.2);\node at(4.75,.6){旋转后的强度差};}
+加入四分之一波片，转片和检偏器：圆偏振可变成线偏振而消光，自然光经过理想无损波片仍不随检偏角变化。完全椭圆偏振可把波片轴对准椭圆主轴，抵消$\pm\pi/2$相差而变线。图\ref{fig:o4identifya}说明波片提供的是原来缺少的相位信息。要确定一般部分偏振态，可测$0,90,45,135$度线偏振强度，以及两种圆偏振分析强度，构成$S_0,S_1,S_2,S_3$。若入射光含非零自然成分，仅转动这块无损波片和随后的一片检偏器，自然光成分仍贡献正的透射强度。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+理想波片延迟量是相位，快慢轴透射振幅的模均为一。半波片使平行、垂直于快轴的分量相对变号。转速固定而延迟量从半波降至零时，理想波片趋于单位变换，检偏器读数不再随器件转动；保持半波延迟而把转速加倍，强度周期减半。
+\end{limitcheck}
+\begin{olympiadext}
+入射线偏振沿实验室 $x$，半波片快轴以恒角速度 $\Omega$ 旋转。在固定 $x$ 向检偏器后求透射强度的最小周期。（提示：先确定偏振方向的转速，再利用强度对方向的半周重复，见图~\ref{edition:variant:9-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$\Omega t/(1^\circ)$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$I/I_0$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((cos(2*(0+(180-(0))*\x/4.4))^2)-(0))/((1.2)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$180$};\node[left] at (0,2) {$1.2$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{偏振椭圆的代数结构}
+\label{edition:sec:9-5}
+\begin{problem}
+任意选两根正交电场轴，怎样提取同一椭圆的主半轴？
+\end{problem}
+\begin{solution}[推导]
+\subsection{相位差怎样进入实轨迹}
+令$X=E_x/a$、$Y=E_y/b$，则$X=\cos\omega t$、$Y=X\cos\delta+\sin\omega t\sin\delta$。将$Y-X\cos\delta$平方，等于$(1-X^2)\sin^2\delta$，移项得到$X^2+Y^2-2XY\cos\delta=\sin^2\delta$。这一步保留了轨迹几何，却把$\sin\delta$的正负平方掉，所以旋向由随时间变化的两个分量恢复。
+
+场强平方$E_x^2+E_y^2$可用二倍角展开为
+\[
+ \frac{a^2+b^2}2+
+ \frac{a^2+b^2\cos2\delta}2\cos2\omega t
+ +\frac{b^2\sin2\delta}2\sin2\omega t.
+\]
+后两项组成单一正弦，其振幅是$\tfrac12\sqrt{a^4+b^4+2a^2b^2\cos2\delta}$。因此最大、最小场强平方为$(a^2+b^2\pm\sqrt{a^4+b^4+2a^2b^2\cos2\delta})/2$，与前述主轴半径平方一致。椭圆长短半轴因而可由场模随时间变化的极大、极小值确定。
+
+\subsection{退化情形的处理}
+$\delta=0,\pi$时短半轴为零，轨迹退为直线；若$a=b$且$\delta=\pm\pi/2$，长短半轴相等，轨迹为圆，主轴方向任意。圆偏振时$\tan2\psi$的表达式成为$0/0$，正是因为圆上不存在唯一的主轴方向。
+
+圆偏振的Jones矢量乘任意共同相位，固定位置上电场的起始角会改变，但旋转方向不变。同一椭圆旋向也不由相位$\delta$的主值名称决定，需同时说明时间指数约定、光传播方向和观察方向。所有图中的箭头均按本书$\ee^{-\mathrm{i}\omega t}$与从$+z$端观察的约定作出。
+\end{solution}
+\begin{limitcheck}
+时间平均矩阵的本征值有场强平方量纲。对圆偏振，两本征值相等，长轴方位可任取。若一个电场分量始终为另一个的实数倍，端点只在一根直线上往返，此时平均矩阵只有一个非零本征值；把所有场强增倍会把两本征值同时增至四倍。
+\end{limitcheck}
+\begin{olympiadext}
+电场为 $E_0(\cos\omega t,\cos\omega t+\sin\omega t)$。写出时间平均矩阵并求主半轴平方之比。（提示：先求三个平均 $\langle E_x^2\rangle,\langle E_xE_y\rangle,\langle E_y^2\rangle$，沿本征方向的时间均方值为对应半轴平方的一半，最后比较较大与较小的两个正根，见图~\ref{edition:variant:9-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-1.5,0)--(1.6,0)node[right]{$E_x$};\draw[axis](0,-1.6)--(0,1.7)node[above]{$E_y$};\draw[physMain,domain=0:360,samples=100]plot({cos(\x)},{cos(\x)+sin(\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{从Jones矢量到相干矩阵}\label{th:o4coherence}
+\label{edition:sec:9-6}
+\begin{problem}
+混合两束互不相干的光时，相干矩阵怎样相加？
+\end{problem}
+\begin{solution}[推导]
+对一般光束定义$2\times2$相干矩阵$C=\langle\vct e\vct e^\dagger\rangle$。它的对角元是两个正交分量的平均强度，非对角元保留它们的相关相位。对任何分析矢量$\vct a$，透射强度为$\vct a^\dagger C\vct a\geq0$，所以$C$是半正定厄米矩阵。
+
+用本书的斯托克斯约定，
+\[
+ C=\begin{pmatrix}\langle|E_x|^2\rangle&\langle E_xE_y^*\rangle\\
+ \langle E_yE_x^*\rangle&\langle|E_y|^2\rangle\end{pmatrix}
+ =\frac12\begin{pmatrix}
+ S_0+S_1&S_2-iS_3\\S_2+iS_3&S_0-S_1
+ \end{pmatrix}.
+\]
+记$s^2=S_1^2+S_2^2+S_3^2$。将本征方程的行列式展开，
+\begin{align*}
+ 0=\det(C-\lambda I)
+ &=\left(\frac{S_0+S_1}{2}-\lambda\right)
+ \left(\frac{S_0-S_1}{2}-\lambda\right)-\frac{S_2^2+S_3^2}{4}\\
+ &=\lambda^2-S_0\lambda+\frac{S_0^2-s^2}{4}.
+\end{align*}
+二次方程给$\lambda_\pm=(S_0\pm s)/2$。半正定等价于$S_0\geq s\geq0$，故$S_1^2+S_2^2+S_3^2\leq S_0^2$。对非零光束定义$P=s/S_0$，则
+\[
+ P=\frac{\lambda_+-\lambda_-}{\lambda_++\lambda_-},\qquad
+ P^2=1-\frac{4\det C}{(\operatorname{tr}C)^2}.
+\]
+完全偏振时$\lambda_-=0$、矩阵秩为1；自然光$C=(S_0/2)I$，两个本征值相同。对一般部分偏振，还可写$C=\lambda_-I+(\lambda_+-\lambda_-)\vct u_+\vct u_+^\dagger$：第一项是自然光，第二项是沿本征态$\vct u_+$的完全偏振分量。
+
+\Diagram{fig:o4coherencematrix}{纯偏振是秩1相干矩阵，自然光平均后没有固定交叉相位}{\draw[curve](0,0)rectangle(2.6,1.2);\node at(1.3,.6){$C=\vct e\vct e^\dagger$};\draw[curve](3.7,0)rectangle(6.3,1.2);\node at(5,.6){$C=(S_0/2)I$};\node[above]at(1.3,1.3){完全偏振};\node[above]at(5,1.3){自然光};}
+图\ref{fig:o4coherencematrix}给出自然光相干矩阵的两个相同正本征值；完全偏振光的相干矩阵只有一个正本征值。若把两个正交确定场以固定相位直接相加，就得到某一种完全偏振态，而非自然光；自然光需要对随机相位或随机方向作统计平均。
+
+无损波片的Jones矩阵$J$为酉矩阵，输出相干矩阵$C'=JCJ^\dagger$。本征值与迹不变，所以总强度和完整偏振度不变。波片可以在斯托克斯空间旋转偏振方向和椭圆率，而自然光通过它后仍保持自然光的相干矩阵。偏振片为投影矩阵，会丢弃一部分能量，才可以提高透射束偏振度。
+\end{solution}
+\begin{limitcheck}
+相干矩阵本征值都具有强度的量纲。均匀混合等强的两束正交线偏振光时，两本征值相等。若给两正交分量各加相同的非相干背景，主强度之差保持不变而总强度升高；在背景远强于已有信号时，归一化后的偏振度趋于零。
+\end{limitcheck}
+\begin{olympiadext}
+相互不相干的 $x,y$ 偏振光强度为 $3I,I$；另加入强度 $2I$ 的自然光。求最终偏振度及任意方位的检偏强度。（提示：把自然光强度平分到两个正交方向后再构造对角矩阵，见图~\ref{edition:variant:9-6}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$\alpha/(1^\circ)$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$I_{\rm pass}/I$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((2+2*cos((0+(180-(0))*\x/4.4))^2)-(0))/((4.5)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$180$};\node[left] at (0,2) {$4.5$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-6}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{单轴晶体色散式的推导}
+\label{edition:sec:9-7}
+\begin{problem}
+非常波的能流为什么可偏离波法线？
+\end{problem}
+\begin{solution}[推导]
+取$\vct k=(k_x,0,k_z)$、相对介电张量$\boldsymbol\varepsilon=\operatorname{diag}(n_o^2,n_o^2,n_e^2)$，假定非磁性。麦克斯韦方程给
+\[
+ \vct k\times(\vct k\times\vct E)+k_0^2\boldsymbol\varepsilon\vct E=0.
+\]
+若$\vct E$沿$y$，得到$k_x^2+k_z^2=k_0^2n_o^2$，即普通光。若$\vct E$在$xz$面，则
+\[
+ \begin{pmatrix}k_0^2n_o^2-k_z^2&k_xk_z\\
+ k_xk_z&k_0^2n_e^2-k_x^2\end{pmatrix}
+ \begin{pmatrix}E_x\\E_z\end{pmatrix}=0.
+\]
+要有非零场，行列式为零。展开、消去$k_x^2k_z^2$项，再除以$k_0^2n_o^2n_e^2$，得到$k_x^2/n_e^2+k_z^2/n_o^2=k_0^2$，就是非普通色散椭圆。
+
+高斯定律给$k_xn_o^2E_x+k_zn_e^2E_z=0$，所以$\vct D\perp\vct k$，但$\vct E$不一定垂直。无损非色散介质的群速度方向为等频曲面的法线，通常也就是能流方向；非普通光因此发生走离。沿光轴$k_x=0$时，两支都给折射率$n_o$，横向任意线偏振可作为等价基底，不会发生通常意义的双折射分离。
+\end{solution}
+\begin{limitcheck}
+色散面上的群速度是频率对波矢的梯度，量纲为速度。当两个主折射率相等时，等频面变圆，法线沿径向。两主折射率逐渐接近时，波法线与群速度的夹角也逐渐缩小；等频面上一个波数小增量若沿切向，仅改变传播方向而使频率在一阶保持不变。
+\end{limitcheck}
+\begin{olympiadext}
+取等频截面 $k_x^2/4+k_z^2=K^2$；在满足 $k_x=k_z>0$ 的点求群速度的 $x,z$ 分量之比。（提示：群速度沿等频曲线的外法向，直接求左边的梯度，可先将梯度除以任一共同的正系数，再比较它的两个坐标分量，见图~\ref{edition:variant:9-7}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-2.3,0)--(2.5,0)node[right]{$k_x/K$};\draw[axis](0,-1.3)--(0,1.4)node[above]{$k_z/K$};\draw[physMain](0,0)ellipse(2 and 1);\draw[vecKin](0,0)--(.894,.894);\draw[vecForce](.894,.894)--(1.09,1.68)node[right]{$\nabla_k\omega$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-7}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{菲涅耳能量关系的逐项证明}
+\label{edition:sec:9-8}
+\begin{problem}
+透射电场幅度如何换成穿过界面的功率？
+\end{problem}
+\begin{solution}[推导]
+先取两侧均为无损非磁介质、两束光均传播且光束斜穿界面的情形。对$s$偏振，令$a=n_1\cos i$、$b=n_2\cos r$，$r_s=(a-b)/(a+b)$、$t_s=2a/(a+b)$。法向透射率$T_s=(b/a)t_s^2=4ab/(a+b)^2$，故$R_s+T_s=[(a-b)^2+4ab]/(a+b)^2=1$。
+
+对$p$偏振，令分母$D=n_2\cos i+n_1\cos r$，则
+\[
+ 1-r_p^2=\frac{4n_1n_2\cos i\cos r}{D^2},
+\]
+而法向透射率
+\[
+ T_p=\frac{n_2\cos r}{n_1\cos i}
+ \frac{4n_1^2\cos^2i}{D^2}
+ =\frac{4n_1n_2\cos i\cos r}{D^2}.
+\]
+因此两种偏振在上述任意入射角下都有 $R+T=1$。从高折射率一侧达到全反射时，透射侧的法向平均能流为零，因而 $T=0$、$R=|r|^2=1$。若取沿透射方向的强度比$I_t/I_i$而未乘$\cos r/\cos i$，相当于比较两种不同截面，界面能量收支应把两束光都投影到同一界面面积上。
+
+\Diagram{fig:o4fluxarea}{同一界面面积$A$对入射和透射光束的投影面积分别为$A\cos i,A\cos r$}{\draw[curve](-2.5,0)--(2.5,0);\draw[->](-1.7,-1.7)--(0,0)--(1,1.8);\draw[guide](0,-2)--(0,2.3);\node[left]at(-1,-1.2){$I_i\cos i$};\node[right]at(.8,1.1){$I_t\cos r$};\node[below]at(1.8,-.2){界面$A$};}
+图\ref{fig:o4fluxarea}以固定界面面积作为收支基准。对于吸收介质，透射角和波阻抗可能变复，能流方向及损耗需要用复坡印廷矢量重新求出；吸收介质中应从复波矢求场，再由法向平均能流确定透射功率。
+\end{solution}
+\begin{limitcheck}
+在无损介质中，法向能流密度以瓦每平方米计，分别除以入射能流密度，得到无量纲的反射率与透射率。两侧波阻抗趋于相同时，正入射的反射能流趋零，透射率趋于一；若仍有阻抗差，透射场振幅比换算成功率比时还要带阻抗因子。
+\end{limitcheck}
+\begin{olympiadext}
+空气中的光正入射折射率 $3/2$ 的无损玻璃，取两侧磁导率相同。求振幅透射系数、能流透射率，并比较数值。（提示：电场振幅平方换算成法向能流时还含入射或出射侧的折射率，见图~\ref{edition:variant:9-8}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$n_2/n_1$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$T$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((4*(0.2+(3-(0.2))*\x/4.4)/(1+(0.2+(3-(0.2))*\x/4.4))^2)-(0))/((1.2)-(0))});
+\node[below] at (0,0) {$0.2$};\node[below] at (4.4,0) {$3$};\node[left] at (0,2) {$1.2$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-8}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{全反射的解析支与相位连续性}
+\label{edition:sec:9-9}
+\begin{problem}
+全反射之后第二介质中哪一支法向波矢符合空间衰减？
+\end{problem}
+\begin{solution}[推导]
+\textbf{当入射角从临界角以下增至以上，透射法向波矢由正实变为正虚}。正虚支使$z>0$侧的$\ee^{ik_{z2}z}$衰减；负虚支则使场在无限远增长，与无穷远无输入的边界条件不符。若低折射率介质改在另一半空间，应重新按远离界面的衰减条件选取虚部符号。
+
+反射系数在临界角以上沿复平面的单位圆变化。其模恒1，能量全部反回，但$s,p$相位差不恒定。若入射为两分量都有的线偏振，一次全反射一般变椭圆；两次适当角度的反射可以累积为四分之一波延迟。多次反射还要追踪各入射面如何转动，局部$s,p$基底之间若有几何旋转，就逐面乘以基变换与反射矩阵。
+
+倏逝场中$\vct E,\vct H$某些分量相差90度，平均法向坡印廷流为零，同时有非零瞬时能量往返交换。有限空气隙含两支指数解，交叉项能产生实的法向平均流，因此受抑全反射不违反单界面结果；它改变的是边界问题本身。有限间隙的透射率应由两端边界共同求出。
+
+\subsection{部分偏振的相关矩阵与可实现条件}
+第\ref{th:o4coherence}节已由相干矩阵的本征方程证明$S_1^2+S_2^2+S_3^2\leq S_0^2$。这个不等式也给实验数据的可实现条件：固定非零总强度$S_0$后，归一化矢量$(S_1,S_2,S_3)/S_0$位于单位球内，距球心的长度就是$P$。球面对应完全偏振，球心对应自然光。若重建值落在球外，应回查分析器标定、背景扣除或光源漂移；$S_0=0$时无光，不定义偏振度。
+\Diagram{fig:o4stokesball}{固定总强度下的归一化斯托克斯矢量；球面对应完全偏振，球内对应部分偏振}{\draw[axis](-2,0)--(2.4,0)node[right]{$S_1/S_0$};\draw[axis](0,-1.8)--(0,2)node[above]{$S_3/S_0$};\draw[curve](0,0)circle(1.5);\draw[guide](0,0)ellipse(1.5 and .38);\draw[->,thick](0,0)--(.8,.7)node[right]{$P<1$};\fill(-.9,1.2)circle(1.5pt)node[left]{$P=1$};\node[below]at(.2,-1.9){$S_2$轴的投影略去};}
+图\ref{fig:o4stokesball}把总强度固定后，偏振态表示为球内或球面点。只有线检偏器时能测得$S_0,S_1,S_2$，无法确定$S_3$；加入波片形成圆分析器后，可测量余下的圆偏振分量。线检偏器扫描的可见度不等于总体偏振度；圆偏振的线分析强度与方向无关，但$P=1$。
+
+对多束互不相干光，交叉相关项平均为零，故$C_{\rm tot}=\sum_jC_j$，四个斯托克斯量也分别相加。偏振度含矢量和的模，应在相加后计算：相反偏振方向可以抵消，即使每束的$P$都为1，总光也可能为自然光。无损波片与理想检偏器对$C$的作用已在第\ref{th:o4coherence}节区分，测量强度对相干矩阵作相应的线性变换。
+\end{solution}
+\begin{limitcheck}
+倏逝场衰减长度的单位是米。入射角从全反射一侧趋于临界角时，法向衰减常数趋零。固定入射角与两侧折射率，真空波长越长，给定振幅衰减比所需深入的距离也越长；当法向指数的实衰减量乘距离远大于一，远处振幅趋零。
+\end{limitcheck}
+\begin{olympiadext}
+取第二介质为 $z>0$ 的空气，第一介质折射率为 $\sqrt2$，以 $60^\circ$ 入射。求场振幅随 $z$ 下降到 $1/e$ 所需的深度（真空波长为 $\lambda$）。（提示：用连续的切向波数从空气的总波数平方中扣除其平方，见图~\ref{edition:variant:9-9}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$z/\lambda$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$|E|/|E(0)|$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((exp(-4.44288*(0+(1-(0))*\x/4.4)))-(0))/((1.2)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$1$};\node[left] at (0,2) {$1.2$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-9}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{从测量强度还原偏振态}
+\label{edition:sec:9-10}
+\begin{problem}
+怎样用两对线检偏读数认出偏振椭圆的主轴方位？
+\end{problem}
+\begin{solution}[推导]
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o4stokesmeasure}\hypertarget{edq-114}{}
+同一未知光束经六种理想分析器测得强度：水平6、竖直4、45度7、135度3、正圆偏振分析6、负圆偏振分析4。圆分析正态定义为Jones矢量$(1,i)^{\mathsf{T}}/\sqrt2$。求斯托克斯量、完整偏振度以及线偏振扫描的可见度。
+\Diagram{fig:o4measureq}{同一光束依次采用六种偏振分析设置}{\draw[curve](0,0)rectangle(2.2,1);\node at(1.1,.5){未知光};\draw[->](2.4,.5)--(3.3,.5);\node[right]at(3.5,.5){$H,V,D,A,+,-$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-114}{}
+图\ref{fig:o4measureq}三组互补强度之和都为10，彼此相容。故$S_0=10$，$S_1=I_H-I_V=2$，$S_2=I_D-I_A=4$，$S_3=I_+-I_-=2$。完整偏振度$\mathcal P=\sqrt{2^2+4^2+2^2}/10=\sqrt6/5\simeq.4899$。
+\Diagram{fig:o4measurea}{完整偏振矢量及其在 $S_1S_2$ 平面上的投影}{
+ \draw[axis](0,0)--(3.25,0)node[right]{$S_1$};\draw[axis](0,0)--(0,2.85)node[above]{$S_2$};
+ \draw[axis](0,0)--(-1.45,-.79)node[left]{$S_3$};
+ \coordinate (Q) at (1.55,2.27);\coordinate (P) at (.83,1.88);
+ \draw[axis,thick](0,0)--(P);\draw[axis,dashed](0,0)--(Q);
+ \draw[guide](Q)--(P);\draw[guide](1.55,0)--(Q)--(0,2.27);
+ \draw[line width=.3pt](-.12,1.88)--(P);
+ \node[left]at(-.12,1.88){$(2,4,2)$};
+ \fill(P)circle(1.3pt);\fill(Q)circle(1.3pt)node[right]{$(2,4,0)$};
+}
+旋转线检偏器强度$I(\theta)=\tfrac12[S_0+S_1\cos2\theta+S_2\sin2\theta]$，调制振幅$\sqrt{20}/2$，所以可见度$\sqrt{20}/10=1/\sqrt5\simeq.4472$。图~\ref{fig:o4measurea}中的虚线是 $(2,4,2)$ 在 $S_1S_2$ 平面上的投影 $(2,4,0)$，由线检偏强度确定。沿 $S_3$ 方向的分量来自两次圆偏振分析的强度差。此组光含自然成分，总状态由相干矩阵描述。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o4quarteranalysis}\hypertarget{edq-115}{}
+证明快轴45度、慢轴135度的理想四分之一波片接水平检偏器，可测得正圆分析强度$S_0/2+S_3/2$。说明转片或交换快慢轴怎样测另一旋向。
+\Diagram{fig:o4analysisq}{四分之一波片把圆基分量转成正交线基分量}{\draw[axis](-1,0)--(5.5,0);\draw[curve](0,-1)--(0,1);\draw[curve](3,-1)--(3,1);\node[above]at(0,1){$Q(45^\circ)$};\node[above]at(3,1){水平检偏};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-115}{}
+图\ref{fig:o4analysisq}中，快轴沿45度、慢轴沿135度，令快轴相位为零、慢轴增相$\pi/2$，波片矩阵为
+\[
+ Q_{45}=\frac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix}.
+\]
+后接水平检偏器只保留第一行，因此$E'_H=[(1+i)E_x+(1-i)E_y]/2=(1+i)(E_x-iE_y)/2$。公共因子模平方为$1/2$，故
+\[
+ I_H'=\tfrac12\langle|E_x-iE_y|^2\rangle.
+\]
+\Diagram{fig:o4analysisa}{两圆偏振基在该波片后分别成为水平、竖直线偏振}{\node at(0,1){$(1,i)$};\node at(0,-.3){$(1,-i)$};\draw[->](1,1)--(2.3,1);\draw[->](1,-.3)--(2.3,-.3);\node[right]at(2.5,1){水平};\node[right]at(2.5,-.3){竖直};}
+按本讲$S_3=-2\operatorname{Im}\langle E_xE_y^*\rangle$的约定，展开模平方，
+\begin{align*}
+ \langle|E_x-iE_y|^2\rangle
+ &=\langle|E_x|^2+|E_y|^2+iE_xE_y^*-iE_yE_x^*\rangle\\
+ &=S_0-2\operatorname{Im}\langle E_xE_y^*\rangle=S_0+S_3.
+\end{align*}
+因此测得$(S_0+S_3)/2$。图\ref{fig:o4analysisa}可用圆基$(1,i)/\sqrt2$、$(1,-i)/\sqrt2$逐个代入：前者经过波片成为水平线偏振，后者成为竖直线偏振，水平片分别全透与阻断。
+
+快轴改为135度，或交换快慢轴，可测得$(S_0-S_3)/2$。波片本身是无损相位元件，输出总强度仍为$S_0$；圆偏振的选择发生在随后的检偏器中。此处的正圆态沿用上式的时间因子和 $S_3$ 符号约定。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o4ellipseinverse}\hypertarget{edq-116}{}
+非零完全偏振光的长短半轴为 $A,B$，$A>0$、$0\leq B\leq A$，长轴与$x$成$\psi$，从$+x$向$+y$的旋向取正。求斯托克斯量与椭圆几何的关系，说明哪一个量携带旋向。
+\Diagram{fig:o4inverseellipseq}{从实验室的 $+x$ 轴向长半轴量 $\psi$，箭头示意沿椭圆的正旋向}{
+\draw[axis](-2.2,0)--(2.5,0)node[right]{$x$};\draw[axis](0,-1.5)--(0,1.8)node[above]{$y$};
+\begin{scope}[rotate=25]\draw[curve](0,0)ellipse(1.8 and .8);
+\draw[physMain,thick](0,0)--(1.8,0)node[midway,above]{$A$};\draw[physMain,thick](0,0)--(0,.8)node[midway,left]{$B$};
+\draw[->,thick](1.8,0)arc(0:52:1.8 and .8);\end{scope}
+\draw[physMain](.68,0)arc(0:25:.68);\node at(12:1.06){$\psi$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-116}{}
+在图\ref{fig:o4inverseellipseq}的主轴基中，正旋Jones矢量可取$(A,iB)$，所以$S_0=A^2+B^2$、$S_1=A^2-B^2$、$S_2=0$、$S_3=2AB$。长轴在实验室中指向 $(\cos\psi,\sin\psi)$，短轴的正向取 $(-\sin\psi,\cos\psi)$。用这两个单位矢量作列，把主轴分量 $(A,iB)$ 转回固定的 $x,y$ 分量，即 $E_x=A\cos\psi-iB\sin\psi$、$E_y=A\sin\psi+iB\cos\psi$。代入斯托克斯量定义，反转旋向时将 $i$ 换为 $-i$，得
+\[
+ S_1=(A^2-B^2)\cos2\psi,\quad
+ S_2=(A^2-B^2)\sin2\psi,\quad S_3=\pm2AB.
+\]
+\Diagram{fig:o4inverseellipsea}{相同轨迹反向走动，只改变$S_3$符号}{\begin{scope}[xshift=-2cm]\draw[curve](0,0)ellipse(1.2 and .65);\draw[->](1.2,0)arc(0:65:1.2 and .65);\node[below]at(0,-1){$S_3>0$};\end{scope}\begin{scope}[xshift=2cm]\draw[curve](0,0)ellipse(1.2 and .65);\draw[->](1.2,0)arc(0:-65:1.2 and .65);\node[below]at(0,-1){$S_3<0$};\end{scope}}
+图\ref{fig:o4inverseellipsea}相同长短轴和倾角下，旋向只由$S_3$的符号区分。验证$S_1^2+S_2^2+S_3^2=(A^2+B^2)^2$，正是完全偏振条件；当 $A>B$，用 $2\psi=\operatorname{atan2}(S_2,S_1)$ 取正确象限，长轴方向以 $\pi$ 为周期。线偏振 $B=0$ 时，电矢量沿这条轴往返，$S_3=0$。圆偏振 $A=B>0$ 时，$S_1=S_2=0$，各直径等长，$S_3=\pm S_0$ 仍分辨转向。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+强度差与总强度的比无量纲。圆偏振通过任意线检偏器时两对差值均为零。在保持总光强不变时，两个正交分析方向的强度差能从零增加到总光强；完全沿某一分析轴的线偏振给出最强对比，归一化线偏振度达到一。
+\end{limitcheck}
+\begin{olympiadext}
+在 $0^\circ,90^\circ,45^\circ,135^\circ$ 分别读到 $7,3,8,2$。求线偏振方位角与线偏振度。（提示：用 $S_1=I_0-I_{90}$、$S_2=I_{45}-I_{135}$ 的极角的一半，取强度差向量的模并除以总强度得到线偏振度，再用其相角的一半选定偏振长轴的方位，见图~\ref{edition:variant:9-10}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(3.3,0)node[right]{$S_1$};\draw[axis](0,0)--(0,2.5)node[above]{$S_2$};\draw[vecKin](0,0)--(1.3,1.95)node[right]{$(4,6)$};\draw[auxLine](1.3,0)--(1.3,1.95)--(0,1.95);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-10}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{偏振元件的损耗与色散}
+\label{edition:sec:9-11}
+\begin{problem}
+一片有吸收的偏振元件怎样把自然光变成部分偏振光？
+\end{problem}
+\begin{solution}[推导]
+\subsection{相位延迟和选择性衰减改变不同的量}
+以下继续以$C$表示相干矩阵、$J$表示Jones矩阵，元件作用为$C'=JCJ^\dagger$。第\ref{th:o4coherence}节已证明偏振度由$C$的迹与行列式确定；无损波片保持这两个量。二向色元件则对两个本征方向作不同衰减，改变$C$的本征值比例，因此可能以损失通光量为代价提高偏振度。
+
+设主轴方向上的能量透过率为$t_x,t_y$，无额外相位延迟，则$D=\operatorname{diag}(\sqrt{t_x},\sqrt{t_y})$。若自然光入射，$C=I_0\mathbb I/2$，则$C_D=DCD^\dagger=I_0\operatorname{diag}(t_x,t_y)/2$。取其迹与两个本征值之差，得到出射强度和偏振度
+\[
+ I=\frac{I_0(t_x+t_y)}2,\qquad
+ P=\frac{|t_x-t_y|}{t_x+t_y}.
+\]
+以上偏振度公式要求$I_0>0$且$t_x+t_y>0$；若两方向都完全遮光，出射强度为零，偏振度无定义。随后接一块无损波片，强度和偏振度不变，偏振成分却可变为椭圆偏振。两元件的先后顺序须按$QD$或$DQ$计算，它们一般不对易。
+
+\begin{statementwithdiagram}
+\begin{example}部分圆偏振光的产生与检偏\hypertarget{edq-117}{}
+自然光强度为$I_0$，先通过主轴能量透过率$t_x=1,t_y=1/4$的二向色元件，再通过快轴与$x$成$45^\circ$的理想四分之一波片。按本讲Jones矩阵约定，删去共同相位后，$x$线偏振变为$(1,-\mathrm{i})^{\mathsf{T}}/\sqrt2$。求出射强度、偏振度及旋转线检偏器的强度范围。比较交换两元件顺序的结果。
+\ExpansionDiagram{fig:dep-o4-loss-q}{先选择性衰减、后相位延迟的偏振光路}{
+\draw[->](0,0)--(7,0);\draw[fill=white](1,-.7)rectangle(2,.7)node[midway]{$D$};\draw[fill=white](3,-.7)rectangle(4,.7)node[midway]{$Q$};\draw[fill=white](5,-.7)rectangle(6,.7)node[midway]{$A_\theta$};\node[above]at(1.5,.9){$t_x\ne t_y$};\node[above]at(3.5,.9){$45^\circ$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-117}{}
+由图\ref{fig:dep-o4-loss-q}先经$D$，得$C_D=I_0\operatorname{diag}(1,1/4)/2$。按第\ref{th:o4coherence}节的本征值分解，将它分成自然光与完全偏振光：
+\[
+ C_D=\frac{I_0}{8}\mathbb I+\frac{3I_0}{8}
+ \begin{pmatrix}1&0\\0&0\end{pmatrix}.
+\]
+第一项是总强度$I_0/4$的自然光，第二项是强度$3I_0/8$的$x$线偏振。通过$Q$后，第一项不变，第二项按题设变为圆偏振，所以
+\[
+ I_{\rm out}=\frac{5I_0}{8},\qquad
+ P=\frac{3I_0/8}{5I_0/8}=\frac35.
+\]
+\ExpansionDiagram{fig:dep-o4-loss-a}{相干矩阵分解中的自然成分与完全偏振成分}{
+\draw[physMain](0,0)rectangle(2,1.2);\node at(1,.8){自然光};\node at(1,.35){$I_0/4$};\node at(2.5,.6){$+$};\draw[physMain](3,0)rectangle(5,1.2);\node at(4,.8){圆偏振};\node at(4,.35){$3I_0/8$};\node at(5.5,.6){$\longrightarrow$};\node at(7,.6){$P=3/5$};}
+图\ref{fig:dep-o4-loss-a}中两种成分通过任意方向的理想线检偏器，都各透过一半。因此$I(\theta)=5I_0/16$恒定，虽然$P=3/5$并不为零。线检偏扫描没有起伏时，还需测量圆偏振分量才能区分圆偏振与自然光。
+
+若交换为先$Q$后$D$，自然光先经无损波片仍是自然光，最后输出恰为$C_D$。其强度和$P$仍相同，但偏振成分是线偏振，检偏强度为
+\[
+ I(\theta)=\frac{I_0}{2}\cos^2\theta+\frac{I_0}{8}\sin^2\theta,
+\]
+最大值为 $I_0/2$，最小值为 $I_0/8$。本题的入射光为自然光，两个顺序给出相同的相干矩阵特征值，主方向随顺序改变。给定其他入射偏振态时，输出强度由相应顺序下的矩阵乘积决定。
+\end{solution}
+
+\subsection{复合波片的一阶消色差条件}
+单片延迟量$\delta=2\pi h\Delta n(\lambda)/\lambda$同时受到折射率色散和$1/\lambda$因子的影响。即使忽略材料色散，延迟量也不与波长无关。两材料波片主轴平行或互相垂直时，延迟量可以代数相加：
+\[
+ \delta(\lambda)=\frac{2\pi}{\lambda}
+ [h_1\Delta n_1(\lambda)+s h_2\Delta n_2(\lambda)],\qquad s=\pm1.
+\]
+这里$s=-1$表示把第二片的快慢轴对调。若两片轴任意夹角，复合元件的变换由逐片相乘的Jones矩阵给出。
+
+令$L(\lambda)=h_1\Delta n_1+s h_2\Delta n_2$。厚度固定时，对$\delta=2\pi L/\lambda$用商法则求导，得
+\[
+ \delta'(\lambda)=2\pi\left[\frac{L'(\lambda)}{\lambda}-\frac{L(\lambda)}{\lambda^2}\right].
+\]
+在目标波长$\lambda_0$处设计零级四分之一波片，并令$\delta'(\lambda_0)=0$，需要
+\[
+ L(\lambda_0)=\frac{\lambda_0}{4},\qquad
+ L'(\lambda_0)=\frac{L(\lambda_0)}{\lambda_0}=\frac14.
+\]
+第二式中的非零$L'$补偿了$1/\lambda$因子的变化。厚度误差、温度膨胀和材料高阶色散仍须计入延迟量；一阶消色差条件没有消除这些影响。
+
+\begin{statementwithdiagram}
+\begin{example}两材料波片的厚度设计\hypertarget{edq-118}{}
+两材料在$\lambda_0=500\,\mathrm{nm}$附近满足$\Delta n_1=0.010-10^{-5}(\lambda-500)$、$\Delta n_2=0.020-5\times10^{-5}(\lambda-500)$，式中波长数值以纳米为单位。将两片主轴交叉，求使总延迟为$\pi/2$且一阶消色差的正厚度。
+\ExpansionDiagram{fig:dep-o4-achrom-q}{第二片主轴对调，使两片延迟量相减}{
+\draw[physMain](0,0)rectangle(2,1.8);\draw[<->](.3,.9)--(1.7,.9)node[midway,above]{快轴1};\draw[physMain](3,0)rectangle(5,1.8);\draw[<->](4,.2)--(4,1.6);\node[right]at(4,1){快轴2};\node[below]at(1,0){$h_1$};\node[below]at(4,0){$h_2$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-118}{}
+按图\ref{fig:dep-o4-achrom-q}取$s=-1$。厚度也用纳米表示，中心延迟条件和导数条件分别为
+\[
+ 0.010h_1-0.020h_2=125,
+ \qquad -10^{-5}h_1+5\times10^{-5}h_2=\frac14.
+\]
+第一式给$h_1=12500+2h_2$，代入第二式为$-0.125+3\times10^{-5}h_2=0.25$，故
+\[
+ h_2=12500\,\mathrm{nm}=12.5\,\mu\mathrm m,
+ \qquad h_1=37.5\,\mu\mathrm m.
+\]
+两片单独的光程差为375 nm和250 nm，其差125 nm给$\pi/2$；导数之差为$-0.375-(-0.625)=0.25$，同时满足要求。
+\ExpansionDiagram{fig:dep-o4-achrom-a}{两片光程差的差值随波长保持所需的一阶斜率}{
+\draw[->](0,0)--(6,0)node[right]{$\lambda$};\draw[->](0,0)--(0,3.1)node[above]{光程差};\draw[physMain,thick](.5,2.3)--(5.3,1.7)node[right]{$h_1\Delta n_1$};\draw[auxLine,dashed](.5,1.6)--(5.3,.6)node[right]{$h_2\Delta n_2$};\draw[<->](3,1.08)--(3,1.99)node[midway,right]{$L(\lambda)$};}
+图\ref{fig:dep-o4-achrom-a}中的两条线都下降，但第二条下降更快，所以差值$L$随波长增加。本题给定的严格线性模型恰使$L=\lambda/4$，在该模型适用区间内总延迟恒定；实际材料的二阶以上色散会留下残差。该近似适用于中心波长附近。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+某一主轴的出射与入射电场振幅之比无量纲，取其模平方得到该轴的功率透射率。两轴若等比例衰减，出射自然光的总强度变小，偏振度仍为零；若逐渐消去其中一轴的透射，剩余光强接近另一轴的贡献，偏振度趋近一。
+\end{limitcheck}
+\begin{olympiadext}
+一片元件两正交主轴的振幅透射率为 $1,\eta$，$0\le\eta\le1$。自然光正入射，求透射率与出射偏振度的关系。（提示：先平方振幅系数，再用两路强度之和与之差，可消去振幅透射率，将两种可测量量直接关联，见图~\ref{edition:variant:9-11}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$\eta$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$P$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*(((1-(0+(1-(0))*\x/4.4)*(0+(1-(0))*\x/4.4))/(1+(0+(1-(0))*\x/4.4)*(0+(1-(0))*\x/4.4)))-(0))/((1.2)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$1$};\node[left] at (0,2) {$1.2$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-11}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{闭合偏振路径中的干涉相位}
+\label{edition:sec:9-12}
+\begin{problem}
+依次通过多只投影器后，干涉仪如何读出闭合偏振路径的相位？
+\end{problem}
+\begin{solution}[推导]
+\subsection{单束可以删去的共同相位，在两臂间仍可测量}
+两个非零Jones矢量若只相差共同相位，其单束强度和偏振椭圆相同，与同一参考光干涉时却会产生不同的条纹位置。依次投影到几个偏振态后，即使偏振方向回到初态，也可能留下可测的路径相位。因此比较两臂时，应保留各元件作用后的完整复振幅。
+
+归一化偏振态$|a\rangle$的理想投影元件写$P_a=|a\rangle\langle a|$。它选择该态并保留投影的复数系数。初态$|a\rangle$依次经$P_b,P_c,P_a$后，输出为
+\[
+ |a\rangle\langle a|c\rangle\langle c|b\rangle\langle b|a\rangle.
+\]
+三个内积的积包含透过幅度与路径相位。把任一态改写为$\ee^{\mathrm{i}\alpha}|a\rangle$并不改变投影算符，积中的相位也成对抵消。因此所求相位只依赖这些偏振态构成的闭合路径。实际元件还可能有传播相位，干涉装置中需事先平衡或把它们明确加入模型。
+
+\begin{statementwithdiagram}
+\begin{example}交换偏振投影顺序，最后方向相同而条纹移动\hypertarget{edq-119}{}
+取$|H\rangle=(1,0)^{\mathsf{T}}$、$|D\rangle=(1,1)^{\mathsf{T}}/\sqrt2$、$|R\rangle=(1,\mathrm{i})^{\mathsf{T}}/\sqrt2$。干涉仪两臂在进入元件前均为场$E_0|H\rangle$。参考臂附加相位为$\delta$，信号臂先经$P_D$、再$P_R$、最后$P_H$。求信号透过率与干涉强度；再交换$P_D,P_R$，比较条纹。投影元件按上述算符定义，其他光程相位已补偿。
+\ExpansionDiagram{fig:dep-o4-loop-q}{两条信号路径最终都回到水平偏振，参考臂保留相位基准}{
+\foreach \y/\a/\b in {1.45/D/R,.45/R/D}{
+ \node[draw]at(0,\y){$H$};\node[draw]at(2,\y){$\a$};\node[draw]at(4,\y){$\b$};\node[draw]at(6,\y){$H$};
+ \draw[->](.4,\y)--(1.6,\y);\draw[->](2.4,\y)--(3.6,\y);\draw[->](4.4,\y)--(5.6,\y);}
+\draw[vecKin,->](0,-.32)--(6,-.32)node[midway,below]{共同参考臂 $\ee^{\mathrm{i}\delta}H$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-119}{}
+图\ref{fig:dep-o4-loop-q}第一步幅度系数为$\langle D|H\rangle=1/\sqrt2$，第二步为$\langle R|D\rangle=(1-\mathrm{i})/2$，第三步为$\langle H|R\rangle=1/\sqrt2$。保留三个复系数相乘，得
+\[
+ c=\frac{1-\mathrm{i}}{4}=\frac1{2\sqrt2}\ee^{-\mathrm{i}\pi/4}.
+\]
+信号透过率$|c|^2=1/8$，最后偏振仍为$H$。参考臂与信号臂叠加时
+\[
+ I=I_0|\ee^{\mathrm{i}\delta}+c|^2
+ =I_0\left[\frac98+\frac1{\sqrt2}\cos(\delta+\pi/4)\right],
+\]
+其中$I_0=|E_0|^2$采用同一强度单位。
+\ExpansionDiagram{fig:dep-o4-loop-a}{两种顺序的信号系数互为共轭，参考相位扫描看到相反偏移}{
+\draw[->](-.2,0)--(3.5,0)node[right]{实部};\draw[->](0,-2)--(0,2)node[above]{虚部};\draw[->,thick](0,0)--(2,-2)node[right]{$(1-\mathrm{i})/4$};\draw[->,thick](0,0)--(2,2)node[right]{$(1+\mathrm{i})/4$};\draw[auxLine,dashed](2,-2)--(2,2);}
+交换后$c'=\langle H|D\rangle\langle D|R\rangle\langle R|H\rangle=(1+\mathrm{i})/4$。图\ref{fig:dep-o4-loop-a}中两信号模相同、辐角相差$\pi/2$，新强度为$I_0[9/8+\cos(\delta-\pi/4)/\sqrt2]$。两条纹相差四分之一个周期，可见度同为$4\sqrt2/9$。
+
+两种顺序得到的信号具有相同强度和偏振，与共同参考臂叠加后才显出路径相位差。仅计算单束偏振时可以删去共同相位；计算干涉时，须另行保留它相对于参考臂的值。逐片归一化并丢掉投影复系数，会同时丢失透过率和条纹位移。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+相邻归一化偏振态的内积无量纲。闭合路径反向时，内积连乘变成复共轭。相邻两态完全正交时，透射振幅趋于零，闭合干涉的条纹可见度随之消失；若三个投影方向都趋向同一态，闭合内积的模趋向一，相角趋向零。
+\end{limitcheck}
+\begin{olympiadext}
+态依次取 $H=(1,0)$、$D=(1,1)/\sqrt2$、$C=(1,i)/\sqrt2$ 再回到 $H$。求 $\arg(\langle H|D\rangle\langle D|C\rangle\langle C|H\rangle)$，再交换 $D,C$。（提示：相邻内积中仅有一个带非零相角，把三段内积按指定顺序作复数乘法，记录相位的主值，再用反向次序考察干涉条纹相移的符号，见图~\ref{edition:variant:9-12}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.2,0)--(2.5,0)node[right]{$\mathrm{Re}\, Z$};\draw[axis](0,-1.5)--(0,1.5)node[above]{$\mathrm{Im}\, Z$};\draw[vecKin](0,0)--(1.2,1.2)node[right]{$Z$};\draw[vecForce](0,0)--(1.2,-1.2)node[right]{$Z^*$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-12}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

@@ -1,0 +1,186 @@
+\chapter{逐步转移与平衡分布}
+一个分子在两个小室间跳动，隔一定周期才看一次。连续两个读数可能很接近；若等得足够久，初始在哪一室的信息会逐渐消失。把依赖关系写在相邻两次观测之间，就可以计算任意时刻的概率和不同时间之间的相关。
+
+\section{转移矩阵与概率的传播}
+\label{edition:sec:15-1}
+\begin{problem}
+一步转移怎样将先前的制备记录逐步抹平？
+\end{problem}
+\begin{solution}[推导]
+记 $X_n$ 为第 $n$ 次观测时的状态。若在给定当前状态 $i$ 后，下一状态的条件分布与更早的状态无关，就称为马尔可夫链。以下取时间齐次情形，即转移概率还与步数 $n$ 无关，于是 $P(X_{n+1}=j\mid X_n=i,\ldots,X_0)=P_{ij}$。矩阵 $P$ 每项非负且每行和为一。规定分布写为行向量 $\boldsymbol p_n$，则
+\[
+ \boxed{p_{n+1,j}=\sum_i p_{n,i}P_{ij}},\qquad\boldsymbol p_n=\boldsymbol p_0P^n.
+\]
+$P^n_{ij}$ 对所有从 $i$ 到 $j$ 的 $n$ 步路径求和；每条路径的概率是沿其边的转移概率之积。平衡分布满足 $\boldsymbol\pi=\boldsymbol\pi P$，各分量之和为一。它给出一组一旦达到就保持不变的权重。任意初态能否趋近它，还要看可达性和周期性。有限状态的不可约、非周期链具有唯一平衡分布，并且从任意初态都趋向它。例如每步确定地从左跳右、再从右跳左，$(1/2,1/2)$ 为平衡分布，而从完全偏左的初态出发会一直交替。
+
+\begin{statementwithdiagram}
+\begin{example}[明暗两态发光体的读数相关]\hypertarget{edq-116}{}
+每次曝光后，明态以概率 $a$ 转为暗态，暗态以概率 $b$ 转为明态，$0<a,b<1$。以 $Y_n=1$ 表示明，$0$ 表示暗。求从明态出发 $n$ 步后为明的概率，以及平衡下相隔 $k$ 帧的两个读数的协方差。
+\Diagram{fig:chain-bright-q}{每帧之后都有保持状态或跳到另一态两种可能}{
+\node[draw,circle](B)at(0,0){明};\node[draw,circle](D)at(4,0){暗};
+\draw[vecKin,->,bend left=25](B)to node[above]{$a$}(D);\draw[->,bend left=25](D)to node[below]{$b$}(B);
+\node[left]at(-.42,0){保持 $1-a$};\node[right]at(4.42,0){保持 $1-b$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-116}{}
+图\ref{fig:chain-bright-q}中下一帧为明可由明态保留或暗态转入。若 $u_n=P(Y_n=1)$，则 $u_{n+1}=(1-a)u_n+b(1-u_n)$。令 $q=1-a-b$、$\pi=b/(a+b)$，相减得到 $u_{n+1}-\pi=q(u_n-\pi)$。从明态出发便有
+\[
+ P(Y_n=1\mid Y_0=1)=\pi+(1-\pi)q^n .
+\]
+在平衡下 $P(Y_0=1)=\pi$，故 $E(Y_0Y_k)=\pi[\pi+(1-\pi)q^k]$，协方差 $C(k)=\pi(1-\pi)q^k$。图\ref{fig:chain-bright-a}画出 $q>0$ 的情形。若 $a+b>1$，$q<0$，当前为明时的下一帧明态概率 $1-a$ 小于当前为暗时的 $b$，故相邻两帧的明态指示量负相关，相关的符号随间隔的奇偶交替。在平衡下，一步换态的概率为 $\pi a+(1-\pi)b=2ab/(a+b)$。例如 $a=0.99,b=0.02$ 时，该概率仅约 $0.039$，颗粒在多数帧都处于暗态。
+\Diagram{fig:chain-bright-a}{实点给出平衡相关在整数帧上的读数；相邻值之比是 $q$}{
+\draw[axis](0,0)--(5.3,0)node[right]{$k$};\draw[axis](0,0)--(0,2.2)node[above]{$C(k)/C(0)$};
+\foreach \k in {0,...,6}{\fill(.7*\k,{1.7*pow(.6,\k)})circle(1.7pt);} \node[right]at(2.7,1.35){示意取 $q=0.6$};}
+\end{solution}
+
+\subsection{按帧平均和有效的独立读数}
+对平衡下记录的 $n$ 帧，平均的方差是
+\[
+ \operatorname{Var}\bar Y_n=\frac{C(0)}n
+    \left[1+2\sum_{k=1}^{n-1}\left(1-\frac kn\right)\frac{C(k)}{C(0)}\right].
+\]
+因为在 $n\times n$ 协方差矩阵中，相差 $k$ 个编号的有序位置有 $2(n-k)$ 个。上例若 $|q|<1$ 且 $n$ 远大于衰减时间，括号趋于 $(1+q)/(1-q)$。$q$ 接近一时，要隔许多帧才能得到有效独立的新样本；若 $q$ 为负，交替偏差的抵消使平均更精确。实际测量中改变采样间隔，就是改变一次转移相当于原序列中的多少步。
+\end{solution}
+\begin{limitcheck}
+两态的占据概率以及一步转移矩阵的本征值均无量纲。取翻转概率为零，粒子的占据差逐步保持；取二分之一，一步便擦去初始占据差。若每步必定翻转，两步后恢复初态，非平凡本征值取负一，反复取样留下交替的符号。
+\end{limitcheck}
+\begin{olympiadext}
+两种制备各将全部粒子放入不同的一个状态，此后每一步中，任一粒子都有四分之一的机会翻到另一态。经过五步，两种制备的占据概率差还剩原来的几分之几？（提示：先相减两个制备各自的一步占据方程，见图~\ref{edition:variant:15-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$n$};\draw[axis](0,0)--(0,1.65)node[above]{$\Delta p_n/\Delta p_0$};\draw[auxLine](0.127,0)--(0.127,1.360);\fill[physMain](0.127,1.360)circle(1.55pt);\draw[auxLine](0.552,0)--(0.552,0.680);\fill[physMain](0.552,0.680)circle(1.55pt);\draw[auxLine](0.977,0)--(0.977,0.340);\fill[physMain](0.977,0.340)circle(1.55pt);\draw[auxLine](1.402,0)--(1.402,0.170);\fill[physMain](1.402,0.170)circle(1.55pt);\draw[auxLine](1.827,0)--(1.827,0.085);\fill[physMain](1.827,0.085)circle(1.55pt);\draw[auxLine](2.252,0)--(2.252,0.043);\fill[physMain](2.252,0.043)circle(1.55pt);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:15-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{逐对平衡与总体平衡}
+\label{edition:sec:15-2}
+\begin{problem}
+有平稳分布时环上还可有净流吗？
+\end{problem}
+\begin{solution}[推导]
+若对任何一对状态都有 $\pi_iP_{ij}=\pi_jP_{ji}$，两态之间的平均概率流各向抵消，对 $i$ 求和立刻得到平衡条件。这个更强的性质称为细致平衡。仅总流入等于总流出也可使概率分布稳定，例如三个状态始终单向绕环跳动，总体均匀时各点流入流出相抵，但每条边都载有非零的单向流。
+
+\begin{statementwithdiagram}
+\begin{example}[每次只移动一个分子的双室模型]\hypertarget{edq-117}{}
+两个等容小室含 $N\ge2$ 个可区别粒子。每步均匀随机选一个粒子，并将它移入另一室。只记录左室数目 $K$。求其平衡分布；若起初所有粒子均在右室，求 $n$ 步后的左室期望数，并说明每一步的奇偶限制。
+\Diagram{fig:chain-box-q}{一次移动恰使左室的数目增加或减少一}{
+\draw[physMain,thick](0,0)rectangle(2.7,1.4);\draw[physMain,thick](3.7,0)rectangle(6.4,1.4);
+\node at(1.35,.7){左室 $k$};\node at(5.05,.7){右室 $N-k$};\draw[<->](2.75,.7)--(3.65,.7);}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-117}{}
+图\ref{fig:chain-box-q}中抽中右室粒子使 $k$ 增一，其概率是 $(N-k)/N$；抽中左室粒子使它减一，概率是 $k/N$。图\ref{fig:chain-box-a}中的相邻两态按细致平衡满足
+\[
+ \boxed{\frac{\pi_{k+1}}{\pi_k}=\frac{N-k}{k+1},\qquad
+ \pi_k=\frac{1}{2^N}\binom Nk} .
+\]
+给定 $K_n=k$ 时，一步增量的条件期望为 $1-2k/N$。对 $k$ 再求平均，可得 $m_{n+1}=(1-2/N)m_n+1$。用 $m_0=0$ 解得
+\[
+ m_n=\frac N2\left[1-(1-2/N)^n\right].
+\]
+由于每步改变一个，$K_n$ 的奇偶性始终等于 $n$ 的奇偶性。于是固定初态的逐步分布在两类数目间交替，虽然期望趋于 $N/2$。若每一步另有概率 $1/2$ 保持原样，平衡分布相同，而这种严格交替消失。
+\Diagram{fig:chain-box-a}{在相邻数目间分别计算左右两个方向的粒子转移概率}{
+\node[draw,circle](a)at(0,0){$k$};\node[draw,circle](b)at(4.5,0){$k+1$};
+\draw[vecForce,->,bend left=22](a)to node[above]{$(N-k)/N$}(b);\draw[vecForce,->,bend left=22](b)to node[below]{$(k+1)/N$}(a);}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+单步沿定向边输送的净概率与占据概率同为无量纲量。顺逆转移概率相等且三态均匀占据时，边上两个方向的流相消。若令逆向概率降为零而保持各态等占据，每个节点每步流入和流出仍相等，三条边却各有有限的顺向净流。
+\end{limitcheck}
+\begin{olympiadext}
+三个状态首尾接成环，每个时间步粒子必定沿顺时针方向前进一格。初始时三个格子等概率占据，求每条边在一个时间步中输送的净概率及一步后的占据分布。（提示：选一条边，把两个方向上越过它的概率分别写出，见图~\ref{edition:variant:15-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$p_{\rm cw}$};\draw[axis](0,0)--(0,1.65)node[above]{$J_{\rm cw}$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:15-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{连续转移率与弛豫时间}
+\label{edition:sec:15-3}
+\begin{problem}
+两个相反跃迁速率中哪种组合决定弛豫时间？
+\end{problem}
+\begin{solution}[推导]
+把采样间隔改为 $\Delta t$。若 $i\to j$ 在短间隔内概率为 $w_{ij}\Delta t+o(\Delta t)$，保持的概率为 $1-\sum_{j\ne i}w_{ij}\Delta t+o(\Delta t)$。从全概率公式减去 $p_i(t)$ 后除以 $\Delta t$ 得主方程
+\[
+ \boxed{\dot p_i=\sum_{j\ne i}(p_jw_{ji}-p_iw_{ij})}.
+\]
+两项分别为其他态流向 $i$ 的概率率和 $i$ 流出的概率率。按所有 $i$ 求和为零，表示概率守恒。对前述明暗体，记明变暗速率为 $\alpha$、暗变明为 $\beta$，便有
+\[
+ u(t)=\frac{\beta}{\alpha+\beta}
+ +\left[u(0)-\frac{\beta}{\alpha+\beta}\right]\ee^{-(\alpha+\beta)t}.
+\]
+明态本身的平均寿命为 $1/\alpha$，两态系统总体回到平衡的时间却为 $1/(\alpha+\beta)$；离开明的过程与补充明的过程共同恢复平衡。
+\end{solution}
+\begin{limitcheck}
+任一跃迁速率与时间相乘都无量纲，两速率之和的倒数具有时间量纲。只保留正向通道时，初态按该通道的时间常数耗尽。若将两速率同时降到很小而保持比值，平衡时的粒子份额保持，接近平衡所需的时间却可任意增长。
+\end{limitcheck}
+\begin{olympiadext}
+在相同的初始制备下，将二态系统的正向和逆向跃迁速率同时提高到三倍。求平衡占据的变化，并比较完成从初态到平衡总变化量的九成所需的时间。（提示：分别写出平衡占据所含的速率比和指数中的速率和，见图~\ref{edition:variant:15-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$(k_++k_-)t$};\draw[axis](0,0)--(0,1.65)node[above]{$|\Delta p|/|\Delta p_0|$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(exp(-3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:15-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:15-4}
+\begin{problem}
+在抽取相邻状态样本时，采样间隔怎样控制相关性？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[开关噪声的低频谱]\label{ex:chain-spectrum}\hypertarget{edq-118}{}
+一个平衡开关在两电流值 $I_1,I_0$ 之间随机跳变，跃迁速率 $1\to0$ 为 $\alpha$、$0\to1$ 为 $\beta$。令 $C(t)=E[\Delta I(t)\Delta I(0)]$，$\Delta I=I-EI$。求 $C(t)$ 及双边角频谱 $S(\omega)=\int_{-\infty}^{\infty}C(t)\ee^{-\mathrm{i}\omega t}\dd t$。指出谱的半高宽。
+\Diagram{fig:chain-noise-q}{随机开关形成在上下两条水平线之间来回跳变的电流记录}{
+\draw[axis](0,0)--(5.4,0)node[right]{$t$};\draw[axis](0,0)--(0,1.8)node[above]{$I$};
+\draw[physMain,thick](.1,.45)--(.8,.45)--(.8,1.35)--(2.1,1.35)--(2.1,.45)--(2.7,.45)--(2.7,1.35)--(4.4,1.35)--(4.4,.45)--(5,.45);
+\node[left]at(0,1.35){$I_1$};\node[left]at(0,.45){$I_0$};}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+归一化相关系数是无量纲量，时间间隔要和两速率之和的倒数比较。对有涨落的稳态，间隔缩到零，两次取样来自同一时刻，系数趋一。间隔很长时，初始占据对后一次读数的影响按指数消失，系数趋于零。
+\end{limitcheck}
+\begin{olympiadext}
+在平稳二态系统中等间隔抽取状态，观察到相邻读数的归一化相关系数为二分之一。改为每隔一个读数保留一个，新的相邻读数相关系数是多少？（提示：将原来的两个时间间隔连续作用在同一个占据偏差上，见图~\ref{edition:variant:15-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\Delta/\tau$};\draw[axis](0,0)--(0,1.65)node[above]{$\rho$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(exp(-3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:15-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:15-5}
+\begin{problem}
+从驻留时间怎样读出单向跃迁率？
+\end{problem}
+\begin{solution}[]
+\noindent\textbf{练习\ref{ex:chain-spectrum}}
+\begin{solution}\hypertarget{eda-118}{}
+图\ref{fig:chain-noise-q}中的电流可写成 $I_0+(I_1-I_0)Y$，其中 $Y$ 是明态指标。令 $w=\alpha+\beta$、$p=\beta/w$，平衡方差 $C(0)=(I_1-I_0)^2p(1-p)$。从 $Y(0)=1$ 出发，$t>0$ 后仍为 1 的概率是 $p+(1-p)\ee^{-wt}$，故 $C(t)=C(0)\ee^{-w|t|}$。负时刻的形式由平稳性和经典实变量乘法的可交换性得到。偶性消去正弦项，留下
+\[
+ S(\omega)=2C(0)\operatorname{Re}\!\int_0^\infty
+ \ee^{-(w+\mathrm{i}\omega)t}\dd t
+ =\frac{2C(0)w}{w^2+\omega^2}.
+\]
+图\ref{fig:chain-noise-a}中 $\omega=w$ 时谱下降为零频值的一半，半高半宽为 $w$，全宽为 $2w$。频率改用每秒周数时，半高半宽为 $w/(2\pi)$。
+\Diagram{fig:chain-noise-a}{相关衰减越慢，低频峰越窄；半高点给出弛豫率}{
+\draw[axis](-2.8,0)--(3.2,0)node[right]{$\omega/w$};\draw[axis](0,0)--(0,2.1)node[above]{$S/S(0)$};
+\draw[physMain,thick,domain=-2.7:2.7,samples=100]plot(\x,{1.7/(1+\x*\x)});\draw[auxLine,dashed](0,.85)--(1,.85)--(1,0);\node[below]at(1,0){$1$};\node[left]at(0,.85){$1/2$};}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+总离开速率有时间倒数的量纲，平均驻留时间与它相乘等于一。关闭一个出口后，驻留寿命由剩余出口单独决定。若把两个出口的速率按相同比例减小，粒子从各出口离开的相对份额保持，驻留时间则可远长于原值。
+\end{limitcheck}
+\begin{olympiadext}
+粒子由同一能级衰变到两个终态，对应的恒定跃迁速率分别为一个基准速率及其两倍。求粒子在原能级的平均驻留时间，以及经第二个出口离开的概率。（提示：先把两个出口的速率相加，再求第二个出口占总离开速率的份额，见图~\ref{edition:variant:15-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$kt$};\draw[axis](0,0)--(0,1.65)node[above]{$S_A$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(exp(-3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:15-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

@@ -1,0 +1,210 @@
+\chapter{变分法初步：从费马原理到欧拉–拉格朗日方程}
+把一条绳沿两点拉直，问题的自变量是两端之间的一条曲线。让一束光从空气经水面到达水底的一点，可以先把自变量缩成光线穿过界面的一个位置。两种方法的联系在于：曲线作任意微小改变时，路程或传播时间的一阶变化由哪些项组成？
+
+\section{界面上的变分与费马原理}
+\label{edition:sec:6-1}
+\begin{problem}
+光程驻值如何比较两侧的折射角？
+\end{problem}
+\begin{solution}[推导]
+\begin{statementwithdiagram}
+\begin{example}[两个均匀介质中的最短传播时间]\hypertarget{edq-127}{}
+界面取作 $y=0$。点 $A=(0,a)$ 在折射率 $n_1$ 的上半平面，点 $B=(L,-b)$ 在折射率 $n_2$ 的下半平面，$L,a,b>0$。光从 $A$ 出发，在 $X=(x,0)$ 折射，求实际的折射点，并说明它在两点投影之间为何唯一。
+\CalcFig{fig:path-q}{改变界面上的点 $X$，两段直线对应的传播时间同时改变}{
+\draw[physMain,thick](-.35,0)--(5,0);\coordinate(A)at(0,1.8);\coordinate(B)at(4.5,-1.25);\coordinate(X)at(2,0);
+\draw[physMain,thick](A)--(X)--(B);\draw[auxLine,dashed](0,0)--(A)(4.5,0)--(B);\draw[auxLine,dashed](2,-1.3)--(2,1.25);
+\foreach \p/\s in {A/above left,B/below right,X/below left}{\fill(\p)circle(1.6pt)node[\s]{$\p$};}
+\node[left]at(0,.85){$a$};\node[right]at(4.5,-.6){$b$};\node[right]at(4.6,.68){$n_1$};\node[right]at(4.6,-1.03){$n_2$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-127}{}
+图\ref{fig:path-q}中，传播速度分别为 $c/n_1$ 和 $c/n_2$。固定 $X$ 时每一段都是直线，传播时间为
+\[
+ t(x)=\frac1c\left[n_1\sqrt{x^2+a^2}+n_2\sqrt{(L-x)^2+b^2}\right].
+\]
+图\ref{fig:path-a}把 $X$ 右移 $\dd x$，上段增加 $\sin\theta_1\dd x$，下段减少 $\sin\theta_2\dd x$。角均从界面法线量起。由 $t'(x_*)=0$ 得
+\[
+ n_1\frac{x_*}{\sqrt{x_*^2+a^2}}=n_2\frac{L-x_*}{\sqrt{(L-x_*)^2+b^2}},
+ \qquad n_1\sin\theta_1=n_2\sin\theta_2 .
+\]
+又有 $t'(0)<0$、$t'(L)>0$，而
+\[
+ ct''(x)=\frac{n_1a^2}{(x^2+a^2)^{3/2}}
+ +\frac{n_2b^2}{[(L-x)^2+b^2]^{3/2}}>0.
+\]
+导数严格增加，故区间内只有一个根，且它给出全局最小时间。两介质相同时，折线变成直线并给出 $x_*=aL/(a+b)$。
+\CalcFig{fig:path-a}{沿界面右移时，两条路径在界面切向的投影分别决定一阶增量}{
+\draw[physMain,thick](-2.4,0)--(3.4,0);\draw[physMain,thick](-1.6,1.6)--(0,0)--(2.5,-1);
+\draw[auxLine,dashed](-1.6,1.6)--(.7,0)--(2.5,-1);\draw[auxLine,dashed](0,-1.35)--(0,1.5);
+\draw[vecKin,->](-.02,.25)--(.7,.25)node[midway,above]{$\dd x$};
+\draw[->](0,.8)arc(90:135:.8);\node at(-.4,1.05){$\theta_1$};
+\draw[->](0,-.77)arc(270:338:.77);\node at(.62,-.95){$\theta_2$};}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+$ct$ 与光程都有长度量纲。两侧折射率相等时光路成为连接端点的直线。折射率无量纲，两段的折射率乘各自投影再除以光速给出传播时间的变化率；水深趋零且折射角固定时，水中那一段的长度和横向行程都随水深趋零。
+\end{limitcheck}
+\begin{olympiadext}
+选择能出现透射光线的入射方向，只移动目标的高度并沿相同折射方向寻找新位置。令水下目标逐渐贴近界面，写出给定入射角时的水中横向行程。（提示：用 $x_2=b\tan\theta_2$，再代入折射定律，见图~\ref{edition:variant:6-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$b$};\draw[axis](0,0)--(0,1.65)node[above]{$x_2$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{由离散折线到欧拉方程}
+\label{edition:sec:6-2}
+\begin{problem}
+弧元分别按速度、重量和旋转半径加权，会得到哪些驻值曲线？
+\end{problem}
+\begin{solution}[推导]
+在固定两端 $x=a,b$ 间写曲线 $y=y(x)$。若每小段贡献的代价近似是 $F(x,y,y')\Delta x$，总量的连续极限为
+\[
+ J[y]=\int_a^b F(x,y,y')\dd x.
+\]
+例如薄层中折射率 $n=n(x,y)$，传输时间乘 $c$ 就是光程，取 $F=n\sqrt{1+y'^2}$。在均匀介质中这个式子退化为常数乘几何弧长。要在相同端点之间改变路径，取 $y_\varepsilon(x)=y(x)+\varepsilon\eta(x)$，其中 $\eta(a)=\eta(b)=0$，$\varepsilon$ 控制改变的幅度。将整体看作关于 $\varepsilon$ 的一元函数，
+\begin{align*}
+ \left.\frac{\dd J[y_\varepsilon]}{\dd\varepsilon}\right|_{0}
+ &=\int_a^b\left(F_y\eta+F_{y'}\eta'\right)\dd x\\
+ &=\bigl[F_{y'}\eta\bigr]_a^b+
+ \int_a^b\left(F_y-\frac{\dd}{\dd x}F_{y'}\right)\eta\,\dd x.
+\end{align*}
+方括号由端点固定而为零。若积分中括号内系数在某点正，由连续性，它在邻近一个小区间也为正。在该区间取一个正的光滑小隆起 $\eta$，区间外取零，积分便为正。负值的情形同理。因此驻值曲线满足
+\[
+ \frac{\dd}{\dd x}F_{y'}-F_y=0 .
+\]
+这里的 $\dd/\dd x$ 沿所求曲线计算，含 $F_{y'}$ 通过 $y(x)$ 和 $y'(x)$ 间接产生的变化。若端点沿竖直线移动，横坐标固定，端项为 $[F_{y'}\delta y_{\rm end}]_a^b$。更一般地，设端点在平面内的实际位移为 $(\delta x,\delta y_{\rm end})$。在原横坐标处，曲线纵向的变化为 $\delta y_{\rm end}-y'\delta x$；积分上下限的移动还产生 $[F\delta x]_a^b$。合在一起，驻值曲线的一阶端点项为
+\[
+ \bigl[F_{y'}\delta y_{\rm end}+(F-y'F_{y'})\delta x\bigr]_a^b.
+\]
+若端点能沿给定曲线滑动，取该曲线允许的切向位移，令此项为零即可求端点条件。
+
+\subsection{两个便于降阶的情形}
+若 $F$ 中没有 $y$，则 $F_{y'}$ 沿曲线保持常数。若没有显含 $x$，直接沿曲线求导，
+\[
+ \frac{\dd}{\dd x}(F-y'F_{y'})=F_x+y'\!\left(F_y-\frac{\dd F_{y'}}{\dd x}\right)=0.
+\]
+故 $F-y'F_{y'}$ 保持不变。水平分层的折射率 $n(y)$ 给出
+\[
+ \frac{n(y)}{\sqrt{1+y'^2}}=C.
+\]
+\textbf{若 $\theta$ 从竖直方向量起，有 $1/\sqrt{1+y'^2}=\sin\theta$}。这个守恒式延续了折射定律中的切向关系。在有折返点的光线中，以 $x$ 作参数仍可覆盖水平切线，分段由 $\mathrm{sgn}(y')$ 区分。
+
+\begin{statementwithdiagram}
+\begin{example}[线性分层介质中的弯曲光线]\hypertarget{edq-128}{}
+在路径所经区域 $n(y)=n_0(1+y/H)>0$，$H>0$。一条光线在 $x=0,y=y_m$ 处具有水平切线。求轨迹，并说明 $H\to\infty$ 时光线怎样接近均匀介质中的直线。
+\CalcFig{fig:path-layer-q}{折射率沿高度增加，光线在 $M$ 点水平}{
+\foreach \y in {0,.5,1,1.5,2}{\draw[gray](-2.6,\y)--(2.6,\y);}
+\fill(0,.3)circle(2pt)node[below]{$M$};\draw[->,thick](0,.3)--(1.3,.3);\draw[->](3,0)--(3,1.9)node[right]{$n$ 增加};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-128}{}
+图\ref{fig:path-layer-q}的 $M$ 点有 $y'=0$，于是积分常数 $C=n(y_m)$。记 $a=H+y_m>0$。在 $x>0$ 支取上行轨迹，写
+\[
+ \sqrt{1+y'^2}=\frac{H+y}{a},\qquad
+ x= a\!\int_{y_m}^{y}\frac{\dd u}{\sqrt{(H+u)^2-a^2}}.
+\]
+置 $H+u=a\cosh s$，有 $\dd u=a\sinh s\dd s$。积分下限为 $s=0$，上限满足 $\cosh s=(H+y)/a$，从而
+\[
+ y(x)=a\cosh(x/a)-H .
+\]
+图\ref{fig:path-layer-a}左支由偶性给出。原二阶方程 $y''=(n'/n)(1+y'^2)$ 在 $M$ 处确定 $y''=1/a$，排除了只满足平方后一阶关系的常值伪解。固定 $y_m,x$，当 $H$ 增大，$y-y_m=x^2/(2a)+O(x^4/a^3)$，正是由局部曲率引起的小偏移。
+\CalcFig{fig:path-layer-a}{轨迹在最低点有水平切线，左右两端向折射率较大处弯曲}{
+\draw[axis](-2.7,0)--(2.9,0)node[right]{$x$};\draw[axis](0,-.2)--(0,2.5)node[above]{$y-y_m$};
+\draw[physMain,thick,domain=-2.4:2.4,samples=100]plot(\x,{1.6*(cosh(\x/1.6)-1)});\fill(0,0)circle(1.6pt)node[below left]{$M$};}
+\end{solution}
+
+\input{variations-models}
+
+\section{作用量与运动方程}
+\label{edition:sec:6-3}
+\begin{problem}
+曲线约束中，动能的坐标因子怎样改变惯性？
+\end{problem}
+\begin{solution}[推导]
+将路径改写为 $q(t)$，取 $L=T-U$。作用量 $S=\int_{t_a}^{t_b}L(q,\dot q,t)\dd t$ 的驻值条件为
+\[
+ \frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q}=\frac{\partial L}{\partial q}.
+\]
+例如细珠在 $y=f(x)$ 的固定光滑轨道上运动，以 $x$ 为坐标，有 $T=m[1+f'(x)^2]\dot x^2/2$、$U=mgf(x)$。此时对动能中度量因子的求导也进入运动方程：
+\begin{align*}
+ \frac{\dd}{\dd t}\bigl(m[1+f'^2]\dot x\bigr)&=m[1+f'^2]\ddot x+2mf'f''\dot x^2,\\
+ L_x&=mf'f''\dot x^2-mgf',\\
+ (1+f'^2)\ddot x+f'f''\dot x^2&=-gf'.
+\end{align*}
+把此式乘 $m\dot x$ 后，左边正是动能的时间导数，右边为重力功率。这条能量关系对跨越转向点的运动也连续。若 $f(x)=x^2/(2R)$，平衡点附近 $f'=x/R$，线性化后 $\ddot x+(g/R)x=0$，振动频率由曲率半径 $R$ 决定。
+\end{solution}
+\begin{limitcheck}
+$1+f'^2$ 无量纲。轨道斜率趋零时，水平坐标与弧长的变化相同。重力势能在平衡点的二阶系数除以质量给出时间平方的倒数；轨道半径趋于无穷时底部渐近平直，同一水平位移导致的高度差缩小，竖直重力引起的恢复作用趋零。
+\end{limitcheck}
+\begin{olympiadext}
+两条轨道均固定在同一重力场内，测量弧长的装置与小珠质量保持不变。若轨道底为 $y=x^2/(2R)$，保持振幅极小而把 $R$ 扩为四倍，周期如何改变？（提示：在平衡点保留动能与势能的最低非零阶，见图~\ref{edition:variant:6-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$R$};\draw[axis](0,0)--(0,1.65)node[above]{$T$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(sqrt(\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:6-4}
+\begin{problem}
+试探弦振型需要先满足什么端点条件？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[绷紧弦的最低本征频率]\label{ex:path-string}\hypertarget{edq-132}{}
+长度为 $L$ 的均匀细弦两端固定，线密度 $\mu$、张力 $T$。以试探振型 $u(x)=A x(L-x)$ 估计最低角频率，比较所得值与精确值 $\omega_1=(\pi/L)\sqrt{T/\mu}$。用振型的正交展开说明该估计偏向哪一侧。
+\CalcFig{fig:path-string-q}{两端固定，试探形状在中点对称}{
+\draw[auxLine,dashed](0,0)--(5,0);\draw[physMain,thick,domain=0:5]plot(\x,{.22*\x*(5-\x)});
+\foreach \x in {0,5}{\fill(\x,0)circle(2pt);}\node[below]at(0,0){$0$};\node[below]at(5,0){$L$};\node[above]at(2.5,1.4){$u(x)$};}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+Rayleigh 商有频率平方的量纲。试探振型恰为第一本征函数时，频率估计与真值相等。如果保持端点静止而改变振型整体幅度，刚性积分和惯性积分同时乘上幅度的平方，商不变；次模权重缩小时，其正交投影只从振幅比的平方开始抬高估计。
+\end{limitcheck}
+\begin{olympiadext}
+把两模都归一到相同的质量内积，再按给定的小系数叠加。在基模上混入一小份正交二次谐波，估计频率的偏移从几阶开始？（提示：在分子和分母展开后用正交性消去一次项，见图~\ref{edition:variant:6-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$|a_2/a_1|$};\draw[axis](0,0)--(0,1.65)node[above]{$\Delta\omega^2$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x*\x/(1+\x*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:6-5}
+\begin{problem}
+弦上附加质量的位置怎样决定一阶降频？
+\end{problem}
+\begin{solution}[]
+\noindent\textbf{练习\ref{ex:path-string}}
+\begin{solution}\hypertarget{eda-132}{}
+图\ref{fig:path-string-q}的形状对应假设位移 $y(x,t)=u(x)q(t)$。弦的动能为 $\tfrac12\mu\dot q^2\int_0^L u^2\dd x$，势能为 $\tfrac12Tq^2\int_0^L u'^2\dd x$。这是一个广义坐标的振子，故估计的平方频率为
+\[
+ \omega_{\rm tr}^2=\frac{T\int_0^Lu'^2\dd x}{\mu\int_0^Lu^2\dd x}.
+\]
+导数为 $A(L-2x)$，平方积分为 $A^2L^3/3$。分母中令 $s=x/L$，得 $A^2 L^5\int_0^1(s^2-2s^3+s^4)\dd s=A^2L^5/30$，所以 $\omega_{\rm tr}=\sqrt{10T/\mu}/L$。它比真值大 $\sqrt{10}/\pi-1\simeq0.66\%$。
+\CalcFig{fig:path-string-a}{同一中点高度下，抛物线与第一正弦振型在端点附近具有不同斜率}{
+\draw[axis](0,0)--(5.4,0)node[right]{$x$};\draw[physMain,thick,domain=0:5]plot(\x,{.24*\x*(5-\x)});
+\draw[auxLine,dashed,domain=0:5,samples=100]plot(\x,{1.5*sin(36*\x)});\node at(2.6,2.1){实线为试探振型，虚线为基频振型};}
+图\ref{fig:path-string-a}中的差别意味着试探曲线含有高阶模态。写 $u=\sum_{j\ge1}a_j\sin(j\pi x/L)$，由正交关系，
+\[
+ \omega_{\rm tr}^2=\frac{T}{\mu}\frac{\pi^2}{L^2}
+       \frac{\sum j^2|a_j|^2}{\sum |a_j|^2}\ge\omega_1^2.
+\]
+试探振型只含第一谐波时取等号。这一估计可以用在弦的密度不均匀、而确切本征函数难求的情况：此时惯性积分中保留真实的 $\mu(x)$ 即可。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+质量乘局部振幅平方进入惯性积分。附加在固定端时，其一阶频移为零。附加质量产生的相对频移在一阶正比于该质量与弦的模态质量之比；当附着点靠近固定端，基模振幅随距离线性减小，新增惯性则按距离平方消失。
+\end{limitcheck}
+\begin{olympiadext}
+取一根张力与线密度固定的均匀细弦，小粒只增加局部质量，移位前后仍跟踪基频。把一小粒附着物从弦中央移到四分之一处，基模惯性修正降为原来的多少？（提示：比较两处的 $\sin^2(\pi x/L)$，见图~\ref{edition:variant:6-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$x/L$};\draw[axis](0,0)--(0,1.65)node[above]{$\Delta M_{\rm eff}/m$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(sin(180*\x)^2)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

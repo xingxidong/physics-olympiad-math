@@ -1,0 +1,828 @@
+\chapter{从场方程到传播与扩散}
+\section{偏微分方程的结构与边界模态}
+\label{edition:sec:5-1}
+\begin{problem}
+同样的空间模态为何能振荡也能衰减？
+\end{problem}
+\begin{solution}[推导]
+\subsection{分类只看主部，求解仍要看初边条件}
+常见线性方程包括波动方程$u_{tt}-c^2\Delta u=0$、
+热方程$u_t-\kappa\Delta u=0$、
+拉普拉斯方程$\Delta\phi=0$、
+亥姆霍兹方程$(\Delta+k^2)\phi=0$及泊松方程
+$\Delta\phi=-\rho/\epsilon_0$。
+齐次性指未知函数及其导数组成的线性算符右端为零；
+泊松源项不是未知势的线性组合时方程非齐次。
+是否齐次不决定椭圆、抛物、双曲分类，零阶项也不改变主部。
+
+对实标量二阶方程，把混合导数系数对称化，
+主部写成$A_{ij}\partial_i\partial_j u$。
+坐标的非奇异实线性变换保持其正负惯性指数。
+所有特征值同号且非零时为椭圆型；
+各特征值均非零，其中一个与其余各个异号时为通常的双曲型；
+若主部只有一个零方向、其余同号，并沿零方向具有一阶演化项，
+则得到热方程那样的标准抛物型。
+多重退化或同时有多个正、负方向时，要分别讨论特征方向。
+
+薛定谔方程的时间导数系数为复数，
+其傅里叶模态依波数积累不同相位，产生色散。
+
+\Mfig{t10}{
+\begin{scope}
+\draw[->](-1.2,0)--(1.4,0)node[right]{$x$};\draw[->](0,0)--(0,1.7)node[above]{$t$};
+\draw[DeepBlue](-1,0)--(0,1.4)--(1,0);
+\node[below]at(0,-.4){有限传播};
+\end{scope}
+\begin{scope}[shift={(3.6,0)}]
+\draw[->](-1.3,0)--(1.4,0)node[right]{$x$};
+\draw[physMain,DeepBlue,domain=-1.2:1.2,samples=100]plot({\x},{1.2*exp(-3*\x*\x)});
+\draw[auxLine,TextGray,dashed,domain=-1.2:1.2,samples=100]plot({\x},{.7*exp(-\x*\x)});
+\node[below]at(0,-.4){扩散展宽};
+\end{scope}
+\begin{scope}[shift={(7,0)}]
+\draw[physMain,thick](0,.7)circle(.75);\draw[physMain](.0,.7)circle(.35);
+\node at(0,.7){$\phi$};\node[below]at(0,-.4){由边界定内部};
+\end{scope}
+}{波动、扩散与静态边值问题有不同的信息传播方式。}
+图\ref{h3:fig:t10}展示两类时间演化所需的初值。
+波动方程通常需要位形和速度两个初值，热方程只需一个初始温度分布；
+椭圆问题则由适当边界数据决定内部场。
+即便方程是同一个，改变边界类型也会改变本征模态。
+
+在曲线坐标中，度量决定体积元与通量面积。
+正交坐标$q_i$的尺度因子为$h_i$时，
+$\nabla u=\sum_i e_i h_i^{-1}\partial_i u$，
+$\Delta u=(h_1h_2h_3)^{-1}
+\sum_i\partial_i[(h_1h_2h_3/h_i^2)\partial_i u]$。
+因此柱坐标$(\varrho,\varphi,z)$与球坐标$(r,\theta,\varphi)$分别有
+\[
+ \Delta u=\frac1\varrho\partial_\varrho(\varrho\partial_\varrho u)
+ +\frac1{\varrho^2}\partial_\varphi^2u+\partial_z^2u,
+\]
+\[
+ \Delta u=\frac1{r^2}\partial_r(r^2\partial_ru)
+ +\frac1{r^2\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta u)
+ +\frac1{r^2\sin^2\theta}\partial_\varphi^2u.
+\]
+这些尺度因子来自几何通量，不是把直角坐标里的$x$改名为$r$就能得到。
+
+\subsection{分离变量与五类弦边界}
+取一维波动方程$u_{tt}-c^2u_{xx}=0$，先猜单个乘积$u=X(x)T(t)$。
+在非零区域可分离为$X''/X=T''/(c^2T)=-\lambda$，
+再按边界确定$\lambda$，最后叠加足够多的模态。
+每个乘积解描述一种模态。完备性使全体模态的叠加能展开一般初值。
+为看清边界怎样选频率，先对$\lambda=k^2>0$写
+$X=A\cos kx+B\sin kx$，再把条件逐端代入。
+左端固定给$A=0$。若右端也固定，则$B\sin kL=0$，
+非零模态要求$kL=n\pi,n\ge1$；若右端自由，则
+$X'(L)=Bk\cos kL=0$，要求$kL=(n+\tfrac12)\pi,n\ge0$。
+两种情况下空间形状都为$\sin kx$，改变的是右边界选择的频率。
+
+若左端自由，$X'(0)=Bk=0$给$B=0$，空间形状改为$\cos kx$。
+右端固定使$\cos kL=0$，再次得到半整数谱；
+右端也自由使$\sin kL=0$，得到$k=n\pi/L$。
+在这一类边界下，常数解满足两端条件，所以还须另保留$\lambda=0$的零模。
+
+周期条件则把两端的位移和斜率同时接上。
+系数$(A,B)$经过长度$L$后按角$kL$旋转；
+若非零系数向量回到自身，即有 $\cos kL=1,\sin kL=0$，
+故$k=2n\pi/L$。每个$n\ge1$同时容许$\cos kx$和$\sin kx$，
+这解释了同一正本征值为什么有两个独立模态。
+周期情形$n\ge1$有两种独立方向，另有常数零模；
+两端自由时$n=0$也是常数模。零模的时间方程为$T''=0$，
+其解为 $A+Bt$，由初始位移与初始速度直接定出两个常数。
+
+两端固定时，令$\omega_n=cn\pi/L$，
+\[
+ u(x,t)=\sum_{n\ge1}
+ \left[f_n\cos\omega_nt+\frac{g_n}{\omega_n}\sin\omega_nt\right]\sin\frac{n\pi x}{L},
+ \quad
+ f_n=\frac2L\int_0^Lf(x)\sin\frac{n\pi x}{L}\dd x,
+\]
+$g_n$用初速度$g$作同一投影。
+在允许的正则性下，这满足位移、速度和端点条件；
+若初值在角点不兼容，要区分经典解与能量意义的解。
+
+\subsection{无限弦的特征线与达朗贝尔公式}
+令$\xi=x-ct,\eta=x+ct$，
+$u_{tt}-c^2u_{xx}=-4c^2u_{\xi\eta}$，
+所以足够光滑的解为$F(\xi)+G(\eta)$。
+由$F+G=f$与$-cF'+cG'=g$消去$F,G$，得到
+\[
+ \boxed{u(x,t)=\frac{f(x-ct)+f(x+ct)}2
+ +\frac1{2c}\int_{x-ct}^{x+ct}g(s)\dd s}.
+\]
+这不仅是一个可代入的公式，还给出有限传播速度：
+$(x,t)$只依赖初始线上$[x-ct,x+ct]$的位移端值与速度积分。
+\Mfig{t11}{
+\draw[->](-.4,0)--(5,0)node[right]{$s$};
+\draw[->](2.3,-.2)--(2.3,2.2)node[above]{$t$};
+\fill(2.3,1.7)circle(2pt)node[above right]{$(x,t)$};
+\draw[DeepBlue](.6,0)--(2.3,1.7)--(4,0);
+\draw[physMain,very thick,DeepBlue](.6,0)--(4,0);
+\node[below]at(.6,-.15){$x-ct$};\node[below]at(4,-.15){$x+ct$};
+\node[align=left]at(6.7,1){速度初值在底边积分\\位移初值在两端取值};
+}{达朗贝尔公式的依赖区间，边界为两条特征线。}
+图\ref{h3:fig:t11}中的传播方向也可写成$\e^{\ii(kx-\omega t)}$和
+$\e^{\ii(kx+\omega t)}$，$\omega=ck$时分别对应两个方向。
+对一个实简谐振动，$\operatorname{Re}(C\e^{-\ii\omega t})$可包含正弦与余弦；
+但一般复值解仍需保留独立的正、负频率系数。
+空间的正、负波数也不应在没有单向传播条件时删去。
+
+若分离常数为负，时间因子可能指数增长，空间因子可能双曲变化。
+对标准两端固定的正能量弦，边界与能量积分已排除负本征值；
+这不是“指数函数总不物理”的普遍结论。
+某些罗宾边界或失稳模型可以有负本征值，增长正是要研究的效应。
+无限空间的平面波本身也不是普通平方可积函数，
+却仍可作为广义模态构成有限能量波包。
+\end{solution}
+\begin{limitcheck}
+弦波的 $ck$ 与热扩散的 $Dk^2$ 均为逆时间。长波极限中后者以更高幂次趋零。对同一根张力和线密度固定的均匀弦把波长缩短到原来的一半，频率增为两倍；对同初形的均匀热杆这样缩短波长，扩散衰减率却增为四倍。
+\end{limitcheck}
+\begin{olympiadext}
+同一初始正弦剖面用于固定端弦与两端恒温杆，波数加倍时分别求振动周期和热衰减时间的变化倍数。（提示：把正弦试探解代入两种演化方程，保持弦张力与热扩散率不变，见图~\ref{edition:variant:5-1}，原图~\ref{h3:fig:t10}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+
+\begin{scope}
+\draw[->](-1.2,0)--(1.4,0)node[right]{$x$};\draw[->](0,0)--(0,1.7)node[above]{$t$};
+\draw[DeepBlue](-1,0)--(0,1.4)--(1,0);
+\node[below]at(0,-.4){有限传播};
+\end{scope}
+\begin{scope}[shift={(3.6,0)}]
+\draw[->](-1.3,0)--(1.4,0)node[right]{$x$};
+\draw[physMain,DeepBlue,domain=-1.2:1.2,samples=100]plot({\x},{1.2*exp(-3*\x*\x)});
+\draw[auxLine,TextGray,dashed,domain=-1.2:1.2,samples=100]plot({\x},{.7*exp(-\x*\x)});
+\node[below]at(0,-.4){扩散展宽};
+\end{scope}
+\begin{scope}[shift={(7,0)}]
+\draw[physMain,thick](0,.7)circle(.75);\draw[physMain](.0,.7)circle(.35);
+\node at(0,.7){$\phi$};\node[below]at(0,-.4){由边界定内部};
+\end{scope}
+
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:5-1}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{傅里叶变换、外源与扩散核}
+\label{edition:sec:5-2}
+\begin{problem}
+一个局部热脉冲的宽度怎样长大？
+\end{problem}
+\begin{solution}[推导]
+\subsection{先固定变换规范，再使用狄拉克分布}
+采用$d$维酉规范
+\[
+ \widehat f(k)=\frac1{(2\pi)^{d/2}}\int_{\mathbb R^d}f(x)\e^{-\ii k\cdot x}\dd^dx,
+ \qquad
+ f(x)=\frac1{(2\pi)^{d/2}}\int_{\mathbb R^d}\widehat f(k)\e^{\ii k\cdot x}\dd^dk.
+\]
+先对施瓦茨类快速衰减光滑函数使用这些积分；
+之后可以通过$L^2$完备性延拓，或通过分布解释非衰减模态。
+前向和逆向的指数取相反符号，两式的系数共同保证还原原函数。
+
+所谓$\int\e^{\ii kx}\dd k=2\pi\delta(x)$是分布恒等式，
+不是通常收敛积分。
+把高斯因子$\e^{-\varepsilon k^2}$放入一维积分：
+\[
+ K_\varepsilon(x)=\frac1{2\pi}
+ \int_{\mathbb R}\e^{-\varepsilon k^2+\ii kx}\dd k
+ =\frac1{\sqrt{4\pi\varepsilon}}
+ \e^{-x^2/(4\varepsilon)}.
+\]
+它非负、积分为1，宽度趋零。
+对测试函数$\varphi$换元$x=2\sqrt\varepsilon\,s$，
+由支配收敛得到$\int K_\varepsilon\varphi\dd x\to\varphi(0)$，
+这才是$K_\varepsilon\to\delta$的含义。
+\Mfig{t12}{
+\draw[->](-2,0)--(2.3,0)node[right]{$x$};
+\draw[->](0,-.15)--(0,2.3)node[above]{$K_\varepsilon(x)$};
+\draw[physMain,DeepBlue,thick,domain=-1.5:1.5,samples=100]plot({\x},{1.9*exp(-7*\x*\x)});
+\draw[auxLine,TextGray,dashed,domain=-1.8:1.8,samples=100]plot({\x},{.95*exp(-1.75*\x*\x)});
+\node[above left]at(0,1.8){较小$\varepsilon$};
+\node[right]at(1.3,.6){较大$\varepsilon$};
+}{两条高斯核面积相同；狄拉克分布通过作用于测试函数定义。}
+图\ref{h3:fig:t12}的横坐标示意以峰心为$x=0$，曲线高度增加与宽度缩小互相补偿。
+
+
+移位分布由 $\int\delta(x-a)\varphi(x)\dd x=\varphi(a)$ 确定，
+并可推出$\delta(ax)=\delta(x)/|a|$。
+
+连续傅里叶展开与离散正交级数的能量关系一致。
+重复变换给$\mathcal F^2f(x)=f(-x)$，再做两次才回到$f$；
+在本规范下 $\mathcal F^{-1}=\mathcal F^3$。
+空间导数对应$\widehat{\partial_jf}=\ii k_j\widehat f$，
+拉普拉斯对应$-|k|^2\widehat f$，因此偏微分方程在谱空间常化为常微分方程。
+
+\begin{statementwithdiagram}
+\begin{example}[帕塞瓦尔恒等式与普朗歇雷定理]\hypertarget{edq-53}{}
+采用$\widehat f(k)=(2\pi)^{-1/2}\int_{\mathbb R}f(x)\mathrm{e}^{-ikx}\dd x$。
+先对施瓦茨函数证明
+$\int\bar f g\,\dd x=\int\overline{\widehat f}\widehat g\,\dd k$，
+再说明它对一般$L^2$函数的意义。
+\Mfig{e09q}{
+\node[draw,fill=PaleBlue](x)at(0,0){$f(x),g(x)$};
+\node[draw,fill=PaleGold](k)at(5,0){$\widehat f(k),\widehat g(k)$};
+\draw[->](x)--node[above=9pt,align=center]{单位归一化\\傅里叶变换}(k);
+\node[below]at(0,-.5){位置空间};\node[below]at(5,-.5){波数空间};
+}{变换把同一内积从位置空间移到波数空间。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-53}{}
+图\ref{h3:fig:e09q}采用的正负号和归一化已经固定。
+对$g$使用逆变换，得到
+\[
+ \int\bar f(x)g(x)\dd x
+ =\int\widehat g(k)
+ \left[\frac1{\sqrt{2\pi}}\int\bar f(x)\mathrm{e}^{ikx}\dd x\right]\dd k
+ =\int\overline{\widehat f(k)}\,\widehat g(k)\dd k.
+\]
+施瓦茨函数及其变换均绝对可积，故这次交换积分有依据。
+括号内是$\widehat f$的复共轭，复共轭同时改变指数中虚部的符号。
+\Mfig{e09s}{
+\node[draw,minimum width=3cm,minimum height=.9cm](a)at(0,0){$\|f\|_2^2=\int|f|^2\dd x$};
+\node[draw,minimum width=3cm,minimum height=.9cm](b)at(5,0){$\|\widehat f\|_2^2=\int|\widehat f|^2\dd k$};
+\draw[<->,DeepBlue,thick](a)--node[above]{相等}(b);
+\node[below]at(2.5,-.8){先证明稠密子空间，再按范数延拓};
+}{范数保持使傅里叶变换能够连续延拓到整个$L^2$空间。}
+令$g=f$即得图\ref{h3:fig:e09s}的等式。
+若$f_n$为施瓦茨函数且$f_n\to f$于$L^2$，
+则$\|\widehat f_n-\widehat f_m\|_2=\|f_n-f_m\|_2$，
+所以$\widehat f_n$在完备空间$L^2$中有极限。
+等式同时保证极限与逼近序列无关，从而定义一般$f$的变换；
+取极限便保留内积及范数。这就是普朗歇雷延拓。
+此时积分表达式不必逐点绝对收敛，结论应理解为$L^2$等价类之间的恒等式。
+\end{solution}
+
+
+
+\subsection{非齐次数据先消除，再投影}
+齐次边界的模态在端点处全为零，
+所以仅叠加这样的模态不可能直接产生一个非零端点位移。
+应先找一个简单函数承载边界值，把未知量减去它；
+代价是方程和初值通常出现新的源项。
+这项源项不可略去，尤其边界随时间变化时，二阶时间导数会进入驱动。
+
+\begin{statementwithdiagram}
+\begin{example}[端点随时间运动的弦]\hypertarget{edq-54}{}
+设$u_{tt}-c^2u_{xx}=0$，$0<x<L$，
+$u(0,t)=0,u(L,t)=b(t)$，初值$u(x,0)=f(x),u_t(x,0)=g(x)$。
+求模态形式的解，说明边界运动怎样进入内部方程。
+\Mfig{e10q}{
+\draw[physMain,thick](0,-.5)--(0,1);
+\draw[physMain,DeepBlue,thick]plot[smooth]coordinates{(0,0)(1,.65)(2,.4)(3,.5)(4,.9)};
+\draw[auxLine,dashed](0,0)--(4,0);
+\draw[<->](4.3,0)--(4.3,.9)node[midway,right]{$b(t)$};
+\node[below]at(0,-.5){$0$};\node[below]at(4,-.3){$L$};
+}{左端固定，右端的位移是给定的时间函数。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-54}{}
+直接把$u$展成正弦级数会把图\ref{h3:fig:e10q}的右端错误地固定为零。
+应先取$h(x,t)=xb(t)/L$，令$v=u-h$，则
+\[
+ v(0,t)=v(L,t)=0,\qquad
+ v_{tt}-c^2v_{xx}=-\frac{x}{L}b''(t).
+\]
+初值相应变为$v_0=f-xb(0)/L,\ v_1=g-xb'(0)/L$。
+\Mfig{e10s}{
+\draw[->](0,0)--(4.4,0)node[right]{$x$};
+\draw[physMain,DeepBlue,thick](0,0)--(4,1)node[right]{$h=xb(t)/L$};
+\draw[auxLine,dashed](0,0)--(4,0);
+\begin{scope}[xshift=6cm]
+\Mstring \node[above]at(2,1){$v=u-h$，两端为零};
+\end{scope}
+}{减去瞬时直线边界延拓后，剩余位移服从齐次边界条件。}
+按图\ref{h3:fig:e10s}展$v=\sum_{n\ge1}q_n(t)\sin(k_nx)$，
+$k_n=n\pi/L,\omega_n=ck_n$。投影后的源项为
+\[
+ F_n(t)=-\frac{2b''(t)}{L^2}\int_0^Lx\sin(k_nx)\dd x
+       =\frac{2(-1)^n}{n\pi}b''(t).
+\]
+空间积分的中间步骤为
+\[
+ \int_0^Lx\sin(k_nx)\,\dd x
+ =\left[-\frac{x\cos(k_nx)}{k_n}
+ +\frac{\sin(k_nx)}{k_n^2}\right]_0^L
+ =-\frac{L^2(-1)^n}{n\pi}.
+\]
+再用$\int_0^L\sin(k_mx)\sin(k_nx)\,\dd x=L\delta_{mn}/2$，
+得到$q_n''+\omega_n^2q_n=F_n$。记
+$A_n=\frac2L\int_0^Lv_0\sin(k_nx)\dd x$，
+$B_n=\frac2L\int_0^Lv_1\sin(k_nx)\dd x$，则
+\[
+ u=\frac{x}{L}b(t)+\sum_{n=1}^\infty\sin(k_nx)
+ \left[A_n\cos\omega_nt+\frac{B_n}{\omega_n}\sin\omega_nt+
+ \int_0^t\frac{\sin[\omega_n(t-s)]}{\omega_n}F_n(s)\dd s\right].
+\]
+积分项在$t=0$的位移、速度均为零，二次求导产生$F_n$，因此满足方程及初值。
+经典解至少需要$f(0)=0,f(L)=b(0),g(0)=0,g(L)=b'(0)$等角点相容条件，
+更高正则性还需相应高阶条件；较弱数据可按能量意义理解。
+$b$为常数时$F_n=0$，端点具有加速度时保留 $b''$ 项。
+\end{solution}
+
+
+有了齐次边界后，每个模态都满足一个受迫振子方程。
+它的卷积响应核与零初值因果响应相同，
+从而把时间变化的外力与初始自由振动清楚分开。
+
+\begin{statementwithdiagram}
+\begin{example}[分布外力与共振]\hypertarget{edq-55}{}
+求$u_{tt}-c^2u_{xx}=a(x,t)$在$0<x<L$、
+$u(0,t)=u(L,t)=0$及初值$f,g$下的模态解。
+再考察零初值且$a=a_0\sin(k_Nx)\cos(\omega_Nt)$的情形。
+\Mfig{e11q}{
+\Mstring
+\foreach \x in {.6,1.3,2,2.7,3.4}{\draw[->,TextGray](\x,1.35)--(\x,.85);}
+\node[above]at(2,1.4){给定单位质量外力$a(x,t)$};
+}{分布外力先在空间投影，再驱动各个弦模态。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-55}{}
+图\ref{h3:fig:e11q}两端均为零，可直接用$\sin(k_nx)$展开。
+定义$f_n,g_n,a_n(t)$为$f,g,a(\cdot,t)$的正弦系数，例如
+$a_n(t)=\frac2L\int_0^La(x,t)\sin(k_nx)\dd x$。
+空间正交性把偏微分方程化为
+$q_n''+\omega_n^2q_n=a_n(t)$，从而
+\[
+ u(x,t)=\sum_{n\ge1}\sin(k_nx)\left[
+ f_n\cos\omega_nt+\frac{g_n}{\omega_n}\sin\omega_nt+
+ \int_0^t\frac{\sin[\omega_n(t-s)]}{\omega_n}a_n(s)\dd s\right].
+\]
+这里$k_n=n\pi/L,\omega_n=ck_n$。核
+$\sin[\omega_n(t-s)]/\omega_n$在$t=s$为零、对$t$的导数为$1$，
+这解释了杜哈梅尔积分如何给出瞬时源而不改变初始状态。
+\Mfig{e11s}{
+\draw[->](0,0)--(5,0)node[right]{$t$};
+\draw[vecForce,->](0,-1.2)--(0,1.3)node[above]{$q_N$};
+\draw[auxLine,dashed,TextGray](0,0)--(4.5,1.05);
+\draw[auxLine,dashed,TextGray](0,0)--(4.5,-1.05);
+\draw[physMain,DeepBlue,thick,domain=0:4.5,samples=100]plot({\x},{.23*\x*sin(180*\x)});
+\node[right]at(4.5,1.05){包络$\propto t$};
+}{共振源持续同相输入能量，模态振幅随时间增长。}
+本题特定外力只给$a_N=a_0\cos\omega_Nt$，其他模态系数为零。
+使用积化和差：
+$\sin[\omega(t-s)]\cos\omega s
+=\{\sin\omega t+\sin(\omega t-2\omega s)\}/2$。
+第二项积分后两端余弦相等，贡献为零；
+第一项积分为$t\sin\omega t/2$，所以
+\[
+ u(x,t)=\frac{a_0t}{2\omega_N}\sin(\omega_Nt)\sin(k_Nx).
+\]
+图\ref{h3:fig:e11s}包络的斜率为$|a_0|/(2\omega_N)$。
+该解在$t=0$的位移、速度均为零，
+且$(\partial_t^2+\omega_N^2)[t\sin\omega_Nt]=2\omega_N\cos\omega_Nt$，
+因此无遗漏的自由振动项。线性无阻尼模型中，振幅增长来自外力持续做功。
+
+\end{solution}
+
+
+
+\subsection{热核、平滑与时间方向}
+热方程变换后是
+$\partial_t\widehat u+\kappa k^2\widehat u=0$，
+每个高波数模态按$\e^{-\kappa k^2t}$更快衰减。
+这解释热传导的平滑作用，也解释反向推算初温的困难：
+若反向乘$\e^{+\kappa k^2t}$，微小高频测量误差会被巨大放大。
+
+
+\begin{statementwithdiagram}
+\begin{example}[整条直线上的热核]\hypertarget{edq-56}{}
+设$\kappa>0$，$u_t=\kappa u_{xx}$，$x\in\mathbb R$，
+$u(x,0)=f(x)$。推导热核解，验证方程、初值及总量守恒。
+先假定$f$为施瓦茨函数。
+\Mfig{e12q}{
+\Maxes{x}{u(x,0)}
+\draw[physMain,DeepBlue,thick,domain=-1.2:1.2,samples=100]plot({\x+2},{1.5*exp(-2*\x*\x)});
+\node at(3.6,1.6){$f(x)$};
+}{初始分布通过整条直线上的空间频率展开。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-56}{}
+按图\ref{h3:fig:e12q}对$x$变换，
+$\partial_t\widehat u=-\kappa k^2\widehat u$，
+故$\widehat u=\mathrm{e}^{-\kappa k^2t}\widehat f$。
+插入$\widehat f$的积分式并完成高斯积分，得$t>0$时
+\[
+ \boxed{u(x,t)=\int_{\mathbb R}K_t(x-x')f(x')\dd x',\qquad
+ K_t(z)=\frac{\mathrm{e}^{-z^2/(4\kappa t)}}{\sqrt{4\pi\kappa t}}}.
+\]
+具体地，核来自
+$(2\pi)^{-1}\int \mathrm{e}^{-\kappa tk^2+ikz}\dd k$；
+可先对$z$求导、对$k$分部积分，求得
+$I'(z)=-zI(z)/(2\kappa t)$，再由$I(0)=\sqrt{\pi/(\kappa t)}$
+确定常数，不必未经说明地平移到复积分路径。
+\Mfig{e12s}{
+\draw[->](-3,0)--(3,0)node[right]{$z$};
+\draw[->](0,-.1)--(0,2)node[above]{$K_t$};
+\draw[physMain,DeepBlue,thick,domain=-2.7:2.7,samples=100]plot({\x},{sqrt(3/pi)*exp(-3*\x*\x)});
+\draw[physMain,TextGray,thick,domain=-2.7:2.7,samples=100]plot({\x},{sqrt(.75/pi)*exp(-.75*\x*\x)});
+\node[above left]at(-.65,.55){$t_1$};\node[right]at(1.1,.6){$t_2=4t_1$};
+\node[below]at(0,-.3){两曲线面积均为$1$};
+}{热核随时间展宽、峰值降低，同时保留单位总量。}
+先求$\partial_zK_t=-zK_t/(2\kappa t)$，
+再得$\partial_z^2K_t=[-1/(2\kappa t)+z^2/(4\kappa^2t^2)]K_t$；
+时间导数由$\ln K_t=-\frac12\ln(4\pi\kappa t)-z^2/(4\kappa t)$给出
+\[
+ \partial_tK_t=\left(-\frac1{2t}+\frac{z^2}{4\kappa t^2}\right)K_t
+ =\kappa\partial_z^2K_t.
+\]
+高斯积分又给$\int K_t=1$，
+$\int zK_t=0,\ \int z^2K_t=2\kappa t$，与图\ref{h3:fig:e12s}一致。
+在连续点$x$，把$u-f(x)=\int K_t(z)[f(x-z)-f(x)]\dd z$
+拆成$|z|<\delta$和其外两部分：内侧用连续性控制，外侧高斯尾随$t\to0$趋零，
+故$u(x,t)\to f(x)$。这也解释了热核为何是近似恒等核。
+再交换积分，有$\int u(x,t)\dd x=\int f$。
+对$L^1$或$L^2$初值，卷积仍可定义，并分别在相应范数下恢复初值。
+核在任意$t>0$处处为正，故这个扩散模型没有有限传播前沿；
+$\sqrt{2\kappa t}$给出脉冲扩散的空间尺度。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+热核的方差增量 $2Dt$ 有长度平方量纲。若初始热斑已有宽度，应从其初始方差起算。峰高乘空间宽度的量纲与总热量的相应归一量相同；在初始宽度趋零而总热量保持有限的极限，后来的温度剖面回到点热源的热核。
+\end{limitcheck}
+\begin{olympiadext}
+无限杆上初始热量密度为方差 $s^2$ 的高斯形，求峰值降为初始一半的时刻。（提示：在总热量固定时，峰高与标准差成反比，写出前后宽度的比值，并用热量积分守恒决定峰高，见图~\ref{edition:variant:5-2}，原图~\ref{h3:fig:e12s}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+
+\draw[->](-3,0)--(3,0)node[right]{$z$};
+\draw[->](0,-.1)--(0,2)node[above]{$K_t$};
+\draw[physMain,DeepBlue,thick,domain=-2.7:2.7,samples=100]plot({\x},{sqrt(3/pi)*exp(-3*\x*\x)});
+\draw[physMain,TextGray,thick,domain=-2.7:2.7,samples=100]plot({\x},{sqrt(.75/pi)*exp(-.75*\x*\x)});
+\node[above left]at(-.65,.55){$t_1$};\node[right]at(1.1,.6){$t_2=4t_1$};
+\node[below]at(0,-.3){两曲线面积均为$1$};
+
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:5-2}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+
+
+\section{球坐标分离与物理边值问题}
+\label{edition:sec:5-3}
+\begin{problem}
+球内的角向温度起伏能传到多深？
+\end{problem}
+\begin{solution}[推导]
+\subsection{角向的单值性与极点正则性怎样量子化指标}
+对球坐标中的拉普拉斯方程取$\Phi=R(r)Y(\theta,\varphi)$，
+代入并乘$r^2/(RY)$，径向和角向分别等于常数$\lambda$：
+\[
+ (r^2R')'-\lambda R=0,\qquad
+ \frac1{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta Y)
+ +\frac1{\sin^2\theta}\partial_\varphi^2Y+\lambda Y=0.
+\]
+再取$Y=\Theta(\theta)\e^{\ii m\varphi}$，
+绕轴一周单值要求$m\in\mathbb Z$。
+令$x=\cos\theta$，角方程成为
+\[
+ (1-x^2)\Theta''-2x\Theta'
+ +\left[\lambda-\frac{m^2}{1-x^2}\right]\Theta=0.
+\]
+在两个极点均光滑的解要求$\lambda=l(l+1)$，
+$l=0,1,\ldots,\ |m|\le l$。
+这不是先规定整数再套函数，而是球面上的边界正则性筛选了离散谱。
+
+\Mfig{t13}{
+\draw[physMain](0,0)circle(1.35);\draw[auxLine,dashed](-1.35,0)arc(180:360:1.35 and .35);
+\draw[physMain](-1.35,0)arc(180:0:1.35 and .35);
+\draw[->](0,-1.6)--(0,1.9)node[above]{$z$};
+\draw[->,DeepBlue](0,0)--(1,.9)node[midway,below right]{$r$};
+\fill(1,.9)circle(2pt)node[right]{$P$};
+\draw[physMain](0,.65)arc(90:42:.65); \node at(.35,.88){$\theta$};
+\node[align=left]at(4.8,.8){$\varphi$绕轴周期为$2\pi$\\$\theta=0,\pi$需正则\\$r=0$或$r\to\infty$另选径向支};
+}{球面上的角向条件与径向边界分别筛选不同常数。}
+图\ref{h3:fig:t13}的轴对称情形$m=0$就是勒让德方程。
+在常点$x=0$作幂级数$\sum a_jx^j$，递推为
+\[
+ a_{j+2}=\frac{j(j+1)-\lambda}{(j+1)(j+2)}a_j.
+\]
+当$\lambda=l(l+1)$时，合适奇偶性的分支在$j=l$终止，成为$P_l$。
+另一个独立分支在极点出现奇性，全光滑球面上的解选用正则支。
+两极点的正则条件共同选出整数指标。
+这里在$x=0$使用的是常点泰勒级数；
+若从$x=\pm1$展开，则是正则奇点的弗罗贝尼乌斯分析，二者不应混称。
+
+对$m\ge0$，令$\Theta=(1-x^2)^{m/2}v$，
+代入得到
+\[
+ (1-x^2)v''-2(m+1)xv'+[l(l+1)-m(m+1)]v=0.
+\]
+而勒让德方程对$x$求$m$次导数后，
+$P_l^{(m)}$恰满足这一方程。
+采用康登--肖特利相位规范，定义
+\[
+ \boxed{P_l^m(x)=(-1)^m(1-x^2)^{m/2}D^mP_l(x)}.
+\]
+标准$P_l$本身的$1/(2^ll!)$归一化仍需保留。
+这些是$[-1,1]$上的连带勒让德（Ferrers）函数；
+当$m$为奇数时带有根式因子，不是普通$x$多项式。
+
+\begin{statementwithdiagram}
+\begin{example}[连带勒让德函数的负阶与宇称]\hypertarget{edq-57}{}
+采用含康登—肖特利相位的约定，
+$P_l^m=(-1)^m(1-x^2)^{m/2}\frac{\dd^mP_l}{\dd x^m}$，
+$l\ge m\ge0$为整数。证明
+\[
+ P_l^{-m}(x)=(-1)^m\frac{(l-m)!}{(l+m)!}P_l^m(x),\qquad
+ P_l^m(-x)=(-1)^{l+m}P_l^m(x).
+\]
+负阶函数采用同一费雷尔斯函数的罗德里格斯规范化。
+\Mfig{e13q}{
+\draw[->](-2,0)--(2,0)node[right]{$x$};
+\draw[->](0,-1.1)--(0,1.2)node[above]{$P_2^1$};
+\draw[physMain,DeepBlue,thick,domain=-1:1,samples=100]plot({1.5*\x},{-1.2*\x*sqrt(max(0,1-\x*\x))});
+\node[below]at(-1.5,0){$-1$};\node[above]at(1.5,0){$1$};
+\node[right]at(2,-.5){$P_2^1=-3x\sqrt{1-x^2}$};
+}{反射$x\mapsto-x$的符号由$l+m$共同决定。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-57}{}
+图\ref{h3:fig:e13q}的$l=2,m=1$是奇函数，可先考察宇称符号。
+从$P_l(-x)=(-1)^lP_l(x)$逐次求导得
+$P_l^{(m)}(-x)=(-1)^{l+m}P_l^{(m)}(x)$。
+因$(1-x^2)^{m/2}$为偶函数，第二式立即成立。
+
+为避免把待证的负阶关系当定义，直接用有符号整数阶的公式
+\[
+ P_l^m(x)=\frac{(-1)^m}{2^ll!}(1-x^2)^{m/2}
+ D^{\,l+m}(x^2-1)^l,\qquad -l\le m\le l.
+\]
+对$m\ge0$，勒让德方程及罗德里格斯式给出的导数恒等式为
+\[
+ D^{l-m}(x^2-1)^l
+ =(-1)^m\frac{(l-m)!}{(l+m)!}(1-x^2)^m
+ D^{l+m}(x^2-1)^l. \tag{*}
+\]
+这里可用以下步骤验证比例常数而非猜测它：
+左侧在$x=\pm1$各至少有$m$重零点，除以$(1-x^2)^m$后是$l-m$次多项式；
+对$(x^2-1)F'=2lxF$求导，$F=(x^2-1)^l$，可知该商与$D^{l+m}F$
+满足同一个方程
+$(1-x^2)Z''-2(m+1)xZ'+[l(l+1)-m(m+1)]Z=0$。
+其非零多项式解的次数为$l-m$，从最高项向下递推确定各项，
+故两者相差常数。
+比较两侧最高次项，左侧系数为$(2l)!/(l+m)!$；
+右侧除比例常数外为$(-1)^m(2l)!/(l-m)!$，恰给式$(*)$。
+\Mfig{e13s}{
+\node[draw,fill=PaleBlue](a)at(0,0){$P_l^m$};
+\node[draw](b)at(5,0){$P_l^{-m}$};
+\draw[->](a)--node[above]{$(-1)^m(l-m)!/(l+m)!$}(b);
+\node[below]at(2.5,-.7){$l=2,m=1:\quad P_2^{-1}=-P_2^1/6$};
+}{负阶改变规范化系数，不产生新的独立多项式分支。}
+把$(*)$代入有符号阶公式，即得图\ref{h3:fig:e13s}所示第一式。
+例如$P_2^{-1}=\frac12x\sqrt{1-x^2}$，同时考察了负号与$1/6$。
+负阶的宇称由第一式继承，$(-1)^{l-m}=(-1)^{l+m}$。
+所有公式在$-1<x<1$按实根理解，端点按存在的极限取值；
+若换相位约定，相关球谐函数的相位因子随之改变。
+\end{solution}
+
+
+
+归一球谐函数对$m\ge0$可写为
+\[
+ Y_l^m=\sqrt{\frac{2l+1}{4\pi}\frac{(l-m)!}{(l+m)!}}\,
+ P_l^m(\cos\theta)\e^{\ii m\varphi},
+ \qquad Y_l^{-m}=(-1)^m\overline{Y_l^m}.
+\]
+其内积使用球面面积元$\sin\theta\,\dd\theta\dd\varphi$。
+例如$Y_0^0=1/\sqrt{4\pi}$、
+$Y_1^0=\sqrt{3/(4\pi)}\cos\theta$、
+$Y_1^{\pm1}=\mp\sqrt{3/(8\pi)}\sin\theta\,\e^{\pm\ii\varphi}$。
+径向方程则给$R=A r^l+B r^{-l-1}$，
+因此拉普拉斯解可按这些球谐模态展开。
+球内包含原点且无源时删去奇异支，外部要求无穷远衰减时删去增长支。
+例如半径$R_0$球面上的$\Phi=\Phi_0\cos\theta$，
+球内解为$\Phi_0(r/R_0)\cos\theta$，
+外部零远场解为$\Phi_0(R_0/r)^2\cos\theta$。
+分别代入边界和方程即可核查；法向导数是否连续还取决于是否存在表面源。
+
+\subsection{同一种分离法怎样进入三个量子模型}
+定态薛定谔方程$[-\hbar^2\Delta/(2m)+V]\psi=E\psi$
+也是线性本征问题，归一性与物理边界共同选择谱。
+对中心势取$\psi=R_l(r)Y_l^m$并令$u_l=rR_l$，得到
+\[
+ -\frac{\hbar^2}{2m}u_l''
+ +\left[V(r)+\frac{\hbar^2l(l+1)}{2mr^2}\right]u_l=Eu_l,
+ \qquad \int_0^\infty|u_l|^2\dd r<\infty.
+\]
+这就是一维径向自伴问题，离心项来自角向本征值，而不是额外的经典力猜测。
+
+\Mfig{t14}{
+\begin{scope}
+\draw[->](0,0)--(2.8,0)node[right]{$r$};
+\draw[->](0,-1.7)--(0,.6)node[above]{$V$};
+\draw[physMain,DeepBlue,thick,domain=.45:2.5,samples=100]plot({\x},{-.7/\x});
+\node[below]at(1.3,-1.9){库仑势$-K/r$};
+\end{scope}
+\begin{scope}[shift={(4,0)}]
+\draw[->](0,0)--(2.8,0)node[right]{$r$};\draw[->](0,-.2)--(0,1.8)node[above]{$V$};
+\draw[physMain,DeepBlue,thick,domain=0:2.5]plot({\x},{.22*\x*\x});
+\node[below]at(1.3,-1.9){谐振势$\frac12m\omega^2r^2$};
+\end{scope}
+\begin{scope}[shift={(8,0)}]
+\draw[->](0,0)--(2.8,0)node[right]{$x$};\draw[->](0,-.2)--(0,1.8)node[above]{$V$};
+\draw[physMain,very thick](0,0)--(0,1.6);\draw[physMain,DeepBlue,thick](0,0)--(2.5,1.4);
+\node[below]at(1.3,-1.9){线性势$mgx$与硬壁};
+\end{scope}
+}{三种势具有不同的径向或半轴边界，但都由可归一性筛选本征解。}
+对图\ref{h3:fig:t14}左侧的束缚态，令
+$\chi=\sqrt{-2mE}/\hbar,\ \rho=2\chi r$，
+取$R=\rho^l\e^{-\rho/2}v(\rho)$，径向方程化为
+\[
+ \rho v''+(2l+2-\rho)v'
+ +\left(\frac{mK}{\hbar^2\chi}-l-1\right)v=0.
+\]
+这是参数$\alpha=2l+1$的拉盖尔方程。
+原点正则与无穷远可归一同时要求括号为非负整数$n_r$，
+故$n=n_r+l+1$且$E=-mK^2/(2\hbar^2n^2)$，
+径向多项式为$L_{n_r}^{2l+1}(\rho)$。
+非终止的正则支会带来增长项，可归一性取决于两因子乘积在无穷远处的积分。
+
+谐振势取$a=\sqrt{\hbar/(m\omega)},z=r^2/a^2$、
+$R=(r/a)^l\e^{-z/2}v(z)$，则
+\[
+ zv''+(l+\tfrac32-z)v'
+ +\left(\frac{E}{2\hbar\omega}-\frac l2-\frac34\right)v=0.
+\]
+因此$v=L_{n_r}^{l+1/2}(z)$，
+$E=\hbar\omega(2n_r+l+3/2)$。
+在直角坐标分离则得到厄米多项式，
+同一能谱由不同基表示，正是多项式家族与物理对称性之间的联系。
+
+最后，半轴重力势$V=mgx,\ x>0$并有硬壁$\psi(0)=0$。
+取$\ell_g=[\hbar^2/(2m^2g)]^{1/3}$、
+$\xi=x/\ell_g-E/(mg\ell_g)$，方程化为$\psi_{\xi\xi}-\xi\psi=0$。
+两独立支称为$\operatorname{Ai},\operatorname{Bi}$，
+无穷远衰减选择Ai，硬壁要求
+$\operatorname{Ai}[-E/(mg\ell_g)]=0$。
+若$\operatorname{Ai}(-a_j)=0,\ a_j>0$，便有$E_j=mg\ell_ga_j$。
+三种模型都先处理端点和归一，再选择函数；各分支的系数随端点条件确定。
+\end{solution}
+\begin{limitcheck}
+球面上的温差和球内对应角模的系数均以开尔文计，二者之比是半径比的整数次幂。把球面上给定的角向温度分布保持原样，并把球的半径逐渐增大，原来固定的内测点读到的各个非零阶温差都会减小；在球心恰只剩球面温度的平均值。
+\end{limitcheck}
+\begin{olympiadext}
+球面温差由等振幅二阶和四阶轴对称角模组成，在什么半径上四阶系数等于二阶的一半？（提示：分别写出两个正则径向幂次，再取比值，在相同半径上比较系数而先保留角函数，见图~\ref{edition:variant:5-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)circle(1.1);\draw[auxLine](0,0)circle(.76);\draw[vecKin](0,0)--(28:1.1)node[right]{$a$};\draw[vecKin](0,0)--(145:.76)node[left]{$r$};\node[right]at(1.6,0){$l=2,4$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:5-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{练习}
+\label{edition:sec:5-4}
+\begin{problem}
+高斯频谱的宽度如何反映初始热斑宽度？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[逐一识别偏微分方程]\label{mp:h3:p8}\hypertarget{edq-58}{}
+
+按主部分类波动方程、热方程、薛定谔方程、拉普拉斯方程、
+亥姆霍兹方程及泊松方程，并判断线性、齐次性及势函数的作用。
+薛定谔势分别取库仑势、各向同性谐振子势和半轴线性重力势。
+\Mfig{p08q}{
+\node[draw]at(0,0){主部二阶系数矩阵$A$};
+\draw[->](2.2,0)--(3.3,0);\node[right,align=left]at(3.3,0){实特征值的符号\\时间的一阶导数\\系数是否复数};
+}{先确定分类所用的变量和主部，再讨论源项及势。}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[狄利克雷积分的收敛与取值]\label{mp:h3:p9}\hypertarget{edq-59}{}
+
+计算
+$I(k)=\int_{-\infty}^{\infty}\frac{\sin(kx)}x\dd x$，
+包括$k=0$与$k<0$。说明它属于哪种收敛。
+\Mfig{p09q}{
+\draw[->](-.3,0)--(6,0)node[right]{$x$};
+\draw[physMain,DeepBlue,thick,domain=.03:5.7,samples=150]plot({\x},{sin(180*\x)/\x});
+\node[anchor=west]at(1.8,1.4){振幅按$1/x$衰减（示意）};
+}{振荡尾部可以相消，但绝对值尾部仍不可积。}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[标准正态密度的傅里叶变换]\label{mp:h3:p10}\hypertarget{edq-60}{}
+
+按本章单位归一化约定，计算
+$f(x)=(2\pi)^{-1/2}\mathrm{e}^{-x^2/2}$的傅里叶变换，并与概率特征函数比较。
+\Mfig{p10q}{
+\draw[->](-2.5,0)--(2.5,0)node[right]{$x$};
+\draw[physMain,DeepBlue,thick,domain=-2.3:2.3,samples=100]plot({\x},{1.2*exp(-\x*\x/2)});
+\node[above]at(0,1.3){$f(x)$（纵轴比例示意）};
+}{标准正态密度的面积为一，变换常数仍由所用约定决定。}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+实空间高斯温差的方差以平方米计，其傅里叶振幅的波数宽度以每米计；把波数宽度的平方乘空间方差便得到纯数。热量守恒使零波数振幅保持不变，扩散时间越长，温差分布越宽，相应的波数半宽越小。
+\end{limitcheck}
+\begin{olympiadext}
+初始温度正比于 $\mathrm{e}^{-x^2/(2s^2)}$，求扩散 $t$ 后频谱下降到零频值一半的正波数。（提示：初始频谱乘扩散因子 $\mathrm{e}^{-Dk^2t}$，把归一化频谱先取对数，再将半高条件换成所求的正波数，比较扩散前后半宽的变化，见图~\ref{edition:variant:5-4}，原图~\ref{h3:fig:p10q}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+
+\draw[->](-2.5,0)--(2.5,0)node[right]{$x$};
+\draw[physMain,DeepBlue,thick,domain=-2.3:2.3,samples=100]plot({\x},{1.2*exp(-\x*\x/2)});
+\node[above]at(0,1.3){$f(x)$（纵轴比例示意）};
+
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:5-4}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:5-5}
+\begin{problem}
+给扩散脉冲加均匀漂移会怎样改变波形？
+\end{problem}
+\begin{solution}[]
+\par\medskip\noindent\textbf{练习\ref{mp:h3:p8}}
+\begin{solution}\hypertarget{eda-58}{}
+按图\ref{h3:fig:p08q}，在$(x_1,\ldots,x_d,t)$中：
+$u_{tt}-c^2\Delta u=0$的主部有一个正号、$d$个负号，属双曲型；
+$u_t-\kappa\Delta u=0$属抛物型，时间仅一阶。
+在纯空间变量中，$\Delta u=0$、$(\Delta+k^2)u=0$、$\Delta u=s(x)$
+的主部均正定，均为椭圆型。
+前两者线性齐次；泊松方程在线性算子意义下非齐次，除非$s=0$。
+齐次性不由是否含零阶$u$项决定。
+\Mfig{p08s}{
+\foreach \x/\t in {0/{双曲：传播},3.5/{抛物：扩散},7/{椭圆：边值}}{
+\node[draw,fill=PaleBlue]at(\x,0){\t};}
+\node[below]at(3.5,-.7){薛定谔方程：复系数的色散演化};
+}{实主部分类与复振幅演化需要分别说明。}
+薛定谔方程$\mathrm{i}\hbar\psi_t=-\hbar^2\Delta\psi/(2m)+V\psi$
+也是线性齐次方程，外势$V$为给定函数时只是零阶系数。
+库仑$V=-K/r$、谐振子$V=m\omega^2r^2/2$、半轴重力$V=mgx$均不改变该判断。
+图\ref{h3:fig:p08s}特别保留了复系数的色散性质：
+其中的 $i$ 使自由模态按相位因子演化，模长守恒。
+定态方程在避开势奇点的区域具有椭圆主部；
+奇点、无穷远或半轴硬壁仍要另列边界条件。
+\end{solution}
+\par\medskip\noindent\textbf{练习\ref{mp:h3:p9}}
+\begin{solution}\hypertarget{eda-59}{}
+图\ref{h3:fig:p09q}提示先作阿贝尔正则化。
+令$J_\varepsilon(k)=\int_0^\infty \mathrm{e}^{-\varepsilon x}\sin(kx)\dd x/x$，
+$\varepsilon>0$。可在积分号下求导：
+\[
+ J'_\varepsilon(k)=\int_0^\infty \mathrm{e}^{-\varepsilon x}\cos(kx)\dd x
+ =\frac{\varepsilon}{\varepsilon^2+k^2}.
+\]
+用$J_\varepsilon(0)=0$积分得$J_\varepsilon(k)=\arctan(k/\varepsilon)$。
+\Mfig{p09s}{
+\draw[->](-2,0)--(2,0)node[right]{$k$};
+\draw[vecForce,->](0,-1.1)--(0,1.2)node[above]{$I$};
+\draw[physMain,DeepBlue,thick](-1.8,-.7)--(-.08,-.7);
+\draw[physMain,DeepBlue,thick](.08,.7)--(1.8,.7);
+\fill(0,0)circle(1.5pt);\node[right]at(.1,.8){$\pi$};\node[left]at(-.1,-.8){$-\pi$};
+}{全实轴积分随$k$的符号跳变，在$k=0$取零。}
+对于固定$k\ne0$，分部积分或狄利克雷判别给
+$\left|\int_R^\infty \mathrm{e}^{-\varepsilon x}\sin(kx)\dd x/x\right|
+\le2/(|k|R)$，且对$\varepsilon\ge0$一致。
+所以先控制尾部，再在有限区间令$\varepsilon\downarrow0$，
+即可证明阿贝尔极限等于通常反常积分。
+被积函数关于$x$为偶函数，因此图\ref{h3:fig:p09s}给
+$I(k)=2\lim J_\varepsilon(k)=\pi\,\operatorname{sgn}k$。
+$k=0$时处处为零；$k\ne0$时积分条件收敛而不绝对收敛。
+原点的$\sin(kx)/x$有有限极限$k$，无需为原点另作主值处理。
+\end{solution}
+\par\medskip\noindent\textbf{练习\ref{mp:h3:p10}}
+\begin{solution}\hypertarget{eda-60}{}
+令$I(k)=\int \mathrm{e}^{-x^2/2}\mathrm{e}^{-ikx}\dd x$。
+图\ref{h3:fig:p10q}的高斯尾允许微分并分部积分：
+\[
+ I'(k)=-i\int xe^{-x^2/2}\mathrm{e}^{-ikx}\dd x=-kI(k).
+\]
+这里$x \mathrm{e}^{-x^2/2}=-\partial_xe^{-x^2/2}$，故
+\[
+ I'=i\int(\partial_xe^{-x^2/2})\mathrm{e}^{-ikx}\,\dd x
+ =i[\mathrm{e}^{-x^2/2}\mathrm{e}^{-ikx}]_{-\infty}^{\infty}
+ -i\int \mathrm{e}^{-x^2/2}(-ik)\mathrm{e}^{-ikx}\,\dd x=-kI.
+\]
+边界项因高斯衰减为零，且$I(0)=\sqrt{2\pi}$，
+故$I(k)=\sqrt{2\pi}\mathrm{e}^{-k^2/2}$。
+变换定义另含$1/\sqrt{2\pi}$，密度本身也含此因子，所以
+$\widehat f(k)=(2\pi)^{-1/2}\mathrm{e}^{-k^2/2}=f(k)$。
+\Mfig{p10s}{
+\draw[->](-2.5,0)--(2.5,0)node[right]{$k$};
+\draw[physMain,DeepBlue,thick,domain=-2.3:2.3,samples=100]plot({\x},{1.2*exp(-\x*\x/2)});
+\node[above]at(0,1.3){$\widehat f(0)=1/\sqrt{2\pi}$};
+\node[below]at(0,-.4){同形来自单位归一化约定};
+}{自傅里叶形状成立，零频值却不是概率特征函数的零点值。}
+图\ref{h3:fig:p10s}给出零频检查：
+$\widehat f(0)=(2\pi)^{-1/2}\int f=1/\sqrt{2\pi}$。
+概率特征函数$\varphi(k)=\int f(x)\mathrm{e}^{ikx}\dd x=\mathrm{e}^{-k^2/2}$在零处等于$1$；
+由于本题$f$为实偶函数，正负号不影响结果，但归一化因子不可混用。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+漂移距离 $vt$ 与扩散宽度 $\sqrt{2Dt}$ 都是长度。漂移为零时高斯峰心留在原处。对固定时间比较两次相反的漂移，热斑的方差相同，峰心位置符号相反；若固定非零漂移而增大时间，峰心位移相对宽度的比值逐渐增大。
+\end{limitcheck}
+\begin{olympiadext}
+无限直线上 $u_t+vu_x=Du_{xx}$，初始在原点释放单位热量，求探针 $x=b$ 的时间曲线。（提示：在随漂移移动的坐标中写热核，再还原探针的坐标，将探头留在实验室原有的位置，保留漂移造成的时间依赖，见图~\ref{edition:variant:5-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-1.7,0)--(3.8,0)node[right]{$x$};\draw[physMain,domain=-1.3:3.4,samples=100]plot(\x,{exp(-2*(\x-1)^2)});\draw[vecKin](0,-.38)--(1,-.38)node[midway,below]{$vt$};\fill(2.3,0)circle(2pt)node[below]{$b$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:5-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

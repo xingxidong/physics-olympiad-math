@@ -1,0 +1,344 @@
+\chapter{光谱中的计数与加权}
+在母粒子静止系中按立体角均匀取样，实验室中观测的能量仍可形成一个宽分布。腔中的光也是多个频率状态的叠加：记录光子个数时按数目加权，量热时还要再乘一次单光子能量。本讲从两体衰变的能谱走到黑体辐射的频谱。
+\section{两体衰变的能谱}
+\label{edition:sec:12-1}
+\begin{problem}
+两体衰变中实验室能谱的端点从哪里来？
+\end{problem}
+\begin{solution}[推导]
+\subsection{各向同性衰变怎样形成均匀能谱}
+母粒子静质量 $M$，在自身静止系衰变为两个同质量 $m$ 的粒子，能量守恒要求 $M\ge 2m$。每个子粒子的$E_*=Mc^2/2$、$p_*c=\sqrt{M^2/4-m^2}\,c^2$。若衰变在该系各向同性，单个已标记子粒子的$\mu_*=\cos\theta_*$在$[-1,1]$上均匀。
+
+母粒子在实验室沿$x$以$\beta c$运动，洛伦兹因子为$\Gamma$。子粒子能量为
+\[
+ E=\Gamma(E_*+\beta cp_*\mu_*).
+\]
+在$\beta p_*>0$时，这是$\mu_*$的严格递增线性函数，由$\dd P=\dd\mu_*/2$及$\dd E=\Gamma\beta cp_*\dd\mu_*$，全角接收的能量概率密度为
+\[
+ \boxed{\frac{\dd P}{\dd E}=\frac1{2\Gamma\beta cp_*},\qquad
+ E_-\leq E\leq E_+,\quad
+ E_\pm=\Gamma(E_*\pm\beta cp_*)}.
+\]
+若$\beta=0$或$p_*=0$，两端点合并为$E=\Gamma E_*$，成为单能分布，不能再使用上式的零分母密度。实验室角分布另含方向变换的雅可比；有限角域探测须先反解源系接受范围，再截取能谱。
+
+\begin{statementwithdiagram}
+\begin{example}由能谱端点恢复子粒子质量\hypertarget{edq-103}{}
+已知母粒子实验室洛伦兹因子为2，两体等质量衰变的单子粒子全角能谱范围为$4\mathcal E\leq E\leq16\mathcal E$，$\mathcal E$为能量单位。假定母粒子静止系中衰变方向各向同性。求母、子静质量，求$E>12\mathcal E$的概率，并说明同一次衰变中两子粒子能量的相关性。
+\ExpansionDiagram{fig:dep-m3-spectrum-q}{全角接收的两体末态形成有两个运动学端点的能谱}{
+\draw[->](0,0)--(7,0)node[right]{$E/\mathcal E$};\draw[->](0,0)--(0,2.5)node[above]{概率密度};\draw[physMain,thick](1.5,0)--(1.5,1.5)--(6,1.5)--(6,0);\node[below]at(1.5,0){4};\node[below]at(6,0){16};\node[above]at(3.8,1.5){均匀};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-103}{}
+图\ref{fig:dep-m3-spectrum-q}的中点为$E_c=10\mathcal E=\Gamma Mc^2/2$，所以$Mc^2=10\mathcal E$。半宽$\Delta=6\mathcal E=\Gamma\beta cp_*$，而$\Gamma\beta=\sqrt3$，得$cp_*=2\sqrt3\mathcal E$。由$E_*^2=m^2c^4+p_*^2c^2$，
+\[
+ m^2c^4=(5\mathcal E)^2-(2\sqrt3\mathcal E)^2
+ =13\mathcal E^2,\qquad mc^2=\sqrt{13}\mathcal E.
+\]
+矩形分布中，高于$12\mathcal E$的区间占长度$4\mathcal E$，总宽为$12\mathcal E$，所以概率$1/3$。
+\ExpansionDiagram{fig:dep-m3-spectrum-a}{同一次衰变的能量对被限制在总能量直线上}{
+\draw[->](0,0)--(5,0)node[right]{$E_1$};\draw[->](0,0)--(0,4.5)node[above]{$E_2$};\draw[physMain,thick](1,4)--(4,1);\fill(1,4)circle(1.4pt);\fill(4,1)circle(1.4pt);\node[right]at(3.3,3.4){$E_1+E_2=20\mathcal E$};}
+图\ref{fig:dep-m3-spectrum-a}中$E_2=20\mathcal E-E_1$，两者完全反相关。令$\xi=E_1-E_c$，则$\dd E_1=\dd\xi$，积分限为$-\Delta,\Delta$，密度为$1/(2\Delta)$。对称性给$\langle\xi\rangle=0$，方差为
+\[
+ \operatorname{Var}E_1=\frac1{2\Delta}\int_{-\Delta}^{\Delta}\xi^2\dd\xi
+ =\left[\frac{\xi^3}{6\Delta}\right]_{-\Delta}^{\Delta}
+ =\frac{\Delta^2}{3}=12\mathcal E^2.
+\]
+又有$E_2-E_c=-(E_1-E_c)$，故协方差为$-\langle\xi^2\rangle=-12\mathcal E^2$。若把两个均匀谱独立抽样，会产生不守恒的能量对。若$\Gamma$也未知，两个端点只约束$\Gamma M$及$\beta\sqrt{1-4m^2/M^2}$，通常不足以唯一确定三个未知量。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+在洛伦兹变换中 $\gamma\beta cp_*$ 与能量同量纲。母粒子趋于静止时，实验室中的能量区间收成一个值。实验室能谱的高度有能量倒数的量纲。母粒子速度趋零时谱宽趋零，密度峰相应压高而总面积保持一；从静止系沿助推方向发射的事件落在高能端。
+\end{limitcheck}
+\begin{olympiadext}
+允许探测器在整个能区等效率接收，母粒子束的实验室速度取固定非零值。在母粒子静止系各向同性时，以能谱区间中点为阈，实验室有几分之几的子粒子能量超过它？（提示：能量是 $\cos\theta_*$ 的线性函数，见图~\ref{edition:variant:12-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\cos\theta_*+1$};\draw[axis](0,0)--(0,1.65)node[above]{$E-E_{\min}$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:12-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{腔辐射的模态与能量分布}\label{th:m4modes}
+\label{edition:sec:12-2}
+\begin{problem}
+腔内模态数如何随体积与频率改变？
+\end{problem}
+\begin{solution}[推导]
+黑体完全吸收照到它的辐射，热平衡时其辐射谱只由温度决定。小孔腔体可近似黑体：外光多次反射后被吸收，孔口射出的光取样于腔内平衡辐射。记$u_\nu(T)\dd\nu$为单位体积在频率区间内的能量，$u=\int u_\nu\dd\nu$。
+
+\subsection{从腔内能量到孔口通量}
+各向同性辐射在立体角 $\dd\Omega$ 内的能量密度为 $u\dd\Omega/(4\pi)$。\textbf{与外法线夹角为 $\theta$ 的光在 $\dd t$ 内能穿过面积 $A$，其出发点位于底面积为 $A$、法向厚度为 $c\dd t\cos\theta$ 的斜柱中}。将能量密度乘斜柱体积，再除以 $A\dd t$，得到出射功率面密度
+\begin{equation}\label{eq:m4flux}
+ M=\frac{cu}{4\pi}\int_0^{2\pi}\dd\varphi\int_0^{\pi/2}\cos\theta\sin\theta\dd\theta
+ =\frac{cu}{2}\left[\frac{\sin^2\theta}{2}\right]_0^{\pi/2}=\frac{cu}{4}.
+\end{equation}
+向外半球占总立体角的一半，在该半球内对 $\cos\theta$ 取平均，又得到一个 $1/2$。对 $u_\nu\dd\nu$ 作同一投影，单位频率的出射功率面密度为 $M_\nu=cu_\nu/4$。
+
+\subsection{三维电磁驻波计数}
+取体积$V=L^3$的立方腔，先使用周期边界，波矢各分量间隔$2\pi/L$。每个波矢有两个横向极化态，半径$k$的球壳中模态数
+\[
+ \dd N=2\frac{V}{(2\pi)^3}4\pi k^2\dd k.
+\]
+真空中 $k=2\pi\nu/c$，故 $\dd k/\dd\nu=2\pi/c$。除以体积，再把球壳厚度换为频率微元，得到
+\begin{equation}\label{eq:m4density}
+ g(\nu)=\frac1V\frac{\dd N}{\dd\nu}
+ =\frac{8\pi}{(2\pi)^3}\left(\frac{2\pi\nu}{c}\right)^2\frac{2\pi}{c}
+ =\boxed{\frac{8\pi\nu^2}{c^3}}.
+\end{equation}
+图~\ref{fig:m4modes}画出周期格点在 $k_z=0$ 平面内的截面。积分遍及整个球壳，每个非零波矢对应两个横向偏振态。对理想导体腔，格距改为 $\pi/L$，三个分量都为正的格点位于球壳的八分之一。每个一般格点仍计两种极化，因此球壳体积的系数为 $2(L/\pi)^3/8=2(L/(2\pi))^3$，与周期边界相同。坐标面上分量为零的特殊模态只影响低阶有限尺寸项。
+
+\Diagram{fig:m4modes}{周期边界的 $k_z=0$ 截面与球壳的截线}{
+ \draw[axis](-2.25,0)--(2.5,0)node[right]{$k_x$};\draw[axis](0,-2.15)--(0,2.5)node[above]{$k_y$};
+ \draw[curve](0,0)circle(1.55);\draw[curve](0,0)circle(1.86);
+ \foreach \x in{-1.92,-1.44,-.96,-.48,0,.48,.96,1.44,1.92}{\foreach \y in{-1.92,-1.44,-.96,-.48,0,.48,.96,1.44,1.92}{\fill(\x,\y)circle(.62pt);}}
+ \draw[guide](1.19,1.43)--(2.15,1.72)node[right]{$k+\dd k$};
+ \draw[guide](1.42,-.62)--(2.1,-.9)node[right]{$k$};
+}
+\end{solution}
+\begin{limitcheck}
+$V\nu^3/c^3$ 无量纲。固定频段内，尺度增大的腔有更多可用模式。模态密度的单位可写成每立方米每赫兹，频率间隔与腔的线尺度同时决定连续近似的精度；当波长远小于腔尺度时，同类相邻模式变密，体积项支配总数。
+\end{limitcheck}
+\begin{olympiadext}
+保持腔形及体积不动，所有方向和两个横向偏振都计入，以足够高的频率上限比较计数。三维大腔把频率上限加倍，截止频率以下的电磁模数增加几倍？（提示：在波矢空间数球内格点，并保持偏振数不变，见图~\ref{edition:variant:12-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\nu$};\draw[axis](0,0)--(0,1.65)node[above]{$N(<\nu)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x*\x*\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:12-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{从经典配分到普朗克谱}\label{th:m4planck}
+\label{edition:sec:12-3}
+\begin{problem}
+量子能量台阶怎样抑制高频的热占据？
+\end{problem}
+\begin{solution}[推导]
+经典谐振模态有两个二次型能量项，平均各为$\kb T/2$，所以每模平均总能为$\kb T$。也可把模态的相空间按能量积分：谐振子的等能椭圆所围面积正比能量，能量态密度为常数，故
+\[
+\langle E\rangle=\frac{\int_0^\infty E\ee^{-E/(\kb T)}\dd E}{\int_0^\infty\ee^{-E/(\kb T)}\dd E}.
+\]
+令$b=\kb T$。分母为$[-b\ee^{-E/b}]_0^\infty=b$；分子分部积分为$[-bE\ee^{-E/b}]_0^\infty+b\int_0^\infty\ee^{-E/b}\dd E=b^2$，故$\langle E\rangle=b=\kb T$。
+\subsection{从自由粒子的动量分布到能量均分}\label{th:m4gaussian}
+先看长度 $\ell$ 的一维区间。周期边界给 $p_j=jh/\ell$，相邻状态的动量间隔为 $h/\ell$。当热动量尺度远大于这个间隔时，状态数可写为 $(\ell/h)\dd p$，带符号动量覆盖整个实轴。按玻尔兹曼权重平均，状态密度常因子约掉，令 $a=1/(2m\kb T)$，则
+\[
+ \left\langle\frac{p^2}{2m}\right\rangle
+ =\frac{1}{2m}\frac{-G'(a)}{G(a)},\qquad G(a)=\int_{-\infty}^{\infty}\ee^{-ap^2}\dd p.
+\]
+把 $G(a)^2$ 写成两个独立动量分量上的积分，改用极坐标 $p=r\cos\varphi,\ q=r\sin\varphi$，得到
+\begin{align*}
+ G(a)^2&=\int_0^{2\pi}\dd\varphi\int_0^\infty r\ee^{-ar^2}\dd r
+ =2\pi\left[-\frac{\ee^{-ar^2}}{2a}\right]_0^\infty=\frac\pi a,\\
+ G'(a)&=-\int_{-\infty}^{\infty}p^2\ee^{-ap^2}\dd p
+ =-\frac{\sqrt\pi}{2a^{3/2}}.
+\end{align*}
+这里 $a>0$，在其任一正值附近，指数衰减使被积函数及其参数导数都可积。代回得到单个二次项的平均能量 $1/(4ma)=\kb T/2$。经典腔模有一对正则变量，能量分别含动量平方与广义坐标平方。两项相加给 $\kb T$，与按等能椭圆面积积分的结果相同。
+
+因此经典频率谱为 $u_\nu=8\pi\nu^2\kb T/c^3$。积分到截止频率 $\nu_c$ 给 $8\pi\kb T\nu_c^3/(3c^3)$，随 $\nu_c$ 增大而发散，称为紫外灾难。
+
+取单模可交换能量为 $E_n=nh\nu$，$n=0,1,\ldots$。令 $q=\ee^{-h\nu/(\kb T)}$，配分函数为 $Z=\sum_{n=0}^\infty q^n=1/(1-q)$。归一化布居概率为 $P_n=q^n/Z=(1-q)q^n$。利用 $q\dd Z/\dd q=\sum_{n=0}^\infty nq^n=q/(1-q)^2$，得
+\[
+ \langle E\rangle=h\nu\frac q{1-q}=\frac{h\nu}{\ee^{h\nu/(\kb T)}-1}.
+\]
+乘态密度得到普朗克频率谱
+\begin{equation}\label{eq:m4planck}
+ \boxed{u_\nu=\frac{8\pi h\nu^3}{c^3}\frac1{\ee^{h\nu/(\kb T)}-1}}.
+\end{equation}
+低频$h\nu\ll\kb T$时展开指数，恢复经典谱；高频端指数压低，积分收敛。谐振子总能量还可含$h\nu/2$零点项，但这一与温度无关的基态能不作为黑体热辐射可交换能量计入此处。
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:m4stefan}\hypertarget{edq-104}{}
+由普朗克谱推导$M=\sigma T^4$，并给出$\sigma$。积分中可使用$\sum_{n=1}^\infty n^{-4}=\pi^4/90$，但需说明它怎样进入结果。
+\Diagram{fig:m4stefanq}{腔内平衡辐射经小孔向外半球射出}{\draw[curve](0,0)--(0,3)--(3,3)--(3,1.8);\draw[curve](3,1.2)--(3,0)--(0,0);\draw[->](3,1.5)--(5,2.4);\draw[->](3,1.5)--(5,1.5);\draw[->](3,1.5)--(5,.6);\node at(1.5,1.5){$u(T)$};\node[right]at(5,1.5){$M$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-104}{}
+令$x=h\nu/(\kb T)$，由式\eqref{eq:m4planck}，
+\[
+ u=\frac{8\pi\kb^4T^4}{h^3c^3}\int_0^\infty\frac{x^3\dd x}{\ee^x-1}.
+\]
+对$x>0$，$(\ee^x-1)^{-1}=\sum_{n=1}^\infty\ee^{-nx}$。各项非负，允许交换求和积分。令$y=nx$，则$\dd x=\dd y/n$、上下限仍为$0,\infty$，每一项为$n^{-4}\int_0^\infty y^3\ee^{-y}\dd y$。分部积分取$\dd v=\ee^{-y}\dd y$、$v=-\ee^{-y}$，依次得
+\begin{align*}
+ \int_0^\infty y^3\ee^{-y}\dd y
+ &=[-y^3\ee^{-y}]_0^\infty+3\int_0^\infty y^2\ee^{-y}\dd y,\\
+ \int_0^\infty y^2\ee^{-y}\dd y
+ &=[-y^2\ee^{-y}]_0^\infty+2\int_0^\infty y\ee^{-y}\dd y,\\
+ \int_0^\infty y\ee^{-y}\dd y
+ &=[-y\ee^{-y}]_0^\infty+\int_0^\infty\ee^{-y}\dd y=1.
+\end{align*}
+三个边界项都为零，最后一个积分为$[-\ee^{-y}]_0^\infty=1$，所以三个积分依次为$6,2,1$。因此
+\[
+ \int_0^\infty\frac{x^3\dd x}{\ee^x-1}=6\sum_{n=1}^\infty n^{-4}=\frac{\pi^4}{15}.
+\]
+\Diagram{fig:m4stefana}{斜向光在法线上的位移决定穿过孔口的通量}{
+ \draw[curve](-1.8,0)--(2.05,0);\draw[axis](0,0)--(0,2.8)node[above]{外法线};
+ \draw[axis](0,0)--(1.5,2)node[above right]{$c\dd t$};
+ \draw[guide](1.5,0)--(1.5,2)--(0,2);\fill(0,2)circle(1.2pt);
+ \draw[physMain](0,.72)arc(90:53.1301:.72);\node at(.31,.94){$\theta$};
+ \node[left]at(0,1){$c\dd t\cos\theta$};
+}
+图~\ref{fig:m4stefanq}的孔口向外半球出光。图~\ref{fig:m4stefana}中，光在 $\dd t$ 内沿斜向前进 $c\dd t$，它在法线上的投影为 $c\dd t\cos\theta$。用式\eqref{eq:m4flux}对各方向的通量求和，得到 $M=cu/4$。
+代入能量密度，得到
+\[
+ \sigma=\frac{2\pi^5\kb^4}{15h^3c^2}.
+\]
+因$u$是体积能量密度，$cu$的量纲为功率每面积，与$M$一致。温度的四次方来自三次频率因子和频率积分的一次因子。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:m4wien}\hypertarget{edq-105}{}
+分别求频率谱$u_\nu$和波长谱$u_\lambda$峰值对应的无量纲方程，说明为何$\lambda_{\max}\nu_{\max}\ne c$。
+\Diagram{fig:m4wienq}{相同能量小区间在频率轴和波长轴上宽度不同}{\draw[axis](0,1.5)--(5,1.5)node[right]{$\nu$};\draw[axis](0,0)--(5,0)node[right]{$\lambda$};\draw[physMain,very thick](1,1.5)--(2,1.5);\draw[physMain,very thick](2,0)--(4,0);\draw[guide](1,1.5)--(4,0);\draw[guide](2,1.5)--(2,0);}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-105}{}
+图\ref{fig:m4wienq}中的频率区间与波长区间方向相反。能量相等应写$u_\lambda\dd\lambda=-u_\nu\dd\nu$，因$\nu=c/\lambda$，
+\[
+ u_\lambda=u_\nu(c/\lambda)\left|\frac{\dd\nu}{\dd\lambda}\right|
+ =\frac{8\pi hc}{\lambda^5[\ee^{hc/(\lambda\kb T)}-1]}.
+\]
+频率谱中令$x=h\nu/(\kb T)$，只需极大化$f_3(x)=x^3/(\ee^x-1)$。对一般$f_j(q)=q^j/(\ee^q-1)$使用商法则，
+\[
+ f_j'(q)=\frac{jq^{j-1}(\ee^q-1)-q^j\ee^q}{(\ee^q-1)^2}
+ =\frac{q^{j-1}\ee^q}{(\ee^q-1)^2}
+ [j(1-\ee^{-q})-q].
+\]
+令$j=3$，非零峰便满足$3(1-\ee^{-x})=x$。
+\Diagram{fig:m4wiena}{各自以峰高归一的频率谱和波长谱，横轴分别取 $x$ 与 $y$}{
+ \draw[axis](0,0)--(6,0)node[right]{$x,\ y$};
+ \draw[axis](0,0)--(0,2.7)node[above]{谱密度／峰高};
+ \draw[curve,domain=.08:8,samples=106]plot({.68*\x},{2*(\x/2.82144)^3*(exp(2.82144)-1)/(exp(\x)-1)});
+ \draw[curve,dashed,domain=.08:8,samples=106]plot({.68*\x},{2*(\x/4.96511)^5*(exp(4.96511)-1)/(exp(\x)-1)});
+ \draw[guide](1.9186,0)--(1.9186,2);\draw[guide](3.3763,0)--(3.3763,2);
+ \draw[guide](0,2)--(1.9186,2);\node[left]at(0,2){$1$};
+ \node[below]at(1.9186,0){$2.8214$};\node[below]at(3.3763,0){$4.9651$};
+ \node[above]at(1.9186,2){$u_\nu$};\node[above]at(3.3763,2){$u_\lambda$};
+}
+图\ref{fig:m4wiena}的频率峰根为$x_\nu\simeq2.82144$。对波长谱令$y=hc/(\lambda\kb T)$，它正比$f_5(y)$。链式法则给$\dd u_\lambda/\dd\lambda\propto f_5'(y)\dd y/\dd\lambda$，其中$\dd y/\dd\lambda=-hc/(\kb T\lambda^2)\ne0$。在上式取$j=5$，峰条件为$5(1-\ee^{-y})=y$，非零正根$y_\lambda\simeq4.96511$。因此
+\[
+ \nu_{\max}=\frac{x_\nu\kb T}h,\quad
+ \lambda_{\max}=\frac{hc}{y_\lambda\kb T},\quad
+ \lambda_{\max}\nu_{\max}=c\frac{x_\nu}{y_\lambda}\simeq.56825c.
+\]
+根 $0$ 对应频率趋于零或波长趋于无穷远的端点，那里谱密度趋于零。两个内部峰分别由正根确定。对同一个光子始终有 $\lambda\nu=c$，对谱密度换元还要乘雅可比 $c/\lambda^2$，因此峰位也随之改变。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+$h\nu/(k_BT)$ 无量纲。低频极限时一个谐振模的平均热能趋于 $k_BT$。在高频极限，能量间隔远大于热库能给单个模的热能，平均热占据和能量因指数权重而迅速下降；取低频极限时分子和分母同阶趋零，二者之比有有限极限。
+\end{limitcheck}
+\begin{olympiadext}
+选取固定频率的一个空腔电磁模，只统计高于基态的热激发能，连续改变热库的绝对温度，使一份光子的能量等于该温度对应的热能。令 $h\nu=k_BT$，平均热能与经典值的比为何？（提示：代入 $x/(e^x-1)$，见图~\ref{edition:variant:12-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$h\nu/(k_BT)$};\draw[axis](0,0)--(0,1.65)node[above]{$\bar E/(k_BT)$};\draw[physMain,domain=.01:1,samples=100] plot({2.55*\x},{1.36*(3*\x)/(exp(3*\x)-1)});\draw[physMain](0,1.36)--(.0255,1.33970);\fill[physMain](0,1.36)circle(1.4pt);\node[left] at(0,1.36){$1$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:12-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{光子统计与辐射能量尺度}
+\label{edition:sec:12-4}
+\begin{problem}
+一个热光模式的计数涨落怎样随占据数改变？
+\end{problem}
+\begin{solution}[推导]
+普朗克式中的$n$可以看作一个模态的光子占据数。黑体与腔壁可交换、产生和吸收光子，热平衡不限制光子总数，因而没有独立的光子数化学势。单模概率$p_n=(1-q)q^n$，其中$q=\ee^{-h\nu/(\kb T)}$。不同模态的占据独立时，总能量平均是各模能量平均之和；这不等于把每个频率区间强行塞入一个光子。
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:m4photonnumber}\hypertarget{edq-106}{}
+求温度$T$的黑体辐射光子数密度$n_\gamma$和平均光子能量。可把$\zeta(3)=\sum_{j=1}^\infty j^{-3}$保留为常数。
+\Diagram{fig:m4numberq}{能量谱除以单光子能量后才得到光子数谱}{\draw[curve](0,0)rectangle(2.3,1.1);\node at(1.15,.55){$u_\nu\dd\nu$};\draw[->](2.5,.55)--(3.5,.55)node[midway,above]{除$h\nu$};\node[right]at(3.7,.55){$\dd n_\gamma$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-106}{}
+图\ref{fig:m4numberq}中，每个频率为$\nu$的光子能量是$h\nu$。把单位体积、单位频率能量密度除以它，再对频率积分：
+\[
+ n_\gamma=\int_0^\infty\frac{u_\nu}{h\nu}\dd\nu
+ =\frac{8\pi\kb^3T^3}{h^3c^3}
+ \int_0^\infty\frac{x^2}{\ee^x-1}\dd x,
+ \quad x=\frac{h\nu}{\kb T}.
+\]
+展开$(\ee^x-1)^{-1}=\sum_{j\geq1}\ee^{-jx}$，各项非负，允许逐项积分。令$y=jx$、$\dd x=\dd y/j$，则
+\[
+ \int_0^\infty x^2\ee^{-jx}\dd x
+ =j^{-3}\int_0^\infty y^2\ee^{-y}\dd y=\frac2{j^3}.
+\]
+最后一个积分的两次分部积分与端点计算已在例\ref{ex:m4stefan}给出。
+\Diagram{fig:m4numbera}{光子数随$T^3$，总能量随$T^4$，平均能量随$T$}{\draw[axis](0,0)--(4.6,0)node[right]{$T$};\draw[axis](0,0)--(0,3)node[above]{$\langle E\rangle$};\draw[curve](0,0)--(4,2.5);\node[above]at(2.2,2.7){斜率$\pi^4\kb/[30\zeta(3)]$};}
+积分因此为$2\zeta(3)$，得到
+\[
+ n_\gamma=\frac{16\pi\zeta(3)\kb^3T^3}{h^3c^3},\qquad
+ \langle E\rangle=\frac{u}{n_\gamma}
+ =\frac{\pi^4}{30\zeta(3)}\kb T\simeq2.701\kb T.
+\]
+图\ref{fig:m4numbera}给出按光子数加权的平均能量。相应概率密度为$p_N(\nu)=u_\nu/(h\nu n_\gamma)$，满足$\int p_N\dd\nu=1$，故$\langle E\rangle=\int h\nu p_N\dd\nu$。能量谱峰对应的$h\nu_{\max}\simeq2.821\kb T$则由谱函数的驻值确定。若先将能量谱归一化再平均$h\nu$，使用的已是能量权重，所得数值也会改变。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:m4fluctuation}\hypertarget{edq-107}{}
+对单个频率为$\nu$的热平衡模态，求占据数方差和能量方差。讨论低频和高频极限。
+\Diagram{fig:m4fluctq}{单模各占据数的几何概率分布}{\draw[axis](0,0)--(5.4,0)node[right]{$n$};\draw[axis](0,0)--(0,3)node[above]{$p_n$};\foreach\x in{0,1,2,3,4}{\draw[physMain,very thick](\x,0)--(\x,{2.5*.6^\x});}\node[below]at(0,0){$0$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-107}{}
+对图\ref{fig:m4fluctq}的单模态，令$q=\ee^{-h\nu/(\kb T)}$，有$p_n=(1-q)q^n$。从几何级数$\sum_{n\geq0}q^n=(1-q)^{-1}$开始，分别施加算符$q\dd/\dd q$，
+\[
+ \sum nq^n=q\frac{\dd}{\dd q}(1-q)^{-1}
+ =q[-(1-q)^{-2}(-1)]=\frac q{(1-q)^2},
+\]
+\[
+ \sum n^2q^n=q\frac{\dd}{\dd q}[q(1-q)^{-2}]
+ =q[(1-q)^{-2}+2q(1-q)^{-3}]
+ =\frac{q(1+q)}{(1-q)^3}.
+\]
+乘以$(1-q)$即得$\bar n=q/(1-q)$、$\langle n^2\rangle=q(1+q)/(1-q)^2$。
+\Diagram{fig:m4flucta}{方差由粒子项和二次涨落项组成}{\draw[axis](0,0)--(4.3,0)node[right]{$\bar n$};\draw[axis](0,0)--(0,3)node[above]{$\operatorname{Var}n$};\draw[curve,domain=0:1.4,samples=100]plot({2.3*\x},{.8*(\x+\x*\x)});\draw[guide](0,0)--(3.3,1.15);}
+按方差定义相减，
+\[
+ \operatorname{Var}n=\frac{q(1+q)-q^2}{(1-q)^2}
+ =\frac q{(1-q)^2}=\bar n(1+\bar n),
+\]
+\[
+ \boxed{\operatorname{Var}E=(h\nu)^2\bar n+(h\nu\bar n)^2}.
+\]
+图\ref{fig:m4flucta}的两项在不同极限主导：高频$h\nu\gg\kb T$时$\bar n\ll1$，方差近于$\bar n$，但相对涨落$\sqrt{\operatorname{Var}n}/\bar n$很大；低频$\bar n\simeq\kb T/(h\nu)\gg1$，能量方差趋$(\kb T)^2$，单模态的相对能量涨落仍约为1。若测量包含$M$个独立、同分布模态，总平均能量乘$M$、方差乘$M$，相对涨落才减小为单模态值的$1/\sqrt M$。低频极限的平均模能为$\kb T$，单模测量仍有同量级的能量涨落。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:m4mixedcavity}\hypertarget{edq-108}{}
+小腔中的某些方向由温度$T_1$的黑面照亮，其他方向由温度$T_2$的黑面照亮，立体角份额为$f,1-f$，腔内光不再充分热化。求角平均谱，判断它能否在所有频率上等价于单一温度的黑体。
+\Diagram{fig:m4mixedq}{不同温度的方向混合一般不是单温度平衡谱}{\draw[curve](0,0)circle(1.6);\draw[curve](0,0)--(1.6,0);\draw[curve](0,0)--(-.8,1.386);\node at(.1,.8){$T_1$};\node at(0,-.7){$T_2$};\fill(0,0)circle(1.5pt);}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-108}{}
+图\ref{fig:m4mixedq}中的两个方向集合互不重叠、各自的辐射互不相干，故角平均谱是强度密度之和：$\bar u_\nu=fu_\nu(T_1)+(1-f)u_\nu(T_2)$。按全频积分，
+\[
+ \bar u=a[fT_1^4+(1-f)T_2^4],\qquad
+ T_E=[fT_1^4+(1-f)T_2^4]^{1/4},
+\]
+其中$a=4\sigma/c$。$T_E$只使某个单温黑体具有同一总能量，并未保证逐频相同。
+\Diagram{fig:m4mixeda}{混合谱与等总能量单温谱；采用相同纵轴归一化}{
+\draw[axis](0,0)--(4.8,0)node[right]{$h\nu/(\kb T_2)$};
+\draw[axis](0,0)--(0,3)node[above]{谱密度};
+\draw[curve] plot[domain=.01:4.32,samples=121] ({\x},{.35*(.5*((\x/.36)^3*exp(-(\x/.36)/1)/(1-exp(-(\x/.36)/1)))+.5*((\x/.36)^3*exp(-(\x/.36)/2)/(1-exp(-(\x/.36)/2))))});
+\draw[guide] plot[domain=.01:4.32,samples=121] ({\x},{.35*((\x/.36)^3*exp(-(\x/.36)/1.7074764851741444)/(1-exp(-(\x/.36)/1.7074764851741444)))});
+\node[above]at(3.7,2.5){实线：混合谱};\node[above]at(3.7,2.1){虚线：$T_E$单温谱};
+}
+在低频端，普朗克谱$u_\nu\simeq8\pi\kb T\nu^2/c^3$，所以混合谱对应的低频温度为$T_L=fT_1+(1-f)T_2$。函数$T^4$在正温区严格凸，故对$0<f<1$、$T_1\ne T_2$有
+\[
+ T_E^4=fT_1^4+(1-f)T_2^4>[fT_1+(1-f)T_2]^4=T_L^4.
+\]
+因此同一温度不能同时匹配低频系数与总能量。图\ref{fig:m4mixeda}采用$T_1=2T_2$、$f=1/2$绘出两条普朗克组合曲线；$T_L=1.5T_2$、$T_E=8.5^{1/4}T_2\simeq1.7075T_2$。
+
+高频端若$T_1>T_2$，较热分量的指数衰减更慢，也不会变成$T_E$的单一指数。只有两温相同或某份额为零等退化情形才得到全频单温黑体。若腔壁吸收、再发射足够充分，原来分方向保留的谱会被热化，本题不再适用。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+光子数方差为无量纲，热模满足 $\operatorname{Var}N=\bar n(1+\bar n)$。弱光极限接近泊松涨落。单个光子的能量固定时，能量方差可由光子数方差乘单光子能量的平方得到；平均占据很大时，二次项压过纯计数的一次项，相对标准差仍保留有限值。
+\end{limitcheck}
+\begin{olympiadext}
+只选定一个频率和偏振模式，多次重新制备热平衡光场，用同一只理想探测器逐次读出该模的光子数。把一个模式的平均占据数提高到一，方差和均值之比是多少？（提示：取 Fano 因子 $\operatorname{Var}N/\bar n$，见图~\ref{edition:variant:12-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\bar n$};\draw[axis](0,0)--(0,1.65)node[above]{$\operatorname{Var}N/\bar n$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(.35+.65*\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:12-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

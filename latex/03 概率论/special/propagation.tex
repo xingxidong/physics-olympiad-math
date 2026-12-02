@@ -1,0 +1,37 @@
+\subsection{从读数的偏导数算到结果的不确定度}
+把测量结果写成 $Y=f(X_1,\ldots,X_p)$，在各输入的中心值 $\bar x_i$ 附近展开。记 $J_i=(\partial f/\partial x_i)_{\bar{\boldsymbol x}}$、$C_{ij}=\operatorname{Cov}(X_i,X_j)$。当读数主要落在可作一阶近似的范围内时，$Y-f(\bar{\boldsymbol x})\simeq\sum_iJ_i(X_i-\bar x_i)$。对这个线性组合取方差，有
+\[
+ \boxed{u_Y^2\simeq\sum_iJ_i^2u_i^2+2\sum_{i<j}J_iJ_j C_{ij}
+ =\boldsymbol J C\boldsymbol J^{\mathsf{T}}}.
+\]
+例如摆长和周期合成 $g=4\pi^2L/T^2$，有
+\[
+ \frac{u_g^2}{g^2}\simeq\frac{u_L^2}{L^2}
+ +4\frac{u_T^2}{T^2}-\frac{4 C_{LT}}{LT}.
+\]
+同向变化的长度和周期对 $g$ 贡献相反，故此处协方差项前为负。各项量纲都是一。若传感器增益使两个量同时作比例伸缩，先沿共同的校准方向合成变化，再与各自独立的读数噪声合并。在 $f$ 的驻点处所有一阶系数都可能为零，此时要从二阶项 $\tfrac12\sum_{ij}f_{ij}\delta x_i\delta x_j$ 求偏移与波动；周期平方的均值修正就是其中的单变量例子。
+
+\subsection{半对数斜率与双对数斜率}
+\begin{statementwithdiagram}
+\begin{example}[在同一张实验本上读取寿命和幂指数]\label{ex:s25-logs}\hypertarget{edq-131}{}
+已扣去独立测得的暗电流。一次余辉实验在 $t=0,2,4\,\mathrm{s}$ 测得 $I/I_*=8,4,2$；一次振动实验在 $L/L_*=1,4,9$ 测得 $T/T_*=2,4,6$。设两个实验各点误差独立、相对标准不确定度较小且近似相同，分别用 $I=Ae^{-t/\tau}$ 和 $T=B(L/L_*)^p$ 拟合。应怎样选择坐标、怎样读出参数？
+\Diagram{fig:s25-logq}{两组正值读数具有不同的横向尺度}{\begin{scope}\draw[axis](0,0)--(2.8,0)node[right]{$t$};\draw[axis](0,0)--(0,2)node[above]{$I/I_*$};\foreach \x/\y in {0/1.52,1.1/.76,2.2/.38}{\fill(\x,\y)circle(2pt);}\end{scope}\begin{scope}[xshift=4.7cm]\draw[axis](0,0)--(2.8,0)node[right]{$L/L_*$};\draw[axis](0,0)--(0,2)node[above]{$T/T_*$};\foreach \x/\y in {.25/.52,1/1.04,2.25/1.56}{\fill(\x,\y)circle(2pt);}\end{scope}}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-131}{}
+图\ref{fig:s25-logq}左侧自变量等间隔时响应每次减半，取 $z=\ln(I/I_*)$，横坐标仍为 $t$，得到 $z=\ln(A/I_*)-t/\tau$。用任意两点求斜率 $k=-\ln2/(2\,\mathrm{s})$，故 $\tau=-1/k=2.8854\,\mathrm{s}$、$A=8I_*$。右侧取 $X=\ln(L/L_*)$、$Z=\ln(T/T_*)$，有 $Z=\ln(B/T_*)+pX$。首末点给 $p=\ln3/\ln9=1/2$，截距给 $B=2T_*$。图\ref{fig:s25-loga}中，左图斜率有时间倒数的量纲，右图的两轴和斜率均无量纲。
+\Diagram{fig:s25-loga}{左图单位时间的对数衰减量与右图跨尺度的幂指数}{\begin{scope}\draw[axis](0,0)--(2.7,0)node[right]{$t$};\draw[axis](0,0)--(0,2.1)node[above]{$\ln(I/I_*)$};\draw[physMain](0,1.8)--(2.2,.6);\foreach \x/\y in {0/1.8,1.1/1.2,2.2/.6}{\fill(\x,\y)circle(1.6pt);}\end{scope}\begin{scope}[xshift=4.65cm]\draw[axis](0,0)--(2.7,0)node[right]{$X$};\draw[axis](0,0)--(0,2.15)node[above]{$Z$};\draw[physMain](0,.55)--(2.3,1.41);\foreach \x/\y in {0/.55,1.45/1.09,2.3/1.41}{\fill(\x,\y)circle(1.6pt);}\end{scope}}
+对于有散布的多点数据，对变换后的横纵坐标使用本节的加权直线拟合。读数 $I$ 的相对误差近似相同时，$u_z\simeq u_I/I$ 近似相同；绝对误差若相同，较小的 $I$ 对应较大的对数误差，应取权 $w_i\simeq I_i^2/u_{I_i}^2$。当暗电流与信号同量级而背景尚有不确定度时，同一次扣除可使各点相关，宜在原读数空间用含背景的模型及其协方差拟合。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+强度除以参考强度后才可取对数，半对数衰减图的纵轴无量纲，斜率有时间倒数的量纲。双对数幂律图的两轴都无量纲。衰减寿命趋于无穷时，固定观测时间内半对数图趋于水平；双对数图的斜率在两轴同时换底时保持。
+\end{limitcheck}
+\begin{olympiadext}
+某光源按单指数规律衰减，保持时间轴和参考强度不变，将纵轴从相对光强的自然对数改成常用对数。怎样由改绘后的负斜率求光源寿命？（提示：先把以十为底的对数写成自然对数的常数倍，再读时间项的系数，见图~\ref{edition:variant:19-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$t$};\draw[axis](0,0)--(0,1.65)node[above]{$\log_{10}(I/I_*)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1-.8*\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:19-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

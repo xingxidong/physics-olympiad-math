@@ -1,0 +1,45 @@
+在单粒子模型中，能量是随机变量，态数决定能量区间里的基本结果数。把许多粒子放进同一体积后，还要说明粒子如何占据同一状态。一个已占状态能否再放一个粒子，会改变占据数的样本空间，由此得到不同的计数分布。
+
+\section{配分函数作为矩的生成函数}
+\label{edition:sec:10-1}
+\begin{problem}
+如何从对数配分函数的曲率读出能量波动？
+\end{problem}
+\begin{solution}[推导]
+对固定一组能级 $E_i$ 的正则样本，记 $Z(\beta)=\sum_i\ee^{-\beta E_i}$、$\beta=1/(kT)$。能量的矩生成函数可直接写成
+\[
+ \boxed{M_E(t)=E(\ee^{tE})=\frac{Z(\beta-t)}{Z(\beta)}}.
+\]
+这里的实数 $t$ 具有能量倒数的量纲，而且取在 $Z(\beta-t)$ 收敛的邻域。令 $K(t)=\ln M_E(t)$，有 $K'(0)=E(E)$，$K''(0)=\operatorname{Var}E$。进一步对温度求导得到 $\operatorname{Var}E=kT^2 C_V$，其中 $C_V$ 在相同的外参量下定义。两个独立子系统的能量相加使 $M$ 相乘、$K$ 相加，因而能量方差直接相加。这也说明宏观系统常有相对涨落 $N^{-1/2}$：当能量均值和方差都正比于粒子数 $N$ 时，尺度不同。
+
+\begin{statementwithdiagram}
+\begin{example}[一个热模态的占据数和强度涨落]\hypertarget{edq-84}{}
+频率固定的一只振动模态的能量为 $E_j=\hbar\omega(j+1/2)$，$j=0,1,\ldots$。它与温度为 $T$ 的热库平衡。求占据数 $J$ 的生成函数、平均数 $\bar n$、方差以及归一化阶乘二阶矩 $g_2=E[J(J-1)]/\bar n^2$。设 $T>0$。
+\Diagram{fig:occ-mode-q}{相邻能级相差同一量，热权重之比与能级无关}{
+\draw[axis](0,0)--(0,2.7)node[above]{$E$};\foreach \j in {0,1,2,3}{\draw[physMain,thick](.5,{.3+.65*\j})--(2.6,{.3+.65*\j})node[right]{$j=\j$};}
+\draw[<->](2.05,.3)--(2.05,.95)node[midway,left]{$\hbar\omega$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-84}{}
+图\ref{fig:occ-mode-q}中令 $q=\ee^{-\beta\hbar\omega}$。零点能因子在归一化时约去，得到 $P(J=j)=(1-q)q^j$ 和 $G(z)=(1-q)/(1-qz)$。因此
+\[
+ \bar n=\frac q{1-q},\qquad E[J(J-1)]=\frac{2q^2}{(1-q)^2},\qquad
+ \operatorname{Var}J=\bar n+\bar n^2 .
+\]
+图\ref{fig:occ-mode-a}的直方图显示相对于均值相同的泊松模型，热模态的高占据尾可以更长。$g_2=2$ 表示从同一模态抽取有序粒子对的平均权重达到均值平方的两倍。若存在 $M$ 个等强独立模态，总占据的方差为 $M(\bar n+\bar n^2)$，总平均为 $M\bar n$，相应的归一化阶乘矩降至 $1+1/M$。
+\Diagram{fig:occ-mode-a}{几何分布的相邻柱具有固定高度比，此处取 $q=2/3$}{
+\draw[axis](0,0)--(5.7,0)node[right]{$j$};\draw[axis](0,0)--(0,2.3)node[above]{$P_j$};
+\foreach \i in {0,...,6}{\draw[fill=gray!18](.26+.74*\i,0)rectangle++(.43,{1.85*pow(.666667,\i)});\node[below]at(.48+.74*\i,0){$\i$};}}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+$-\partial_\beta\ln Z$ 有能量量纲，二阶导数有能量平方量纲。只剩唯一基态时方差趋零。能量零点平移只在每一项权重中引入公共因子，归一概率及所有中心矩保持；对数配分函数随能量零点线性移动，关于逆温的二阶导数没有这项线性贡献。
+\end{limitcheck}
+\begin{olympiadext}
+设温度和粒子数均不改变，同一个带能量单位的偏置被加到所有微观状态，而测量仪器仍能逐个分辨这些状态。给所有能级一起加常量 $C$，平均能量和方差各如何改变？（提示：将 $\mathrm{e}^{-\beta C}$ 从和式提出，见图~\ref{edition:variant:10-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$C$};\draw[axis](0,0)--(0,1.65)node[above]{$\langle E'\rangle-\langle E\rangle$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:10-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

@@ -1,0 +1,240 @@
+\chapter{单位源与格林函数}
+\section{一个力作用在哪里}
+\label{edition:sec:7-1}
+\begin{problem}
+移动点力时固定测点的下垂量如何变化？
+\end{problem}
+\begin{solution}[推导]
+两端固定的轻弦张力为 $T$，平衡位置在 $x$ 轴上，取竖直向下为横位移 $y$ 的正方向。弦段 $[x,x+\dd x]$ 所受两端张力的竖直分量之和近似为 $Ty'(x+\dd x)-Ty'(x)$。令向下分布力为 $f(x)\dd x$，小斜率静平衡给出
+\[
+ -T y''(x)=f(x),\qquad y(0)=y(L)=0 .
+\]
+若仅在 $\xi$ 处挂一个重物，重量为 $F$，就令 $f=F\delta(x-\xi)$。分布 $\delta$ 的定义是 $\int\delta(x-\xi)h(x)\dd x=h(\xi)$，因而 $\delta$ 在一维空间的量纲是长度的倒数。这样写可使右端总力的积分仍为 $F$。
+
+设 $G(x,\xi)$ 是单位向下力产生的位移，它有两个位置自变量：$x$ 是读数处，$\xi$ 是施力处。力的量纲恢复以后，$G$ 的量纲是 $\mathrm{m/N}$。任意荷载产生的位移为
+\[
+ \boxed{y(x)=\int_0^L G(x,\xi)f(\xi)\dd\xi}.
+\]
+图\ref{mp:green:str}标出二者的角色。计算右端积分时保持左边的坐标 $x$ 固定，移动的是荷载微元 $\xi$。
+\lessonfig{mp:green:str}{弦上的固定读数点与运动的荷载坐标。}{\draw[physMain,thick](0,-.4)--(0,.7);\draw[physMain,thick](6,-.4)--(6,.7);\draw[physMain](0,0)--(6,0);\fill(2,0)circle(1.5pt)node[above]{$x$};\draw[->,thick](4.15,.8)--(4.15,.1);\node[below]at(4.15,-.05){$\xi$};\node[below]at(0,-.42){$0$};\node[below]at(6,-.42){$L$};}
+两端固定意味着 $G(0,\xi)=G(L,\xi)=0$。在 $x\ne\xi$ 处，右端荷载为零，故 $G$ 各为线性函数。弦连续意味着 $G$ 在 $\xi$ 连续，点力则允许斜率突变。将 $-T\partial_x^2G=\delta(x-\xi)$ 在一个含 $\xi$ 的窄区间积分，再令宽度趋零，得到
+\[
+ T\bigl[G'_-(\xi,\xi)-G'_+(\xi,\xi)\bigr]=1.
+\]
+写 $G=A x$（$x<\xi$），$G=B(L-x)$（$x>\xi$），连续条件给 $A\xi=B(L-\xi)$，跃变条件给 $T(A+B)=1$。于是
+\begin{equation}\label{mp:eq:stringkernel}
+ G(x,\xi)=\frac1{TL}
+ \begin{cases}x(L-\xi),&x\le\xi,\\ \xi(L-x),&x\ge\xi.\end{cases}
+\end{equation}
+$G(x,\xi)=G(\xi,x)$。把荷载与测点互换，单位力引起的位移不变。这一互易性源于空间算子及支撑条件的对称性。
+
+\begin{statementwithdiagram}
+\begin{example}[逐渐增大的线荷载]\label{mp:q:ramp}\hypertarget{edq-65}{}
+轻弦两端固定、张力为 $T$，承受向下的线荷载 $f(\xi)=f_0\xi/L$。坐标从轻载端起算。求各点下垂量和最大下垂的位置，取 $f_0L/T\ll1$。
+\lessonfig{mp:ramp:q}{箭头长度随荷载坐标线性增加。}{\draw[physMain,thick](0,0)--(6,0);\foreach\x in{.6,1.2,...,5.4}{\draw[->](\x,{.15+.22*\x})--(\x,.05);}\draw[guide](0,.15)--(5.7,1.4);\node[below]at(0,0){$0$};\node[below]at(6,0){$L$};\node[above]at(5.5,1.45){$f_0$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-65}{}
+图\ref{mp:ramp:q}沿弦分布的力可以划成 $f(\xi)\dd\xi$。在固定的 $x$ 处应用式\eqref{mp:eq:stringkernel}：当 $\xi<x$，读数在源的右边；当 $\xi>x$，读数在源的左边。两段合成
+\begin{align*}
+ y(x)&=\frac{f_0}{TL^2}\left[(L-x)\int_0^x\xi^2\dd\xi+
+ x\int_x^L\xi(L-\xi)\dd\xi\right]\\
+ &=\frac{f_0}{TL^2}\left[(L-x)\frac{x^3}3+
+ x\left(\frac{L^3}6-\frac{Lx^2}2+\frac{x^3}3\right)\right]
+ =\frac{f_0x(L^2-x^2)}{6TL}.
+\end{align*}
+\lessonfig{mp:ramp:a}{用荷载坐标画格林函数，在 $\xi=x$ 处分段。}{\draw[axis](0,0)--(5.9,0)node[right]{$\xi$};\draw[axis](0,0)--(0,2.45)node[above]{$G(x,\xi)$};\draw[physMain,thick](0,0)--(3,1.9)--(5.3,0);\draw[auxLine,dashed](3,0)node[below]{$x$}--(3,1.9);\node[below]at(5.35,0){$L$};\node at(1.35,1.55){$\xi<x$};\node at(4.25,1.5){$\xi>x$};}
+图\ref{mp:ramp:a}中的两段核均非负，向下载荷使所有内点向下。求导得 $y'=f_0(L^2-3x^2)/(6TL)$。最大点 $x=L/\sqrt3$ 落在中点右侧，其位移为 $f_0L^2/(9\sqrt3\,T)$。与均匀荷载比较，这个偏移与右侧受力较强一致。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+弦的静态格林函数有长度每力的量纲。载荷移到固定端时，整个弦的位移趋零。两固定端都在原位时，测点的位移在弱载荷极限正比于施力；把施力位置与测量位置互换，给定相同张力时格林函数的量纲和数值都不变。
+\end{limitcheck}
+\begin{olympiadext}
+固定端弦在 $x=L/4$ 放置测头，大小相同的点力分别作用于 $L/8,3L/4$，比较两次下垂量。（提示：利用格林函数在荷载坐标上的两段直线，把两个载荷分别落在测点的左边和右边来读图，见图~\ref{edition:variant:7-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)--(4,0);\foreach \x/\s in {.5/{L/8},3/{3L/4}}{\draw[vecForce](\x,1)--(\x,.12);\node[above]at(\x,1){$\s$};}\fill(1,0)circle(2pt)node[below]{$P\ (L/4)$};\foreach \x in {0,4}{\draw[physMain](\x,-.24)--(\x,.24);}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{从模态叠加得到同一个核}
+\label{edition:sec:7-2}
+\begin{problem}
+叠加许多平滑模态怎样产生斜率突变？
+\end{problem}
+\begin{solution}[推导]
+取满足两端固定的正交基 $e_n(x)=\sqrt{2/L}\sin(n\pi x/L)$，记 $k_n=n\pi/L$。它们满足 $-e_n''=k_n^2e_n$。把 $y$ 和 $f$ 都用这些函数展开，空间方程化为 $Tk_n^2 y_n=f_n$，故
+\[
+ y(x)=\sum_{n=1}^\infty\frac{e_n(x)}{Tk_n^2}
+ \int_0^L e_n(\xi)f(\xi)\dd\xi,qquad
+ \boxed{G(x,\xi)=\sum_{n=1}^\infty\frac{e_n(x)e_n(\xi)}{Tk_n^2}}.
+\]
+右式对两个位置完全对称。位于 $\xi$ 的单位源在第 $n$ 模上的投影是 $\int_0^L e_n(s)\delta(s-\xi)\dd s=e_n(\xi)$。施力处恰是该模的节点时，这个模便不受驱动。其余各模对静挠度的贡献还带有 $1/(Tk_n^2)$，随阶数升高而受到抑制。取 $x=\xi=L/2$，偶数模全为零，式\eqref{mp:eq:stringkernel}给 $G=L/(4T)$。比较级数表示即有 $\sum_{m\ge0}(2m+1)^{-2}=\pi^2/8$。这个恒等式来自对同一次中央加载使用实空间和模态空间两种表示。
+
+若将右端改为自由端，小斜率下竖直张力为零，故应把 $y(L)=0$ 改成 $y'(L)=0$。重新构造两段核时，$x>\xi$ 的那一段斜率为零。跃变条件确定左段斜率 $1/T$，连续性给出 $G=\min(x,\xi)/T$。此时模态满足 $\sin(kx)$ 与 $\cos(kL)=0$，允许波数变为 $(n+1/2)\pi/L$，$n=0,1,\ldots$。同一个微分方程的响应因远端支撑方式而变。
+\end{solution}
+\begin{limitcheck}
+点力造成的斜率跳变量等于力除以张力，无量纲。离开作用点后两段弦的静态曲率为零。单个归一模态的幅度随弦长和张力而变，但所有模态组合仍应给出米每牛顿的柔度；把张力提高一倍，同一测点的静下垂缩为一半。
+\end{limitcheck}
+\begin{olympiadext}
+固定端弦受中点载荷，从正弦模态推得中点下垂的奇数项级数，并与两段直线解比较。（提示：在测点与力的坐标都取 $L/2$，偶数项消失，把荷载及测点同取在中点，见图~\ref{edition:variant:7-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)--(2,-.6)--(4,0);\draw[auxLine](0,0)--(4,0);\draw[vecForce](2,-.6)--(2,-1.35)node[right]{$F$};\node[above]at(2,.05){$L/2$};\foreach \x in {0,4}{\draw[physMain](\x,-.23)--(\x,.23);}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{时间方向上的单位脉冲}
+\label{edition:sec:7-3}
+\begin{problem}
+冲量怎样通过因果响应决定后续状态？
+\end{problem}
+\begin{solution}[推导]
+质量 $m$ 的弹簧振子从静止出发。令脉冲时刻为 $s$，单位冲量为 $1\,\mathrm{N\,s}$。因果格林函数在 $t<s$ 时为零，满足
+\[
+ m\partial_t^2G_t+b\partial_tG_t+kG_t=\delta(t-s).
+\]
+位移在冲量前后连续，而动量改变一个单位。积分得 $m[\partial_tG_t]_{s-}^{s+}=1$。记 $\gamma=b/(2m)$、$\omega_0=\sqrt{k/m}$。欠阻尼时 $\omega_d=(\omega_0^2-\gamma^2)^{1/2}$，令 $u=t-s$，取齐次解并代入刚获得的初值，
+\[
+ \boxed{G_t(t,s)=H(u)\frac{\ee^{-\gamma u}\sin(\omega_d u)}{m\omega_d}}.
+\]
+临界阻尼的极限来自 $\sin(\omega_d u)/\omega_d\to u$。任意输入的零初态响应为 $x(t)=\int_0^tG_t(t,s)F(s)\dd s$。这里积分上限是观测时刻，而空间弦核的源点能位于测点左边或右边；空间互易性和时间因果性由各自的支撑与初值条件决定。
+\lessonfig{mp:causal}{观测时刻只能收到已施加的冲量，虚线标出脉冲时刻。}{\draw[axis](0,0)--(6.5,0)node[right]{$t$};\draw[axis](0,-1.05)--(0,1.7)node[above]{$G_t$};\draw[physMain,very thick](0,0)--(1.3,0);\draw[auxLine,dashed](1.3,-1)--(1.3,1.55);\node[below]at(1.3,-.96){$s$};\draw[physMain,thick,domain=1.3:6.1,samples=100]plot(\x,{1.6*exp(-.38*(\x-1.3))*sin(190*(\x-1.3))});}
+在图\ref{mp:causal}中，曲线从 $s$ 处以斜率 $1/m$ 开始；阻尼影响以后的衰减，对冲量当时的速度增量没有贡献，因为作用时间趋零，有限的弹力和阻力在这段时间内冲量趋零。
+\end{solution}
+\begin{limitcheck}
+冲量以牛顿秒计，除以振子质量得到速度改变量；有限质量的振子在理想瞬时冲击下保持位移连续。对于无阻尼、起初静止的振子，两次等大同向冲量若相隔半个固有周期，第二下恰好消去返回时的速度；有阻尼时返回速度的大小已被衰减。
+\end{limitcheck}
+\begin{olympiadext}
+无阻尼振子静止，先后受到相同冲量 $J$，间隔半个固有周期。求第二次作用后的位置和速度。（提示：在第二次作用前先让第一个速度增量演化半周，注意在冲量处比较同一时刻的左右极限，见图~\ref{edition:variant:7-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.2,0)--(3.65,0)node[right]{$t$};\foreach \x/\s in {.35/0,2.5/{T/2}}{\draw[vecForce](\x,0)--(\x,1)node[above]{$J$};\node[below]at(\x,0){$\s$};}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{空间边界怎样改变热核}
+\label{edition:sec:7-4}
+\begin{problem}
+恒温端何时最强地接收到点热源的热流？
+\end{problem}
+\begin{solution}[推导]
+长度远大于热扩散尺度的细杆，可将端部之外的杆视为半直线 $x>0$。设与环境的温差为 $u$，满足 $u_t=D u_{xx}$。整线核为
+\[
+ \boxed{K(x-\xi,t)=\frac1{\sqrt{4\pi Dt}}\exp\left[-\frac{(x-\xi)^2}{4Dt}\right]}.
+\]
+若杆端 $x=0$ 始终维持环境温度，加入反号的镜像源，取 $K_D=K(x-\xi,t)-K(x+\xi,t)$。在端点处两项相消，所以 $u(0,t)=0$。若杆端绝热，改取同号镜像，得 $K_N=K(x-\xi,t)+K(x+\xi,t)$。两项的一阶导数在端点相消，故端部热通量为零。对初温 $u_0$，解为
+\[
+ u(x,t)=\int_0^\infty K_{D\text{ 或 }N}(x,\xi,t)u_0(\xi)\dd\xi .
+\]
+镜像在物理区域外，作用是满足端点条件。温度固定的端部可以向外送出能量，绝热端部则保持总能量。这两种性质可以直接对半轴上的核积分得到。
+
+\begin{statementwithdiagram}
+\begin{example}[热量何时最迅速地流出端点]\label{mp:q:thermal}\hypertarget{edq-66}{}
+半无限细杆横截面 $A$，单位体积热容 $C$，热扩散率 $D$。杆原处处与环境同温，在距恒温端 $a$ 处瞬时释放热量 $Q$。求端部向外流出热量的功率及其峰值时刻。
+\lessonfig{mp:thermal:q}{恒温端与集中热源的间距。}{\draw[physMain,thick](0,-.45)--(0,.85);\draw[physMain](0,.05)--(5.8,.05);\draw[physMain](0,.42)--(5.8,.42);\fill(2.9,.235)circle(2pt);\node[above]at(2.9,.45){$Q$};\draw[<->](0,-.4)--(2.9,-.4)node[midway,below]{$a$};\node[left]at(0,.42){$u=0$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-66}{}
+图\ref{mp:thermal:q}中，真实源位于 $+a$，$-a$ 处放入反号镜像。因为 $CA\int u(x,0)\dd x=Q$，温升为
+\[
+ u(x,t)=\frac{Q}{CA\sqrt{4\pi Dt}}
+ \left[\ee^{-(x-a)^2/(4Dt)}-\ee^{-(x+a)^2/(4Dt)}\right].
+\]
+沿 $+x$ 的热流密度是 $-CD\partial_xu$，端部外法向为 $-\vct e_x$，所以向外功率 $P=ACD\partial_xu(0,t)$。两指数在 $x=0$ 处的导数贡献同号，合计为 $a\ee^{-a^2/(4Dt)}/(Dt)$，得到
+\[
+ P(t)=\frac{Qa}{\sqrt{4\pi D}\, t^{3/2}}\ee^{-a^2/(4Dt)}.
+\]
+\lessonfig{mp:thermal:a}{向外热功率早期受扩散距离限制，晚期随剩余温差减小。}{\draw[axis](0,0)--(5.6,0)node[right]{$t/t_*$};\draw[axis](0,0)--(0,2.65)node[above]{$P/P_*$};\draw[physMain,thick,domain=.07:4.7,samples=100]plot(\x,{2*exp(1.5-1.5/\x)/(\x^1.5)});\draw[guide](1,0)node[below]{1}--(1,2)--(0,2)node[left]{1};}
+图\ref{mp:thermal:a}中的最大值满足 $\dd\ln P/\dd t= -3/(2t)+a^2/(4Dt^2)=0$，故 $t_*=a^2/(6D)$。代回得 $P_*=3\sqrt{6/\pi}\,\ee^{-3/2}QD/a^2$。距离增大使峰值推迟并降低，二者的乘积仍与注入热量同量纲。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+热源至端点的距离 $b$ 决定扩散时间 $b^2/D$。把 $b$ 增大一倍，会把相似温度演化的时标拉长四倍。源点靠近恒温端时，向外热流达到峰值的时刻向前移。把单位柱长或截面面积的归一因素还原后，热流密度乘截面积应回到功率的单位。
+\end{limitcheck}
+\begin{olympiadext}
+在恒温端旁距端点 $b$ 处瞬时加入热量，求端面向外流出热功率最大的时刻。（提示：对 $t^{-3/2}\exp[-b^2/(4Dt)]$ 的对数求导，对数求导时保留时间幂次的变化，并说明所得驻值确实处于正时间，见图~\ref{edition:variant:7-4}，原图~\ref{mp:thermal:a}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(5.6,0)node[right]{$t/t_*$};\draw[axis](0,0)--(0,2.65)node[above]{$P/P_*$};\draw[physMain,thick,domain=.07:4.7,samples=100]plot(\x,{2*exp(1.5-1.5/\x)/(\x^1.5)});\draw[guide](1,0)node[below]{1}--(1,2)--(0,2)node[left]{1};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-4}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+\section{练习}
+\label{edition:sec:7-5}
+\begin{problem}
+绝热端如何改变热脉冲到达探头的峰值？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[把载荷放在哪一点]\label{mp:q:placement}\hypertarget{edq-67}{}
+两端固定、长度 $L$、张力 $T$ 的轻弦上设固定测点 $x=b$，$0<b<L$。一个重量为 $F$ 的小物体可以挂在 $0<\xi<L$ 任一点。求测点下垂量的最大值；若只许挂在左半根弦，而 $b> L/2$，最大值又是多少？
+\lessonfig{mp:placement:q}{圆点表示测点，虚线阴影段标出第二问允许的挂点。}{\draw[physMain,thick](0,0)--(6,0);\draw[line width=2.5pt,gray](0,-.32)--(3,-.32);\draw[guide](3,-.48)--(3,.4);\fill(4,0)circle(1.6pt)node[above]{$b$};\node[below]at(3,-.48){$L/2$};\node[left]at(0,0){$0$};\node[right]at(6,0){$L$};}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[两次冲量使振子停下]\label{mp:q:kicks}\hypertarget{edq-68}{}
+无阻尼振子质量为 $m$、固有角频率为 $\omega$。从平衡位置静止出发，于 $t=0$ 受到正冲量 $J$，再于 $t=\tau>0$ 受到冲量 $I$。列出所有能使振子在第二次冲量后静止于平衡位置的 $(\tau,I)$。
+\lessonfig{mp:kicks:q}{两次作用的时刻及冲量的代数值。}{\draw[axis](-.45,0)--(5,0)node[right]{$t$};\draw[vecForce,->,very thick](0,0)--(0,1.6)node[above]{$J$};\draw[auxLine,->,dashed](3,0)--(3,1.3)node[above]{$I$ 待定};\node[below]at(0,0){0};\node[below]at(3,0){$\tau$};}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[绝热端保留多少热量]\label{mp:q:insulated}\hypertarget{edq-69}{}
+半无限细杆的 $x=0$ 端绝热，$x=a>0$ 处瞬时释放热量 $Q$。设 $C,A,D$ 的意义与例\ref{mp:q:thermal}相同。写出温度场；证明任意正时刻杆中总热量为 $Q$，并求端点温度的峰值时刻。
+\lessonfig{mp:ins:q}{绝热面位于 $x=0$，热流的正方向沿杆。}{\draw[physMain,thick](0,-.4)--(0,.8);\foreach\y in{-.35,-.05,.25,.55}{\draw[physMain](0,\y)--(-.24,\y-.2);}\draw[physMain](0,.05)--(5,.05);\draw[physMain](0,.42)--(5,.42);\fill(2.25,.23)circle(2pt)node[above=4pt]{$Q$};\draw[<->](0,-.35)--(2.25,-.35)node[midway,below]{$a$};}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+一维单位热量脉冲的核带逆长度量纲。关于绝热端作偶延拓，两侧温度梯度在端面相消。探头与热源初始相距非零，刚加热时探头温升趋零；很长时间后热量扩散到越来越宽的区域，固定探头的额外温升也按时间平方根的倒数趋零。
+\end{limitcheck}
+\begin{olympiadext}
+探针恰放在绝热端，点热源离端点 $b$，求探针温度达到最高的时刻。（提示：同号镜像使端温为自由热核在距离 $b$ 处的两倍，在端面同一位置比较真实热源与镜像热源的距离，见图~\ref{edition:variant:7-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)--(3.4,0);\draw[physMain](0,-.45)--(0,.55);\fill(0,0)circle(2pt)node[below left]{$P$};\fill(2,0)circle(2pt)node[above]{$Q$};\draw[<->](0,-.52)--(2,-.52)node[midway,below]{$b$};\node[right]at(.18,.65){绝热面};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:7-6}
+\begin{problem}
+能否用第二次冲量精确停止一支无阻尼振子？
+\end{problem}
+\begin{solution}[]
+\noindent\textbf{练习\ref{mp:q:placement}}
+\begin{solution}\hypertarget{eda-67}{}
+图\ref{mp:placement:q}的 $b$ 固定，故 $y(b)=FG(b,\xi)$。对 $0<\xi\le b$，其值为 $F\xi(L-b)/(TL)$，随 $\xi$ 增大；对 $b\le\xi<L$，其值为 $Fb(L-\xi)/(TL)$，随 $\xi$ 减小。
+\lessonfig{mp:placement:a}{竖直虚线截取左半弦所能达到的最大下垂量。}{\draw[axis](0,0)--(5.9,0)node[right]{$\xi$};\draw[axis](0,0)--(0,2.3)node[above]{$y(b)$};\draw[physMain,very thick](0,0)--(3.6,1.95)--(5.4,0);\draw[guide](2.7,0)node[below]{$L/2$}--(2.7,1.4625);\node[above]at(3.6,1.95){$\xi=b$};}
+图\ref{mp:placement:a}尖顶对应挂点与测点重合，全段最大为 $Fb(L-b)/(TL)$。限在左半弦且 $b>L/2$ 时，只能取上升直线的一段，最佳挂点是 $\xi=L/2$，此时 $y=F(L-b)/(2T)$。
+\end{solution}
+\noindent\textbf{练习\ref{mp:q:kicks}}
+\begin{solution}\hypertarget{eda-68}{}
+图\ref{mp:kicks:q}的第二次冲量只改变速度，若要停在平衡位置，施加时此时应有 $x(\tau)=0$。第一次冲量把速度变为 $J/m$；在第二次作用前，$x=J\sin(\omega t)/(m\omega)$、$v=(J/m)\cos(\omega t)$。
+\lessonfig{mp:kicks:a}{在归一化相平面内，第二次冲量把速度轴上的状态移到原点。}{\draw[axis](-1.9,0)--(2,0)node[right]{$m\omega x/J$};\draw[axis](0,-1.65)--(0,1.8)node[above]{$mv/J$};\draw[physMain](0,0)circle(1.15);\draw[->,very thick](0,-1.15)--(0,-.07);\draw[->](70:1.15)arc(70:40:1.15);\node[left]at(0,-1.15){奇数 $n$};}
+故 $\tau=n\pi/\omega$，$n=1,2,\ldots$，且 $m v(\tau^-)=(-1)^nJ$。图\ref{mp:kicks:a}的箭头展示奇数 $n$ 时的抵消。一般有 $I=-m v(\tau^-)=(-1)^{n+1}J$；奇数半周期后要施加同向冲量，整数周期后要施加反向冲量。
+\end{solution}
+\noindent\textbf{练习\ref{mp:q:insulated}}
+\begin{solution}\hypertarget{eda-69}{}
+图\ref{mp:ins:q}的左端要求 $\partial_xu(0,t)=0$。在 $-a$ 放同号镜像，得 $u=Q[K(x-a,t)+K(x+a,t)]/(CA)$。在半轴积分：第一项换元 $z=x-a$，区间为 $[-a,\infty)$；第二项利用核为偶函数并令 $z=-(x+a)$，区间为 $(-\infty,-a]$。两项之和是整线核的积分 $1$。
+\lessonfig{mp:ins:a}{关于绝热端对称的等强镜像使两条曲线在端点具有相反斜率。}{\draw[axis](-2.6,0)--(2.8,0)node[right]{$x$};\draw[guide](0,-.2)--(0,2.2);\draw[physMain,thick,domain=-2.45:2.5,samples=100]plot(\x,{1.55*exp(-1.1*(\x-1.15)^2)});\draw[auxLine,dashed,domain=-2.45:2.5,samples=100]plot(\x,{1.55*exp(-1.1*(\x+1.15)^2)});\node[below]at(-1.15,0){$-a$};\node[below]at(1.15,0){$a$};}
+图\ref{mp:ins:a}右半轴上的实线主峰与虚线尾部相加，给出整段杆的热量
+\[CA\int_0^\infty u(x,t)\dd x=Q.\]
+端点温升正比于 $t^{-1/2}\exp[-a^2/(4Dt)]$，其对数导数为 $-1/(2t)+a^2/(4Dt^2)$，故峰值时刻为 $a^2/(2D)$。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+速度跳量是冲量除以质量。一次冲量只能立即改变速度，停止时刻还须选在平衡位置。以位移和速度为相平面坐标，两轴的单位分别是米和米每秒；当第二次作用时刻趋近下一次过平衡点的时刻，该时刻的残余位移趋于零，所需的速度增量仍然有限。
+\end{limitcheck}
+\begin{olympiadext}
+第一下给静止振子向右冲量 $J$，第二下也只能向右，求最早可完全消振的时刻及冲量。（提示：在位移与速度的相平面寻找速度为负的第一个平衡位置，只考虑允许的正向冲击，见图~\ref{edition:variant:7-6}，原图~\ref{mp:kicks:a}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-1.9,0)--(2,0)node[right]{$m\omega x/J$};\draw[axis](0,-1.65)--(0,1.8)node[above]{$mv/J$};\draw[physMain](0,0)circle(1.15);\draw[->,very thick](0,-1.15)--(0,-.07);\draw[->](70:1.15)arc(70:40:1.15);\node[left]at(0,-1.15){奇数 $n$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-6}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}

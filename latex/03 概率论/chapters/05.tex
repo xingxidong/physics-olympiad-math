@@ -1,0 +1,369 @@
+\chapter{信息熵与约束下的概率权重}
+\section{信息熵、相关性与最大熵分布}
+\label{edition:sec:7-1}
+\begin{problem}
+两个能态等可能时，为何二态信息熵最大？
+\end{problem}
+\begin{solution}[推导]
+\subsection{概率乘法如何对应信息相加}
+结果概率为 $p$，所获信息量记为 $I(p)$。先确认事件 $A$，再在其中确认具体结果 $i$，有 $p_i=P(A)P(i\mid A)$。若两步信息相加，要求
+\[
+ I(ab)=I(a)+I(b).
+\]
+在连续、可微的条件下，对 $b$ 求导并取 $b=1$，得到 $aI'(a)=I'(1)$，积分为 $I(a)=C\ln a+D$。由 $I(1)=0$ 得 $D=0$，再要求概率越小信息越大，取 $C<0$。用自然对数并选单位为奈特，便有 $I(p)=-\ln p$；若用以2为底的对数，单位是比特，相差固定倍数。
+
+离散信息熵是信息量的期望：
+\begin{equation}\label{r2ch13:eq:entropy}
+ \boxed{H(X)=-\sum_i p_i\ln p_i,\qquad0\ln0:=0}.
+\end{equation}
+确定结果的熵为零。$M$ 个等可能结果时 $H=\ln M$，更多可分辨结果使熵增加。二元分布的熵 $h(p)=-p\ln p-(1-p)\ln(1-p)$ 在 $p=1/2$ 最大，接近0或1时都趋零。这里衡量的是按规定分辨率观察结果的分布，各可区分结果的概率直接进入和式。
+\chThirteenBinaryEntropy
+
+\subsection{细分一个事件和条件熵}
+把概率为 $p$ 的一个结果细分为若干子结果 $p_j=pq_j$，$\sum_jq_j=1$。其他结果不变，则
+\begin{align*}
+ \Delta H&=-\sum_jpq_j\ln(pq_j)+p\ln p\\
+ &=-p\ln p\sum_jq_j-p\sum_jq_j\ln q_j+p\ln p\\
+ &=p\Bigl[-\sum_jq_j\ln q_j\Bigr]=pH(q_1,q_2,\ldots)\geq0.
+\end{align*}
+增加量是进入这个事件的概率乘以事件内部的不确定性。若一个子结果仍确定，增加量为零。
+
+设 $\{A_\alpha\}$ 是互斥且完备的分组，组内的条件熵定义为
+\[
+ H(X\mid A_\alpha)=-\sum_{i\in A_\alpha}P(i\mid A_\alpha)\ln P(i\mid A_\alpha).
+\]
+对各组使用上面的展开，可得分组公式
+\[
+ H(X)=H(\{A_\alpha\})+\sum_\alpha P(A_\alpha)H(X\mid A_\alpha).
+\]
+组内熵必须乘组概率，直接把每组熵相加会重复计算。对于两个随机变量，把 $Y$ 的取值当成分组标签，便得到链式法则
+\[
+ H(X,Y)=H(Y)+H(X\mid Y),\qquad
+ H(X\mid Y)=\sum_jq_jH(X\mid Y=y_j).
+\]
+可以用相反顺序先确认 $X$，联合熵仍相同。
+
+分组熵与条件熵还可以区分观测中丢失的信息。只报告组标签时，组内不同结果不再可分辨，保留的是组间熵；同时报告组标签和组内结果，才恢复全部熵。若组标签本来就是具体结果的确定函数，它没有在完整结果之外增加新的随机信息。若反过来仅知道组标签，却不知道组内结果，剩余平均不确定性正是条件熵。概率分布未变，改变的只是报告内容和分辨方式，这与物理过程本身产生熵不是同一回事。
+
+\subsection{独立、互信息和不等式的方向}
+若 $p_{ij}=p_iq_j$，将 $\ln(p_iq_j)$ 展开，再分别求和，有 $H(X,Y)=H(X)+H(Y)$。一般情形的差为互信息
+\begin{equation}\label{r2ch13:eq:mutual}
+ I(X;Y)=H(X)+H(Y)-H(X,Y)
+ =\sum_{ij:p_{ij}>0}p_{ij}\ln\frac{p_{ij}}{p_iq_j}\geq0.
+\end{equation}
+证明时用 $\ln t\leq t-1$，取 $t=p_iq_j/p_{ij}$，则
+\[
+ I(X;Y)\geq\sum_{p_{ij}>0}(p_{ij}-p_iq_j)
+ =1-\sum_{p_{ij}>0}p_iq_j\geq0.
+\]
+若全部有关取值上均为正，最后一项就是零；有零概率格点时，求和范围必须保留，不能对 $0/0$ 取对数。等号成立要求联合分布与边缘分布乘积一致，即独立。因此 $H(X,Y)\leq H(X)+H(Y)$，知道一个结果可降低另一个的平均不确定性。
+
+用Jensen不等式也可证明，但要记住 $\ln t$ 是凹函数，满足 $\ln\langle t\rangle\geq\langle\ln t\rangle$，$-\ln t$ 才是凸函数。连续二维分布可积分得到边缘密度，相同测度下的联合微分熵也满足相应关系，互信息可写为密度比的积分。
+\chThirteenJoint
+
+例如一组平面振动的两个正交高斯分量彼此独立，互信息为零。把一个分量与另一条倾斜方向的投影配对，两者通常共享部分振动信息。若这两个投影仍为非退化联合高斯，相关系数为 $\rho$，互信息为 $-\tfrac12\ln(1-\rho^2)$。只有在联合高斯前提下，零相关才足以推出独立；对一般振动幅度或其他非高斯变量，仍须检查完整联合分布。两投影完全重合时，连续变量的理想无限分辨率互信息可发散，实际仪器的分辨率和噪声会改变这个极限。
+
+\subsection{连续熵的单位与坐标依赖}
+直接写 $-\int f(x)\ln f(x)\dd x$ 会对有单位密度取对数。先约定参考分辨率 $x_0$，可以定义
+\[
+ h_{x_0}(X)=-\int f(x)\ln[f(x)x_0]\dd x.
+\]
+它可为负，并随参考尺度改变。若把区间分成很小且等宽的 $\Delta x$，离散概率近似 $p_i=f(x_i)\Delta x$，离散熵满足 $H_{\Delta x}\simeq h_{x_0}+\ln(x_0/\Delta x)$。所以无限提高分辨率会使离散熵增加。联系热力学熵时，还需规定微观态计数的参考测度。
+
+对线性变换 $Y=aX$，固定相同数值的坐标单位时，微分熵增加 $\ln|a|$。物理中的相空间则应使用固定的相空间单元或明确的参考测度。变量变换的雅可比不仅改变密度，也改变熵公式中的坐标尺度；互信息中的密度比可使这些因子相消。
+
+\subsection{有限状态和高斯分布的最大熵性质}
+对固定 $M$ 个状态，令 $q_i=1/M$。由相对熵非负
+\[
+ D(p\|q)=\sum_i p_i\ln\frac{p_i}{q_i}=\ln M-H(p)\geq0,
+\]
+得到 $H\leq\ln M$。若还给定平均能量 $\sum_ip_i\varepsilon_i=u$，在归一性和能量约束下令
+\[
+ \mathcal L=-\sum_ip_i\ln p_i-\alpha(\sum_ip_i-1)-\beta(\sum_ip_i\varepsilon_i-u),
+\]
+对每个 $p_i$ 求导得到 $\ln p_i=-1-\alpha-\beta\varepsilon_i$，因而
+\[
+ p_i=\frac{\e^{-\beta\varepsilon_i}}{Z},\qquad Z=\sum_i\e^{-\beta\varepsilon_i}.
+\]
+若能级简并，要把每个微观状态列出，或在能级求和中加入简并度 $g_i$。相同能量的状态等概率，整个能级的概率是 $g_i\e^{-\beta\varepsilon_i}/Z$，其中简并度统计该能级包含的状态数。记此分布为 $p^*$。对任一同平均能量的分布 $p$，有 $D(p\|p^*)=H(p^*)-H(p)\ge0$，故 $p^*$ 实现全局最大熵。
+
+在整条实数轴上给定均值 $\mu$ 和方差 $\sigma^2$，最大微分熵分布为
+\[
+ g(x)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left[-\frac{(x-\mu)^2}{2\sigma^2}\right].
+\]
+证明可把任意同均值、同方差密度 $f$ 与 $g$ 比较：$D(f\|g)=-h(f)-\int f\ln g\dd x=h(g)-h(f)\geq0$，其中二次矩使最后一个积分固定。由此
+\[
+ h_{x_0}(g)=\frac12\ln\frac{2\pi\e\sigma^2}{x_0^2}.
+\]
+对一个平动速度分量，零均值和 $m\langle v_x^2\rangle/2=kT/2$ 给出 $\sigma^2=kT/m$。若变量只允许在有限区间内取值，最大熵分布必须满足该边界，不能直接套用整条实数轴上的高斯结论。
+\end{solution}
+\begin{limitcheck}
+以自然对数计的信息熵无量纲。确定地占据一个状态时熵趋零；等概率时取 $\ln2$。在两端几乎可确定粒子状态时，偶尔落入小概率状态的贡献随该概率乘其对数的绝对值趋零；在对称中点，交换两态使一阶偏移的作用相互抵消。
+\end{limitcheck}
+\begin{olympiadext}
+把同一批二态粒子的制备条件轻微偏置，一态多出的概率恰由另一态让出，比较两次分布的熵。把二态概率从 $1/2$ 偏移小量 $\delta$，熵损失从哪一阶开始？（提示：利用交换两态保持熵不变，再算二阶导数，见图~\ref{edition:variant:7-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$p$};\draw[axis](0,0)--(0,1.65)node[above]{$H$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(-\x*ln(max(0.001,\x))-(1-\x)*ln(max(0.001,1-\x)))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{统计假设与系综}
+\label{edition:sec:7-2}
+\begin{problem}
+能量约束怎样决定热库中的状态权重？
+\end{problem}
+\begin{solution}[推导]
+\subsection{确定的微观运动为何仍用概率描述}
+经典孤立体系的微观状态由全部粒子的坐标和动量确定，给定初态后，哈密顿方程决定其后运动。统计描述所用的概率，来自未掌握的微观初态、宏观准备所允许的一群状态，以及有限分辨率的观察。它并不要求每个经典分子的轨迹本身随机。
+
+热学体系通常与外界有微弱交换，边界振动或环境扰动使初态难以控制，这是外在随机性。量子跃迁则可以具有内在随机性。例如独立放射性核的衰变模型中，单位时间的衰变率为 $\lambda$，生存概率满足 $P_s(t+h)=P_s(t)[1-\lambda h+o(h)]$，故 $P_s(t)=\e^{-\lambda t}$。$N_0$ 个核的平均未衰变数为 $N_0P_s$，实际数有二项涨落，方差为 $N_0P_s(1-P_s)$。群体均值按指数下降，单个核的衰变时间服从参数为 $\lambda$ 的指数分布。
+
+系综是宏观条件相同的许多可能微观状态及其权重。时间平均沿一条轨道计算，系综平均对一群状态计算。只有在相应动力学条件下，二者才可以相等；一个周期轨道的时间分布不应未经判断就当成整个相空间的均匀分布。
+
+初态的不确定性还可能被动力学放大。某些混沌体系相邻轨道的分离在一段时间内近似指数增长，使有限精度的初态记录很快失去预测力。但自由度多不自动等于混沌，具有许多守恒量的体系也可能规则运动；概率描述的适用性不能只凭粒子数多来论证。设想把所有粒子速度精确反向，孤立经典可逆动力学原则上会使其沿原路径返回。真实操作的微小误差以及与环境的交换，使这种特殊反向准备难以实现。
+
+\subsection{等概率原理及其适用的空间}
+孤立平衡体系的总能量在一个很窄的范围内固定。微正则描述假定满足这些宏观约束的可及微观状态，在正确的相空间测度下等权。若量子态数为 $\Omega(U,V,N)$，有 $S=k\ln\Omega$。经典时，可在固定的相空间单元下计数能量薄层中的体积。
+
+哈密顿运动的相空间流满足Liouville定理：相空间体积保持不变，沿流运动的细粒化密度不变。均匀密度可保持不变。额外守恒量会把一条轨道限制在可及相空间的子集内。
+
+简谐振子固定能量时，$p$--$q$ 轨道为椭圆，适当缩放后相角匀速增加。时间均匀对应相角均匀；投影到位置轴时，转折点附近速度小，停留时间长。因此位置概率密度在边缘较大，并非沿 $q$ 轴均匀。这里的“等概率”要连同相角或相空间测度说清。
+\chThirteenPhaseEllipse
+
+宏观状态的概率要将其中所有微观态的概率相加。容器左右粒子数接近相等的宏观状态包含的微观安排远多于全部粒子集中一侧的状态，因此即使每个允许微观态等权，宏观状态的概率也可能极不相同。平衡的最概然性是这些状态数的组合效应，而非某个特定微观构型更容易被选中。
+
+\subsection{热库给出玻尔兹曼权重}
+小系统与很大的热库弱耦合，总体孤立，小系统处于能量为 $E_i$ 的微观态时，热库能量为 $E_{\rm tot}-E_i$。该状态的权重正比于热库的态数：
+\[
+ P_i\propto\Omega_b(E_{\rm tot}-E_i)
+ =\exp[S_b(E_{\rm tot}-E_i)/k].
+\]
+由于热库足够大，展开为 $S_b(E_{\rm tot}-E_i)\simeq S_b(E_{\rm tot})-E_i/T$，舍去与 $i$ 无关的因子，就得到正则分布
+\[
+ \boxed{P_i=\frac{\e^{-E_i/(kT)}}{Z},\qquad Z=\sum_i\e^{-E_i/(kT)}}.
+\]
+这里利用的是热库熵的斜率 $\partial S_b/\partial E_b=1/T$。展开的下一项为
+\[
+ S_b(E_b-E_i)=S_b(E_b)-\frac{E_i}{T}
+ -\frac{E_i^2}{2T^2C_b}+\cdots,
+\]
+其中 $C_b>0$ 是热库热容。小系统交换的能量对热库温度影响可忽略时，二次项相对所需精度足够小，指数权重才能只保留线性项。图~\ref{r2ch13:fig:bath} 中总体系能量固定，而小系统能量可随交换改变，其平均值才是内能。
+
+相同能量有多个微观态时，每个态分别计入 $Z$；若按能级 $\varepsilon_j$ 汇总，则该能级概率为 $g_j\e^{-\beta\varepsilon_j}/Z$，其中 $g_j$ 是简并度。例如两组能级相差 $\Delta>0$，其总概率之比为 $(g_2/g_1)\e^{-\Delta/(kT)}$。低温抑制高能级，较大的简并度又增加它的统计权重，两种作用必须同时计算。
+
+独立子系统 $A,B$ 的能量可加时，按全部状态求和有
+\[
+ Z_{AB}=\sum_{i,j}\e^{-\beta(E_i^A+E_j^B)}
+ =\left(\sum_i\e^{-\beta E_i^A}\right)
+  \left(\sum_j\e^{-\beta E_j^B}\right)=Z_AZ_B.
+\]
+因式分解来自能量可加及状态可独立选择；存在不可忽略的相互作用能时，应先把它写进总能量，不能直接沿用乘积。
+
+\chThirteenBath
+
+\subsection{最概然分布与碰撞趋于平衡}
+经典可区分粒子按能级分配，某一组占据数的微观排列数为\[W=N!\prod_i \frac{g_i^{N_i}}{N_i!}.\]在 $N_i$ 足够大时，用Stirling公式 $\ln N_i!\simeq N_i\ln N_i-N_i$，于是
+\[
+ \ln W\simeq N\ln N-\sum_iN_i\ln(N_i/g_i).
+\]
+保持 $\sum_iN_i=N$、$\sum_iN_i\varepsilon_i=U$，对 $\ln W-\alpha\sum_iN_i-\beta\sum_iN_i\varepsilon_i$ 求占据数偏导，得到
+\[
+ -\ln(N_i/g_i)-1-\alpha-\beta\varepsilon_i=0,
+ \qquad N_i=g_i\e^{-1-\alpha}\e^{-\beta\varepsilon_i}.
+\]
+归一性决定共同因子，能量约束决定 $\beta$。这给出宏观上占优势的分布；微观态的瞬时占据仍会涨落。高斯速度分布可由能量约束下的最大熵推得，也可由碰撞动力学解释，但两条路线的假设各不相同。
+
+玻尔兹曼碰撞方程采用分子混沌假设，即把碰撞前相遇粒子的速度联合分布近似分解。对适当边界条件下的稀薄气体，定义 $\mathcal H_B=\int f\ln f\dd^3v$，碰撞项使 $\dd\mathcal H_B/\dd t\leq0$，相应粗粒化熵不减，达到平衡时为Maxwell分布。该结论需要稀薄、二体碰撞与分子混沌等条件；微观可逆性本身并不与之矛盾，因为被反向准备的特殊相关初态并不满足同一分解假设。细粒化相空间熵保持与粗粒化熵增加也不能混作同一个命题。
+\end{solution}
+\begin{limitcheck}
+$\Delta/(k_BT)$ 无量纲。温度升高时无简并二态趋等概率，低温时激发态占比趋零。当热能为能隙的许多倍时，基态与激发态的权重比接近一；当能隙远大于热能时，激发态的相对数目呈指数缩小，能量和热能须先用同一单位表示。
+\end{limitcheck}
+\begin{olympiadext}
+观测两个无简并能级的占据数比，一次固定温度而调能隙，一次保持原能隙而调温度，两次均等待重新达到热平衡。能隙加倍与温度减半对激发态占比的影响相同吗？（提示：写出 $p_e=[1+\exp(\Delta/k_BT)]^{-1}$，见图~\ref{edition:variant:7-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\Delta/(k_BT)$};\draw[axis](0,0)--(0,1.65)node[above]{$p_e$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1/(1+exp(4*\x)))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\input{original/information}
+\begin{statementwithdiagram}
+\begin{example}[按奇偶分组计算信息熵]\hypertarget{edq-40}{}
+\FullThirteenBindNextFigure{full:c13:q:ex:03}
+\label{r2ch13:ex:03}
+六面骰子各面的概率按1至6依次为 $(0.4,0.2,0.1,0.1,0.1,0.1)$。先只观察奇偶，再观察具体点数。求总信息熵，并用分组公式比较。
+
+\FullThirteenDiceQ
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-40}{}
+\FullThirteenBindNextFigure{full:c13:s:ex:03}
+结合题设图~\ref{full:c13:q:ex:03}与解答图~\ref{full:c13:s:ex:03}，题图的六根柱高是完整结果的概率，解答图将奇偶两组分别细分；组内的条件权重要除以组概率，而组内熵再乘回进入该组的概率。
+
+
+奇数组包含1、3、5，概率为 $0.6$；偶数组包含2、4、6，概率为 $0.4$。各组条件概率要除以本组总概率，所以奇数组为 $(2/3,1/6,1/6)$，偶数组为 $(1/2,1/4,1/4)$。
+\chThirteenGroupTree
+逐项计算自然对数熵：
+\begin{align*}
+ H_{\rm group}&=-0.6\ln0.6-0.4\ln0.4=0.67301,\\
+ H_{\rm odd}&=-\frac23\ln\frac23-2\frac16\ln\frac16=0.86756,\\
+ H_{\rm even}&=-\frac12\ln\frac12-2\frac14\ln\frac14=1.03972.
+\end{align*}
+因此 $H=H_{\rm group}+0.6H_{\rm odd}+0.4H_{\rm even}=1.60944$。直接计算则为
+\[
+ H=-0.4\ln0.4-0.2\ln0.2-4(0.1\ln0.1)=1.60944.
+\]
+两者一致。第一次只确认奇偶，平均信息为 $H_{\rm group}$；确认具体点数新增的信息是条件熵的概率平均，权重由各组出现的机会决定。本题的总熵小于等概率骰子的 $\ln6=1.79176$。
+\end{solution}
+\begin{statementwithdiagram}
+\begin{example}[三个状态的约束最大熵]\hypertarget{edq-41}{}
+\FullThirteenBindNextFigure{full:c13:q:ex:09}
+\label{r2ch13:ex:09}
+一个粒子的三个非简并状态能量为 $0,\varepsilon,2\varepsilon$，平均能量为 $\varepsilon/2$。求最大信息熵的概率分布，并与同样满足约束的 $(0.6,0.3,0.1)$ 比较。
+
+\FullThirteenThreeStatesQ
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-41}{}
+\FullThirteenBindNextFigure{full:c13:s:ex:09}
+结合题设图~\ref{full:c13:q:ex:09}与解答图~\ref{full:c13:s:ex:09}，题图中的三个非简并状态对应三个独立概率，解答柱图给出满足两项约束的最大熵权重；相邻能级的同一指数比由平均能量条件确定。
+
+
+最大熵分布为玻尔兹曼形式。令 $x=\e^{-\beta\varepsilon}$，则 $Z=1+x+x^2$，概率为 $(1,x,x^2)/Z$。平均能量约束要求
+\[
+ \frac{x+2x^2}{1+x+x^2}=\frac12
+ \quad\Longrightarrow\quad3x^2+x-1=0.
+\]
+负根不能作为指数权重，故 $x=(\sqrt{13}-1)/6=0.434259$，$\beta\varepsilon=-\ln x=0.834115$。因此
+\[
+ (p_0,p_1,p_2)=(0.616204,0.267592,0.116204).
+\]
+其概率和为1，$p_1+2p_2=0.5$，两项约束均满足。
+\chThirteenThreeStates
+熵为 $H=\ln Z+\beta\varepsilon/2=0.901235$。比较分布的熵为 $-0.6\ln0.6-0.3\ln0.3-0.1\ln0.1=0.897946$，确实更小。对任意同平均能量的分布 $r_i$，有 $H(p)-H(r)=\sum_i r_i\ln(r_i/p_i)\geq0$，所以所求并非只与一个例子比较后猜出的最大值。若有 $N$ 个独立定域粒子，全体系配分函数为 $Z^N$；它并非把三个有限能级误当成两组无界振子后得到的几何级数乘积。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+熵差无量纲。同概率的 $m$ 个微观格合成一格时，条件于这格的精细信息为 $\ln m$。所有细刻度都被合并成单格时，粗记录恒定，其熵降到零；若仍能完全区分每一原格，则合并前后的概率和信息熵均保持，每次记录的平均信息损失也为零。
+\end{limitcheck}
+\begin{olympiadext}
+用一枚配有八个等强度输出通道的探测器重复测量，软件每次只存储通道对的编号，粗格内的通道名全部丢弃。八个等概率刻度成对合并，细、粗两份记录的熵相差多少？（提示：比较 $\ln8$ 与 $\ln4$，见图~\ref{edition:variant:7-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$m$};\draw[axis](0,0)--(0,1.65)node[above]{$\Delta H$};\draw[auxLine](0.096,0)--(0.096,0.000);\fill[physMain](0.096,0.000)circle(1.55pt);\draw[auxLine](0.414,0)--(0.414,0.453);\fill[physMain](0.414,0.453)circle(1.55pt);\draw[auxLine](0.733,0)--(0.733,0.718);\fill[physMain](0.733,0.718)circle(1.55pt);\draw[auxLine](1.052,0)--(1.052,0.907);\fill[physMain](1.052,0.907)circle(1.55pt);\draw[auxLine](1.371,0)--(1.371,1.053);\fill[physMain](1.371,1.053)circle(1.55pt);\draw[auxLine](1.689,0)--(1.689,1.172);\fill[physMain](1.689,1.172)circle(1.55pt);\draw[auxLine](2.008,0)--(2.008,1.273);\fill[physMain](2.008,1.273)circle(1.55pt);\draw[auxLine](2.327,0)--(2.327,1.360);\fill[physMain](2.327,1.360)circle(1.55pt);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{练习}
+\label{edition:sec:7-4}
+\begin{problem}
+统计偏置需要增加多少观测才能看清？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[提高分辨率增加多少信息]\hypertarget{edq-42}{}
+\FullThirteenBindNextFigure{full:c13:q:pr:07}
+\label{r2ch13:pr:07}
+两个结果原概率均为 $1/2$。把第一个结果细分为概率0.300和0.200的两个结果，第二个保持不变。求细分前后信息熵及增加量，并用条件熵公式比较。
+
+\FullThirteenRefineQ
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[固定有限状态数的最大熵]\hypertarget{edq-43}{}
+\FullThirteenBindNextFigure{full:c13:q:pr:08}
+\label{r2ch13:pr:08}
+一个变量只能取5个可分辨状态，没有其他约束。证明其信息熵最大为 $\ln5$，给出达到最大值的概率。若其中某状态的概率严格为零，它能达到这个上限吗？有限次观测中未见该状态，能否据此断定其概率为零？
+
+\FullThirteenFiveQ
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[只允许从一端打开的拉链]\hypertarget{edq-44}{}
+\FullThirteenBindNextFigure{full:c13:q:pr:19}
+\label{r2ch13:pr:19}
+五节拉链只可从一端依次打开。打开 $n$ 节的状态能量为 $n\varepsilon$，$n=0,1,\ldots,5$，每个 $n$ 仅一个微观状态。求配分函数和平均打开节数，在 $\varepsilon/(kT)=\ln2$ 时计算数值，并求无限高温极限。
+\chThirteenZipper
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+$p-1/2$ 和其标准误差均无量纲。独立样本增加四倍，比例的标准误差减半。若把偏置强度再缩小一倍，单次伯努利试验的噪声在近等概率区域内几乎不变；为了维持同一显著度，以偏差除以比例标准误差所得的无量纲量应保持固定。
+\end{limitcheck}
+\begin{olympiadext}
+比较两组相互独立的二态计数实验，仪器都工作在接近等概率的范围，并采用相同的判别精度。要分辨二态仪器偏置 $\delta$ 比原来小一半，应将重复次数增至几倍？（提示：令 $\sqrt{p(1-p)/N}$ 与 $\delta$ 同阶，见图~\ref{edition:variant:7-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$(N-N_0)/N_0$};\draw[axis](0,0)--(0,1.65)node[above]{$u_p/u_{p,0}$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1/sqrt(1+3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:7-5}
+\begin{problem}
+相关记录为什么不能将两份信息直接相加？
+\end{problem}
+\begin{solution}[]
+\noindent\textbf{练习\ref{r2ch13:pr:07}}\begin{solution}\hypertarget{eda-42}{}
+\FullThirteenBindNextFigure{full:c13:s:pr:07}
+\FullThirteenRefineS
+结合题设图~\ref{full:c13:q:pr:07}与解答图~\ref{full:c13:s:pr:07}，两图只把A组分成两个新结果，B保持原样；新增条件熵来自A组内部，必须乘进入A组的二分之一权重。
+
+
+原熵 $H_0=\ln2=0.693147$。细分后概率 $(0.3,0.2,0.5)$，故
+\[
+ H_1=-0.3\ln0.3-0.2\ln0.2-0.5\ln0.5=1.029653.
+\]
+增加量 $0.336506$。被细分的组总概率0.5，内部条件概率为 $(0.6,0.4)$，所以
+\[
+ \Delta H=0.5[-0.6\ln0.6-0.4\ln0.4]=0.336506.
+\]
+这与直接计算一致，没有细分的第二组内部熵仍为零。
+
+
+\end{solution}
+\noindent\textbf{练习\ref{r2ch13:pr:08}}\begin{solution}\hypertarget{eda-43}{}
+\FullThirteenBindNextFigure{full:c13:s:pr:08}
+\FullThirteenFiveS
+结合题设图~\ref{full:c13:q:pr:08}与解答图~\ref{full:c13:s:pr:08}，题图保留五个允许状态，解答图的等高柱对应熵上限；删去一个真实零概率状态会减少可用状态数，有限样本未出现却没有改变允许空间。
+
+
+令 $q_i=1/5$，相对熵 $D(p\|q)=\sum_ip_i\ln(p_i/q_i)\geq0$。利用归一性得 $D=\ln5-H(p)$，所以 $H\leq\ln5$。等号要求每个 $p_i=q_i=1/5$。若某状态概率为零，最多只有4个可用状态，最大熵为 $\ln4<\ln5$；把零概率项按极限 $0\ln0=0$ 处理，也不会改变这一结论。但有限次观测中未出现，只是一个样本结果，不能推出真实概率为零；例如概率为 $p>0$ 的状态，在 $n$ 次独立观测中仍以 $(1-p)^n$ 的概率一次也不出现。
+
+
+\end{solution}
+\noindent\textbf{练习\ref{r2ch13:pr:19}}\begin{solution}\hypertarget{eda-44}{}
+\FullThirteenBindNextFigure{full:c13:s:pr:19}
+\FullThirteenZipperS
+结合题设图~\ref{full:c13:q:pr:19}与解答图~\ref{full:c13:s:pr:19}，题图只允许从一端连续打开，解答图因此只有六根概率柱；按独立开关计数会额外加入不允许的中间开口状态。
+
+
+打开状态只由 $n$ 决定，每个 $n$ 一个状态，令 $r=\e^{-\varepsilon/(kT)}$。归一化后，打开n节的概率为 $r^n/Z$。因此
+\[
+ \langle n\rangle=\frac{\sum_{n=0}^5nr^n}Z
+ =\frac rZ\frac{\dd}{\dd r}\sum_{n=0}^5r^n
+ =r\frac{\partial\ln Z}{\partial r}.
+\]
+先对有限几何级数求和，再对其对数求导，得到
+\[
+ Z=\sum_{n=0}^5r^n=\frac{1-r^6}{1-r},\quad
+ \langle n\rangle=r\frac{\partial\ln Z}{\partial r}
+ =\frac r{1-r}-\frac{6r^6}{1-r^6}.
+\]
+题给 $r=1/2$，$Z=63/32=1.96875$，$\langle n\rangle=1-6/63=19/21=0.904762$。无限高温时 $r\to1$，用原有限求和最稳妥：六状态等概率，平均 $(0+1+\cdots+5)/6=2.5$。取 $r\to1$ 时须合并有限和的全部项；题设只允许拉链从一端依次打开，状态数由开到第几节决定。有限节数下配分函数是正的有限多项式，本模型不产生真正的热力学奇点。
+
+
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+互信息无量纲。两份完全相同的等概率二值读数只提供一个二值选择的信息。若两份记录的错误在每次复制时完全独立，相关程度由翻转概率这一纯数决定；当翻转必然发生时，虽然两个符号始终相反，只要反向解码仍可完整恢复原来的位值。
+\end{limitcheck}
+\begin{olympiadext}
+发送端每次以相同概率写入零或一，接收端只拥有经过独立翻转的副本。一份读数被复制并经概率 $q$ 翻转，$q=1/2$ 时副本携带多少原读数信息？（提示：给定原值与不知原值时，比较副本的两种质量函数，见图~\ref{edition:variant:7-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$q$};\draw[axis](0,0)--(0,1.65)node[above]{$P(\text{副本等于原值})$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1-\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

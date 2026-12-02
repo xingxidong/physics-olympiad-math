@@ -1,0 +1,55 @@
+% !TEX program = xelatex
+\documentclass[11pt,openany,twoside,fontset=fandol]{ctexbook}
+\input{preamble.tex}
+\let\cleardoublepage\clearpage
+% Keep the statement and its diagram together when the pair fits on one printed page.
+\newsavebox{\statementdiagram}
+\newenvironment{statementwithdiagram}{%
+  \par\addvspace{.55\baselineskip}\setbox\statementdiagram=\vbox\bgroup
+  \hsize=\linewidth\relax
+}{%
+  \par\egroup
+  \ifdim\dimexpr\ht\statementdiagram+\dp\statementdiagram\relax>\dimexpr\textheight-\topskip\relax
+    \unvbox\statementdiagram
+  \else
+    \box\statementdiagram
+  \fi\par
+}
+\input{edition-style}
+\AtBeginDocument{\hypersetup{pdftitle={物理竞赛数学讲义·概率论},pdfsubject={竞赛工程修订版},pdfdisplaydoctitle=true}}
+\begin{document}
+\frontmatter
+\begin{titlepage}\centering\vspace*{31mm}
+{\Large 物理竞赛数学讲义\par}\vspace{9mm}
+{\Huge\bfseries 概率论\par}\vspace{12mm}
+{\large 从粒子计数到热涨落与测量\par}\vfill
+{\large 二〇二六年\par}
+\end{titlepage}
+\chapter*{怎样使用本书}\addcontentsline{toc}{chapter}{怎样使用本书}
+发射相同能量的许多光子，仪器在一秒钟内读出的数并不总相同。气体中任取一个分子和在小孔旁等候一个飞出的分子，测出的平均速率也不同。第一现象涉及计数的随机性，第二现象涉及观察方式选出的样本。动笔时先写出一次观测包含什么，再写每种结果出现的机会。
+    
+前四讲建立事件、条件概率、离散分布、联合密度及极限定理。随后把这些工具用于信息与平衡分布、分子运动、态密度和量子测量。涉及时间顺序的专题研究相邻事件、有限计数时间与随机行走。各讲练习的推导集中列在题组之后。粒子能量多以 $\kb T$ 为单位，密度则总要和其对应的微元合用。
+
+粒子探测、涨落与参数估计贯穿全书。计数实验可顺读“重复发射中的离散分布”“一次脉冲包含多少次随机贡献”和“探测器怎样选择事件”；研究跟踪实验时，可从方向与探测面读到随机轨迹及扩散首达。书中分子动力论、态密度等案例据\href{https://github.com/xingxidong/physics-olympiad-round2-lectures}{《物理竞赛二轮讲义》}和\href{https://github.com/xingxidong/physics-competition-second-round}{《高中物理竞赛二轮讲义》}重编。
+\par\noindent\textbf{角度与方向}\quad 平面直角坐标中，极角 $\theta$ 从 $+x$ 轴逆时针量起。球坐标的天顶角从 $+z$ 轴量起，方位角由 $+x$ 朝 $+y$ 增大。光线与界面法线的夹角、摆角和装置的转角由各题图规定。\par
+\tableofcontents\mainmatter
+\input{chapters/01}
+\input{chapters/02}
+\input{chapters/03}
+\input{chapters/04}
+\input{chapters/angle}
+\input{special/tracks}
+\input{chapters/05}
+\input{chapters/06}
+\input{chapters/07}
+\input{chapters/08}
+\input{chapters/09}
+\input{chapters/spectrum}
+\input{original/gain}
+\input{special/detector}
+\input{original/chains}
+\input{special/firstpassage}
+\input{special/record}
+\input{original/uncertainty}
+\input{special/regression}
+\end{document}

@@ -1,0 +1,391 @@
+\chapter{量子测量的概率与重复试验}
+\input{original/quantum}
+\section{态空间与测量：从内积到概率}
+\label{edition:sec:11-2}
+\begin{problem}
+测量轴转动后，两个结果的概率如何重新分配？
+\end{problem}
+\begin{solution}[推导]
+\subsection{右矢、左矢及归一化}
+复Hilbert空间是完备的复内积空间。这里采用物理约定：
+$\langle a|\lambda b+\mu c\rangle=\lambda\langle a|b\rangle+\mu\langle a|c\rangle$，
+而第一变量反线性；共轭对称和正定性给出
+$\|a\|=\sqrt{\langle a|a\rangle}$、$d(a,b)=\|a-b\|$。
+完备性表示空间内任意Cauchy列都在空间内收敛，保证极限波包仍可作为态向量处理。
+零向量不能归一化，非零向量则以$\psi/\|\psi\|$表示。
+归一化向量相差整体相位表示同一个纯态；未归一化时，相差任意非零复倍数也表示同一射线。
+\Qfig{t10}{
+\draw[->](0,0)--(4,0)node[right]{$|1\rangle$};
+\draw[->](0,0)--(0,2.2)node[above]{$|2\rangle$};
+\draw[->,DeepBlue,thick](0,0)--(2.8,1.5)node[right]{$|\psi\rangle$};
+\draw[auxLine,dashed](2.8,1.5)--(2.8,0)node[below]{$c_1$};
+\draw[auxLine,dashed](2.8,1.5)--(0,1.5)node[left]{$c_2$};
+}{正交基中的投影系数是复振幅；图只示意实系数切片。}
+与$|a\rangle$对应的左矢是连续线性泛函
+$\langle a|:\mathcal H\to\mathbb C$，作用为$|b\rangle\mapsto\langle a|b\rangle$。
+Riesz对应$J:|a\rangle\mapsto\langle a|$本身反线性。
+在正交归一基中$|\psi\rangle=\sum_nc_n|n\rangle$，
+$\langle\psi|=\sum_nc_n^*\langle n|$，因此$\|\psi\|^2=\sum_n|c_n|^2$。
+图\ref{h6:fig:t10}的坐标变换必须同时变换基与系数；物理态不会因为更换坐标而改变。
+
+
+\subsection{谱分解决定测量规则}
+对有限维自伴矩阵$A$，可选一组正交归一本征矢，按不同本征值合并得到
+$A=\sum_a aP_a$，$P_aP_b=\delta_{ab}P_a$、$\sum_aP_a=I$。
+对理想投影测量，归一化输入态的结果概率为
+\[\boxed{p(a)=\langle\psi|P_a|\psi\rangle}.\]
+
+若选择了该结果且$p(a)>0$，输出态为$P_a|\psi\rangle/\sqrt{p(a)}$。
+若存在简并，投影到整个本征子空间，不能擅自选择其中一根基矢。
+\Qfig{t11}{
+\node[draw] (p)at(0,0){$|\psi\rangle$};
+\node[draw] (a)at(3,.8){$P_a|\psi\rangle/\sqrt{p(a)}$};
+\node[draw] (b)at(3,-.8){$P_b|\psi\rangle/\sqrt{p(b)}$};
+\draw[->](p)--(a)node[midway,above]{$p(a)$};
+\draw[->](p)--(b)node[midway,below]{$p(b)$};
+}{选择测量结果时需要重新归一化；未选择结果时不能用一根输出态代替全部分支。}
+期望值由概率加权得
+$\langle A\rangle=\langle\psi|A|\psi\rangle=\sum_{a,b}c_a^*A_{ab}c_b$，
+其中求和实际遍历$a,b$两个基指标；为避免与本征值符号混用，也可写$c^\dagger Ac$。
+两个态间的矩阵元是$\langle\phi|A|\psi\rangle=d^\dagger Ac$，
+一般为复数，不能与期望值或概率混用。概率取振幅模平方，并视具体测量或演化指定相应算符。
+\end{solution}
+\begin{limitcheck}
+态振幅的模平方无量纲，完备基中两概率和为一。分析器回到制备方向时，重测该方向必得原结果。线偏振分析器的夹角与态矢投影的夹角在本题中相同；两轴趋于正交时，线性投影趋零，测得的透过概率按偏离正交角的小量平方趋零。
+\end{limitcheck}
+\begin{olympiadext}
+将同一束水平偏振的弱光依次作两次独立测量，每次只置入一片理想分析器，入射强度相同。水平偏振光经线偏振片，将夹角从 $30^\circ$ 变为 $60^\circ$，透射概率怎样变？（提示：分别计算两态投影的模平方，见图~\ref{edition:variant:11-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\theta$};\draw[axis](0,0)--(0,1.65)node[above]{$P_{\parallel}$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(cos(90*\x)^2)});\draw[thin](2.55,-.035)--(2.55,.035);\node[below] at(2.55,-.035){\scriptsize$90^\circ$};\draw[thin](-.035,1.36)--(.035,1.36);\node[left] at(-.035,1.36){\scriptsize$1$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:11-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{二态系统、自旋与旋转}
+\label{edition:sec:11-3}
+\begin{problem}
+自旋半粒子的测量轴与空间旋转角有什么关系？
+\end{problem}
+\begin{solution}[推导]
+\subsection{Stern--Gerlach装置测量什么}
+非均匀磁场对磁矩产生$F_z\simeq\mu_z\partial_zB_z$。
+实际Stern--Gerlach实验用中性原子束，使质心轨迹不会主要被电荷的Lorentz力淹没；
+二态自旋模型用于说明两条分支的测量规则。电子自旋磁矩为
+$\boldsymbol\mu=-g(e/2m)\boldsymbol S$，$g$的大小约2.0023193。
+负号来自电子电荷为$-e$；自旋不是一个经典带电小球的机械自转。
+\Qfig{t14}{
+\node[draw](o)at(0,0){源};\node[draw](z)at(1.6,0){SG$_z$};
+\node[draw](x)at(4.2,.7){SG$_x$};
+\draw[->](o)--(z);\draw[->](z)--(3,.7)node[above]{$z+$};\draw[physMain](z)--(3,-.7);
+\draw[physMain,thick](2.8,-1)--(2.8,-.4);\draw[->](3,.7)--(x);
+\draw[->](x)--(5.8,1.3)node[right]{$x+$};\draw[->](x)--(5.8,.1)node[right]{$x-$};
+}{筛出$z+$后沿$x$测量仍分成两束；振幅而非概率作线性叠加。}
+以$|z+\rangle=(1,0)^{\rm T}$、$|z-\rangle=(0,1)^{\rm T}$为基，
+\[
+ \sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ \sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
+ \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad S_i=\frac\hbar2\sigma_i .
+\]
+可直接相乘核查$\sigma_i\sigma_j=\delta_{ij}I+i\epsilon_{ijk}\sigma_k$。
+若$n=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$，
+$(n\cdot\sigma)$的正本征态可以选作
+$|n+\rangle=(\cos(\theta/2),\mathrm{e}^{\mathrm{i}\phi}\sin(\theta/2))^{\rm T}$。
+它已归一化，因此$z$测量的概率为$\cos^2(\theta/2)$和$\sin^2(\theta/2)$；
+两者的振幅模一般不是1/2。相对相位决定下一次沿别的方向测量的结果。
+\Qfig{t15}{
+\draw[->](0,0)--(0,2)node[above]{$z$};\draw[->](0,0)--(2,0)node[right]{$x$};
+\draw[->](0,0)--(-1,-.8)node[left]{$y$};
+\draw[->,DeepBlue,thick](0,0)--(1.2,1.5)node[right]{$n$};
+\draw[physMain](.0,.6)arc(90:51:.6);\node at(.38,.8){$\theta$};
+\node at(3.8,1){$P_\pm=(I\pm n\cdot\sigma)/2$};
+}{Bloch方向$n$对应自旋射线；态向量中的角度为$\theta/2$。}
+对于归一化纯态，$\langle\sigma\rangle=n$。混合态可写
+$\rho=(I+r\cdot\sigma)/2$，$|r|\le1$，测量概率
+$p_\pm=\operatorname{tr}(\rho P_\pm)=(1\pm r\cdot n)/2$。
+筛选一束、舍弃测量记录、保持两束相干后再复合，是三种不同操作，可用连续分析器的输出计数进行比较。
+物理空间的主动旋转角$\varphi$对应
+$U_{\rm rot}=\mathrm{e}^{-i\varphi n\cdot\sigma/2}$，旋转$2\pi$使旋量变号，
+$4\pi$才恢复同一向量；孤立的整体负号不改变测量概率。
+\Qspace{13\baselineskip}
+\begin{statementwithdiagram}
+\begin{example}[Pauli矩阵指数与半角旋转]\hypertarget{edq-98}{}
+$n$是三维实单位矢量，$\sigma$为Pauli矩阵组成的向量。
+求$U(\theta)=\exp(i\theta n\cdot\sigma)$，并求其本征值、行列式与物理旋转角。
+\Qfig{e11q}{
+\draw[->](0,0)--(0,2)node[above]{$n$};
+\draw[->,DeepBlue](0,0)--(1.8,.6)node[right]{$r$};
+\draw[->](0,0)--(-1.5,.6)node[left]{$r'$};
+\draw[->](1.1,.4)arc(20:160:1.1 and .45);
+\node at(2.8,1.7){$\mathrm{e}^{\mathrm{i}\theta n\cdot\sigma}$};
+}{态的幺正变换在Bloch空间产生绕$n$的旋转，角度须由指数符号和半角比较。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-98}{}
+对图\ref{h6:fig:e11q}指定的轴$n$，Pauli乘法关系给
+$(n\cdot\sigma)^2=\sum_{ij}n_in_j(\delta_{ij}I+i\epsilon_{ijk}\sigma_k)=I$，
+因为对称的$n_in_j$与反对称张量相缩为零。
+指数级数的偶次幂均为$I$、奇次幂均为$n\cdot\sigma$，所以
+\[
+ \boxed{U(\theta)=I\cos\theta+i(n\cdot\sigma)\sin\theta}.
+\]
+它的显式矩阵为
+$\begin{psmallmatrix}
+\cos\theta+in_z\sin\theta&i(n_x-in_y)\sin\theta\\
+i(n_x+in_y)\sin\theta&\cos\theta-in_z\sin\theta
+\end{psmallmatrix}$。
+$U^\dagger U=I$，两个本征值$\mathrm{e}^{\pm i\theta}$，行列式为1。
+\Qfig{e11s}{
+\draw[->](0,0)--(2,0)node[right]{$x$};
+\draw[->](0,0)--(0,1.8)node[above]{$y$};
+\draw[->,DeepBlue](0,0)--(1.4,0)node[below]{$r_0$};
+\draw[->,thick](0,0)--(.7,-1.21)node[below]{$r'$};
+\draw[->](.6,0)arc(0:-60:.6);\node at(1,-.5){$-2\theta$};
+}{取$n=e_z$，初始$x+$的相对相位变为$\mathrm{e}^{-2i\theta}$，Bloch方向顺时针转动。}
+图\ref{h6:fig:e11s}直接核查：
+$U|x+\rangle=(\mathrm{e}^{\mathrm{i}\theta},\mathrm{e}^{-i\theta})^{\rm T}/\sqrt2$，
+所以$\langle\sigma_x\rangle=\cos2\theta$、
+$\langle\sigma_y\rangle=-\sin2\theta$。
+物理主动旋转角是$-2\theta$；若要求正角$\varphi$，须用
+$\exp[-i\varphi n\cdot\sigma/2]$。
+此时$\varphi=2\pi$给$-I$，$\varphi=4\pi$给$I$。
+全局相位不改变孤立态的概率，但与另一条相干路径比较时相位差可以被测出。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+概率只与轴间夹角有关。两轴反向时，原“向上”态在新轴上必为“向下”。对自旋二分之一，单次测得的角动量有普朗克常数量纲，测得这一本征值的概率却是纯数；两轴垂直时，没有优先分支，两条输出各取一半。
+\end{limitcheck}
+\begin{olympiadext}
+保持束流的自旋制备不变，在同一平面转动分析磁场，只读出沿新磁场方向的正支。把分析轴从原轴转 $120^\circ$，测得新轴正向本征值的概率是多少？（提示：自旋振幅中的转角为物理转角的一半，见图~\ref{edition:variant:11-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\theta$};\draw[axis](0,0)--(0,1.65)node[above]{$P_+$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(cos(90*\x)^2)});\draw[thin](2.55,-.035)--(2.55,.035);\node[below] at(2.55,-.035){\scriptsize$180^\circ$};\draw[thin](-.035,1.36)--(.035,1.36);\node[left] at(-.035,1.36){\scriptsize$1$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:11-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+
+
+\section{练习}
+\label{edition:sec:11-4}
+\begin{problem}
+中间分析器怎样改变一束原来纯净的偏振光？
+\end{problem}
+\begin{solution}[]
+\Qspace{16\baselineskip}
+\begin{statementwithdiagram}
+\begin{exercise}[二态投影、Pauli矩阵与升降算符]\label{h6-p7}\hypertarget{edq-99}{}
+设$|+\rangle=(1,0)^{\rm T},|-\rangle=(0,1)^{\rm T}$。
+求$P_\pm=|\pm\rangle\langle\pm|$及$\sigma_x,\sigma_y,\sigma_z$的全部本征值、本征矢，
+判断可观测性。定义$\sigma_\pm=(\sigma_x\pm i\sigma_y)/2$，
+画出其作用并讨论本征态与完备性。
+\Qfig{p07q}{
+\draw[physMain](0,0)--(2,0)node[right]{$|-\rangle$};\draw[physMain](0,1.5)--(2,1.5)node[right]{$|+\rangle$};
+\draw[->,DeepBlue](.5,.1)--(.5,1.4)node[midway,left]{$\sigma_+$};
+\draw[->](1.5,1.4)--(1.5,.1)node[midway,right]{$\sigma_-$};
+}{升降算符在二态空间中只连接两条能态线，线的高度仅作标记。}
+\end{exercise}
+\end{statementwithdiagram}
+
+\Qspace{14\baselineskip}
+\begin{statementwithdiagram}
+\begin{exercise}[Gaussian波包与自由扩展]\label{h6-p11}\hypertarget{edq-100}{}
+初态
+$\psi(x,0)=(2\pi s^2)^{-1/4}
+\exp[-(x-x_0)^2/(4s^2)+ip_0x/\hbar]$，$s>0$。
+求$\langle X\rangle,\Delta X,\langle P\rangle,\Delta P$，
+再求自由演化下的位置均值和方差，解释最小不确定度。
+\Qfig{p11q}{
+\draw[->](-.5,0)--(5,0)node[right]{$x$};
+\draw[physMain,DeepBlue]plot[domain=0:4.5,samples=100](\x,{1.3*exp(-(\x-2)^2)});
+\draw[auxLine,dashed](2,0)--(2,1.5)node[above]{$x_0$};
+\draw[<->](1,.2)--(3,.2)node[midway,above,fill=white,inner sep=1pt]{$2s$};
+}{图示概率密度的宽度；载波相位控制平均动量。}
+\end{exercise}
+\end{statementwithdiagram}
+
+\Qspace{16\baselineskip}
+\begin{statementwithdiagram}
+\begin{exercise}[连续Stern--Gerlach测量与相干复合]\label{h6-p13}\hypertarget{edq-101}{}
+已制备$|z+\rangle$，再用沿$n=(\sin\theta,0,\cos\theta)$的装置分束。
+(1)只保留$n+$，求它被选中的概率及之后测得$z+$的条件、总概率。
+(2)若两束都保留但测量记录被舍弃，求最后$z+$概率。
+(3)若两路径保持相干并精确逆转分束过程，结果如何？
+\Qfig{p13q}{
+\node[draw](z)at(0,0){$z+$};\node[draw](n)at(2,0){SG$_n$};
+\draw[->](z)--(n);\draw[->](n)--(4,.8)node[right]{$n+$};
+\draw[->](n)--(4,-.8)node[right]{$n-$};
+\node at(5.8,0){再测$z$};
+}{是否筛选、记录或相干复合，决定同样的两条路径怎样参与计算。}
+\end{exercise}
+\end{statementwithdiagram}
+
+% 由题块的最小空间约束自动分页，避免强制换页留下大块空白。
+\Qspace{14\baselineskip}
+\begin{statementwithdiagram}
+\begin{exercise}[自旋进动与动力学测量]\label{h6-p14}\hypertarget{edq-102}{}
+二态系统$H=(\hbar\Omega/2)\sigma_z$，$\Omega>0$。
+初态$|x+\rangle=(1,1)^{\rm T}/\sqrt2$。
+求任意时刻态、三分量平均自旋、测得$x+$的概率及能量分布。
+解释整体相位与相对相位的区别。
+\Qfig{p14q}{
+\draw[->](0,0)--(0,2)node[above]{$z$};
+\draw[->,DeepBlue](0,0)--(2,0)node[right]{$x,\ r(0)$};
+\draw[->](0,0)--(-1,-.6)node[left]{$y$};
+\node at(3,1.5){$H\propto\sigma_z$};
+}{Hamiltonian选定进动轴，初始Bloch方向垂直于该轴。}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+透射率无量纲。两正交偏振片之间再插一片，若它与首片平行，末片透射仍为零。首末分析方向互相正交时，保留中片透过的分支会把偏振重新制备在中片方向；中片靠近任一端的方向，另一段投影都会趋零，整体透过比例从而趋零。
+\end{limitcheck}
+\begin{olympiadext}
+三片均取理想线偏振器，仅将通过每一片的光送到下一片，入射光的偏振方向已经确定。首末片正交且前面已有确定线偏振，中片角度取多少使透过率最大？（提示：将 $\cos^2\alpha$ 和 $\sin^2\alpha$ 相乘，见图~\ref{edition:variant:11-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\alpha$};\draw[axis](0,0)--(0,1.65)node[above]{$P_{\rm out}$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(sin(180*\x)^2)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:11-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习解答}
+\label{edition:sec:11-5}
+\begin{problem}
+如何区分中间读出结果和只知道作过一次测量？
+\end{problem}
+\begin{solution}[]
+\par\noindent\textbf{练习\ref{h6-p7}}
+\begin{solution}\hypertarget{eda-99}{}
+$P_+=\operatorname{diag}(1,0)$、$P_-=\operatorname{diag}(0,1)$。
+二者均有本征值1、0，可取的一组归一化本征基为$|+\rangle,|-\rangle$，
+相应归属互换；本征基完备，且自伴，能作为是非测量。
+Pauli矩阵$\sigma_i^2=I$、$\operatorname{tr}\sigma_i=0$，故本征值为$\pm1$。
+$\sigma_x$对应$(1,\pm1)^{\rm T}/\sqrt2$，
+$\sigma_y$对应$(1,\pm i)^{\rm T}/\sqrt2$，
+$\sigma_z$对应$|\pm\rangle$，每对均正交归一。
+\Qfig{p07s}{
+\node[draw](u)at(0,1.2){$|+\rangle$};\node[draw](d)at(0,0){$|-\rangle$};
+\node(z)at(3,1.2){零向量};\node(z2)at(3,0){零向量};
+\draw[->](u)--(z)node[midway,above]{$\sigma_+$};\draw[->](d)--(z2)node[midway,below]{$\sigma_-$};
+}{被湮灭的非零态仍是本征矢，本征值为零；零向量本身不是态。}
+按图\ref{h6:fig:p07q}，
+$\sigma_+=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$、
+$\sigma_-=\begin{psmallmatrix}0&0\\1&0\end{psmallmatrix}$，
+二者互为伴随而各自不自伴。
+$\sigma_+^2=\sigma_-^2=0$迫使任何本征值均为0。
+图\ref{h6:fig:p07s}中$\sigma_+$的本征空间为$\operatorname{span}|+\rangle$，
+$\sigma_-$的为$\operatorname{span}|-\rangle$。
+每个算符的零本征空间维数为一，均比整个二态空间少一维。
+图中连接的非零升降作用系数为1，因此定义中的$1/2$与矩阵必须相符。
+\end{solution}
+
+
+\par\noindent\textbf{练习\ref{h6-p11}}
+\begin{solution}\hypertarget{eda-100}{}
+图\ref{h6:fig:p11q}模方是均值$x_0$、标准差$s$的Gaussian，
+故$\langle X\rangle=x_0,\Delta X=s$。
+微分得
+$P\psi=[p_0+\mathrm{i}\hbar(x-x_0)/(2s^2)]\psi$，
+从而$\langle P\rangle=p_0$、
+$(\Delta P)^2=\|(P-p_0)\psi\|^2=\hbar^2/(4s^2)$。
+所以$\Delta X\Delta P=\hbar/2$。
+\Qfig{p11s}{
+\draw[->](0,0)--(6,0)node[right]{$x$};
+\draw[auxLine,TextGray,dashed]plot[domain=0:5.5,samples=100](\x,{1.4*exp(-2*(\x-1.5)^2)});
+\draw[physMain,DeepBlue]plot[domain=0:5.5,samples=100](\x,{.76681158*exp(-.6*(\x-3.2)^2)});
+\node at(1,1.8){$t=0$};\node at(4,1.4){$t>0$};
+}{波包中心匀速移动，宽度增加，面积保持归一化。}
+自由Hamiltonian给$P(t)=P(0)$、
+$X(t)=X(0)+P(0)t/m$。
+此初态的对称协方差
+$\frac12\langle\{\delta X,\delta P\}\rangle
+=\Re\langle\delta X\psi|\delta P\psi\rangle
+=\Re[\mathrm{i}\hbar\langle(x-x_0)^2\rangle/(2s^2)]=0$。
+展开$(\delta X+t\delta P/m)^2$，方差等于
+$s^2+2(t/m)\operatorname{Cov}(X,P)+(t/m)^2(\Delta P)^2$，所以
+\[
+ \langle X(t)\rangle=x_0+p_0t/m,\qquad
+ (\Delta X(t))^2=s^2+\frac{\hbar^2t^2}{4m^2s^2}.
+\]
+图\ref{h6:fig:p11s}的扩展来自不同动量分量的相位演化，而非外力。
+$t\ne0$时$\Delta X\Delta P>\hbar/2$，
+但Schrödinger强化不等式计入随时间产生的协方差后仍取等；
+“初始最小”不等于两个标准差的乘积永远最小。
+\end{solution}
+
+
+\par\noindent\textbf{练习\ref{h6-p13}}
+\begin{solution}\hypertarget{eda-101}{}
+图\ref{h6:fig:p13q}有
+$|\langle n+|z+\rangle|^2=\cos^2(\theta/2)$。
+选择$n+$后输出为$|n+\rangle$，
+再得$z+$的条件概率仍为$\cos^2(\theta/2)$，
+两次均成功的总概率为$\cos^4(\theta/2)$。
+\Qfig{p13s}{
+\node[draw](a)at(0,0){$z+$};\node[draw](b)at(2,0){分束};
+\node[draw](c)at(5,0){逆过程};
+\draw[->](a)--(b);\draw[DeepBlue](b)--(3.5,.8)--(c);
+\draw[DeepBlue](b)--(3.5,-.8)--(c);
+\draw[->](c)--(6.4,0)node[right]{$z+$};
+}{保持相对相位并施加逆幺正过程，两个振幅恢复初态。}
+若测量已使两路径去相干而不筛选，必须相加概率：
+$p(z+)=\cos^4(\theta/2)+\sin^4(\theta/2)=(1+\cos^2\theta)/2$。
+这可由$\rho'=\sum_{\pm}P_{n\pm}|z+\rangle\langle z+|P_{n\pm}$计算。
+进一步令$c=\cos(\theta/2),s=\sin(\theta/2)$，取
+$|n-\rangle=(-s,c)^{\rm T}$，则输入态为$c|n+\rangle-s|n-\rangle$。
+装置记录使联合态变成$c|n+\rangle|M_+\rangle-s|n-\rangle|M_-\rangle$。
+若两记录正交，忽略装置便消去交叉项，这正是上面的概率相加。
+若记录仅部分可分辨，令$q=\langle M_-|M_+\rangle$，直接投影到$z+$得到
+\[
+ p(z+)=c^4+s^4+2c^2s^2\Re q
+ =\frac{1+\cos^2\theta+\sin^2\theta\Re q}{2}.
+\]
+因此“未读出记录”并不等于“从未留下记录”；相干性由分支间可比较的振幅决定。
+图\ref{h6:fig:p13s}则没有不可逆的哪条路径记录，
+总演化$U^{-1}U=I$，最后$z+$概率为1。
+$\theta=\pi/2$时三个答案分别为：筛选概率1/2、条件概率1/2、
+总概率1/4；去相干后1/2；理想相干复合后1。
+后者还要求补偿两路径相位，不能只把两束在空间上重合就假定已完成逆过程。
+\end{solution}
+
+
+\par\noindent\textbf{练习\ref{h6-p14}}
+\begin{solution}\hypertarget{eda-102}{}
+图\ref{h6:fig:p14q}能量本征态为$|z\pm\rangle$，
+故
+$|\psi(t)\rangle=(\mathrm{e}^{-i\Omega t/2},\mathrm{e}^{i\Omega t/2})^{\rm T}/\sqrt2$。
+两分量模不变、相对相位为$\Omega t$。
+记两分量为$a,b$，则$a^*b=\mathrm{e}^{i\Omega t}/2$。
+三个Pauli期望分别为$2\Re(a^*b)=\cos\Omega t$、
+$2\Im(a^*b)=\sin\Omega t$、$|a|^2-|b|^2=0$，
+所以$\langle\boldsymbol S\rangle=\frac\hbar2(\cos\Omega t,\sin\Omega t,0)$。
+\Qfig{p14s}{
+\draw[auxLine,dashed](0,0)ellipse(1.5 and .65);
+\draw[->,DeepBlue](0,0)--(1.06,.46)node[above]{$r(t)$};
+\draw[->](1.5,0)arc(0:70:1.5 and .65);
+\draw[->](0,0)--(0,1.7)node[above]{$z$};
+\node at(3,.4){角速度$\Omega$};
+}{Bloch方向绕$+z$进动，而旋量分量各带半角相位。}
+图\ref{h6:fig:p14s}给
+$p(x+)=|\langle x+|\psi(t)\rangle|^2=(1+\cos\Omega t)/2$。
+能量始终以各1/2概率取$\pm\hbar\Omega/2$，
+所以$\langle H\rangle=0$、$\Delta H=\hbar\Omega/2$不变。
+尽管能量分布不变，该叠加态仍随时间产生可测的$x$概率振荡，不能称作定态。
+任意公共因子$\mathrm{e}^{i\eta(t)}$不改变这些概率；
+两分量的相对相位则直接进入干涉项$\cos\Omega t$。
+$t=2\pi/\Omega$时向量变成初态的负号，测量结果已恢复。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+非选择测量后要对中间结果的条件概率求和。若两测量轴重合，这个和还原第一次测量的分布。把中间两分支的观察结果混合时，概率之和仍归一；中间轴与初制备轴相同的极限不给末次计数带来变化，两轴垂直时则在两条等权支上叠加末测概率。
+\end{limitcheck}
+\begin{olympiadext}
+三次制备和分析都取理想自旋二分之一装置，两条分支的中间结果分别已经去相干。制备 $z+$，测一次 $x$ 但丢弃记录，再测 $z$，末次向上概率为多少？（提示：列出中间 $x+$、$x-$ 两条各占一半的分支，见图~\ref{edition:variant:11-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\theta$};\draw[axis](0,0)--(0,1.65)node[above]{$P_{z+}$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1-.5*sin(180*\x)^2)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:11-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

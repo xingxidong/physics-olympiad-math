@@ -1,0 +1,37 @@
+% Shared conventions, reproduced in each stand-alone book.
+\usepackage{xparse}
+\definecolor{physMain}{HTML}{1A2530}
+\definecolor{auxLine}{HTML}{7F8C8D}
+\definecolor{vecForce}{HTML}{C0392B}
+\definecolor{vecKin}{HTML}{2980B9}
+\definecolor{highlightFill}{HTML}{75ADD0}
+\colorlet{DeepBlue}{physMain}\colorlet{TextGray}{auxLine!75!black}
+\colorlet{PaleBlue}{highlightFill!15!white}\colorlet{PaleGold}{orange!13!white}
+\tikzset{
+ physMain/.style={draw=physMain,thick},
+ auxLine/.style={draw=auxLine,dashed,thin},
+ vecForce/.style={draw=vecForce,->,>=stealth,thick},
+ vecKin/.style={draw=vecKin,->,>=stealth,thick},
+ highlightFill/.style={fill=highlightFill,fill opacity=.15,text opacity=1},
+ every picture/.append style={color=physMain,line cap=round,line join=round},
+ every node/.append style={inner sep=2pt,text=physMain},
+ axis/.style={->,>=stealth,thin,draw=auxLine},
+ bookaxis/.style={axis},curve/.style={physMain},bookcurve/.style={physMain},
+ guide/.style={auxLine},bookguide/.style={auxLine},
+ editionlabel/.style={fill=white,inner sep=1pt,text=physMain}
+}
+\renewcommand{\dd}{\mathrm{d}}
+\providecommand{\ii}{}\renewcommand{\ii}{\mathrm{i}}
+\providecommand{\ee}{}\renewcommand{\ee}{\mathrm{e}}
+\providecommand{\vct}[1]{}\renewcommand{\vct}[1]{\boldsymbol{#1}}
+\providecommand{\vect}[1]{}\renewcommand{\vect}[1]{\boldsymbol{#1}}
+\clubpenalty=7000\widowpenalty=7000\displaywidowpenalty=7000
+\NewDocumentEnvironment{problem}{o}{\par\IfNoValueT{#1}{\addvspace{.35\baselineskip}\noindent\textbf{问题}\quad}\ignorespaces}{\par}
+% The outer derivation may contain worked examples with their own solutions.
+\RenewDocumentEnvironment{solution}{o}{\IfNoValueTF{#1}{\editionneedspace{4.5\baselineskip}\SolutionStart}{\par\if\relax\detokenize{#1}\relax\else\editionneedspace{5.5\baselineskip}\noindent\textbf{#1}\quad\fi}\ignorespaces}{\par\smallskip}
+\newcommand{\editionneedspace}[1]{\par\begingroup\ifdim\pagegoal<\maxdimen\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax\penalty-9999\relax\fi\fi\endgroup}
+\newenvironment{limitcheck}{\par\addvspace{.55\baselineskip}\editionneedspace{2.6\baselineskip}\noindent{\color{physMain}\bfseries【极限与量纲检验】}\ignorespaces}{\par}
+\newenvironment{olympiadext}{\par\addvspace{.25\baselineskip}\editionneedspace{3.5\baselineskip}\noindent{\color{physMain}\bfseries【竞赛变式思考】}\ignorespaces}{\par\medskip}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\newcommand{\editiontablecurve}[2]{\begin{axis}[at={(0,0)},anchor=origin,hide axis,axis lines=middle,x=1cm,y=1cm,scale only axis,enlargelimits=false,clip=false]\addplot[#1,no marks] table[x=x,y=y]{#2};\end{axis}}

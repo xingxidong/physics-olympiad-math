@@ -1,0 +1,315 @@
+\chapter{同一颗滑珠的三个加速度分量}
+光滑细圆环带着小珠绕竖直轴转动。沿环切线的方程决定小珠跑到哪里，垂直环面的力则决定电机要提供多少力矩。这两个量来自同一个加速度矢量。把位置写在随装置转动的基底上，再对它求两次导数，可以同时求出它们。
+
+\section{用装置规定基底}
+\label{edition:sec:9-1}
+\begin{problem}
+随装置转动的水平基矢，在极短时间内朝哪个方向改变？
+\end{problem}
+\begin{solution}[推导]
+取竖直向上的 $\boldsymbol e_z$，在水平面选定随转台旋转、从轴指向偏置环心的单位矢量 $\boldsymbol e_\rho$，再取 $\boldsymbol e_\phi=\boldsymbol e_z\times\boldsymbol e_\rho$。图\ref{vec-plan}中转台从 $\phi$ 转到 $\phi+\dd \phi$ 后，$\boldsymbol e_\rho$ 的增量沿 $\boldsymbol e_\phi$，模长为 $\dd \phi$ 的绝对值。写成导数，
+\[
+ \dot{\boldsymbol e}_\rho=\Omega\boldsymbol e_\phi,\qquad
+ \dot{\boldsymbol e}_\phi=-\Omega\boldsymbol e_\rho,\qquad \Omega=\dot\phi .
+\]
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[vecKin,->](0,0)--(3,0)node[right]{$\boldsymbol e_\rho$};
+\draw[vecKin,->](0,0)--(0,2.1)node[above]{$\boldsymbol e_\phi$};
+\draw[->](0,0)--(14.3:3);
+\draw[->](1.1,0)arc(0:14.3:1.1);\node at(1.8,.26){$\dd \phi$};
+\draw[auxLine,dashed,->](3,0)--(14.3:3);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{vec-plan}{\small 图\thefigure\quad 在水平面中比较先后两个时刻的单位矢量}\end{minipage}
+\end{center}
+
+若小珠的位置为 $\boldsymbol r=s\boldsymbol e_\rho+z\boldsymbol e_z$，直接求导有
+\begin{align*}
+ \boldsymbol v&=\dot s\boldsymbol e_\rho+s\Omega\boldsymbol e_\phi+\dot z\boldsymbol e_z,\\
+ \boldsymbol a&=(\ddot s-s\Omega^2)\boldsymbol e_\rho
+ +(2\dot s\Omega+s\dot\Omega)\boldsymbol e_\phi+\ddot z\boldsymbol e_z.
+\end{align*}
+方位分量中有两个 $\dot s\Omega$。一个来自 $\dot s\boldsymbol e_\rho$ 的方向改变，一个来自 $s\Omega\boldsymbol e_\phi$ 的长度改变。这一逐项求导也适用于转速变化的时刻。
+\end{solution}
+\begin{limitcheck}
+单位矢量的时间导数以每秒计。旋转速度趋零时，随体基在实验室中变为固定基。转台从静止开始时，基矢的一阶时间导数在初始瞬间为零，二阶导数仍可有限；若角加速度也趋零，有限短时间内基矢的变化随之消失，二阶系数的单位是每平方秒。
+\end{limitcheck}
+\begin{olympiadext}
+转台以恒角加速度 $\beta$ 自静止起转。求 $t=0$ 处 $\ddot{\boldsymbol e}_\rho$，以及小时间内 $\boldsymbol e_\rho$ 的首个非零变化量。（提示：对 $\dot{\boldsymbol e}_\rho=\Omega\boldsymbol e_\phi$ 再求导，然后在初始时刻展开，对初始时刻作时间展开，分开径向和方位基矢的不同贡献，见图~\ref{edition:variant:9-1}，原图~\ref{vec-plan}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[vecKin,->](0,0)--(3,0)node[right]{$\boldsymbol e_\rho$};
+\draw[vecKin,->](0,0)--(0,2.1)node[above]{$\boldsymbol e_\phi$};
+\draw[->](0,0)--(14.3:3);
+\draw[->](1.1,0)arc(0:14.3:1.1);\node at(1.8,.26){$\dd \phi$};
+\draw[auxLine,dashed,->](3,0)--(14.3:3);
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-1}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{例题\quad 偏轴转动的光滑竖直环}\hypertarget{edq-153}{}
+\label{edition:sec:9-2}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+\textbf{角度约定。$\boldsymbol{\theta}$ 从环心正下方起算，朝离转轴更远的一侧为正；$\boldsymbol{\phi}$ 从固定水平参考方向起算，从正 $z$ 轴向下看逆时针为正。}两个角均以弧度表示。半径 $R$ 的竖直圆环固定于转台，其平面始终包含竖直轴，环心距轴 $a>R$。套在环上的小珠质量为 $m$，重力加速度为 $g$。图\ref{vec-hoop}中 $\theta$ 从环心正下方朝外侧量起。转台先以恒定角速度 $\Omega$ 转动。求小珠的运动方程、环力在 $\boldsymbol e_\phi$ 上的分量，以及在给定恒速下维持转动的电机因小珠而多付出的瞬时功率。轴承摩擦略去。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,-1.65)--(0,2)node[above]{$z$};
+\draw[vecKin,->](0,0)--(5,0)node[right]{$\boldsymbol e_\rho$};
+\draw[physMain,thick](2.75,0)circle(1.25);\fill(2.75,0)circle(1.6pt)node[above]{$C$};
+\draw[auxLine,dashed](2.75,0)--(2.75,-1.25);
+\draw[physMain](2.75,0)--(3.63,-.884)node[midway,above right]{$R$};
+\fill(3.63,-.884)circle(2.5pt)node[right]{$P$};
+\draw[physMain](2.75,-.52)arc(-90:-45:.52);\node at(3.01,-.67){$\theta$};
+\draw[<->](0,-1.55)--node[below]{$a$}(2.75,-1.55);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{vec-hoop}{\small 图\thefigure\quad 随环转动的竖直平面及滑珠的角位置}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\end{problem}
+\begin{solution}
+从图\ref{vec-hoop}读出 $s=a+R\sin\theta$、$z=-R\cos\theta$。沿 $\theta$ 增大的单位切向为 $\boldsymbol t=\cos\theta\,\boldsymbol e_\rho+\sin\theta\,\boldsymbol e_z$。取指向环心的单位法向 $\boldsymbol n=-\sin\theta\,\boldsymbol e_\rho+\cos\theta\,\boldsymbol e_z$，在随环的竖直平面中有\hypertarget{eda-153}{}
+\[
+ \ddot s\boldsymbol e_\rho+\ddot z\boldsymbol e_z
+ =R\ddot\theta\,\boldsymbol t+R\dot\theta^2\boldsymbol n.
+\]
+图\ref{vec-project}把这两个方向画在当前位置。把 $-s\Omega^2\boldsymbol e_\rho$ 在 $\boldsymbol t$ 上投影，再用重力的切向分量 $-mg\sin\theta$，得到
+\[
+ R\ddot\theta=s\Omega^2\cos\theta-g\sin\theta .
+\]
+光滑环只在垂直切线的平面内施力，其中方位力全部由环提供。恒速时
+\[
+ F_\phi=2m\dot s\Omega=2mR\cos\theta\,\dot\theta\Omega .
+\]
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[vecKin,->](0,0)--(1.45,1.45)node[right]{$\boldsymbol t$};
+\draw[vecKin,->](0,0)--(-1.2,1.2)node[left]{$\boldsymbol n$};
+\draw[vecKin,->](0,0)--(2.4,0)node[right]{$\boldsymbol e_\rho$};
+\draw[vecKin,->](0,0)--(0,-1.1)node[below]{$m\boldsymbol g$};
+\fill(0,0)circle(2pt)node[below left]{$P$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{vec-project}{\small 图\thefigure\quad 小珠处的切向、环心法向及水平径向}\end{minipage}
+\end{center}
+
+关于竖直轴，小珠受到的力矩为 $sF_\phi$，环受到相反的力矩，电机须补上 $sF_\phi$。图\ref{vec-work}在接触处把速度拆为沿环滑动速度和环上材料点的速度。环力垂直前者，在后者方向上的分量为 $F_\phi$。从力矩或从接触力均得到同一个功率
+\[
+ P_{\rm motor}=\Omega s F_\phi=2m\Omega^2s\dot s .
+\]
+小珠向外运动时电机做正功，向内运动时小珠可把能量交回转台。取 $\theta=0$ 且 $\dot\theta=0$。在环上读相对运动，有 $R\ddot\theta=a\Omega^2$，沿切线向外。地面系中同一瞬间的切向加速度还含转台的向心项 $-a\Omega^2$，两项相消。这与最低点重力和环力均无沿环切向的分量相符。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[vecKin,->](0,0)--(3,0)node[midway,below]{$R\dot\theta\,\boldsymbol t$};
+\draw[vecKin,->](3,0)--(3,1.7)node[midway,right]{$s\Omega\boldsymbol e_\phi$};
+\draw[vecKin,->,thick](0,0)--(3,1.7)node[midway,above left]{$\boldsymbol v$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{vec-work}{\small 图\thefigure\quad 接触点速度由沿环相对速度和材料点的方位速度合成}\end{minipage}
+\end{center}
+
+
+\subsection*{匀速转动时的雅可比积分}
+图\ref{vec-work}中，环施给小珠的功率等于方位力乘环上接触点的速度 $s\Omega$。角速度恒定时，由功率积分和 $L_z=ms^2\Omega$ 得
+\begin{align*}
+ E_{\mathrm{lab}}(t)-E_{\mathrm{lab}}(t_0)
+   &=\int_{t_0}^t2m\Omega^2s(t^{\prime})\dot s(t^{\prime})\,\dd t^{\prime}
+     =m\Omega^2\bigl(s^2-s_0^2\bigr)\,,\\
+ \Omega\bigl(L_z(t)-L_z(t_0)\bigr)&=m\Omega^2\bigl(s^2-s_0^2\bigr)\,.
+\end{align*}
+这里 $t_0$ 与 $s_0=s(t_0)$ 为初始时刻和初始离轴距离，$E_{\mathrm{lab}}=\tfrac12m|\boldsymbol v|^2+mgz$ 是小珠的地面系机械能。相减得到转动系的雅可比积分。图\ref{vec-work}中的两段速度正交，故 $|\boldsymbol v|^2=R^2\dot\theta^2+s^2\Omega^2$，于是
+\[
+ \boxed{J=E_{\mathrm{lab}}-\Omega L_z
+ =\tfrac12mR^2\dot\theta^2+mgz-\tfrac12m\Omega^2s^2
+ =\mathrm{const}}\,.
+\]
+在环上代入 $z=-R\cos\theta$、$s=a+R\sin\theta$，转折点由 $J=mgz-m\Omega^2s^2/2$ 确定。环的方位力向地面系输送能量；随环转动的观察者用重力势和离心势确定可达的位置。
+
+\subsection*{同一柱坐标基底怎样量加速度与体积}
+对一般位置 $\boldsymbol r=\rho\boldsymbol e_\rho+z\boldsymbol e_z$ 连续求导。第一次导数的方位项为 $\rho\dot\phi\boldsymbol e_\phi$；再求导时，速度中两项各产生一个 $\dot\rho\dot\phi\boldsymbol e_\phi$。因此
+\[
+ \boxed{\boldsymbol a=(\ddot\rho-\rho\dot\phi^2)\boldsymbol e_\rho
+ +(\rho\ddot\phi+2\dot\rho\dot\phi)\boldsymbol e_\phi
+ +\ddot z\boldsymbol e_z}.
+\]
+取本题 $\rho=a+R\sin\theta$、$z=-R\cos\theta$，便读回方位力 $m(\rho\dot\Omega+2\dot\rho\Omega)$。
+
+若把滑珠换成绕同一竖直轴转动的均匀厚壁圆筒，计算角动量时需要对质元积分。沿三个坐标的小位移分别是 $\boldsymbol e_\rho\,\dd \rho$、$\rho\boldsymbol e_\phi\,\dd \phi$、$\boldsymbol e_z\,\dd z$。三重积的绝对值给出 $\boxed{\dd V=\rho\,\dd \rho\,\dd \phi\,\dd z}$，其中 $\rho$ 来自同一角宽在大半径处截到的弧更长。长度为 $H$、内外半径为 $R_1,R_2$ 的均匀圆筒，设质量密度为 $\rho_m$，则
+\[
+ M=\pi\rho_m H(R_2^2-R_1^2),\qquad
+ I_z=2\pi\rho_m H\int_{R_1}^{R_2}\rho^3\,\dd \rho
+ =\frac{\pi}{2}\rho_m H(R_2^4-R_1^4).
+\]
+用质量约去体密度和长度，得到
+\[
+ \boxed{I_z=\tfrac12M(R_1^2+R_2^2)}.
+\]
+$R_1\to R_2$ 时 $I_z/M\to R_2^2$，每个质元都落在同一力臂上；在同一角速度下，角动量为 $I_z\Omega$。
+\end{solution}
+\begin{limitcheck}
+角加速度乘轴向惯量以牛顿米计。圆筒壁厚趋零且质量固定时，惯量趋于 $MR^2$。在内半径趋零且保持质量与外半径时，转子化为实心圆柱，单位质量的惯量趋于外半径平方的一半；若将同样的质量逐步移向外缘，维持同一角加速度所需的力矩随之增大。
+\end{limitcheck}
+\begin{olympiadext}
+电机除滑珠外还带动一个同轴均匀厚壁圆筒，质量 $M$，内、外半径分别为 $R,2R$。以柱坐标体元写出质量与转动惯量的积分，求角加速度为 $\beta$ 时电机须多提供的力矩。（提示：每个质量元的方位加速度为 $s\beta$，力臂也为 $s$，见图~\ref{edition:variant:9-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)ellipse(1.42 and .42);\draw[physMain](0,0)ellipse(.71 and .21);\draw[physMain](-1.42,0)--(-1.42,-1.25) (1.42,0)--(1.42,-1.25);\draw[physMain](-1.42,-1.25)arc(180:360:1.42 and .42);\draw[axis](0,0)--(0,.97)node[above]{$z$};\draw[auxLine,->](0,0)--(1.42,0)node[midway,below]{$s$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:9-3}
+\begin{problem}
+电机的读数能否分清匀速转动与角速度改变引起的两种负载？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\subsection*{1\quad 环在加速时需要的力矩}\hypertarget{edq-154}{}
+电机现在使角速度成为已知函数 $\Omega(t)$。图\ref{vec-ramp}中显示某时刻的 $s$ 和 $\dot s$。求环对小珠的方位力和绕竖轴的力矩；另从小珠角动量的竖直分量求出同一个力矩。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(3.9,0);\fill(0,0)circle(2pt)node[below]{$O$};\fill(2.5,0)circle(2pt)node[below]{$P$};
+\draw[vecKin,->](2.55,.2)--node[above]{$\dot s$}(3.65,.2);\draw[<->](0,-.58)--node[below]{$s$}(2.5,-.58);
+\draw[vecKin,->](.7,0)arc(0:80:.7)node[above]{$\Omega$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{vec-ramp}{\small 图\thefigure\quad 俯视时小珠沿径向移动，转台同时加速}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\subsection*{2\quad 通过环最低点时的环力}\hypertarget{edq-155}{}
+恒速转动下，小珠经过图\ref{vec-bottomq}中的最低点，沿环相对速率为 $u$，方向朝外。求此刻环力的大小、方向和小珠在实验室的速率。取 $\Omega>0$。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](0,0)circle(1.05);\fill(0,-1.05)circle(2pt)node[below]{$P$};
+\draw[vecKin,->](.05,-1.05)--(1.4,-1.05)node[right]{$u$};\draw[auxLine,dashed](0,0)--(0,-.98);
+\node[above]at(0,0){$C$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{vec-bottomq}{\small 图\thefigure\quad 最低点处切线水平向外}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\subsection*{3\quad 临界转速下，微小偏轴怎样移动平衡点}\hypertarget{edq-156}{}
+在例\ref{rot:ex:d6-e7}的对称装置中，小珠处于环底，转速恰为临界值 $\Omega_c=\sqrt{g/R}$。现在把转轴从环心沿水平方向移开小距离 $a$，保持 $0<a\ll R$ 和同一转速。图\ref{vec-symq}中以从转轴指向环心的方向为水平正向，$s=a+R\sin\theta$ 取有向值。求靠近环底的新平衡角，以及绕该点作微小振动的角频率，均保留 $a/R$ 的首项。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](0,0)circle(1.32);\draw[auxLine,dashed,->](-.45,-1.5)--(-.45,1.65)node[above]{$z$};
+\fill(0,0)circle(1.6pt)node[right]{$C$};\draw[auxLine,dashed](0,0)--(0,-1.32);
+\draw[physMain](0,0)--(-63:1.32);\fill(-63:1.32)circle(2pt)node[right]{$P$};
+\draw[physMain](0,-.54)arc(-90:-63:.54);\node at(-76:.83){$\theta$};
+\draw[<->](-.45,.53)--(0,.53);\node at(-.22,.72){$a$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{vec-symq}{\small 图\thefigure\quad 转轴移到环心左侧，$P$ 从最低点向右偏移}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+滑珠带来的扭矩含 $ms^2\dot\Omega$ 与 $2ms\dot s\Omega$，两项的单位均为牛顿米。固定半径时只留下第一项。将角加速过程拉长而维持相同的始末转速，平均附加力矩随时间的倒数减小，总角冲量却由角动量的端点差决定；若把珠移近转轴，同一变速所需角冲量随半径平方减小。
+\end{limitcheck}
+\begin{olympiadext}
+在环最低点以止动器暂时锁珠，令 $\Omega$ 由零线性升至 $\Omega_0$，耗时 $T$。求珠对电机造成的附加轴向角冲量。（提示：最低点到轴距离为 $a$，直接比较两端的轴向角动量，选择竖直轴的正向作为转矩积分的正向，见图~\ref{edition:variant:9-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$t/T$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$\Omega/\Omega_0$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*(((0+(1-(0))*\x/4.4))-(0))/((1.2)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$1$};\node[left] at (0,2) {$1.2$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习解答}
+\label{edition:sec:9-4}
+\begin{problem}
+为何随珠向外或向内运动，恒速电机的瞬时功率会变号？
+\end{problem}
+\begin{solution}[]
+\subsection*{1\quad 环在加速时需要的力矩}\hypertarget{eda-154}{}
+图\ref{vec-torque}取从轴到珠的水平力臂 $s$，与方位力成直角，于是
+\[
+ F_\phi=m(2\dot s\Omega+s\dot\Omega),\qquad
+ M_z=sF_\phi=2ms\dot s\Omega+ms^2\dot\Omega .
+\]
+用角动量看，$L_z=(\boldsymbol r\times m\boldsymbol v)\cdot\boldsymbol e_z=ms^2\Omega$，对它求时间导数也得到上式。第一项来自小珠离轴距离改变，第二项来自转速改变。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(3.4,0)node[midway,below]{$s$};\draw[vecForce,->,thick](3.4,0)--(3.4,1.4)node[right]{$F_\phi$};
+\draw[physMain](3.15,0)--(3.15,.25)--(3.4,.25);\fill(0,0)circle(2pt)node[left]{$O$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{vec-torque}{\small 图\thefigure\quad 方位力关于轴的力臂}\end{minipage}
+\end{center}
+
+\subsection*{2\quad 通过环最低点时的环力}\hypertarget{eda-155}{}
+最低点 $s=a$、$\dot s=u$，环心法向竖直向上。竖直加速度为 $u^2/R$，故 $F_z=m(g+u^2/R)$。方位力为 $2m\Omega u$。图\ref{vec-bottoms}的两边相互垂直，所以环力大小及其相对竖直向正方位倾斜的角度 $\beta$ 满足
+\[
+ |\boldsymbol F|=m\sqrt{(g+u^2/R)^2+4\Omega^2u^2},\qquad
+ \tan\beta=\frac{2\Omega u}{g+u^2/R}.
+\]
+小珠速度的径向、方位分量为 $u,a\Omega$，实验室速率为 $\sqrt{u^2+a^2\Omega^2}$。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[vecForce,->](0,0)--(0,1.8)node[above]{$F_z$};\draw[vecForce,->](0,0)--(1.35,0)node[right]{$F_\phi$};
+\draw[auxLine,dashed](0,1.8)--(1.35,1.8)--(1.35,0);\draw[vecForce,->,thick](0,0)--(1.35,1.8)node[right]{$\boldsymbol F$};
+\draw[physMain](0,.63)arc(90:53:.63);\node at(.28,.84){$\beta$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{vec-bottoms}{\small 图\thefigure\quad 在垂直切线的平面中合成两分力}\end{minipage}
+\end{center}
+
+\subsection*{3\quad 临界转速下，微小偏轴怎样移动平衡点}\hypertarget{eda-156}{}
+图\ref{vec-symq}中 $P$ 处水平径向在沿环切线上的投影为 $\cos\theta$。令 $\epsilon=a/R$，将 $s/R=\epsilon+\sin\theta$ 和临界转速代入前面的切向方程，得
+\[
+ \frac{\ddot\theta}{\Omega_c^2}
+ =f(\theta)=\epsilon\cos\theta+(\cos\theta-1)\sin\theta .
+\]
+在环底附近 $\cos\theta>0$。平衡条件写成 $\epsilon=\tan\theta_*(1-\cos\theta_*)$，见图\ref{vec-branch}。右边在小的正角上连续递增，展开为 $\theta_*^3/2+O(\theta_*^5)$，因此
+\[
+ \theta_*=(2\epsilon)^{1/3}\bigl[1+O(\epsilon^{2/3})\bigr].
+\]
+对称装置在临界处的线性回复系数为零，偏轴带来的常量项由三次回复项平衡，所以平衡角按偏轴距离的立方根变化。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small,x=4.8cm,y=5.2cm]
+\draw[->](0,0)--(.99,0)node[right]{$\theta_*$};\draw[->](0,0)--(0,.43)node[above]{$a/R$};
+\draw[physMain,thick,domain=0:.84,samples=100]plot(\x,{tan(\x r)*(1-cos(\x r))});
+\draw[auxLine,dashed,domain=0:.84,samples=100]plot(\x,{(\x)^3/2});
+\pgfmathsetmacro{\ordinate}{tan(.55 r)*(1-cos(.55 r))}\draw[auxLine,dotted](0,\ordinate)--(.55,\ordinate)--(.55,0);
+\fill(.55,{tan(.55 r)*(1-cos(.55 r))})circle(.6pt);
+\node[right]at(.78,.33){精确关系};\node[right]at(.78,.20){$\theta_*^3/2$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{vec-branch}{\small 图\thefigure\quad 横轴取弧度，水平读入一个偏轴距离即可找到新的平衡角}\end{minipage}
+\end{center}
+写 $\theta=\theta_*+\eta$，取 $|\eta|\ll\theta_*$。在平衡处求导给
+\[
+ f'(\theta_*)=-\epsilon\sin\theta_*+\cos(2\theta_*)-\cos\theta_*
+             =-\tfrac32\theta_*^2+O(\theta_*^4).
+\]
+于是 $\ddot\eta=\Omega_c^2f'(\theta_*)\eta$ 有回复作用，小振动角频率的首项为
+\[\omega_{\rm small}\simeq\sqrt{3/2}\,\Omega_c(2a/R)^{1/3}\]
+当偏轴距离趋于零，新的线性频率也趋于零，衔接对称装置的临界状态。
+\end{solution}
+\begin{limitcheck}
+轴向力矩乘角速度的单位为牛顿米每秒，对时间积分得焦耳，可与滑珠方位动能的变化比较。固定转速而使径向速度趋零时，因滑珠移动而增加的电机功率趋零；把转速加倍并保留始末半径，这一段电机的附加功增为原来的四倍。
+\end{limitcheck}
+\begin{olympiadext}
+转台恒速 $\Omega$，珠从半径 $s_1$ 处到 $s_2$ 处。求这段过程中电机因滑珠而做的功，并与方位动能变化比较。（提示：对 $\Omega\,d(ms^2\Omega)$ 积分，再写方位动能 $ms^2\Omega^2/2$ 的端点差，把沿角方向的动能与珠的全部速度所对应的总动能区分开，见图~\ref{edition:variant:9-4}，原图~\ref{vec-torque}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(3.4,0)node[midway,below]{$s$};\draw[vecForce,->,thick](3.4,0)--(3.4,1.4)node[right]{$F_\phi$};
+\draw[physMain](3.15,0)--(3.15,.25)--(3.4,.25);\fill(0,0)circle(2pt)node[left]{$O$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-4}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}

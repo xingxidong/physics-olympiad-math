@@ -1,0 +1,1529 @@
+\chapter{频率响应与阻尼系统}
+
+同一个振子对不同频率的驱动有不同的振幅和相位。将外力分解成若干简谐分量，再将响应相加，就能由一次谐振实验推算周期驱动的稳态运动。本讲从谐波投影开始，逐步将相量与真实的初值响应联系起来。
+\section{傅里叶展开与多频线性响应}
+\label{edition:sec:2-1}
+\begin{problem}
+线性振子为什么会挑出方波的一支谐波？
+\end{problem}
+\begin{solution}[推导]
+单一相量记录一个频率。周期外力先分解为若干谐波，每个谐波各有自己的角频率、幅值和初相位。线性系统对它们分别响应，最后将各个实响应相加。
+
+\subsection{系数由正交性确定}
+周期 $T$ 的信号，设 $\omega_f=2\pi/T$，可在适当条件下展开为
+\[
+\boxed{f(t)=\frac{a_0}{2}+\sum_{n=1}^{\infty}[a_n\cos n\omega_ft+b_n\sin n\omega_ft]}.
+\]
+例如，周期函数分段连续、每段具有连续的一阶导数时，傅里叶级数在连续点收敛到函数值，在跳跃点收敛到左右极限的平均值。以下展开按这一常用的充分条件理解；平方可积函数则可在均方意义下展开，但不必在每一点都逐点收敛。
+
+不同整数频率的正弦、余弦在一个完整周期上正交。其依据是对任意非零整数$\ell$，
+\[\int_0^T\ee^{\ii\ell\omega_ft}\dd t
+=\left[\frac{\ee^{\ii\ell\omega_ft}}{\ii\ell\omega_f}\right]_0^T=0,\]
+而$\ell=0$时积分为$T$。将两三角函数写成复指数或用积化和差，就得到异频乘积积分为零、同频正弦和余弦平方积分为$T/2$。将有限展开式乘以$\cos m\omega_ft$并积分，只有对应余弦项留下$Ta_m/2$；正弦项同理。因此系数为
+\[
+a_n=\frac2T\int_0^Tf(t)\cos n\omega_ft\dd t,\qquad b_n=\frac2T\int_0^Tf(t)\sin n\omega_ft\dd t.
+\]
+常量项对应周期平均值，$a_0=2T^{-1}\int_0^Tf(t)\dd t$。上面的积分区间恰为完整周期，使每个非零整数频率的复指数绕回初始相位，原函数的端点值相同。这就是交叉项消失的原因。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m1-013}\hypertarget{edq-14}{}
+对以 $2\pi$ 为周期、在 $(0,\pi)$ 为1、在 $(-\pi,0)$ 为 $-1$ 的方波，求傅里叶系数。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-013}{一周期方波的正、负平台}{
+\draw[->](-.4,0)--(4,0)node[right]{$ t $};\draw[->](0,-1.8)--(0,1.8)node[above]{$ f $};\draw[physMain,thick](-3.14,-1)--(0,-1);\draw[physMain,thick](0,1)--(3.14,1);\draw[auxLine,dashed](-3.14,-1)--(-3.14,1);\draw[auxLine,dashed](0,-1)--(0,1);\node[below]at(-3.14,0){$-\pi$};\node[below]at(3.14,0){$\pi$};\node[left]at(0,1){1};\node[right]at(0,-1){$-1$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-14}{}
+图\ref{fig:audit-m-q-013}中的方波关于原点反对称，故先由奇偶性确定常量与余弦项，再积分求正弦系数；所得部分和画在图\ref{fig:orig-010}中。
+
+按 $f=a_0/2+\sum_{n\ge1}(a_n\cos nt+b_n\sin nt)$ 定义系数。方波为奇函数，乘偶函数 $1,\cos nt$ 后仍为奇函数，因此 $a_0=a_n=0$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=.85cm,y=1.2cm]
+\draw[bookaxis](0,0)--(6.65,0)node[right]{$t$};\draw[bookaxis](0,-1.45)--(0,1.55)node[above]{$f$};
+\draw[auxLine,dashed,thick](0,1)--(3.14159,1) (3.14159,-1)--(6.28318,-1);
+\draw[physMain,domain=0:6.28318,samples=350]plot(\x,{4/pi*(sin(deg(\x))+sin(deg(3*\x))/3+sin(deg(5*\x))/5)});
+\node[left]at(0,1){$1$};\node[left]at(0,-1){$-1$};\node[below]at(3.14159,0){$\pi$};\node[below]at(6.28318,0){$2\pi$};
+\end{tikzpicture}
+\caption{方波与前三个非零谐波的部分和。虚线表示方波的两段，不把跳跃处连接成有限斜率。}
+\label{fig:orig-010}
+\end{figure}
+
+对正弦系数利用奇偶性，将积分区间减半：
+\begin{align*}
+b_n&=\frac1\pi\int_{-\pi}^{\pi}f(t)\sin nt\dd t
+=\frac2\pi\int_0^\pi\sin nt\dd t\\
+&=\frac2\pi\left[-\frac{\cos nt}{n}\right]_0^\pi
+=\frac2{n\pi}[1-\cos n\pi]
+=\frac{2[1-(-1)^n]}{n\pi}.
+\end{align*}
+偶数 $n$ 时系数为零，奇数 $n$ 时为 $4/(n\pi)$，所以
+\[
+f(t)\sim\frac4\pi\left(\sin t+\frac{\sin3t}3+\frac{\sin5t}5+\cdots\right).
+\]
+在每个连续点，级数和等于原函数；在 $t=k\pi$ 的跳跃处，和为左右极限的平均值0。图\ref{fig:orig-010}的粗曲线仅保留前三个非零谐波，在跳跃点处过零，平顶附近仍有振荡。跳跃附近的过冲随截断出现；谐波项增多时，过冲区域逐渐变窄。
+\end{solution}
+
+\subsection{频率分解与平均能量}
+在一个完整周期上，正交性使交叉项积分为零，因此
+\[
+\frac1T\int_0^Tf^2\dd t=\frac{a_0^2}{4}+\frac12\sum_{n=1}^{\infty}(a_n^2+b_n^2)
+\]
+（在平方可积条件下理解）。这把时间域均方值与各谐波幅值联系起来。以有限部分和$f_N=a_0/2+\sum_{n=1}^N(a_n\cos n\omega_ft+b_n\sin n\omega_ft)$为例，平方后分成各项平方与交叉乘积。交叉乘积在完整周期上的积分为零，常量平方的平均值为$a_0^2/4$，每个正弦、余弦平方的平均值为$1/2$，所以
+\[
+\frac1T\int_0^Tf_N^2\dd t
+=\frac{a_0^2}4+\frac12\sum_{n=1}^N(a_n^2+b_n^2).
+\]
+平方可积函数的傅里叶部分和在均方意义下趋于原函数，由此得到上面的无穷级数关系。有效值是均方值的平方根，各个独立谐波的有效值于是按平方相加。
+\end{solution}
+\begin{limitcheck}
+每个傅里叶系数带有驱动力的量纲。固定非零阻尼时，远高于固有频率的位移响应随频率平方的倒数衰减。固定固有频率而逐渐降低驱动基频时，每一固定阶次都趋于准静态响应，其位移振幅趋向该阶驱动力振幅除以弹簧劲度。
+\end{limitcheck}
+\begin{olympiadext}
+方波力的第三谐波恰与固有频率相等，比较第三谐波与基波的稳态位移振幅。（提示：把两项的驱动力系数分别乘各自频率的传递函数，比较第三次谐波和基频两处的动态劲度，见图~\ref{edition:variant:2-1}，原图~\ref{fig:orig-010}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[x=.85cm,y=1.2cm]
+\draw[bookaxis](0,0)--(6.65,0)node[right]{$t$};\draw[bookaxis](0,-1.45)--(0,1.55)node[above]{$f$};
+\draw[auxLine,dashed,thick](0,1)--(3.14159,1) (3.14159,-1)--(6.28318,-1);
+\draw[physMain,domain=0:6.28318,samples=350]plot(\x,{4/pi*(sin(deg(\x))+sin(deg(3*\x))/3+sin(deg(5*\x))/5)});
+\node[left]at(0,1){$1$};\node[left]at(0,-1){$-1$};\node[below]at(3.14159,0){$\pi$};\node[below]at(6.28318,0){$2\pi$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-1}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{同频振动与相量}
+\label{edition:sec:2-2}
+\begin{problem}
+未知初相如何由两个时刻的位移读出？
+\end{problem}
+\begin{solution}[推导]
+\subsection{相量的定义}
+设 $x(t)=A\cos(\omega t+\varphi)$，其中 $A\ge0$。用欧拉公式可写成
+\begin{equation}
+x(t)=\Rea[\widetilde X\ee^{\ii\omega t}],\qquad \widetilde X=A\ee^{\ii\varphi}.
+\end{equation}
+$\widetilde X$称为相量，记录峰值与初相位。图\ref{fig:m1-rotating-phasor}中，向量的初始位置由$\widetilde X$确定；经过时间$t$，它逆时针转过$\omega t$，实轴上的投影就是$x(t)$。同一角频率的各支向量共同转动，它们的夹角保持不变。因此可以先在$t=0$时将相量相加，再让合相量共同转动：
+\begin{equation}
+\boxed{\widetilde X=\sum_j\widetilde X_j},\quad A=|\widetilde X|,\quad\varphi=\arg\widetilde X.
+\end{equation}
+若总相量为零，各振动逐时相消，合振动恒为零。各分量频率不同时，向量之间的夹角随时间改变，合成运动由各自的时间因子共同决定。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[bookaxis](-.3,0)--(3.5,0)node[right]{$\Rea$};
+\draw[bookaxis](0,-.3)--(0,3.1)node[above]{$\Ima$};
+\draw[bookguide](0,0)circle(2.45);
+\draw[bookaxis](0,0)--(15:2.45)node[right]{$\widetilde X$};
+\coordinate(P)at(65:2.45);\draw[bookaxis,thick](0,0)--(P)node[above right]{$\widetilde X\ee^{\ii\omega t}$};
+\draw[bookguide](P)--({2.45*cos(65)},0);
+\draw[line width=1.1pt](0,0)--({2.45*cos(65)},0)node[midway,below]{$x(t)$};
+\draw[physMain](0:.7)arc(0:15:.7);\node at(7.5:1.05){$\varphi$};
+\draw[->](15:1.5)arc(15:65:1.5);\node at(40:1.85){$\omega t$};
+\node[below left]at(0,0){$O$};
+\end{tikzpicture}
+\caption{相量的转动与实轴投影。相量模长为$A$，转动后的方向角为$\omega t+\varphi$。}\label{fig:m1-rotating-phasor}
+\end{figure}
+
+谐波的求导、积分也能在相量上完成。对固定的$\widetilde X$和$\omega\ne0$，
+\begin{align*}
+\dot x&=\Rea[\ii\omega\widetilde X\ee^{\ii\omega t}],\\
+\int x(t)\dd t
+&=\Rea\left[\widetilde X\int\ee^{\ii\omega t}\dd t\right]
+=\Rea\left[\frac{\widetilde X}{\ii\omega}\ee^{\ii\omega t}\right]+C.
+\end{align*}
+乘以$\ii$将方向逆时针转过$\pi/2$，正好表现速度相对位移的相位超前。实系数线性方程的每一项都是这种线性运算，因而可以先解复方程，再取实部。计算平方和功率时，把实物理量相乘；本讲练习将从这一乘积中分出平均值和二倍频项。
+
+\begin{statementwithdiagram}
+\textbf{算例：同频振动的合成。} 合成 $\cos\omega t+\sin\omega t$，并求其初值和初始导数。\hypertarget{edq-15}{}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-003}{余弦与正弦采用同一个复指数约定}{
+\draw[->](-.4,0)--(3.5,0)node[right]{$ \Rea z $};\draw[->](0,-1.7)--(0,2.3)node[above]{$ \Ima z $};\draw[->,thick](0,0)--(1,0)node[above right]{$ 1 $};\draw[->,thick](0,0)--(0,-1)node[above right]{$ -\ii $};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-15}{}
+按图\ref{fig:audit-m-q-003}采用的余弦实部约定，$\cos\omega t=\Rea(\ee^{\ii\omega t})$，而
+$\sin\omega t=\Rea(-\ii\ee^{\ii\omega t})$。因此图\ref{fig:warm-1}中的两相量为$1$和$-\ii$，合相量满足
+\[
+ |\widetilde X|=\sqrt{1^2+(-1)^2}=\sqrt2,\qquad
+ \arg\widetilde X=-\frac\pi4.
+\]
+于是$x(t)=\sqrt2\cos(\omega t-\pi/4)$。分别代入函数及其导数，
+\[
+ x(0)=\sqrt2\cos(-\pi/4)=1,\qquad
+ \dot x(0)=-\sqrt2\,\omega\sin(-\pi/4)=\omega.
+\]
+合相量从第四象限逆时针转动时，实轴投影初始增大，与正的初始导数一致。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.3]
+\draw[bookaxis](-.3,0)--(2.2,0)node[right]{$\Rea$};\draw[bookaxis](0,-1.6)--(0,.8)node[above]{$\Ima$};
+\draw[bookaxis](0,0)--(1,0)node[above]{$1$};\draw[bookaxis](1,0)--(1,-1)node[right]{$-\ii$};\draw[bookaxis,thick](0,0)--(1,-1)node[below right]{$1-\ii$};
+\draw[physMain](.5,0)arc(0:-45:.5);\node[right]at(.7,-.2){$-\pi/4$};
+\end{tikzpicture}
+\caption{同频振动的相量合成：合相量 $1-\ii$ 的模为 $\sqrt2$，初始投影为1；逆时针转动时投影初始增大。}\label{fig:warm-1}
+\end{figure}
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m1-004}\hypertarget{edq-16}{}
+合成 $x=3\cos\omega t+4\sin\omega t$。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-004}{两个相量的长度分别为3和4}{
+\draw[->](-.4,0)--(3.7,0)node[right]{$ \Rea z $};\draw[->](0,-4.7)--(0,2.3)node[above]{$ \Ima z $};\draw[->,thick](0,0)--(3,0)node[above right]{$ 3 $};\draw[->,thick](0,0)--(0,-4)node[above right]{$ -4\ii $};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-16}{}
+按图\ref{fig:audit-m-q-004}的余弦约定，图\ref{fig:orig-003}中水平边表示余弦相量，向下的竖边表示正弦相量，首尾相接的对角线表示合振动。
+
+统一使用余弦和时间因子 $\ee^{\ii\omega t}$。因
+\[
+\sin\omega t=\cos(\omega t-\pi/2)
+=\Rea[-\ii\ee^{\ii\omega t}],
+\]
+两个振动的相量分别为3和 $-4\ii$，合相量为 $X=3-4\ii$。设 $X=A\ee^{-\ii\delta}$，则
+\[
+A=\sqrt{3^2+4^2}=5,\qquad
+\cos\delta=\frac35,\quad\sin\delta=\frac45,
+\]
+故 $\delta=\arctan(4/3)$，运动为
+\[
+x=5\cos(\omega t-\delta).
+\]
+在$t=0$，实轴投影为$x(0)=5\cos\delta=3$。对合成式求导，
+\[
+\dot x=-5\omega\sin(\omega t-\delta),\qquad
+\dot x(0)=5\omega\sin\delta=4\omega.
+\]
+合向量从实轴下方向逆时针转动，初始水平投影增大。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.63]
+\draw[bookaxis](-.4,0)--(4.5,0)node[right]{$\Rea$};\draw[bookaxis](0,-4.8)--(0,1)node[above]{$\Ima$};
+\draw[bookaxis,thick](0,0)--(3,0)node[midway,above]{$3$};\draw[bookaxis](3,0)--(3,-4)node[midway,right]{$-4\ii$};
+\draw[bookaxis,thick](0,0)--(3,-4)node[midway,left]{$3-4\ii$};\draw[physMain](.8,0)arc(0:-53.13:.8);
+\node at(1.4,-.6){$-\delta$};
+\end{tikzpicture}
+\caption{余弦约定下的正弦相量与合相量。角度从正实轴逆时针为正。}
+\label{fig:orig-003}
+\end{figure}
+
+图中合相量的两条直角边为3和4，故模为5；它位于第四象限，正好对应解中的 $-\delta$。
+\end{solution}
+
+\subsection{合幅值与拍}
+两同频振动的相量平方模为
+\begin{equation}
+A^2=A_1^2+A_2^2+2A_1A_2\cos(\varphi_2-\varphi_1).
+\end{equation}
+相位差为0时幅值为和，相位差为 $\pi$ 时为差的绝对值。正交相位时 $A=\sqrt{A_1^2+A_2^2}$，这是勾股定理的相位形式。
+
+两频率接近而不相同时，应保留时间因子。等幅情形可直接用和差化积：
+\begin{equation}
+A\cos\omega_1t+A\cos\omega_2t
+=2A\cos\frac{\omega_1-\omega_2}{2}t\cos\frac{\omega_1+\omega_2}{2}t.
+\end{equation}
+快速振动的角频率为$(\omega_1+\omega_2)/2$，振幅大小为$2A|\cos[(\omega_1-\omega_2)t/2]|$。当余弦从$1$变为$-1$时，振幅大小完成一次重复，故相邻幅度极大值的间隔是$T_b=2\pi/|\omega_1-\omega_2|$，拍频为$1/T_b=|f_1-f_2|$。
+\end{solution}
+\begin{limitcheck}
+相位不随位移单位的选择而改变。两次测量若相隔整周期，则两读数相同。位移的两个正交分量有相同长度量纲，而夹角由分量之比决定；若让初相趋于零，四分之一周期后的读数趋零，最初的读数趋近振幅。
+\end{limitcheck}
+\begin{olympiadext}
+已知振动角频率，取 $t=0$ 和 $T/4$ 的位移分别为 $a,b$，求振幅与初相所在象限。（提示：余弦约定下，第二个读数是初始相量虚部的相反数，让探头的正位移方向同时作为相量的正实轴，见图~\ref{edition:variant:2-2}，原图~\ref{fig:m1-rotating-phasor}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[scale=1.05]
+\draw[bookaxis](-.3,0)--(3.5,0)node[right]{$\Rea$};
+\draw[bookaxis](0,-.3)--(0,3.1)node[above]{$\Ima$};
+\draw[bookguide](0,0)circle(2.45);
+\draw[bookaxis](0,0)--(15:2.45)node[right]{$\widetilde X$};
+\coordinate(P)at(65:2.45);\draw[bookaxis,thick](0,0)--(P)node[above right]{$\widetilde X\ee^{\ii\omega t}$};
+\draw[bookguide](P)--({2.45*cos(65)},0);
+\draw[line width=1.1pt](0,0)--({2.45*cos(65)},0)node[midway,below]{$x(t)$};
+\draw[physMain](0:.7)arc(0:15:.7);\node at(7.5:1.05){$\varphi$};
+\draw[->](15:1.5)arc(15:65:1.5);\node at(40:1.85){$\omega t$};
+\node[below left]at(0,0){$O$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-2}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{受迫阻尼振动：从瞬态到稳态}
+\label{edition:sec:2-3}
+\begin{problem}
+驱动力刚接通时哪一部分满足初始条件？
+\end{problem}
+\begin{solution}[推导]
+\subsection{方程、参数与齐次解}
+考虑质量为 $m$、刚度为 $k$、线性阻尼系数为 $b$ 的单自由度系统，$m,k>0,b\ge0$：
+\begin{equation}
+m\ddot x+b\dot x+kx=F_0\cos\omega t.
+\end{equation}
+定义 $\omega_0=\sqrt{k/m}$ 与 $\gamma=b/(2m)$。齐次方程可用指数函数求解。取$x_h=\ee^{st}$，两次求导为$\dot x_h=s\ee^{st}$、$\ddot x_h=s^2\ee^{st}$。代入后除以$m\ee^{st}$，得到特征方程
+\[
+s^2+2\gamma s+\omega_0^2=0,
+\qquad (s+\gamma)^2=\gamma^2-\omega_0^2.
+\]特征根的实部决定指数包络，虚部决定振动频率。
+
+当 $0\le\gamma<\omega_0$ 时，$s=-\gamma\pm\ii\omega_d$，$\omega_d=\sqrt{\omega_0^2-\gamma^2}$，实齐次解为
+\begin{equation}
+x_h=\ee^{-\gamma t}(C\cos\omega_dt+D\sin\omega_dt).
+\end{equation}
+临界阻尼$\gamma=\omega_0$时，$x_h=(C+Dt)\ee^{-\gamma t}$。过阻尼时，两个负实根给出两个衰减指数，三种情形的常数将在下一节按同一初值求出。$b>0$时，齐次项逐渐衰减，总运动趋于受迫特解；$b=0$时，齐次项保持自由振动，和受迫特解共同决定运动。
+
+\subsection{相量法求稳态}
+将右侧扩展为$F_0\ee^{\ii\omega t}$，取复特解$x_c=\widetilde X\ee^{\ii\omega t}$。相量$\widetilde X$与时间无关，逐次求导为
+\[
+\dot x_c=\ii\omega\widetilde X\ee^{\ii\omega t},\qquad
+\ddot x_c=-\omega^2\widetilde X\ee^{\ii\omega t}.
+\]
+代入原方程，弹簧、惯性和阻尼三项具有同一时间因子，约去后为
+$[k-m\omega^2+\ii b\omega]\widetilde X=F_0$。因此
+\begin{equation}
+\boxed{\widetilde X=\frac{F_0}{k-m\omega^2+\ii b\omega}}.
+\end{equation}
+如果分母不为零，取实部得 $x_s=A\cos(\omega t-\delta)$，其中
+\begin{align}
+A&=\frac{F_0}{\sqrt{(k-m\omega^2)^2+b^2\omega^2}},\\
+\delta&=\atan(b\omega,k-m\omega^2).
+\end{align}
+对 $b>0,\omega>0$，相位滞后在0与 $\pi$ 之间。低频时弹性力主导，$A\to F_0/k$，位移几乎同相；高频时惯性项主导，$A\sim F_0/(m\omega^2)$，位移几乎反相。这里幅值分母量纲为刚度，结果量纲为长度。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m1-005}\hypertarget{edq-17}{}
+取 $m=1\,\mathrm{kg},b=2\,\mathrm{N\,s/m},k=25\,\mathrm{N/m}$，驱动力 $10\cos3t\,\mathrm N$，且 $x(0)=\dot x(0)=0$。求完整运动。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-005}{质量、弹簧和阻尼器的受迫运动}{
+\draw[physMain,very thick](0,-.8)--(0,.9);\draw[exspring](0,.35)--(2.4,.35);\node[above]at(1.2,.45){$ 25 $};\draw[physMain,thick](2.4,-.65)rectangle(3.5,.65);\node at(2.95,0){$ 1 $};\draw[physMain](0,-.35)--(.8,-.35);\draw[physMain](.8,-.6)--(.8,-.1)--(1.7,-.1);\draw[physMain](.8,-.6)--(1.7,-.6);\draw[physMain](1.35,-.55)--(1.35,-.15);\draw[physMain](1.35,-.35)--(2.4,-.35);\node[below]at(1.2,-.7){$ 2 $};\draw[->,thick](3.5,0)--(5,0)node[right]{$ 10\cos3t $};\draw[->](2.4,-1.2)--(4,-1.2)node[right]{$x$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-17}{}
+图\ref{fig:audit-m-q-005}中$x$向右为正，弹簧力和阻尼力分别反对位移与速度。
+图\ref{fig:eg-1-4}用同一时间轴比较同频特解与满足初值的完整解。两者之差就是待求的齐次项。
+
+运动方程与初值为
+\[
+\ddot x+2\dot x+25x=10\cos3t,\qquad x(0)=\dot x(0)=0.
+\]
+先求同频特解。设$x_s=\Rea[X\ee^{3\ii t}]$，则
+\[\dot x_s=\Rea[3\ii X\ee^{3\ii t}],\qquad
+\ddot x_s=\Rea[(3\ii)^2X\ee^{3\ii t}]
+=\Rea[-9X\ee^{3\ii t}].\]
+代入方程，约去公共时间因子，得
+\[
+(25-9+6\ii)X=10,\qquad
+X=\frac{10(16-6\ii)}{16^2+6^2}=\frac{40-15\ii}{73}.
+\]
+因此 $x_s=(40\cos3t+15\sin3t)/73$，幅值 $5/\sqrt{73}\,\mathrm m$，滞后角为 $\arctan(3/8)$。这个特解的初始位移和速度分别为 $40/73$ 和 $45/73$，尚不满足给定初值。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.15cm,y=1.5cm]
+\draw[bookaxis](0,0)--(6.35,0)node[right]{$t/\mathrm s$};\draw[bookaxis](0,-.8)--(0,.9)node[above]{$x/\mathrm m$};
+\draw[auxLine,dashed,domain=0:6,samples=180]plot(\x,{(40*cos(3*\x r)+15*sin(3*\x r))/73});
+\draw[bookcurve,domain=0:6,samples=200]plot(\x,{(40*cos(3*\x r)+15*sin(3*\x r)-exp(-\x)*(40*cos(sqrt(24)*\x r)+85/sqrt(24)*sin(sqrt(24)*\x r)))/73});
+\foreach\t in{2,4,6}{\draw[physMain](\t,0)--(\t,-.05)node[below]{$\t$};}
+\fill(0,0)circle(1.5pt);\fill(0,{40/73})circle(1.5pt)node[left]{$40/73$};
+\draw[physMain,thick](.5,.87)--(1.05,.87)node[right]{完整解};\draw[auxLine,dashed](3.2,.87)--(3.75,.87)node[right]{同频特解};
+\end{tikzpicture}
+\caption{例~\ref{src:ex:m1-005}：齐次项把初始位移与初始速度修正为零，随后指数衰减。虚线特解在 $t=0$ 不满足初值。}\label{fig:eg-1-4}
+\end{figure}
+
+齐次方程取$x_h=\ee^{\lambda t}$，得到$\lambda^2+2\lambda+25=0$，即$(\lambda+1)^2=-24$，两根为$-1\pm\ii\sqrt{24}$。故完整解应写成
+\[
+x=x_s+\ee^{-t}(C\cos\sqrt{24}t+D\sin\sqrt{24}t).
+\]
+代入位移初值得$C=-40/73$。记$\omega_d=\sqrt{24}$，按乘积法则，
+\[\dot x_h=\ee^{-t}\bigl[-C\cos\omega_dt-D\sin\omega_dt
+-C\omega_d\sin\omega_dt+D\omega_d\cos\omega_dt\bigr],\]
+而$\dot x_s=(-120\sin3t+45\cos3t)/73$。令$t=0$：
+\[
+0=\frac{45}{73}-C+\sqrt{24}D,
+\qquad D=-\frac{85}{73\sqrt{24}}.
+\]
+所求运动为
+\[
+x(t)=\frac{40\cos3t+15\sin3t}{73}
+-\frac{\ee^{-t}}{73}\left(40\cos\sqrt{24}t+
+\frac{85}{\sqrt{24}}\sin\sqrt{24}t\right)\ \mathrm m.
+\]
+初始时刻，弹簧力和阻尼力都为零，质量为$1\,\mathrm{kg}$的物块只受$10\,\mathrm N$的驱动力，故初始加速度为$10\,\mathrm{m/s^2}$。
+
+图\ref{fig:eg-1-4}中的实线从原点以水平切线出发；齐次项随$\ee^{-t}$衰减，实线逐渐贴近虚线表示的受迫特解。
+\end{solution}
+
+\subsection{共振频率依赖于观察量}
+求位移幅值最大值，等价于极小化 $D(\omega)=(k-m\omega^2)^2+b^2\omega^2$。求导得
+\[
+D'=2(k-m\omega^2)(-2m\omega)+2b^2\omega
+=2\omega[-2m(k-m\omega^2)+b^2].
+\]
+若 $\omega_0^2>2\gamma^2$，非零峰频率为 $\omega_r=\sqrt{\omega_0^2-2\gamma^2}$；否则幅值在正频率上没有非零局部峰值。$\omega_0$ 则始终是相位滞后为 $\pi/2$ 的频率。两者一般不同。
+
+稳态速度峰值为$V=\omega A$。对$V^2=F_0^2\omega^2/D$用商法则，
+\[\frac{\dd V^2}{\dd\omega}
+=F_0^2\frac{2\omega D-\omega^2D'}{D^2}
+=\frac{2F_0^2\omega(k^2-m^2\omega^4)}{D^2}.\]
+在$b>0,\omega>0$时，$D>0$，导数于$\omega=\sqrt{k/m}$两侧由正变负，故速度峰在$\omega_0$。平均耗散功率$\overline P=bV^2/2$也在此频率最大。谈论共振时须说明所观察的是位移、速度还是功率。
+
+\subsection{能量平衡与无阻尼共振}
+令 $E=mv^2/2+kx^2/2$，方程乘以 $v$ 得
+\begin{equation}
+\frac{\dd E}{\dd t}=F_0v\cos\omega t-bv^2.
+\end{equation}
+在稳态一个周期的平均能量变化为零，输入平均功率等于耗散平均功率。由$v=-\omega A\sin(\omega t-\delta)$展开瞬时输入功率，
+\[F_0v\cos\omega t=F_0\omega A
+\bigl[\sin\delta\cos^2\omega t-\cos\delta\sin\omega t\cos\omega t\bigr].\]
+取$T=2\pi/\omega$，两个平均积分分别为
+\[\frac1T\left[\frac t2+\frac{\sin2\omega t}{4\omega}\right]_0^T=\frac12,
+\qquad
+\frac1T\left[\frac{\sin^2\omega t}{2\omega}\right]_0^T=0.\]
+故输入平均功率为$F_0\omega A\sin\delta/2$。再代入
+$\sin\delta=b\omega/\sqrt D$和$A=F_0/\sqrt D$，得到$b\omega^2A^2/2$。
+
+当 $b=0,\omega=\omega_0$ 时，稳态相量分母为零，原公式失效。试探共振特解为
+\begin{equation}
+x_p=\frac{F_0}{2m\omega_0}t\sin\omega_0t.
+\end{equation}
+系数由下面的恒等式确定：
+\begin{equation}\label{eq:resonant-secular-identity}
+\frac{\dd^2}{\dd t^2}(t\sin\omega_0t)
++\omega_0^2t\sin\omega_0t=2\omega_0\cos\omega_0t.
+\end{equation}
+为得到这个恒等式，固定$\omega_0$，依次使用乘积法则：
+\begin{align*}
+\frac{\dd}{\dd t}(t\sin\omega_0t)&=\sin\omega_0t+\omega_0t\cos\omega_0t,\\
+\frac{\dd^2}{\dd t^2}(t\sin\omega_0t)
+&=2\omega_0\cos\omega_0t-\omega_0^2t\sin\omega_0t.
+\end{align*}
+最后一项与方程中的弹性项相消，剩余项确定特解系数。图\ref{fig:hw-1-5}中的包络随时间线性增长，表现了无阻尼共振中持续积累能量的过程。
+
+\subsection{把非正弦驱动拆成各频率}
+线性振子对每个谐波独立响应。若驱动力的第 $n$ 次谐波相量为 $F_n$，稳态位移对应
+\[
+X_n=\frac{F_n}{k-mn^2\omega_f^2+\ii bn\omega_f}.
+\]
+将各频率响应取实部后相加，便得到总稳态。对于方波驱动，高次系数已经按 $1/n$ 下降；位移响应在高频又按 $1/n^2$ 降低，所以位移通常比驱动力平滑。若某一谐波接近系统共振，它会被选择性放大；响应中各频率的相对强弱由驱动力谱和系统的频率响应共同决定。
+\end{solution}
+\begin{limitcheck}
+衰减常数有逆时间量纲。经过多个衰减时间，位移趋于与驱动同频的周期响应。位置的初值带长度量纲，速度的初值带长度每时间的量纲；在刚切换后的无限短时间内，有限的驱动力改变量产生的速度增量趋零。
+\end{limitcheck}
+\begin{olympiadext}
+振子原处于旧驱动的稳态，某时刻驱动力振幅加倍而相位连续，求此刻后暂态的初始位移和速度。（提示：用切换瞬间的实际位移、速度减去新稳态的两项初值，见图~\ref{edition:variant:2-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-2.45,0)--(2.55,0)node[right]{$t$};\draw[axis](-2.3,-1.25)--(-2.3,1.25)node[above]{$F/F_0$};
+\draw[physMain,domain=-2.25:0,samples=100]plot(\x,{.52*cos(160*\x)});
+\draw[physMain,domain=0:2.2,samples=100]plot(\x,{1.04*cos(160*\x)});
+\draw[auxLine](0,-1.15)--(0,1.26)node[above]{切换};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{阻尼模型的完整比较}
+\label{edition:sec:2-4}
+\begin{problem}
+从两个同向峰怎样分别求阻尼和固有频率？
+\end{problem}
+\begin{solution}[推导]
+\subsection{相同初值下的三类自由响应}
+取相同的初始位移$x_0>0$和零初速度，定义无量纲位移$q=x/x_0$、时间$\tau=\omega_0t$和阻尼比$\zeta=\gamma/\omega_0=b/(2m\omega_0)$。撇号表示对$\tau$求导，由链式法则有$\dot x=x_0\omega_0q'$、$\ddot x=x_0\omega_0^2q''$。代入自由运动方程并除以$mx_0\omega_0^2$，得到$q''+2\zeta q'+q=0$。特征方程配方为$(s+\zeta)^2=\zeta^2-1$，对同一初态$q(0)=1,q'(0)=0$分别求常数。
+
+欠阻尼$0\le\zeta<1$时，记$w=\sqrt{1-\zeta^2}$，通解为$q=\ee^{-\zeta\tau}(A\cos w\tau+B\sin w\tau)$。初值给出$A=1$、$-\zeta A+wB=0$，所以$B=\zeta/w$，即
+\[
+\boxed{q=\ee^{-\zeta\tau}\left[\cos(\sqrt{1-\zeta^2}\tau)+\frac{\zeta}{\sqrt{1-\zeta^2}}\sin(\sqrt{1-\zeta^2}\tau)\right]}.
+\]
+临界阻尼时，设$q=\ee^{-\tau}u(\tau)$。两次乘积求导得到
+\[q'=\ee^{-\tau}(u'-u),\qquad q''=\ee^{-\tau}(u''-2u'+u).\]
+代入$q''+2q'+q=0$，括号内$-2u'+2u'=0$、$u-2u+u=0$，剩下$u''=0$。先从$u''=0$积分，$u'(\tau)-u'(0)=\int_0^\tau0\dd\sigma=0$，因此$u'=B$为常量；再积分，
+\[
+u(\tau)-u(0)=\int_0^\tau B\dd\sigma=B\tau,
+\qquad u=A+B\tau.
+\]
+由$q(0)=1$得$A=1$，由$q'(0)=0$得$B-A=0$，所以$q=(1+\tau)\ee^{-\tau}$。
+
+过阻尼时令$d=\sqrt{\zeta^2-1}$、$s_\pm=-\zeta\pm d$，通解为$q=A\ee^{s_+\tau}+B\ee^{s_-\tau}$。两初值为$A+B=1$、$s_+A+s_-B=0$，解得$A=-s_-/(s_+-s_-)=(\zeta+d)/(2d)$、$B=s_+/(s_+-s_-)=(d-\zeta)/(2d)$。因此
+\[
+q=\frac{\zeta+d}{2d}\ee^{(-\zeta+d)\tau}+\frac{d-\zeta}{2d}\ee^{(-\zeta-d)\tau}.
+\]
+过阻尼的慢衰减率可有理化为$\zeta-d=(\zeta^2-d^2)/(\zeta+d)=1/(\zeta+d)$，在大$\zeta$时约为$1/(2\zeta)$。因此阻尼过大时，回到平衡点的过程反而变慢。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.64cm,y=1.65cm]
+\draw[bookaxis](0,0)--(8.7,0)node[right]{$\tau$};\draw[bookaxis](0,-.7)--(0,1.25)node[above]{$q$};
+\draw[physMain,thick,domain=0:8.4,samples=180]plot(\x,{exp(-.2*\x)*(cos(deg(sqrt(.96)*\x))+.2/sqrt(.96)*sin(deg(sqrt(.96)*\x)))});
+\draw[auxLine,dashed,domain=0:8.4,samples=130]plot(\x,{(1+\x)*exp(-\x)});
+\draw[auxLine,dotted,thick,domain=0:8.4,samples=130]plot(\x,{(1.5+sqrt(1.25))/(2*sqrt(1.25))*exp((-1.5+sqrt(1.25))*\x)+(sqrt(1.25)-1.5)/(2*sqrt(1.25))*exp((-1.5-sqrt(1.25))*\x)});
+\node[left]at(0,1){$1$};\foreach\t in{2,4,6,8}{\draw[physMain](\t,.025)--(\t,-.025)node[below]{$\t$};}
+\end{tikzpicture}
+\caption{同一初值的自由响应：实线 $\zeta=0.2$，虚线 $\zeta=1$，点线 $\zeta=1.5$。}
+\label{fig:orig-005}
+\end{figure}
+
+\subsection{位移响应、相位响应与品质因数}
+以$\Omega=\omega/\omega_0$表示驱动频率，阻尼比为$\zeta=\gamma/\omega_0$。相位滞后在$\Omega=1$时为$\pi/2$。图\ref{fig:orig-006}中，阻尼越小，曲线在固有频率附近越陡，表明微小的频率变化也会使相位明显改变。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2.1cm,y=2.7cm]
+\draw[bookaxis](0,0)--(2.75,0)node[right]{$\Omega$};\draw[bookaxis](0,0)--(0,1.2)node[above]{$\delta$};
+\draw[physMain,thick,domain=0:2.6,samples=150]plot(\x,{atan2(.2*\x,1-\x*\x)/180});
+\draw[auxLine,dashed,domain=0:2.6,samples=150]plot(\x,{atan2(.6*\x,1-\x*\x)/180});
+\draw[auxLine,dotted,thick,domain=0:2.6,samples=150]plot(\x,{atan2(1.4*\x,1-\x*\x)/180});
+\draw[bookguide](1,0)--(1,.5)--(0,.5);\node[left]at(0,.5){$\pi/2$};\node[left]at(0,1){$\pi$};\foreach\t in{1,2}{\draw[physMain](\t,.02)--(\t,-.02)node[below]{$\t$};}
+\end{tikzpicture}
+\caption{不同阻尼的相位响应：实线 $\zeta=0.1$，虚线 $0.3$，点线 $0.7$。}
+\label{fig:orig-006}
+\end{figure}
+
+对有阻尼振子，常定义品质因数$Q=\omega_0/(2\gamma)=1/(2\zeta)$。自由振幅包络按$\ee^{-\gamma t}$衰减，相同振动相位的能量按$\ee^{-2\gamma t}$衰减。弱阻尼时$T_d\simeq2\pi/\omega_0$，一周期损失比例为
+\[\frac{\Delta E}{E}=1-\ee^{-2\gamma T_d}
+\simeq2\gamma T_d\simeq\frac{4\pi\gamma}{\omega_0}.\]
+因此，弱阻尼下$Q\simeq2\pi E/\Delta E$：品质因数越大，每个振动周期损失的能量比例越小。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m1-006}\hypertarget{edq-18}{}
+相邻同方向位移峰值之比为 $x_n/x_{n+1}=\ee^{0.10}$，测得峰值间隔 $T_d$。求衰减率与固有角频率。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-006}{同向峰的时间间隔与峰值比}{
+\draw[->](-.4,0)--(7,0)node[right]{$ t $};\draw[->](0,-1.5)--(0,2.5)node[above]{$ x $};\draw[physMain,thick,domain=0:7,samples=140]plot(\x,{1.8*exp(-.1*\x/(2*pi))*(cos(\x r)+.1/(2*pi)*sin(\x r))});\draw[auxLine,dashed](0,1.8)--(6.283,1.8);\fill(0,1.8)circle(1.5pt)node[left]{$x_n$};\fill(6.283,1.6287)circle(1.5pt)node[above]{$x_{n+1}$};\draw[<->](0,-1.8)--(6.283,-1.8)node[midway,below]{$T_d$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-18}{}
+题设图\ref{fig:audit-m-q-006}标出的两次同向峰，在图\ref{fig:eg-1-5}中相隔$T_d$。它们具有相同的振动相位，峰值比由这段时间内的指数衰减决定。
+
+欠阻尼自由运动写成$x=A\ee^{-\gamma t}\cos(\omega_dt+\varphi)$。按乘积法则求导，
+\[
+\dot x=-A\ee^{-\gamma t}[\gamma\cos(\omega_dt+\varphi)+\omega_d\sin(\omega_dt+\varphi)].
+\]
+令$\dot x=0$，极值时刻满足
+\[
+\gamma\cos(\omega_dt+\varphi)+\omega_d\sin(\omega_dt+\varphi)=0
+\]
+确定。同向相邻极大值的相位相差 $2\pi$，所以 $T_d=2\pi/\omega_d$；两处三角因子相同，峰值之比便是 $\ee^{\gamma T_d}$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=2.3cm,y=1.4cm]
+\draw[bookaxis](0,0)--(3.3,0)node[right]{$t/T_d$};\draw[bookaxis](0,-1.15)--(0,1.4)node[above]{$x/x_n$};
+\draw[bookcurve,domain=0:3.05,samples=180]plot(\x,{exp(-.1*\x)*cos(360*\x-atan(.1/(2*pi)))/cos(atan(.1/(2*pi)))});
+\draw[bookguide,domain=0:3.05]plot(\x,{exp(-.1*\x)/cos(atan(.1/(2*pi)))});
+\foreach\t in{1,2,3}{\draw[bookguide](\t,0)--(\t,{exp(-.1*\t)});\fill(\t,{exp(-.1*\t)})circle(1.5pt);}
+\node[above right]at(0,1){$x_n$};\node[above right]at(1,{exp(-.1)}){$x_{n+1}$};
+\draw[<->](0,-1.27)--(1,-1.27)node[midway,below]{$T_d$};
+\node at(2.1,1.3){$x_{n+1}/x_n=\ee^{-0.10}$};
+\end{tikzpicture}
+\caption{例~\ref{src:ex:m1-006}：时间以实测峰间隔 $T_d$ 归一化。同向峰的三角因子相同，峰比只留下指数衰减。}\label{fig:eg-1-5}
+\end{figure}
+
+由题给对数比 $\gamma T_d=0.10$，得到
+\[
+\gamma=\frac{0.10}{T_d},\qquad
+\omega_d=\frac{2\pi}{T_d},\qquad
+\omega_0=\sqrt{\omega_d^2+\gamma^2}
+=\frac{\sqrt{4\pi^2+0.01}}{T_d}.
+\]
+两频率之比为 $\omega_0/\omega_d=\sqrt{1+(0.10/2\pi)^2}$，比1稍大。测得的峰间隔直接对应阻尼频率，求无阻尼固有频率还需用衰减量修正。
+
+
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+同向峰的间隔是阻尼周期，峰值比的对数无量纲。阻尼趋零时，相邻峰值趋于相等。对数衰减量除以两个峰之间经过的时间才具有阻尼率的量纲；当峰与峰的高度保持相等时，频率校正式退化为自由振子的角频率。
+\end{limitcheck}
+\begin{olympiadext}
+一轻阻尼振子每隔 $0.50\,\mathrm{s}$ 达到同向峰，相隔三个周期的峰值比为二，求阻尼率与无阻尼角频率。（提示：先取跨越三周期的对数衰减，再利用阻尼频率平方关系，以同向峰确定周期的整数倍，见图~\ref{edition:variant:2-4}，原图~\ref{fig:eg-1-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[x=2.3cm,y=1.4cm]
+\draw[bookaxis](0,0)--(3.3,0)node[right]{$t/T_d$};\draw[bookaxis](0,-1.15)--(0,1.4)node[above]{$x/x_n$};
+\draw[bookcurve,domain=0:3.05,samples=180]plot(\x,{exp(-.1*\x)*cos(360*\x-atan(.1/(2*pi)))/cos(atan(.1/(2*pi)))});
+\draw[bookguide,domain=0:3.05]plot(\x,{exp(-.1*\x)/cos(atan(.1/(2*pi)))});
+\foreach\t in{1,2,3}{\draw[bookguide](\t,0)--(\t,{exp(-.1*\t)});\fill(\t,{exp(-.1*\t)})circle(1.5pt);}
+\node[above right]at(0,1){$x_n$};\node[above right]at(1,{exp(-.1)}){$x_{n+1}$};
+\draw[<->](0,-1.27)--(1,-1.27)node[midway,below]{$T_d$};
+\node at(2.1,1.3){$x_{n+1}/x_n=\ee^{-0.10}$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-4}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{近似的尺度：共振附近该保留什么}
+\label{edition:sec:2-5}
+\begin{problem}
+共振曲线的宽度给出哪个耗散量？
+\end{problem}
+\begin{solution}[推导]
+\subsection{先找小参数，再展开}
+对 $\omega_0=\sqrt{k/m}$，令 $\Omega=\omega/\omega_0$、$\zeta=b/(2m\omega_0)$。位移幅值除以静态位移 $F_0/k$，得到
+\[
+\mathcal A(\Omega)=\bigl[(1-\Omega^2)^2+4\zeta^2\Omega^2\bigr]^{-1/2}.
+\]
+设 $\zeta\ll1$。如果 $\Omega$ 与1相隔一个固定的量，阻尼项是小修正；在 $\Omega=1$ 附近，第一项也很小，阻尼却决定了振幅的尺度。这两段频率对应不同的展开尺度。
+
+写 $\Omega=1+\varepsilon$，则 $1-\Omega^2=-2\varepsilon-\varepsilon^2$。在 $\varepsilon=O(\zeta)$ 的窄频带内，分母平方的主要项是 $4\varepsilon^2+4\zeta^2$，故
+\begin{equation}\label{eq:near-resonance}
+\mathcal A\simeq\frac1{2\sqrt{\varepsilon^2+\zeta^2}}.
+\end{equation}
+这里舍去的项相对于主要项为$O(\zeta)$。在失谐量与阻尼比同阶的频带中，两项共同决定分母；特别在$\varepsilon=0$，即驱动频率等于$\omega_0$时，幅值为$1/(2\zeta)$。首阶曲线也在此取峰值；精确位移峰的频率为$\omega_0\sqrt{1-2\zeta^2}$，相对$\omega_0$的偏移从$O(\zeta^2)$开始。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.55cm,y=2cm]
+\draw[bookaxis](-5.3,0)--(5.4,0)node[right]{$\varepsilon/\zeta$};\draw[bookaxis](0,0)--(0,1.3)node[above]{$2\zeta\mathcal A$};
+\draw[bookcurve,domain=-5:5,samples=150]plot(\x,{1/sqrt(1+\x*\x)});
+\draw[bookguide](-1,0)--(-1,.707)--(1,.707)--(1,0);
+\node[below]at(-1,0){$-1$};\node[below]at(1,0){$1$};\node[left]at(0,1){$1$};\node[right]at(1.4,.72){$1/\sqrt2$};
+\end{tikzpicture}
+\caption{弱阻尼共振带的缩放图。横轴改用失谐量与阻尼比之比后，不同弱阻尼系统具有同一首阶形状。}
+\label{fig:orig-007}
+\end{figure}
+
+\subsection{半功率宽度与近似精度}
+平均耗散功率为 $b\omega^2A^2/2$。在上述窄带内，$\omega^2$ 的相对变化仅为 $O(\zeta)$，因此首阶半功率点满足 $|\varepsilon|=\zeta$，全宽约为 $2\zeta\omega_0$，相应 $Q\simeq\omega_0/\Delta\omega=1/(2\zeta)$。
+
+需要更高精度时，直接处理功率式。以 $r=\omega/\omega_0$ 表示，取$\zeta>0,r>0$，半功率条件为
+$(1-r^2)^2=4\zeta^2r^2$。开方后须按峰的两侧分支：
+\[
+\begin{aligned}
+0<r<1:&\quad 1-r^2=2\zeta r,
+&& (r+\zeta)^2=1+\zeta^2,\\
+r>1:&\quad r^2-1=2\zeta r,
+&& (r-\zeta)^2=1+\zeta^2.
+\end{aligned}
+\]
+各支保留符合相应区间的正根，得到
+\[
+r_\pm=\sqrt{1+\zeta^2}\pm\zeta.
+\]
+因此，恒幅力驱动、黏性阻尼模型的功率半高全宽恰好为$2\zeta\omega_0$。两根相乘为$r_-r_+=1$，所以两半高点的几何平均等于$\omega_0$；两根相加为$2\sqrt{1+\zeta^2}$，故算术平均略高于$\omega_0$。精确曲线的这一偏斜来自首阶近似中略去的高阶项。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m1-007}\hypertarget{edq-19}{}
+某振子的功率峰出现在 $100\,\mathrm{rad/s}$，半功率点为 $\omega_-,\omega_+$，测得宽度 $4\,\mathrm{rad/s}$。估计阻尼比、品质因数和位移峰的位置。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-007}{功率峰与两个半功率点。横坐标在峰附近按线性尺度放大}{
+\draw[vecKin,->](-3.5,0)--(3.7,0)node[right]{$\omega$};
+\draw[->](-3.3,0)--(-3.3,2.7)node[above]{$\overline P/P_{\max}$};
+\draw[physMain,thick,domain=-3:3,samples=180]plot(\x,{2.2*.0016*(1+.02*\x)^2/((1-(1+.02*\x)^2)^2+.0016*(1+.02*\x)^2)});
+\draw[auxLine,dashed](-3.3,1.1)--(3.1,1.1);\node[left]at(-3.3,1.1){$1/2$};
+\draw[auxLine,dotted](0,0)--(0,2.2);\node[above]at(0,2.25){$\omega_0=100\,\mathrm{rad/s}$};
+\foreach\v/\lab in{-.9900009998/\omega_-,1.0099990002/\omega_+}{\fill(\v,1.1)circle(1.5pt);\draw[auxLine,dotted](\v,0)--(\v,1.1);\node[below]at(\v,0){$\lab$};}
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-19}{}
+题设图\ref{fig:audit-m-q-007}给出功率曲线。图\ref{fig:eg-1-6}中的半高线与曲线交于两个半功率点，交点满足$\overline P=P_{\max}/2$。
+
+恒幅外力驱动的黏性阻尼振子，其平均功率为
+\[
+\overline P(\omega)=\frac{F_0^2}{2b}
+\frac{b^2\omega^2}{(k-m\omega^2)^2+b^2\omega^2}.
+\]
+分式在 $k-m\omega^2=0$ 时为1，所以功率峰给出 $\omega_0=100\,\mathrm{rad/s}$。半功率条件是
+\[
+|k-m\omega^2|=b\omega.
+\]
+令 $\gamma=b/(2m)$，两正根分别为
+\[
+\boxed{\omega_-=\sqrt{\omega_0^2+\gamma^2}-\gamma,
+\qquad \omega_+=\sqrt{\omega_0^2+\gamma^2}+\gamma}.
+\]
+由此峰宽恰为 $2\gamma=4\,\mathrm{rad/s}$，从而
+\[
+\gamma=2\,\mathrm{s^{-1}},\quad
+\zeta=\gamma/\omega_0=0.02,\quad Q=1/(2\zeta)=25.
+\]
+位移幅值的分母没有功率式分子中的 $\omega^2$。对它另行求极值得
+\[
+\omega_{x,r}=\sqrt{\omega_0^2-2\gamma^2}
+=\sqrt{9992}\simeq99.960\,\mathrm{rad/s}.
+\]
+峰宽关系在本题模型中是精确的；最后的十进制数作了舍入。位移峰与功率峰约差 $0.040\,\mathrm{rad/s}$，测量分辨率需小于这个差值才有望区分。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.1cm,y=2.3cm]
+\draw[bookaxis](-3.4,0)--(3.6,0)node[right]{$\omega$};\draw[bookaxis](-3.2,0)--(-3.2,1.22)node[above]{$\overline P/P_{\max}$};
+\draw[bookcurve,domain=-3:3,samples=180]plot(\x,{.0016*(1+.02*\x)^2/((1-(1+.02*\x)^2)^2+.0016*(1+.02*\x)^2)});
+\draw[bookguide](-3.2,.5)--(3,.5);\node[left]at(-3.2,.5){$1/2$};
+\draw[bookguide](0,0)--(0,1);\node[below]at(0,0){$100$};
+\foreach\v/\lab in{-.9900009998/\omega_-,1.0099990002/\omega_+}{\fill(\v,.5)circle(1.6pt);\draw[bookguide](\v,0)--(\v,.5);\node[below]at(\v,0){$\lab$};}
+\draw[<->](-.990001,-.23)--(1.009999,-.23)node[midway,below]{$4\,\mathrm{rad/s}$};
+\end{tikzpicture}
+\caption{例~\ref{src:ex:m1-007}：用两条半高交线读功率峰宽。半功率点不必关于峰频率严格对称，但其频差恰为 $2\gamma$。}\label{fig:eg-1-6}
+\end{figure}
+
+图上的宽度由两个半功率交点确定；位移峰与功率峰的距离则由两种响应各自的极值条件确定。
+\end{solution}
+
+\subsection{共振近似的应用}
+\begin{statementwithdiagram}
+\textbf{分母的尺度展开。} 在 $\Omega=1+\varepsilon$ 下展开分母平方，保留三阶项；当 $\varepsilon=O(\zeta)$ 时，哪些项同阶？\hypertarget{edq-20}{}
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-008}{共振附近同时比较失谐与阻尼的尺度}{
+\draw[vecKin,->](-.4,0)--(5,0)node[right]{$ \Omega $};\draw[->](0,-0.3)--(0,1.8)node[above]{$  $};\draw[physMain,very thick](.5,0)--(4.5,0);\draw[physMain](2.5,-.15)--(2.5,.15);\node[below]at(2.5,0){$1$};\draw[<->](2.5,.7)--(3.5,.7)node[midway,above]{$\varepsilon$};\node[above]at(2.5,1.4){$\Omega=1+\varepsilon,\quad\varepsilon=O(\zeta)$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-20}{}
+图\ref{fig:audit-m-q-008}给定$\varepsilon=O(\zeta)$，因此展开时须把失谐与阻尼放在同一阶数下比较。解图\ref{fig:class-1-1}采用幅值分母平方
+$D=(1-\Omega^2)^2+4\zeta^2\Omega^2$。代入$\Omega=1+\varepsilon$，先分开展开两项：
+\[
+ (1-\Omega^2)^2=(-2\varepsilon-\varepsilon^2)^2
+ =4\varepsilon^2+4\varepsilon^3+\varepsilon^4,
+\]
+\[
+ 4\zeta^2\Omega^2=4\zeta^2+8\zeta^2\varepsilon
+ +4\zeta^2\varepsilon^2.
+\]
+若$\varepsilon=O(\zeta)$，则二阶项为$4(\varepsilon^2+\zeta^2)$，
+三阶项为$4\varepsilon^3+8\zeta^2\varepsilon$；剩余两项同为四阶。
+令$u=\varepsilon/\zeta$，在$u=O(1)$、$\zeta\to0$时，
+\[
+ \frac{D}{4\zeta^2}
+ =1+u^2+\zeta(u^3+2u)
+ +\zeta^2\left(\frac{u^4}{4}+u^2\right).
+\]
+图中虚线$1+u^2$保留二阶分母；它与精确曲线的首个差别来自奇函数$u^3+2u$，故共振两侧的修正并不对称。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.15cm,y=.48cm]
+\draw[bookaxis](-2.3,0)--(2.6,0)node[right]{$u=\varepsilon/\zeta$};\draw[bookaxis](-2.2,0)--(-2.2,6.8)node[above]{$D/(4\zeta^2)$};
+\draw[bookcurve,domain=-2:2,samples=100]plot(\x,{((1-(1+.02*\x)^2)^2+.0016*(1+.02*\x)^2)/.0016});
+\draw[auxLine,dashed,domain=-2:2,samples=100]plot(\x,{1+(\x)^2});\node at(.3,6.5){实线：精确；虚线：二阶项};
+\end{tikzpicture}
+\caption{随堂练习1解图：示取 $\zeta=0.02$。当 $u=O(1)$，二阶项形成 $1+u^2$，三阶项使曲线出现首个不对称修正。}\label{fig:class-1-1}
+\end{figure}
+\end{solution}
+
+\begin{statementwithdiagram}
+\textbf{算例：位移半幅宽度。} 在弱阻尼的近共振近似下，求位移幅值降为峰值一半的两个频率及其间隔。\hypertarget{edq-21}{}
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-009}{半幅条件取在位移幅值的纵轴上}{
+\draw[->](-.4,0)--(4.5,0)node[right]{$ |\varepsilon|/\zeta $};\draw[->](0,-0.3)--(0,2.8)node[above]{$ A/A_{\max} $};\draw[physMain,thick,domain=0:4,samples=100]plot(\x,{2.2/sqrt(1+\x*\x)});\draw[auxLine,dashed](0,1.1)--(4,1.1);\node[left]at(0,1.1){$1/2$};\node[left]at(0,2.2){$1$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-21}{}
+题设图\ref{fig:audit-m-q-009}指定幅值降至峰值的一半。解图\ref{fig:class-1-2}同时画出半幅线和半功率对应的幅值线。在弱阻尼、$|\varepsilon|=O(\zeta)$的首阶近似中，半幅条件为
+\[
+ \frac{A}{A_{\max}}\simeq
+ \frac{\zeta}{\sqrt{\varepsilon^2+\zeta^2}}=\frac12.
+\]
+两边平方，再移项得$\varepsilon^2+\zeta^2=4\zeta^2$，因此
+$|\varepsilon|=\sqrt3\zeta$，两交点间的无量纲半幅全宽为$2\sqrt3\zeta$。
+若取半功率，在这一近共振近似下功率正比于幅值平方，
+所以相应幅值比为$1/\sqrt2$，代入同一公式才得到$|\varepsilon|=\zeta$。
+图中的两条水平线代表不同条件。这里以$\Omega=1$为首阶峰位；
+精确位移峰位为$\sqrt{1-2\zeta^2}$，其偏移属于下一阶，精确宽度应从完整幅值式求解。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.7cm,y=2.8cm]
+\draw[bookaxis](0,0)--(3.4,0)node[right]{$|\varepsilon|/\zeta$};\draw[bookaxis](0,0)--(0,1.2)node[above]{$A/A_{\max}$};
+\draw[bookcurve,domain=0:3.1,samples=100]plot(\x,{1/sqrt(1+(\x)^2)});\draw[bookguide](0,.5)--(3.1,.5);\draw[auxLine,dotted](0,{1/sqrt(2)})--(3.1,{1/sqrt(2)});
+\draw[bookguide]({sqrt(3)},0)--({sqrt(3)},.5);\draw[auxLine,dotted](1,0)--(1,{1/sqrt(2)});
+\node[below]at(1,0){$1$};\node[below]at({sqrt(3)},0){$\sqrt3$};\node[left]at(0,.5){$1/2$};\node[left]at(0,{1/sqrt(2)}){$1/\sqrt2$};
+\end{tikzpicture}
+\caption{随堂练习2解图：半幅线与半功率对应的幅值线位于不同高度，交点的失谐量分别为 $\sqrt3\zeta$ 与 $\zeta$。}\label{fig:class-1-2}
+\end{figure}
+\end{solution}
+
+\begin{statementwithdiagram}
+\textbf{算例：弱阻尼振子的频率范围。} 对精确稳态幅值提取无阻尼部分，求忽略阻尼所需的频率条件，并说明近共振频带内的振幅尺度。\hypertarget{edq-22}{}
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-010}{弱阻尼模型仍保留阻尼元件}{
+\draw[physMain,very thick](0,-.8)--(0,.9);\draw[exspring](0,.35)--(2.4,.35);\node[above]at(1.2,.45){$ k $};\draw[physMain,thick](2.4,-.65)rectangle(3.5,.65);\node at(2.95,0){$ m $};\draw[physMain](0,-.35)--(.8,-.35);\draw[physMain](.8,-.6)--(.8,-.1)--(1.7,-.1);\draw[physMain](.8,-.6)--(1.7,-.6);\draw[physMain](1.35,-.55)--(1.35,-.15);\draw[physMain](1.35,-.35)--(2.4,-.35);\node[below]at(1.2,-.7){$ b\ll\sqrt{km} $};\draw[vecForce,->,thick](3.5,0)--(5,0)node[right]{$ F_0\cos\omega t $};\draw[->](2.4,-1.2)--(4,-1.2)node[right]{$x$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-22}{}
+图\ref{fig:audit-m-q-010}的阻尼器给出力$-b\dot x$。判断它能否忽略，需比较其相量与惯性、弹性合力的相量。解图\ref{fig:class-1-3}所用的精确稳态幅值为
+\[
+ A=\frac{F_0/k}{\sqrt{(1-\Omega^2)^2+4\zeta^2\Omega^2}}.
+\]
+远离$\Omega=1$时，可提取$|1-\Omega^2|$，写成
+\[
+ A=\frac{F_0/k}{|1-\Omega^2|}
+ \left[1+\left(\frac{2\zeta\Omega}{1-\Omega^2}\right)^2\right]^{-1/2}.
+\]
+因此无阻尼近似要求$2\zeta\Omega/|1-\Omega^2|\ll1$，被忽略的相对修正以这个比值的平方起始。
+在$\Omega=1+\varepsilon$附近，$|1-\Omega^2|\simeq2|\varepsilon|$；
+若$|\varepsilon|=O(\zeta)$，阻尼项与失谐项同阶，近似就失效。
+特别在$\Omega=1$，精确幅值为$F_0/(b\omega_0)$，而图中无阻尼虚线发散。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=3.5cm,y=.48cm]
+\fill[highlightFill](.9,0)rectangle(1.1,6);\begin{scope}\clip(0,0)rectangle(2,6);
+\draw[bookcurve,domain=0:2,samples=180]plot(\x,{1/sqrt((1-(\x)^2)^2+.0016*(\x)^2)});
+\draw[auxLine,dashed,domain=0:.98,samples=110]plot(\x,{1/abs(1-(\x)^2)});\draw[auxLine,dashed,domain=1.02:2,samples=110]plot(\x,{1/abs(1-(\x)^2)});\end{scope}
+\draw[bookaxis](0,0)--(2.2,0)node[right]{$\Omega$};\draw[bookaxis](0,0)--(0,6.8)node[above]{$A/(F_0/k)$};\node[below]at(1,0){$1$};
+\node[above]at(1,6){峰顶截去};\node at(1.75,4.3){实线：有阻尼};\node at(1.75,3.3){虚线：忽略阻尼};
+\end{tikzpicture}
+\caption{随堂练习3解图：示取 $\zeta=0.02$。共振附近的浅灰频带需保留阻尼，远离该频带时两曲线接近；阴影边界仅示意频带量级。}\label{fig:class-1-3}
+\end{figure}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+半功率宽度与阻尼率同为逆时间。小阻尼极限中，宽度与峰频率之比趋于零。两个半功率点的频差是角频率，其乘积却是角频率平方；当阻尼缓慢减小时，两个半功率点从峰的两侧逐渐趋近同一频率。
+\end{limitcheck}
+\begin{olympiadext}
+测速仪记录稳态速度振幅，找到功率半高处的两正频率，求它们的乘积与无阻尼固有频率的关系。（提示：把半高条件写成关于频率的两个二次方程，再合并两正根的乘积，见图~\ref{edition:variant:2-5}，原图~\ref{fig:eg-1-6}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[x=1.1cm,y=2.3cm]
+\draw[bookaxis](-3.4,0)--(3.6,0)node[right]{$\omega$};\draw[bookaxis](-3.2,0)--(-3.2,1.22)node[above]{$\overline P/P_{\max}$};
+\draw[bookcurve,domain=-3:3,samples=180]plot(\x,{.0016*(1+.02*\x)^2/((1-(1+.02*\x)^2)^2+.0016*(1+.02*\x)^2)});
+\draw[bookguide](-3.2,.5)--(3,.5);\node[left]at(-3.2,.5){$1/2$};
+\draw[bookguide](0,0)--(0,1);\node[below]at(0,0){$100$};
+\foreach\v/\lab in{-.9900009998/\omega_-,1.0099990002/\omega_+}{\fill(\v,.5)circle(1.6pt);\draw[bookguide](\v,0)--(\v,.5);\node[below]at(\v,0){$\lab$};}
+\draw[<->](-.990001,-.23)--(1.009999,-.23)node[midway,below]{$4\,\mathrm{rad/s}$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-5}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{交流电路中的复阻抗}
+\label{edition:sec:2-6}
+\begin{problem}
+相量的虚部过零时串联电路如何改变响应？
+\end{problem}
+\begin{solution}[推导]
+\subsection{从元件方程推导阻抗}
+仍使用 $\ee^{\ii\omega t}$ 的峰值相量约定。电阻满足 $u=Ri$，所以 $Z_R=R$；电感满足 $u=L\dot i$，所以 $Z_L=\ii\omega L$；电容满足 $i=C\dot u$，所以 $Z_C=1/(\ii\omega C)$。对 $\omega>0$，后者等于 $-\ii/(\omega C)$。
+
+电感电压相量由电流相量乘以$\ii\omega L$得到，方向逆时针转过$\pi/2$；电容电压相量则由电流相量除以$\ii\omega C$得到，方向顺时针转过$\pi/2$。因此电感电压超前电流，电容电压滞后电流。
+
+串联电路阻抗相加，串联 RLC 满足
+\begin{equation}
+Z=R+\ii\left(\omega L-\frac1{\omega C}\right),\qquad \widetilde I=\frac{\widetilde U}{Z}.
+\end{equation}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.9]
+\draw[physMain](0,0)--(0,1.1);\draw[physMain](0,1.5)circle(.4);\node at(0,1.5){$\sim$};\draw[physMain](0,1.9)--(0,2.5)--(1.1,2.5);
+\draw[physMain](1.1,2.25)rectangle(2.1,2.75);\node[above]at(1.6,2.8){$R$};\draw[physMain](2.1,2.5)--(2.6,2.5);
+\draw[decorate,decoration={coil,segment length=4pt,amplitude=3pt}](2.6,2.5)--(3.8,2.5);\node[above]at(3.2,2.9){$L$};
+\draw[physMain](3.8,2.5)--(4.4,2.5);\draw[physMain](4.4,2.1)--(4.4,2.9) (4.65,2.1)--(4.65,2.9);\node[above]at(4.52,2.95){$C$};
+\draw[physMain](4.65,2.5)--(5.2,2.5)--(5.2,0)--(0,0);\draw[bookaxis](.4,2.5)--(.9,2.5)node[midway,above]{$i$};
+\node[left]at(-.45,1.5){$u(t)$};
+\end{tikzpicture}
+\caption{串联 RLC 的共同电流。元件理想化，导线电阻忽略。}
+\label{fig:orig-008}
+\end{figure}
+
+并联电路的各支路电压相同，电流相加。由$\widetilde I_j=Y_j\widetilde U$可得$\widetilde I=(\sum_jY_j)\widetilde U$，所以总导纳$Y=1/Z$等于支路导纳之和。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m1-011}\hypertarget{edq-23}{}
+$R=30\,\Omega,L=0.20\,\mathrm H,C=100\,\mu\mathrm F$ 串联，电压 $u=10\cos100t\,\mathrm V$。求稳态电流与平均功率。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-011}{串联RLC回路中三个元件共用电流}{
+\draw[physMain](0,0)--(0,.55);\draw[physMain](0,1.45)--(0,2)--(.7,2);\draw[physMain](0,1)circle(.45);\node[left]at(-.5,1){$u(t)$};\draw[physMain](1.7,2)--(2.4,2);\draw[physMain](0.7,1.87)rectangle(1.7,2.13);\node[above]at(1.2,2.45){$ R $};\draw[physMain](3.4,2)--(4.1,2);\draw[exspring](2.4,2)--(3.4,2);\node[above]at(2.9,2.45){$ L $};\draw[physMain](5.1,2)--(5.8,2);\draw[physMain](4.1,2)--(4.4799999999999995,2);\draw[physMain](4.72,2)--(5.1,2);\draw[physMain](4.4799999999999995,1.65)--(4.4799999999999995,2.35);\draw[physMain](4.72,1.65)--(4.72,2.35);\node[above]at(4.6,2.45){$ C $};\draw[physMain](5.8,2)--(5.8,0)--(0,0);\draw[vecForce,->](2,0)--(1,0)node[midway,below]{$I$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-23}{}
+图\ref{fig:audit-m-q-011}与图\ref{fig:orig-008}中的三个元件串联，共用电流，因此总阻抗等于各元件阻抗之和。图\ref{fig:eg-1-7}将总阻抗的实部和虚部画成两条直角边。驱动角频率为 $100\,\mathrm{rad/s}$，电感、电容电抗分别为
+\[
+\omega L=20\,\Omega,\qquad (\omega C)^{-1}=100\,\Omega.
+\]
+故 $Z=30+\ii(20-100)=30-80\ii\,\Omega$。以电压为实相量 $U=10\,\mathrm V$，
+\[
+I=\frac{U}{Z}=\frac{10(30+80\ii)}{7300}
+=\frac{3+8\ii}{73}\,\mathrm A.
+\]
+电流峰值为 $|I|=1/\sqrt{73}\,\mathrm A$，相位为 $\phi=\arctan(8/3)>0$，所以
+\[
+\boxed{i(t)=\frac1{\sqrt{73}}\cos(100t+\phi)\ \mathrm A}.
+\]
+正相位说明电流超前电压，与总电抗为负相符。因题给10 V为峰值，平均电阻功率为
+\[
+\overline P=R I_{\rm rms}^2=\frac12R|I|^2=\frac{15}{73}\,\mathrm W.
+\]
+也可用 $U|I|\cos\phi/2$ 得到同值；若把峰值直接当有效值，会多算一倍。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.85]
+\draw[bookaxis](-.5,0)--(4.4,0)node[right]{$\Rea Z/\Omega$};\draw[bookaxis](0,-3.4)--(0,.8)node[above]{$\Ima Z/\Omega$};
+\draw[bookaxis,thick](0,0)--(1.2,0)node[midway,above]{$30$};
+\draw[bookaxis](1.2,0)--(1.2,-3.2)node[midway,right]{$-80$};
+\draw[bookaxis,thick](0,0)--(1.2,-3.2)node[below right]{$Z=30-80\ii$};
+\draw[physMain](.6,0)arc(0:-69.444:.6);\node[right]at(2.3,-1){$\Arg I=-\Arg Z>0$};
+\end{tikzpicture}
+\caption{例~\ref{src:ex:m1-011}：阻抗三角形的竖边是电感与电容电抗之差。电压相位取零后，电流相位等于阻抗相位的相反数。}\label{fig:eg-1-7}
+\end{figure}
+
+图中的阻抗指向第四象限，除以这个复数使电流相量逆时针转过相应角度，表现为电流超前电压。
+\end{solution}
+
+\subsection{电流共振与电容电压共振}
+恒幅电压驱动下，电流幅值 $I_0=U_0/|Z|$ 在 $\omega L=1/(\omega C)$ 时最大，角频率为 $1/\sqrt{LC}$。但电容电压幅值为 $U_{C0}=I_0/(\omega C)$，多出的 $1/\omega$ 会改变峰值位置。
+
+以电荷 $q$ 为变量，串联电路满足 $L\ddot q+R\dot q+q/C=u$。这与受迫振动严格对应：$L\leftrightarrow m,R\leftrightarrow b,1/C\leftrightarrow k$。电容电压 $q/C$ 与电荷同频同相，其非零峰频率存在时为
+\begin{equation}
+\omega_{C,r}^2=\frac1{LC}-\frac{R^2}{2L^2}>0.
+\end{equation}
+电流对应速度，因此电流峰频率又与电荷、电容电压的峰频率不同。两种系统具有相同形式的微分方程，因而频率响应也可逐项对应。
+\end{solution}
+\begin{limitcheck}
+感抗和容抗的单位均为欧姆。在串联共振点，总阻抗的模等于电阻。阻抗相角只与电抗和电阻的比值有关。离开共振很远而使总电抗远大于电阻时，在电源电压不变的条件下，电流和平均耗散功率都趋近零。
+\end{limitcheck}
+\begin{olympiadext}
+串联 RLC 电路以恒定有效电压驱动，在电流滞后电压 $45^\circ$ 时求电阻消耗的功率与共振功率之比。（提示：在阻抗三角形上比较斜边与实部，把示波器的相位读数转成阻抗虚实分量之比，见图~\ref{edition:variant:2-6}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.45,0)--(3.25,0)node[right]{$\operatorname{Re}$};\draw[axis](0,-.3)--(0,1.85)node[above]{$\operatorname{Im}$};\draw[physMain](0,0)--(1.45,1.45)node[right]{$Z$};\draw[auxLine](1.45,1.45)--(1.45,0)node[below]{$R$};\draw[auxLine](0:.52)arc(0:45:.52);\node at(23:.86){$45^\circ$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-6}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{并联电路、复功率与相位三角形}
+\label{edition:sec:2-7}
+\begin{problem}
+两条支路电流如何决定功率因数？
+\end{problem}
+\begin{solution}[推导]
+\subsection{串联相量图与并联导纳}
+串联 RLC 以电流为共同参考，电阻电压沿实轴，电感电压沿正虚轴，电容电压沿负虚轴。总电压是三者的矢量和，电抗电压可能相互抵消，但每个元件的电压不必为零。
+
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.72]
+\draw[bookaxis](0,0)--(4.8,0)node[right]{$\widetilde I\text{ 的方向}$};\draw[bookaxis](0,-1.9)--(0,3.3);
+\draw[bookaxis,thick](0,0)--(3,0)node[midway,below]{$U_R$};\draw[bookaxis](3,0)--(3,2.7)node[midway,left]{$U_L$};
+\draw[bookguide](3,2.7)--(3.65,2.7) (3,1.1)--(3.65,1.1);\draw[bookaxis](3.65,2.7)--(3.65,1.1)node[midway,right]{$U_C$};\draw[bookaxis,thick](0,0)--(3,1.1)node[midway,above]{$U$};
+\end{tikzpicture}
+\caption{感性串联电路的电压相量；电容电压箭头向下，总电压超前电流。}
+\label{fig:orig-009}
+\end{figure}
+
+并联电路以电压为共同参考，电流相加。理想并联 RC 导纳为 $Y=1/R+\ii\omega C$，并联 RLC 导纳为 $Y=1/R+\ii(\omega C-1/\omega L)$。导纳虚部是正时，电流超前电压；它与串联阻抗虚部的相位判据方向不同。
+
+\subsection{复功率的因子与符号}
+令电压、电流峰值相量为 $U,I$，定义复功率 $S=UI^*/2=P+\ii Q_{\rm re}$。其中 $P$ 是平均有功功率，$Q_{\rm re}$ 是无功功率，避免与品质因数混淆。若电压相位减去电流相位为 $\phi$，则
+\[
+\boxed{P=\tfrac12U_0I_0\cos\phi,\qquad Q_{\rm re}=\tfrac12U_0I_0\sin\phi}.
+\]
+这一定义可以直接由实电压、电流的乘积得到。写
+$u=(U\ee^{\ii\omega t}+U^*\ee^{-\ii\omega t})/2$，
+$i=(I\ee^{\ii\omega t}+I^*\ee^{-\ii\omega t})/2$，则
+\[
+ui=\frac14\left(UI\ee^{2\ii\omega t}+UI^*+U^*I+U^*I^*\ee^{-2\ii\omega t}\right).
+\]
+一个完整周期中，二倍频项的积分为零，两个常量项合为
+$P=(UI^*+U^*I)/4=\Rea(UI^*)/2$。采用有效值相量$U/\sqrt2,I/\sqrt2$时，相同功率写成它们与共轭的乘积。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m1-012}\hypertarget{edq-24}{}
+并联 RC 取 $R=100\,\Omega,C=20\,\mu\mathrm F,\omega=1000\,\mathrm{rad/s}$，电压峰值 $10\,\mathrm V$，相位为零。求稳态总电流及功率。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-012}{并联RC回路中两支路共用电压}{
+\draw[physMain](-.8,0)--(-.8,.55);\draw[physMain](-.8,1.45)--(-.8,2)--(5,2);\draw[physMain](-.8,0)--(5,0);\draw[physMain](-.8,1)circle(.45);\node[left]at(-1.3,1){$u(t)$};\draw[physMain](1.0,0)--(1.0,.6);\draw[physMain](1.0,1.4)--(1.0,2);\draw[physMain](0.87,.6)rectangle(1.13,1.4);\node[right]at(1.3,1){$ R $};\draw[physMain](2.7,0)--(2.7,.6);\draw[physMain](2.7,1.4)--(2.7,2);\draw[physMain](2.7,.6)--(2.7,.88);\draw[physMain](2.7,1.12)--(2.7,1.4);\draw[physMain](2.4000000000000004,.88)--(3.0,.88);\draw[physMain](2.4000000000000004,1.12)--(3.0,1.12);\node[right]at(3.0,1){$ C $};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-24}{}
+图\ref{fig:audit-m-q-012}中两支路共用电压，以它为实轴参考。图\ref{fig:eg-1-8}把电阻电流与电容电流画成两条互相垂直的边，总电流是两者之和。
+
+并联支路共用电压，应先相加电流或导纳。电阻导纳为 $1/R=0.01\,\mathrm S$，电容导纳为 $\ii\omega C=0.02\ii\,\mathrm S$，因此
+\[
+Y=0.01+0.02\ii,\qquad I=YU=0.1+0.2\ii\ \mathrm A.
+\]
+分别算得电阻电流 $0.1\cos\omega t$，电容电流 $-0.2\sin\omega t$；合成后为
+\[
+i(t)=\sqrt{0.05}\cos[1000t+\arctan(2)]\ \mathrm A.
+\]
+总电流峰值约0.2236 A。使用峰值相量时，复功率需带因子 $1/2$：
+\[
+S=\frac12UI^*=\frac12\times10(0.1-0.2\ii)=0.5-\ii\ \mathrm{VA}.
+\]
+所以有功功率为0.5 W，无功功率为 $-1\,\mathrm{var}$。另算电阻的 $U_0^2/(2R)=0.5\,\mathrm W$，与复功率的实部相符。电容的周期平均净吸收功率为零。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.25]
+\draw[bookaxis](-.3,0)--(3.1,0)node[right]{与 $U$ 同相};\draw[bookaxis](0,-.2)--(0,2.65)node[above]{超前 $\pi/2$};
+\draw[bookaxis,thick](0,0)--(1,0)node[midway,below]{$I_R=0.1$};
+\draw[bookaxis](1,0)--(1,2)node[midway,right]{$I_C=0.2\ii$};
+\draw[bookaxis,thick](0,0)--(1,2)node[above right]{$I=0.1+0.2\ii$};
+\draw[physMain](.6,0)arc(0:63.435:.6);\node at(32:.95){$\phi$};
+\node[right]at(1.7,.8){电流单位：A};
+\end{tikzpicture}
+\caption{例~\ref{src:ex:m1-012}：总电流是两支路电流的矢量和。水平投影 $I_R$ 决定有功功率，竖直分量来自电容。}\label{fig:eg-1-8}
+\end{figure}
+
+总电流的水平投影与电压同相。这一分量等于电阻电流，所以有功功率也等于电阻支路功率。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+有功功率等于有效电压乘同相电流，单位为瓦。理想电容支路的电流同电压相差四分之一周期。把频率趋于零，电容支路逐渐近似开路，整体功率因数趋于一；大幅提高频率时，支路无功电流增大而有功电流与电压保持原有比例。
+\end{limitcheck}
+\begin{olympiadext}
+并联 RC 接恒定有效电压，频率提高两倍后功率因数成为原来的 $1/\sqrt2$，求原来的 $\omega RC$。（提示：用实、虚支路电流组成直角三角形，比较频率变化前后的两个直角三角形，取与电压同向的投影，见图~\ref{edition:variant:2-7}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.45,0)--(3.25,0)node[right]{$\operatorname{Re}$};\draw[axis](0,-.3)--(0,1.85)node[above]{$\operatorname{Im}$};\draw[physMain](0,0)--(1.7,0)node[below]{$I_R$};\draw[vecKin](1.7,0)--(1.7,.64)node[right]{$I_C$};\draw[vecKin](1.92,0)--(1.92,1.28)node[right]{$2I_C$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-7}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{本讲小结}
+\label{edition:sec:2-8}
+\begin{problem}
+由位移共振能否直接找到速度共振？
+\end{problem}
+\begin{solution}[]
+线性振动和交流电路的初态决定自由响应，同频驱动的稳态由复阻抗或复刚度确定。同一振子对位移、速度和平均功率给出不同的频率曲线。由待求物理量选取相应幅值并求极大，可得到各自的共振频率。窄带内的近似还要比较失谐与阻尼的相对尺度。
+\end{solution}
+\begin{limitcheck}
+速度振幅等于角频率乘位移振幅。零频稳态中位移有限，速度振幅趋于零。当阻尼逐渐减小时，两个峰的频率都趋向无阻尼固有频率，两峰频率平方之差随之趋零；阻尼率与这项频率平方之差的平方根同量纲。
+\end{limitcheck}
+\begin{olympiadext}
+在轻阻尼系统中实测速度峰频 $\omega_v$ 和位移峰频 $\omega_x$，求衰减率。（提示：分别对 $|X|^2$ 与 $\omega^2|X|^2$ 求极值，让两个峰都对应同一个固定驱动力幅值，分别写出极值条件再消去固有频率，见图~\ref{edition:variant:2-8}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(4,0)node[right]{$\omega$};
+\draw[auxLine](1.72,0)--(1.72,1.2);\draw[auxLine](2,0)--(2,1.8);
+\fill(1.72,0)circle(2pt)node[below left]{$\omega_x$};\fill(2,0)circle(2pt)node[below right]{$\omega_v$};
+\node[left]at(1.73,1.1){位移峰};\node[right]at(2,1.75){速度峰};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-8}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:2-9}
+\begin{problem}
+如何由串联电路的两次读数求电抗？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}\label{mp:complex:hw:2}\hypertarget{edq-25}{}
+合成 $2\cos\omega t+2\cos(\omega t+2\pi/3)$，并求合振动的初始值和初始导数。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-020}{两个等长相量的夹角为$2\pi/3$}{
+\draw[->](-.4,0)--(3.5,0)node[right]{$ \Rea z $};\draw[->](0,-0.7)--(0,2.432)node[above]{$ \Ima z $};\draw[->,thick](0,0)--(2,0)node[above right]{$ 2 $};\draw[->,thick](0,0)--(-1,1.732)node[above right]{$ 2\ee^{2\pi\ii/3} $};
+}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{mp:complex:hw:3}\hypertarget{edq-26}{}
+设 $x=A\cos\omega t$。写出 $x^2$ 的常量部分与二倍频部分，将结果与复指数平方的实部比较，说明常量部分来自哪一项乘积。
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-021}{平方运算作用于完整实信号}{
+\draw[vecKin,->](-.4,0)--(6.7,0)node[right]{$ \omega t $};\draw[->](0,-1.5)--(0,1.8)node[above]{$ x/A $};\draw[physMain,thick,domain=0:6.283,samples=100]plot(\x,{cos(\x r)});\draw[auxLine,dashed](0,1)--(6.3,1);\draw[auxLine,dashed](0,-1)--(6.3,-1);
+}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{mp:complex:hw:4}\hypertarget{edq-27}{}
+对 $m=1,b=2,k=10,F_0=6,\omega=2$（SI 单位），求稳态幅值、滞后相位、位移峰频率和平均耗散功率。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-022}{给定驱动下的位移和阻尼速度方向}{
+\draw[physMain,very thick](0,-.8)--(0,.9);\draw[exspring](0,.35)--(2.4,.35);\node[above]at(1.2,.45){$ 10 $};\draw[physMain,thick](2.4,-.65)rectangle(3.5,.65);\node at(2.95,0){$ 1 $};\draw[physMain](0,-.35)--(.8,-.35);\draw[physMain](.8,-.6)--(.8,-.1)--(1.7,-.1);\draw[physMain](.8,-.6)--(1.7,-.6);\draw[physMain](1.35,-.55)--(1.35,-.15);\draw[physMain](1.35,-.35)--(2.4,-.35);\node[below]at(1.2,-.7){$ 2 $};\draw[->,thick](3.5,0)--(5,0)node[right]{$ 6\cos2t $};\draw[->](2.4,-1.2)--(4,-1.2)node[right]{$x$};
+}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{mp:complex:hw:5}\hypertarget{edq-28}{}
+对无阻尼共振，验证 $x_p=F_0t\sin\omega_0t/(2m\omega_0)$，并加上齐次解使 $x(0)=\dot x(0)=0$。 装置见图\ref{fig:ex-1-4}。
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-023}{无阻尼振子受到固有频率的外力}{
+\draw[physMain,very thick](0,-.8)--(0,.9);\draw[exspring](0,.35)--(2.4,.35);\node[above]at(1.2,.45){$ k $};\draw[physMain,thick](2.4,-.65)rectangle(3.5,.65);\node at(2.95,0){$ m $};\draw[vecForce,->,thick](3.5,0)--(5,0)node[right]{$ F_0\cos\omega_0t $};\draw[->](2.4,-1.2)--(4,-1.2)node[right]{$x$};
+}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{mp:complex:hw:6}\hypertarget{edq-29}{}
+对串联 RLC，推导电容电压幅值；求 $R=10\,\Omega,L=0.1\,\mathrm H,C=100\,\mu\mathrm F$ 时电流峰频率和电容电压峰频率。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-024}{串联RLC中电容两端的测量位置}{
+\draw[physMain](0,0)--(0,.55);\draw[physMain](0,1.45)--(0,2)--(.7,2);\draw[physMain](0,1)circle(.45);\node[left]at(-.5,1){$u(t)$};\draw[physMain](1.7,2)--(2.4,2);\draw[physMain](0.7,1.87)rectangle(1.7,2.13);\node[above]at(1.2,2.45){$ R $};\draw[physMain](3.4,2)--(4.1,2);\draw[exspring](2.4,2)--(3.4,2);\node[above]at(2.9,2.45){$ L $};\draw[physMain](5.1,2)--(5.8,2);\draw[physMain](4.1,2)--(4.4799999999999995,2);\draw[physMain](4.72,2)--(5.1,2);\draw[physMain](4.4799999999999995,1.65)--(4.4799999999999995,2.35);\draw[physMain](4.72,1.65)--(4.72,2.35);\node[above]at(4.6,2.45){$ C $};\draw[physMain](5.8,2)--(5.8,0)--(0,0);\draw[vecForce,->](2,0)--(1,0)node[midway,below]{$I$};\node[below]at(4.6,1.3){$U_C$};
+}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{mp:complex:hw:11}\hypertarget{edq-30}{}
+欠阻尼自由振动的相邻同向位移峰值对数比为 $\Delta=\ln(x_n/x_{n+1})$。不用弱阻尼近似，求品质因数 $Q$ 与 $\Delta$ 的关系，再给出小 $\Delta$ 极限。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-029}{同向峰的对数比用于测量阻尼}{
+\draw[->](-.4,0)--(7,0)node[right]{$ t $};\draw[->](0,-1.5)--(0,2.5)node[above]{$ x $};\draw[physMain,thick,domain=0:7,samples=140]plot(\x,{1.8*exp(-.1*\x/(2*pi))*(cos(\x r)+.1/(2*pi)*sin(\x r))});\draw[auxLine,dashed](0,1.8)--(6.283,1.8);\fill(0,1.8)circle(1.5pt)node[left]{$x_n$};\fill(6.283,1.6287)circle(1.5pt)node[above]{$x_{n+1}$};\draw[<->](0,-1.8)--(6.283,-1.8)node[midway,below]{$T_d$};
+}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{mp:complex:hw:12}\hypertarget{edq-31}{}
+并联 RLC 取 $R=100\,\Omega,L=0.1\,\mathrm H,C=10\,\mu\mathrm F,\omega=1000\,\mathrm{rad/s}$，电压峰值10 V。求正弦稳态下各支路电流、总电流、复功率，说明无功抵消是否意味着两储能支路没有电流。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-030}{并联RLC的三支路电流分别计入}{
+\draw[physMain](-.8,0)--(-.8,.55);\draw[physMain](-.8,1.45)--(-.8,2)--(5,2);\draw[physMain](-.8,0)--(5,0);\draw[physMain](-.8,1)circle(.45);\node[left]at(-1.3,1){$u(t)$};\draw[physMain](1.0,0)--(1.0,.6);\draw[physMain](1.0,1.4)--(1.0,2);\draw[physMain](0.87,.6)rectangle(1.13,1.4);\node[right]at(1.3,1){$ R $};\draw[physMain](2.7,0)--(2.7,.6);\draw[physMain](2.7,1.4)--(2.7,2);\draw[decorate,decoration={coil,aspect=.5,segment length=4pt,amplitude=2pt}](2.7,.6)--(2.7,1.4);\node[right]at(3.0,1){$ L $};\draw[physMain](4.4,0)--(4.4,.6);\draw[physMain](4.4,1.4)--(4.4,2);\draw[physMain](4.4,.6)--(4.4,.88);\draw[physMain](4.4,1.12)--(4.4,1.4);\draw[physMain](4.1000000000000005,.88)--(4.7,.88);\draw[physMain](4.1000000000000005,1.12)--(4.7,1.12);\node[right]at(4.7,1){$ C $};
+}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{mp:complex:hw:13}\hypertarget{edq-32}{}
+周期 $2\pi$ 的函数在 $[-\pi,\pi]$ 上为 $f(t)=|t|$。求傅里叶系数，并用 $t=0$ 处的展开推出 $\sum_{n=1}^{\infty}n^{-2}$。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-031}{偶对称三角波在一个周期中的形状}{
+\draw[->](-.4,0)--(4,0)node[right]{$ t $};\draw[->](0,-0.3)--(0,3.6)node[above]{$ f $};\draw[physMain,thick](-3.14,3.14)--(0,0)--(3.14,3.14);\node[below]at(-3.14,0){$-\pi$};\node[below]at(3.14,0){$\pi$};
+}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{mp:complex:hw:15}\hypertarget{edq-33}{}
+质量 $m$ 通过弹簧 $k$ 和黏性阻尼器 $b$ 与同一运动底座连接，底座位移为 $y=Y\cos\omega t$，物块绝对位移为 $x$。自行列方程，求 $x$ 与相对位移 $x-y$ 的稳态相量。求低频、高频极限，并写出以相对位移为变量时的等效驱动力。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-033}{弹簧与阻尼器共同连接在运动底座上}{
+\draw[physMain,very thick](0,-.8)--(0,.9);\draw[exspring](0,.35)--(2.4,.35);\node[above]at(1.2,.45){$ k $};\draw[physMain,thick](2.4,-.65)rectangle(3.5,.65);\node at(2.95,0){$ m $};\draw[physMain](0,-.35)--(.8,-.35);\draw[physMain](.8,-.6)--(.8,-.1)--(1.7,-.1);\draw[physMain](.8,-.6)--(1.7,-.6);\draw[physMain](1.35,-.55)--(1.35,-.15);\draw[physMain](1.35,-.35)--(2.4,-.35);\node[below]at(1.2,-.7){$ b $};\draw[->](2.4,-1.2)--(4,-1.2)node[right]{$x$};\draw[->](-.5,-1.2)--(.7,-1.2)node[below]{$y(t)$};
+}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{mp:complex:hw:16}\hypertarget{edq-34}{}
+令 $\zeta=0.02$，分别用精确公式和共振附近首阶近似计算 $\Omega=0.98,1,1.02$ 处的无量纲位移幅值。比较相对误差；保持 $\Omega=0.5$ 不变而令 $\zeta\to0$ 时，应采用哪种近似？
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-034}{同一小阻尼下的三个近共振采样频率}{
+\draw[vecKin,->](-.4,0)--(5,0)node[right]{$ \Omega $};\draw[->](0,-0.3)--(0,1.8)node[above]{$  $};\foreach \x/\lab in {1/.98,2.5/1,4/1.02}{\draw[physMain](\x,-.15)--(\x,.15);\node[below]at(\x,0){$\lab$};}\node[above]at(2.5,1){$\zeta=0.02$};
+}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{mp:complex:hw:17}\hypertarget{edq-35}{}
+质量为1 kg的受迫振子在角频率2 rad/s时位移滞后恒幅驱动力 $\pi/2$，在1 rad/s时滞后 $\pi/4$。求刚度和黏性阻尼系数，判断位移曲线是否有非零频率峰，并求平均功率峰频率。 装置见图\ref{fig:ex-1-4}。
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-035}{由两个不同频率的相位记录反求系统参数}{
+\draw[physMain,very thick](0,-.8)--(0,.9);\draw[exspring](0,.35)--(2.4,.35);\node[above]at(1.2,.45){$ k $};\draw[physMain,thick](2.4,-.65)rectangle(3.5,.65);\node at(2.95,0){$ 1 $};\draw[physMain](0,-.35)--(.8,-.35);\draw[physMain](.8,-.6)--(.8,-.1)--(1.7,-.1);\draw[physMain](.8,-.6)--(1.7,-.6);\draw[physMain](1.35,-.55)--(1.35,-.15);\draw[physMain](1.35,-.35)--(2.4,-.35);\node[below]at(1.2,-.7){$ b $};\draw[vecForce,->,thick](3.5,0)--(5,0)node[right]{$ F_0\cos\omega t $};\draw[->](2.4,-1.2)--(4,-1.2)node[right]{$x$};\node[below]at(2.5,-1.8){$\phi(2)=\pi/2,\quad\phi(1)=\pi/4$};
+}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+阻抗的实部和虚部均以欧姆计。移去电容而保持频率不变时，电感的电抗仍为 $\omega L$。若频率很高，感抗主导相角并趋近正直角；若频率很低则容抗主导，相角趋近负直角。用角度恢复电抗时，还需乘以同一支路的电阻。
+\end{limitcheck}
+\begin{olympiadext}
+已知 $R$，在 $\omega$ 与 $2\omega$ 实测电压相对电流的相位，求 $L$ 和 $C$。（提示：用每次测得的 $R\tan\varphi$ 写一个线性关系，利用两次频率分别使感抗增大和容抗减小的倍数，消去其中一个未知元件参数，见图~\ref{edition:variant:2-9}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)--(.6,0);\draw[physMain](.6,-.13)rectangle(1.22,.13);\draw[physMain](1.22,0)--(1.6,0);\draw[physMain,domain=0:1,samples=100]plot({1.6+\x},{.16*sin(720*\x)});\draw[physMain](2.6,0)--(2.95,0) (2.95,-.27)--(2.95,.27) (3.08,-.27)--(3.08,.27) (3.08,0)--(3.7,0);\node[above]at(.91,.2){$R$};\node[above]at(2.1,.2){$L$};\node[above]at(3.02,.27){$C$};\node[below]at(1.85,-.28){$\omega,\ 2\omega$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-9}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:2-10}
+\begin{problem}
+怎样区分相量平均与功率平均？
+\end{problem}
+\begin{solution}[]
+\par\medskip\noindent\textbf{练习~\ref{mp:complex:hw:2}}\par\nobreak
+\begin{solution}\hypertarget{eda-25}{}
+图\ref{fig:audit-m-q-020}中的两相量等长，第二项相对第一项转过$2\pi/3$。
+在图\ref{fig:ex-1-2}中补成平行四边形，粗对角线就是要计算的合相量。
+
+以第一项为相位参考，合相量为
+\[
+X=2+2\ee^{2\pi\ii/3}
+=2+2(-1/2+\sqrt3\ii/2)=1+\sqrt3\ii.
+\]
+其模为2，辐角为 $\pi/3$，因此 $x=2\cos(\omega t+\pi/3)$。原式初值为 $2+2\cos(2\pi/3)=1$，合成式为 $2\cos(\pi/3)=1$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.15]
+\draw[bookaxis](-1.7,0)--(3,0)node[right]{$\Rea$};\draw[bookaxis](0,-.3)--(0,2.7)node[above]{$\Ima$};
+\draw[bookaxis](0,0)--(2,0)node[below]{$X_1=2$};\draw[bookaxis](0,0)--(120:2)node[above left]{$X_2$};
+\draw[bookguide](120:2)--(1,1.732051)--(2,0);\draw[bookaxis,thick](0,0)--(1,1.732051)node[above right]{$X=1+\sqrt3\ii$};
+\draw[bookguide](1,0)--(1,1.732051);\node[below]at(1,0){$1$};
+\draw[->](.55,0)arc(0:60:.55);\node at(30:.9){$\pi/3$};
+\end{tikzpicture}
+\caption{练习~\ref{mp:complex:hw:2}：虚线补成平行四边形，粗箭头为合相量。合相位为 $+\pi/3$，实轴投影给出 $x(0)=1$。}\label{fig:ex-1-2}
+\end{figure}
+
+对两个原振动分别求导，
+\[
+\dot x=-2\omega\sin\omega t-2\omega\sin(\omega t+2\pi/3),
+\qquad \dot x(0)=-\sqrt3\omega.
+\]
+合成式的导数为$-2\omega\sin(\omega t+\pi/3)$，在零时刻也取$-\sqrt3\omega$。
+
+合相量指向第一象限，实轴投影为1。其随时间逆时针转动时，实投影初始减小，对应 $\dot x(0)<0$。
+\end{solution}
+\par\medskip\noindent\textbf{练习~\ref{mp:complex:hw:3}}\par\nobreak
+\begin{solution}\hypertarget{eda-26}{}
+图\ref{fig:audit-m-q-021}中的实振动平方后始终非负。图\ref{fig:hw-1-3}将其平均高度和起伏分开表示，分别对应下面的常量项与二倍频项。
+
+先对实函数使用半角恒等式：
+\[
+x^2=A^2\cos^2\omega t=\frac{A^2}{2}+\frac{A^2}{2}\cos2\omega t.
+\]
+常量部分和二倍频部分的幅值都是 $A^2/2$。直接平方相量 $A$ 并取二倍频实部，会得到 $A^2\cos2\omega t$，与上式不符。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=.8cm,y=1.8cm]
+\draw[bookaxis](0,0)--(6.7,0)node[right]{$\omega t$};\draw[bookaxis](0,-.15)--(0,1.3)node[above]{$x^2/A^2$};
+\draw[bookcurve,domain=0:6.283185,samples=160]plot(\x,{cos(\x r)^2});\draw[bookguide](0,.5)--(6.3,.5)node[right]{$1/2$};
+\foreach\t/\lab in{0/0,3.141593/\pi,6.283185/2\pi}{\node[below]at(\t,0){$\lab$};}
+\node at(3.1,1.2){一个原周期内出现两个峰};
+\end{tikzpicture}
+\caption{练习~\ref{mp:complex:hw:3}：平方后曲线始终非负，平均值为 $A^2/2$，起伏角频率为 $2\omega$。}\label{fig:hw-1-3}
+\end{figure}
+
+对一般复相量，令 $u=X\ee^{\ii\omega t}$，用 $\Rea u=(u+\bar u)/2$ 展开：
+\[
+(\Rea u)^2=\frac{u^2+2u\bar u+\bar u^2}{4}
+=\frac{|X|^2}{2}+\frac12\Rea(X^2\ee^{2\ii\omega t}).
+\]
+中间的 $u\bar u$ 项正是直流部分的来源。平方将正、负频率分量两两相乘，同时产生零频和二倍频。
+
+曲线的平均高度为 $1/2$，对应展开中的常量项；二倍频项描述它相对这条中线的起伏。
+\end{solution}
+\par\medskip\noindent\textbf{练习~\ref{mp:complex:hw:4}}\par\nobreak
+\begin{solution}\hypertarget{eda-27}{}
+沿图\ref{fig:audit-m-q-022}的$x$方向取正，图\ref{fig:ex-1-4}中弹簧形变为$x$、阻尼器两端相对速度为$\dot x$。两力分别是$-kx$、$-b\dot x$，由此列运动方程。
+
+从方程 $\ddot x+2\dot x+10x=6\cos2t$ 出发，设 $x_s=\Rea(X\ee^{2\ii t})$，得到
+\[
+(10-4+4\ii)X=6,\qquad X=\frac6{6+4\ii}.
+\]
+因此幅值 $A=6/\sqrt{52}=3/\sqrt{13}\,\mathrm m$，滞后角 $\delta=\arctan(2/3)$，即 $x_s=A\cos(2t-\delta)$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.9]
+\draw[physMain,thick](0,-.8)--(0,.9);
+\draw[exspring](0,.35)--(3,.35);\node[above]at(1.5,.55){$k$};
+\draw[physMain](0,-.35)--(1.15,-.35);\draw[physMain](1.15,-.62)--(1.15,-.08)--(2.05,-.08);
+\draw[physMain](1.15,-.62)--(2.05,-.62);\draw[physMain](1.7,-.56)--(1.7,-.14);\draw[physMain](1.7,-.35)--(3,-.35);
+\node[below]at(1.55,-.65){$b$};\draw[physMain,thick](3,-.65)rectangle(4,.65);\node at(3.5,0){$m$};
+\draw[bookaxis](3,-1.1)--(4.5,-1.1)node[right]{$x$};
+\draw[bookaxis,thick](4,0)--(5.6,0)node[right]{$F_0\cos\omega t$};
+\end{tikzpicture}
+\caption{题~\ref{mp:complex:hw:4}、~\ref{mp:complex:hw:5}、~\ref{mp:complex:hw:17}：弹簧与黏性阻尼器并联连接物块，位移从平衡位置量起。题~\ref{mp:complex:hw:5}取 $b=0$。}\label{fig:ex-1-4}
+\end{figure}
+
+恒幅驱动力下，幅值分母平方为$D(\omega)=(10-\omega^2)^2+4\omega^2$。链式求导得
+\[D'=2(10-\omega^2)(-2\omega)+8\omega
+=4\omega(\omega^2-8).\]
+在正频率区间，$D'$于$\sqrt8$两侧由负变正，故分母在此最小，位移峰为$\omega_r=\sqrt8\,\mathrm{rad/s}$，小于固有频率$\sqrt{10}$。
+
+阻尼器的瞬时耗散功率为$2\dot x_s^2$。由$\dot x_s=-\omega A\sin(\omega t-\delta)$及$T=2\pi/\omega$，
+\[\frac1T\int_0^T\sin^2(\omega t-\delta)\dd t
+=\frac1T\left[\frac t2-\frac{\sin(2\omega t-2\delta)}{4\omega}\right]_0^T
+=\frac12.\]
+故周期平均给出
+\[
+\overline P=\frac{b\omega^2A^2}{2}
+=\frac{2\times4\times9}{2\times13}=\frac{36}{13}\,\mathrm W.
+\]
+另以输入功率 $F_0\omega A\sin\delta/2$ 计算，使用 $\sin\delta=2/\sqrt{13}$，也得同值。
+
+两元件对向右运动的物块分别给出 $-kx,-b\dot x$，它们进入复刚度的不同部分；平均耗散只由阻尼器计算。
+\end{solution}
+\par\medskip\noindent\textbf{练习~\ref{mp:complex:hw:5}}\par\nobreak
+\begin{solution}\hypertarget{eda-28}{}
+沿图\ref{fig:ex-1-4}的正方向取位移，并按图\ref{fig:audit-m-q-023}去掉阻尼器作用，即$b=0$。弹簧决定固有频率$\omega_0=\sqrt{k/m}$，驱动力与它同频；图\ref{fig:hw-1-5}画出待验证的共振响应。
+
+记 $C=F_0/(2m\omega_0)$，对候选解逐次求导：
+\[
+\dot x_p=C\sin\omega_0t+C\omega_0t\cos\omega_0t,
+\]
+\[
+\ddot x_p=2C\omega_0\cos\omega_0t-C\omega_0^2t\sin\omega_0t.
+\]
+代入 $m\ddot x_p+m\omega_0^2x_p$，两个含 $t\sin\omega_0t$ 的项相消，余下 $2mC\omega_0\cos\omega_0t=F_0\cos\omega_0t$，验证成立。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=.62cm,y=.3cm]
+\draw[bookaxis](0,0)--(13.8,0)node[right]{$\omega_0t$};\draw[bookaxis](0,-13)--(0,14)node[above]{$x_p/[F_0/(2m\omega_0^2)]$};
+\draw[bookguide](0,0)--(12.6,12.6) (0,0)--(12.6,-12.6);
+\draw[bookcurve,domain=0:12.56637,samples=200]plot(\x,{\x*sin(\x r)});\node at(8,12.5){包络正比于 $t$};
+\end{tikzpicture}
+\caption{练习~\ref{mp:complex:hw:5}：无阻尼共振解为 $t\sin\omega_0t$ 型，位移从零开始且初始切线水平，包络随时间线性增长。}\label{fig:hw-1-5}
+\end{figure}
+
+完整解还可加 $A\cos\omega_0t+B\sin\omega_0t$。本题 $x_p(0)=\dot x_p(0)=0$，故初值要求 $A=B=0$，候选解本身就是完整解。其中因子$t$描述共振过程中不断增长的振幅。
+
+
+\end{solution}
+\par\medskip\noindent\textbf{练习~\ref{mp:complex:hw:6}}\par\nobreak
+\begin{solution}\hypertarget{eda-29}{}
+图\ref{fig:audit-m-q-024}中，电容电压由共同电荷$q$决定。按图\ref{fig:ex-1-6}的电流正方向，沿回路相加各电压降，建立关于$q$的二阶方程。
+
+设电容电荷为$q$，基尔霍夫方程为$L\ddot q+R\dot q+q/C=U_0\cos\omega t$。代入$q=\Rea(\widetilde q\ee^{\ii\omega t})$，一次与二次导数分别产生$\ii\omega$、$-\omega^2$，故
+\[\left(\frac1C-L\omega^2+\ii R\omega\right)\widetilde q=U_0,
+\qquad
+\widetilde U_C=\frac{\widetilde q}{C}
+=\frac{U_0}{1-LC\omega^2+\ii RC\omega}.\]
+取模得到
+\[
+U_{C0}=\frac{U_0}{\sqrt{(1-LC\omega^2)^2+R^2C^2\omega^2}}.
+\]
+求电容电压峰，就是使分母平方 $D_C$ 最小。由
+\[
+D_C'=2(1-LC\omega^2)(-2LC\omega)+2R^2C^2\omega
+=2\omega[-2LC+2L^2C^2\omega^2+R^2C^2]=0
+\]
+得正频率驻点 $\omega_{C,r}^2=1/(LC)-R^2/(2L^2)$，只有右侧为正时才存在该峰。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[physMain](0,0)--(0,.45) (0,1.25)--(0,1.8)--(1,1.8);
+\draw[physMain](0,.85)circle(.4);\node at(0,.85){$\sim$};\node[left]at(-.4,.85){$u(t)$};
+\draw[physMain](1,1.6)rectangle(2,2);\node[above]at(1.5,2.05){$R$};\draw[physMain](2,1.8)--(2.5,1.8);
+\draw[physMain](2.5,1.8) arc(180:0:.1875) arc(180:0:.1875) arc(180:0:.1875) arc(180:0:.1875);\node[above]at(3.25,2.05){$L$};\draw[physMain](4,1.8)--(4.65,1.8);
+\draw[physMain](4.65,1.4)--(4.65,2.2) (4.9,1.4)--(4.9,2.2);\node[above]at(4.78,2.25){$C$};
+\draw[physMain](4.9,1.8)--(5.7,1.8)--(5.7,0)--(0,0);
+\draw[bookaxis](5.7,1.35)--(5.7,.4)node[midway,right]{$i$};
+\node at(4.65,1.1){$+$};\node at(5.05,1.1){$-$};\node[below]at(4.8,.9){$u_C$};
+\end{tikzpicture}
+\caption{题~\ref{mp:complex:hw:6}：串联 RLC 电路。电容电压按电流流入端为正。}\label{fig:ex-1-6}
+\end{figure}
+
+电流幅值为 $U_0/\sqrt{R^2+(\omega L-1/\omega C)^2}$，分母在电抗抵消时最小，故 $\omega_{I,r}=1/\sqrt{LC}$。代入题给参数，
+\[
+\omega_{C,r}=\sqrt{95000}\simeq308.221\,\mathrm{rad/s},\qquad
+\omega_{I,r}=\sqrt{100000}\simeq316.228\,\mathrm{rad/s}.
+\]
+电容电压与电流是不同的响应量，它们的峰值条件应分别求出。
+
+电容电压对应电荷，电流对应电荷的导数；图中的测量端不同，因此两个幅频峰的位置也不同。
+\end{solution}
+\par\medskip\noindent\textbf{练习~\ref{mp:complex:hw:11}}\par\nobreak
+\begin{solution}\hypertarget{eda-30}{}
+图\ref{fig:audit-m-q-029}与图\ref{fig:ex-1-11}中的相邻同向峰由两条竖线定位。横向间隔给出阻尼周期，纵向峰比给出包络衰减，无须预先采用弱阻尼近似。
+
+设欠阻尼运动为 $x=A\ee^{-\gamma t}\cos(\omega_dt+\varphi)$。同向相邻峰的相位相差 $2\pi$，所以 $T_d=2\pi/\omega_d$，峰值的共同三角因子相消，给出
+\[
+\Delta=\ln(x_n/x_{n+1})=\gamma T_d
+=\frac{2\pi\gamma}{\omega_d}.
+\]
+再用 $\omega_0^2=\omega_d^2+\gamma^2$ 和 $Q=\omega_0/(2\gamma)$，得
+\[
+Q=\frac12\sqrt{1+\frac{\omega_d^2}{\gamma^2}}
+=\frac{\sqrt{\Delta^2+4\pi^2}}{2\Delta}.
+\]
+对$0<\Delta\ll1$，先把根号中的$4\pi^2$提取出来，再用
+$(1+u)^{1/2}=1+u/2+O(u^2)$，其中$u=\Delta^2/(4\pi^2)$：
+\[
+Q=\frac\pi\Delta\sqrt{1+\frac{\Delta^2}{4\pi^2}}
+=\frac\pi\Delta\left[1+\frac{\Delta^2}{8\pi^2}
++O(\Delta^4)\right].
+\]
+首项为$\pi/\Delta$。若测得$\Delta=0$，则$\gamma=0$，对应$Q\to\infty$的无阻尼极限。两相邻峰处速度均为零，机械能正比位移平方，所以能量的对数衰减量是$2\Delta$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.9]
+\draw[bookaxis](0,0)--(6.6,0)node[right]{$t$};\draw[bookaxis](0,-1.5)--(0,1.7)node[above]{$x$};
+\draw[bookcurve,domain=0:6.2,samples=190]plot(\x,{1.35*exp(-.12*\x)*cos(180*\x)});
+\draw[bookguide,domain=0:6.2,samples=100]plot(\x,{1.35*exp(-.12*\x)});
+\foreach\n/\lab in{1/x_n,2/x_{n+1}}{
+\pgfmathsetmacro{\tpeak}{2*\n-atan(.12/pi)/180}
+\pgfmathsetmacro{\xpeak}{1.35*exp(-.12*\tpeak)*cos(180*\tpeak)}
+\draw[bookguide](\tpeak,0)--(\tpeak,\xpeak);
+\fill(\tpeak,\xpeak)circle(1.7pt)node[above right]{$\lab$};}
+\end{tikzpicture}
+\caption{题~\ref{mp:complex:hw:11}：相邻同向位移峰值；虚线示意衰减包络。}\label{fig:ex-1-11}
+\end{figure}
+
+
+\end{solution}
+\par\medskip\noindent\textbf{练习~\ref{mp:complex:hw:12}}\par\nobreak
+\begin{solution}\hypertarget{eda-31}{}
+图\ref{fig:audit-m-q-030}中三个支路共用电压。沿图\ref{fig:ex-1-12}由电压正端指向负端的箭头分别计算支路电流，再求总和。
+
+以电压相量 $U=10\,\mathrm V$ 为参考。三个支路的峰值电流为
+\[
+I_R=U/R=0.1\,\mathrm A,
+\qquad I_L=U/(\ii\omega L)=-0.1\ii\,\mathrm A,
+\qquad I_C=\ii\omega CU=0.1\ii\,\mathrm A.
+\]
+因此总电流 $I=I_R+I_L+I_C=0.1\,\mathrm A$，对应 $i=0.1\cos1000t\,\mathrm A$。电感电流滞后电压 $\pi/2$，电容电流超前 $\pi/2$，两者在总电流中逐时相消。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.9]
+\draw[physMain](0,0)--(6,0) (0,2.2)--(6,2.2);\draw[physMain](0,0)--(0,.7) (0,1.5)--(0,2.2);
+\draw[physMain](0,1.1)circle(.4);\node at(0,1.1){$\sim$};\node[left]at(-.4,1.1){$u$};
+\draw[physMain](2,0)--(2,.65) (2,1.55)--(2,2.2);\draw[physMain](1.8,.65)rectangle(2.2,1.55);\node[left]at(1.8,1.1){$R$};
+\draw[physMain](4,0)--(4,.6) (4,1.6)--(4,2.2);\draw[physMain](4,.6) arc(-90:90:.125) arc(-90:90:.125) arc(-90:90:.125) arc(-90:90:.125);\node[left]at(3.7,1.1){$L$};
+\draw[physMain](6,0)--(6,.95) (6,1.2)--(6,2.2);\draw[physMain](5.55,.95)--(6.45,.95) (5.55,1.2)--(6.45,1.2);\node[right]at(6.45,1.1){$C$};
+\foreach\x/\j in{2/R,4/L,6/C}{\draw[bookaxis](\x+.35,2)--(\x+.35,1.55)node[right]{$i_\j$};}
+\node[left]at(0,2.2){$+$};\node[left]at(0,0){$-$};
+\end{tikzpicture}
+\caption{题~\ref{mp:complex:hw:12}：并联 RLC，各支路电流正方向由电压正端流向负端。}\label{fig:ex-1-12}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.15]
+\draw[bookaxis](-.3,0)--(3.2,0)node[right]{$\Rea I$};
+\draw[bookaxis](0,-2.1)--(0,2.2)node[above]{$\Ima I$};
+\draw[bookaxis,thick](0,0)--(1.6,0)node[below]{$I_R=I=0.1\,\mathrm A$};
+\draw[bookaxis,thick](0,0)--(0,1.6)node[right]{$I_C=0.1\ii\,\mathrm A$};
+\draw[bookaxis,thick](0,0)--(0,-1.6)node[right]{$I_L=-0.1\ii\,\mathrm A$};
+\node[align=left,anchor=west]at(3.4,1){$I_C+I_L=0$\\电源电流与电压同相};
+\end{tikzpicture}
+\caption{练习~\ref{mp:complex:hw:12}的支路电流相量。电感、电容电流的竖直分量等长反向，总电流留下电阻支路的水平分量。}\label{fig:m1-parallel-currents}
+\end{figure}
+
+图\ref{fig:m1-parallel-currents}中，两个竖直分量相消，水平分量留下。复功率为 $S=UI^*/2=0.5\,\mathrm{VA}$，实部为0.5 W，虚部为零。分别看支路，有 $S_L=+0.5\ii\,\mathrm{VA}$、$S_C=-0.5\ii\,\mathrm{VA}$，它们各自都非零。两个储能支路各有电流，它们交换的无功能量在电源端合成为零。
+
+
+\end{solution}
+\par\medskip\noindent\textbf{练习~\ref{mp:complex:hw:13}}\par\nobreak
+\begin{solution}\hypertarget{eda-32}{}
+图\ref{fig:audit-m-q-031}与图\ref{fig:ex-1-13}画出的三角波为偶函数，正弦系数为零，接着计算常量项和余弦项。
+
+函数为偶函数，所以 $b_n=0$。按常量项为 $a_0/2$ 的约定，
+\[
+a_0=\frac2\pi\int_0^\pi t\dd t
+=\frac2\pi\left[\frac{t^2}{2}\right]_0^\pi=\pi.
+\]
+对余弦系数取$u=t$、$\dd v=\cos nt\dd t$，则$\dd u=\dd t$、$v=\sin nt/n$。分部积分得
+\begin{align*}
+a_n&=\frac2\pi\int_0^\pi t\cos nt\dd t\\
+&=\frac2\pi\left\{\left[\frac{t\sin nt}{n}\right]_0^\pi
+-\frac1n\int_0^\pi\sin nt\dd t\right\}\\
+&=\frac2\pi\left[\frac{t\sin nt}{n}+\frac{\cos nt}{n^2}\right]_0^\pi
+=\frac{2[(-1)^n-1]}{\pi n^2}.
+\end{align*}
+所以展开为$|t|=\pi/2-(4/\pi)\sum_{j\ge0}\cos[(2j+1)t]/(2j+1)^2$。系数绝对可和，且$t=0$是连续点，在此求值得
+\[0=\frac\pi2-\frac4\pi\sum_{j=0}^{\infty}\frac1{(2j+1)^2}
+\quad\Longrightarrow\quad
+\sum_{j=0}^{\infty}\frac1{(2j+1)^2}=\frac{\pi^2}{8}.\]
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.9]
+\draw[bookaxis](-4,0)--(4.1,0)node[right]{$t$};\draw[bookaxis](0,-.3)--(0,2)node[above]{$f(t)$};
+\draw[bookcurve](-3.6,0)--(-1.8,1.5)--(0,0)--(1.8,1.5)--(3.6,0);
+\draw[bookguide](-1.8,0)--(-1.8,1.5)--(1.8,1.5)--(1.8,0);
+\node[below]at(-1.8,0){$-\pi$};\node[below]at(1.8,0){$\pi$};\node[below left]at(0,0){$0$};\node[above left]at(0,1.5){$\pi$};
+\end{tikzpicture}
+\caption{题~\ref{mp:complex:hw:13}：$f(t)=|t|$ 在一个周期外按周期 $2\pi$ 延拓。}\label{fig:ex-1-13}
+\end{figure}
+
+设全和为 $S$，偶数项之和为 $S/4$，从而 $S-S/4=\pi^2/8$，解得 $S=\pi^2/6$。
+
+在图中的谷底 $t=0$，函数连续且取零，故可把级数在此求值；这一步给出奇数平方倒数和。
+\end{solution}
+\par\medskip\noindent\textbf{练习~\ref{mp:complex:hw:15}}\par\nobreak
+\begin{solution}\hypertarget{eda-33}{}
+图\ref{fig:audit-m-q-033}与图\ref{fig:ex-1-15}中，底座端位移为$y$，物块端位移为$x$。两元件连接相同的两个端点，形变是$x-y$，相对速度是$\dot x-\dot y$。
+
+弹簧伸长是 $x-y$，阻尼器两端相对速度是 $\dot x-\dot y$。只对物块列牛顿方程，
+\[
+m\ddot x=-k(x-y)-b(\dot x-\dot y).
+\]
+取底座相量为实数 $Y$，将谐波形式代入，得
+\[
+(k-m\omega^2+\ii b\omega)X=(k+\ii b\omega)Y.
+\]
+记分母为 $D$，则 $X=(k+\ii b\omega)Y/D$，进一步相减得
+\[
+X-Y=\frac{(k+\ii b\omega)-D}{D}Y
+=\frac{m\omega^2Y}{D}.
+\]
+低频极限$X/Y\to1$、$(X-Y)/Y\to0$；高频极限$X/Y\to0$、$(X-Y)/Y\to-1$。若改用$r=x-y$，则$x=r+y$、$\ddot x=\ddot r+\ddot y$，代入物块方程得到
+\[m(\ddot r+\ddot y)=-kr-b\dot r,
+\qquad m\ddot r+b\dot r+kr=-m\ddot y.\]
+由$\dot y=-\omega Y\sin\omega t$、$\ddot y=-\omega^2Y\cos\omega t$，等效外力幅值为$m\omega^2Y$。位移$Y$本身没有力的量纲。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+\draw[physMain,thick](0,-.8)--(0,.9);
+\draw[exspring](0,.35)--(3,.35);\node[above]at(1.5,.55){$k$};
+\draw[physMain](0,-.35)--(1.15,-.35);\draw[physMain](1.15,-.62)--(1.15,-.08)--(2.05,-.08);
+\draw[physMain](1.15,-.62)--(2.05,-.62);\draw[physMain](1.7,-.56)--(1.7,-.14);\draw[physMain](1.7,-.35)--(3,-.35);
+\node[below]at(1.55,-.65){$b$};\draw[physMain,thick](3,-.65)rectangle(4,.65);\node at(3.5,0){$m$};
+\draw[bookaxis](3,-1.1)--(4.5,-1.1)node[right]{$x$};
+\draw[bookaxis](-.7,-1.1)--(.6,-1.1)node[below right]{$y(t)$};\node[above]at(0,1){运动底座};
+\end{tikzpicture}
+\caption{题~\ref{mp:complex:hw:15}：弹簧和阻尼器的左端随同一底座运动；$x,y$ 均为绝对位移。}\label{fig:ex-1-15}
+\end{figure}
+
+
+\end{solution}
+\par\medskip\noindent\textbf{练习~\ref{mp:complex:hw:16}}\par\nobreak
+\begin{solution}\hypertarget{eda-34}{}
+图\ref{fig:audit-m-q-034}中的频率偏离1的量与$\zeta$同阶，因此可比较近共振首阶式与精确式。
+图\ref{fig:hw-1-16}放大近共振频带，分别画精确曲线与首阶式，三条竖线对应题给频率。
+
+精确无量纲幅值为
+\[
+\mathcal A(\Omega)=\frac1{\sqrt{(1-\Omega^2)^2+4\zeta^2\Omega^2}}.
+\]
+在近共振缩放 $\varepsilon=\Omega-1=O(\zeta)$ 下，保留首阶后分母为 $2\sqrt{\varepsilon^2+\zeta^2}$。代入 $\zeta=0.02$，得到
+\[
+\begin{array}{c|rr}
+\Omega&\text{精确值}&\text{首阶近似}\\
+0.98&17.9466&17.6777\\
+1&25.0000&25.0000\\
+1.02&17.4162&17.6777
+\end{array}
+\]
+以精确值为分母定义相对误差，两侧分别约为 $-1.50\%$ 和 $+1.50\%$，中心为零。近似将两侧写成对称，略去了高阶的不对称项。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.1cm,y=2.2cm]
+\draw[bookaxis](-3.2,0)--(3.5,0)node[right]{$\Omega$};\draw[bookaxis](-3,0)--(-3,1.2)node[above]{$\mathcal A/25$};
+\draw[bookcurve,domain=-2.8:2.8,samples=170]plot(\x,{.04/sqrt((1-(1+.02*\x)^2)^2+.0016*(1+.02*\x)^2)});
+\draw[auxLine,dashed,domain=-2.8:2.8,samples=170]plot(\x,{1/sqrt(1+(\x)^2)});
+\foreach\u/\lab in{-1/.98,0/1,1/1.02}{\draw[bookguide](\u,0)--(\u,{1/sqrt(1+(\u)^2)});\node[below]at(\u,0){$\lab$};}
+\node at(1.8,1.05){实线：精确};\node at(1.8,.84){虚线：首阶};
+\end{tikzpicture}
+\caption{练习~\ref{mp:complex:hw:16}：近共振曲线的首阶式左右对称，精确式保留轻微不对称。图中仅放大 $\Omega\approx1$ 的频带。}\label{fig:hw-1-16}
+\end{figure}
+
+固定 $\Omega=0.5$ 时，$1-\Omega^2=3/4$ 并不小，应在非共振分母上展开，首项为 $4/3$，阻尼修正为 $O(\zeta^2)$。这里的频率与共振点保持固定距离，因此采用固定$\Omega$的展开。
+
+左右误差符号相反，与图中精确曲线略偏斜的形状对应；$\Omega=0.5$ 不在这个放大频带内。
+\end{solution}
+\par\medskip\noindent\textbf{练习~\ref{mp:complex:hw:17}}\par\nobreak
+\begin{solution}\hypertarget{eda-35}{}
+装置见图\ref{fig:audit-m-q-035}和图\ref{fig:ex-1-4}。图\ref{fig:hw-1-17}把两次测量画成复刚度的两支箭头，分别用它们的辐角确定刚度与阻尼。
+
+稳态相量为 $X=F_0/(k-m\omega^2+\ii b\omega)$。若位移滞后力的角度为 $\phi$，分母的辐角就是 $\phi$。在 $\omega=2\,\mathrm{rad/s}$ 时 $\phi=\pi/2$，分母实部为零。由 $k=m\omega^2$ 和 $m=1\,\mathrm{kg}$，得 $k=4\,\mathrm{N/m}$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+\draw[bookaxis](-.4,0)--(4.5,0)node[right]{$\Rea D$};\draw[bookaxis](0,-.3)--(0,4)node[above]{$\Ima D$};
+\draw[bookaxis,thick](0,0)--(1.65,1.65)node[right]{$D(1)=3+3\ii$};\draw[bookguide](1.65,1.65)--(1.65,0)node[below]{$3$};
+\draw[bookaxis,thick](0,0)--(0,3.3)node[left]{$D(2)=6\ii$};
+\draw[physMain](.7,0)arc(0:45:.7);\node at(23:1.05){$\pi/4$};\node[right]at(.2,2.7){$\Arg D(2)=\pi/2$};
+\end{tikzpicture}
+\caption{练习~\ref{mp:complex:hw:17}：以 SI 数值表示复刚度 $D=k-m\omega^2+\ii b\omega$。两条射线分别落实题给的 $\pi/4,\pi/2$ 滞后角。}\label{fig:hw-1-17}
+\end{figure}
+
+在 $\omega=1\,\mathrm{rad/s}$ 时，$\phi=\pi/4$ 且实、虚部都为正，所以 $b=(k-m\omega^2)/\omega=3\,\mathrm{N\,s/m}$。非零位移峰要求 $k/m-b^2/(2m^2)>0$，但本题
+\[
+\frac km-\frac{b^2}{2m^2}=(4-4.5)\,\mathrm{s^{-2}}=-0.5\,\mathrm{s^{-2}}<0,
+\]
+该条件不成立，故位移幅值从零频起单调下降。功率的峰仍满足 $k-m\omega^2=0$，所以为 $2\,\mathrm{rad/s}$。本题相位在$2\,\mathrm{rad/s}$经过$\pi/2$，此处对应功率峰；位移的最大幅值则在静态极限取得。
+
+
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+位移平方的单位是长度平方。频率加倍时单个谐波的周期平均平方仍为振幅平方的一半。谐波的均方值带有位移平方的单位。同阶分量的交叉项会随相位差改变，而在整基波周期的平均中，不同整数谐波的交叉项积分消去。
+\end{limitcheck}
+\begin{olympiadext}
+位移含基波 $A\cos\omega t$ 与二次谐波 $A\cos(2\omega t+\phi)$，求一个基波周期的均方值。（提示：将交叉项化成两个不同整数频率的余弦，选取能同时容纳两个分量整数个周期的区间再作时间平均，见图~\ref{edition:variant:2-10}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(3.9,0)node[right]{$t$};\draw[physMain,domain=0:3.5,samples=100]plot(\x,{.6*cos(360*\x/3.5)});\draw[auxLine,domain=0:3.5,samples=100]plot(\x,{.6*cos(720*\x/3.5+38)});\node[right]at(3.65,.58){$\omega$};\node[right]at(2.9,-.83){虚线为 $2\omega$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-10}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

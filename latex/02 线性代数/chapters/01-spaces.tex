@@ -1,0 +1,2726 @@
+\chapter{线性方程、空间与换基}
+线性方程组同时限制一组未知量。消元说明这些限制是否相容、还留下多少自由参数；把同一组方程按列写出，又得到向量的线性组合。沿这条联系建立基、线性变换、投影与特征方向后，耦合振动中的独立运动便能由矩阵结构求出。本讲先讨论方程组的解集，再把这些概念用于正常模、惯量主轴和线性动力学。
+
+\section{从线性方程组到解空间}
+\label{edition:sec:1-1}
+\begin{problem}
+测得合力和合力矩以后，能否分别求出梁下每一个支承力？
+\end{problem}
+\begin{solution}[推导]
+方程$a_1x_1+\cdots+a_nx_n=b$对未知量为一次，系数和右侧在求解时给定。把$m$条方程的系数排成矩阵$A$，右侧排成列$\vct b$，得到$A\vct x=\vct b$。同一个解同时满足所有方程；两个未知量的方程在坐标平面上给出直线，三个未知量的方程给出平面，它们的公共点组成解集。
+
+\subsection{消元与秩}
+线性方程组写成 $A\vct x=\vct b$。对增广矩阵 $[A\mid\vct b]$ 做交换行、非零倍乘一行、将一行的倍数加到另一行，均保持解集。这些操作将方程整理成主元与自由变量明确的阶梯形。交换行只改变书写次序；非零倍乘保留原等式；加上另一行的倍数则可通过减去同一倍数恢复。因此每一步都能反向还原，解集保持相同。
+
+矩阵的秩是可选出的线性无关列的最大数目，也等于线性无关行的最大数目和消元后的主元数。对 $n$ 个未知数的系统，存在解当且仅当 $\rank A=\rank[A\mid\vct b]$；如果共同秩为 $n$，解唯一；如果小于 $n$，存在自由变量，解构成一个仿射集合。
+
+齐次系统 $A\vct x=0$ 总有零解。若 $\rank A=r<n$，其解空间维数为 $n-r$。这些自由方向在物理上可对应尚未施加的约束、对称性或自由运动。若增广矩阵出现$0=c\ne0$，各方程的右侧在这一线性组合中与左侧不相容，方程组无解。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m3-070}\hypertarget{edq-1}{}
+解 $x+y+z=2,\ 2x+y+3z=5,\ x-y+z=0$。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-070}{三个平面共同约束同一个未知点}{
+\begin{scope}[x={(1cm,0cm)},y={(-.45cm,.3cm)},z={(0cm,.8cm)}]\filldraw[fill=gray!10](0,0,2)--(2,0,0)--(2,1,-1)--(0,1,1)--cycle;\filldraw[fill=gray!25,opacity=.7](0,0,1.6667)--(2,0,.3333)--(2,1,0)--(0,1,1.3333)--cycle;\draw[physMain,thick](0,0,0)--(2,0,-2)--(2,1,-1)--(0,1,1)--cycle;\end{scope}\node[right,align=left]at(2.6,1){$x+y+z=2$\\$2x+y+3z=5$\\$x-y+z=0$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-1}{}
+图\ref{fig:audit-m-q-070}中三个平面的公共点满足全部方程。消去 $x$ 后，只须先在图\ref{fig:eg-3-2}的 $yz$ 平面内求两条直线的交点，再回代求 $x$。
+
+将三式按顺序记为(1)(2)(3)。先用(1)消去另两式中的 $x$：
+\[
+\text{(2)}-2\text{(1)}:\quad-y+z=1,
+\qquad
+\text{(3)}-\text{(1)}:\quad-2y=-2.
+\]
+由后一式得到 $y=1$；代入前一式，得到 $z=2$。最后代回(1)，$x=2-y-z=-1$。故解为 $(-1,1,2)$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.2]
+\draw[bookaxis](-.3,0)--(2.8,0)node[right]{$y$};\draw[bookaxis](0,-.2)--(0,3.8)node[above]{$z$};
+\draw[bookcurve](0,1)--(2.5,3.5)node[right]{$-y+z=1$};\draw[bookcurve](1,-.1)--(1,3.5)node[above]{$y=1$};
+\fill(1,2)circle(1.8pt)node[right]{$(1,2)$};\draw[bookguide](0,2)--(1,2);\node[left]at(0,2){$2$};\node[below]at(1,0){$1$};
+\end{tikzpicture}
+\caption{例~\ref{src:ex:m3-070}：消元把三元问题化为 $yz$ 平面中两直线求交；唯一交点确定 $y,z$，再回代求 $x$。}\label{fig:eg-3-2}
+\end{figure}
+
+这些消元操作相当于把增广矩阵化为
+\[
+\left(\begin{array}{ccc|c}1&1&1&2\\0&-1&1&1\\0&-2&0&-2\end{array}\right).
+\]
+右下二阶块的行列式为 $(-1)\cdot0-1\cdot(-2)=2$，原系数矩阵可逆，所以解唯一。将所得点代入三平面式：$-1+1+2=2$、$-2+1+6=5$、$-1-1+2=0$，三式均成立。
+
+图中唯一交点为 $(y,z)=(1,2)$，与代数消元相同。若两约束平行或重合，唯一性判断便会改变。
+\end{solution}
+
+\subsection{主元如何确定自由参数}
+阶梯形矩阵中，每个非零行最左侧的非零元素是该行的主元；从上到下，主元逐行向右移动。主元所在列对应主变量，其余列对应自由变量。自最后一行向上回代，把主变量写成自由变量的函数，便得到全部解。
+
+零行若在增广列留下非零数$c$，相应方程为$0=c$，解集为空。其余情形先任取$n-r$个自由变量，再由$r$个主元方程逐一确定主变量。这样得到秩定理
+\[
+ \dim\ker A=n-\rank A.
+\]
+这里$\ker A=\{\vct z:A\vct z=0\}$称为零空间。非齐次方程已有一组解$\vct x_p$时，把任一解写成$\vct x=\vct x_p+\vct z$，代入得
+\[
+ A\vct x=A\vct x_p+A\vct z=\vct b+A\vct z.
+\]
+所以全部解恰为$\vct x_p+\ker A$。齐次方程给出穿过原点的子空间，非齐次方程的解集则是这个子空间的平移。图\ref{src:m3:null-affine}将两者画在同一坐标系中，平移改变位置，保留自由方向。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.8]
+ \draw[->](-2.4,0)--(3.3,0)node[right]{$x_1$};\draw[->](0,-1.6)--(0,3.2)node[above]{$x_2$};
+ \draw[physMain,thick](-2,-1)--(3,1.5)node[right]{$\ker A$};
+ \draw[physMain,thick](-2,.5)--(3,3)node[right]{$\vct x_p+\ker A$};
+ \draw[vecKin,->](0,0)--(0,1.5)node[midway,left]{$\vct x_p$};
+ \draw[vecKin,->](0,1.5)--(2,2.5)node[midway,above]{$\vct z$};
+ \fill(0,1.5)circle(1.5pt);\fill(2,2.5)circle(1.5pt)node[right]{$\vct x$};
+ \node[below left]at(0,0){$O$};
+\end{tikzpicture}
+\caption{解集的平移结构。示意中两直线具有同一个自由方向。}\label{src:m3:null-affine}
+\end{figure}
+
+
+\subsection{把一次平衡测量写成矩阵}
+平面刚体上有若干个已知方向的支承力。每个力的大小是一个未知量，它对合力和力矩各贡献一列系数。矩阵的列若线性相关，便可找到一组支承力的增量，使总力和总力矩同时保持原值。弹簧压缩量、支点高度或接触条件，会从这一族反力中选出实际分配。
+
+\begin{statementwithdiagram}
+\begin{example}[三点支承的刚梁怎样分配载荷]\label{r1:lin:beam}\hypertarget{edq-2}{}
+轻质水平刚梁由等距的 $A,B,C$ 三个竖直支承托住，$AB=BC=\ell$。向下的载荷 $W$ 加在 $B$。求只由平衡给出的全部非负反力。接着将支承换成同高、无预紧的竖直压簧，外侧劲度为 $k$，中间为 $2k$，求实际分配。取小位移，三处均保持接触。
+\end{example}
+\ExpansionDiagram{r1:lin:beam-q}{上方的载荷作用于 $B$，三处向上的箭头是支承对梁的反力}{
+ \draw[physMain,very thick](-2.7,0)--(2.7,0);
+ \foreach \x/\v in {-2.3/A,0/B,2.3/C}{
+  \fill(\x,0)circle(1.6pt)node[above left]{$\v$};
+  \draw[vecForce,->](\x,-.98)--(\x,-.06)node[midway,right]{$N_{\v}$};}
+ \draw[->,thick](0,1.24)--(0,.11)node[midway,right]{$W$};
+ \draw[<->](-2.3,-1.23)--(0,-1.23)node[midway,below]{$\ell$};
+ \draw[<->](0,-1.23)--(2.3,-1.23)node[midway,below]{$\ell$};}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-2}{}
+图\ref{r1:lin:beam-q}中取向上为力的正方向、逆时针为力矩的正方向。对 $B$ 取矩后除以 $\ell$，使两行都有力的量纲。令 $\vct N=(N_A,N_B,N_C)^{\mathsf{T}}$，得到
+\[
+ H\vct N=\begin{pmatrix}W\\0\end{pmatrix},\qquad
+ H=\begin{pmatrix}1&1&1\\-1&0&1\end{pmatrix}.
+\]
+第二行给 $N_A=N_C$，代回第一行令 $N_A=t$，便有
+\[
+ \vct N=(0,W,0)^{\mathsf{T}}+t(1,-2,1)^{\mathsf{T}},
+ \qquad 0\le t\le W/2 .
+\]
+增加两端反力各 $t$、同时减小中央反力 $2t$，两行都读不出这次变化。这正是秩为二的矩阵 $H$ 留下的一维零空间。区间的左端只由中间支承承重，右端则由外侧两支承均分。
+
+\ExpansionDiagram{r1:lin:beam-s}{虚线为原梁位置，实线为刚梁一般的微小位移。三处压缩量随横坐标线性变化}{
+ \draw[auxLine,dashed](-2.55,1.3)--(2.55,1.3);
+ \draw[physMain,very thick](-2.55,.88)--(2.55,.22);
+ \foreach \x/\y/\lab in {-2.15/.828/A,0/.55/B,2.15/.272/C}{
+  \fill(\x,\y)circle(1.4pt);\draw[->](\x,1.3)--(\x,\y);
+  \node[above]at(\x,1.34){$\delta_{\lab}$};
+  \draw[exspring](\x,\y)--(\x,-.48);}
+ \draw[physMain](-2.58,-.50)--(2.58,-.50);
+ \node[below]at(-2.15,-.54){$k$};\node[below]at(0,-.54){$2k$};\node[below]at(2.15,-.54){$k$};}
+图\ref{r1:lin:beam-s}让梁中心向下平移 $d$，再令梁向右下方转过小角 $\varphi$。端点高度与 $B$ 的差为 $\mp\ell\varphi$，故三处压缩量是 $d-\ell\varphi,d,d+\ell\varphi$。由此得到形变关系 $\delta_A+\delta_C=2\delta_B$。将胡克定律 $\delta_A=N_A/k$、$\delta_B=N_B/(2k)$、$\delta_C=N_C/k$ 代入，得 $N_A+N_C=N_B$。与前面的反力族相交，选出
+\[
+ (N_A,N_B,N_C)=(W/4,W/2,W/4),\qquad d=W/(4k),\quad\varphi=0 .
+\]
+若把两种刚体位移收进 $\vct q=(d,\ell\varphi)^{\mathsf{T}}$，同一几何关系就是 $\boldsymbol\delta=H^{\mathsf{T}}\vct q$。$H$ 把三处的力组合成合力和力矩，$H^{\mathsf{T}}$ 则把梁的平移和转动还原为三处压缩量。用 $K_s=\diag(k,2k,k)$ 表示胡克定律，平衡和变形便合成 $H K_s H^{\mathsf{T}}\vct q=(W,0)^{\mathsf{T}}$。此处左侧矩阵为 $\diag(4k,2k)$，因而两种独立位移都能由载荷确定。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+支承反力以牛顿计，矩方程各项多一个力臂。两支点逐渐重合时，矩方程分辨反力差的能力随之减弱。在固定载荷下，力矩的自然尺度是重量乘梁长。若载荷移到两支点的正中且支点刚度相同，两端所受的反力由左右对称性分得相等。
+\end{limitcheck}
+\begin{olympiadext}
+水平梁在 $0,L/2,L$ 三处受竖直支撑，中央负载 $W$。若三只支承均只向上推，求中间支承可有的反力区间。（提示：先用左右端的矩方程消去两个外侧反力，再用三者非负，见图~\ref{edition:variant:1-1}，原图~\ref{r1:lin:beam-q}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+
+ \draw[physMain,very thick](-2.7,0)--(2.7,0);
+ \foreach \x/\v in {-2.3/A,0/B,2.3/C}{
+  \fill(\x,0)circle(1.6pt)node[above left]{$\v$};
+  \draw[vecForce,->](\x,-.98)--(\x,-.06)node[midway,right]{$N_{\v}$};}
+ \draw[->,thick](0,1.24)--(0,.11)node[midway,right]{$W$};
+ \draw[<->](-2.3,-1.23)--(0,-1.23)node[midway,below]{$\ell$};
+ \draw[<->](0,-1.23)--(2.3,-1.23)node[midway,below]{$\ell$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-1}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{线性组合、独立性与基}
+\label{edition:sec:1-2}
+\begin{problem}
+两个测力方向怎样才能确定同一平面中的任意力？
+\end{problem}
+\begin{solution}[推导]
+\subsection{叠加原理与线性组合}
+在平衡点附近的小振动、线性电路、坐标变换以及微小扰动分析中，多个量之间常由线性关系连接。线性意味着叠加原理成立：若 $\vct x_1,\vct x_2$ 分别产生响应 $A\vct x_1,A\vct x_2$，则 $a\vct x_1+b\vct x_2$ 产生 $aA\vct x_1+bA\vct x_2$。各分量的响应可分别求出，再按输入的系数叠加。
+
+向量 $\vct v_1,\ldots,\vct v_k$ 的线性组合为 $\sum c_j\vct v_j$。若存在不全为零的系数使这个组合为零，则这些向量线性相关；否则线性无关。相关向量中，至少有一个可写成其余向量的线性组合，去掉它后所张成的空间相同。
+
+能生成整个空间且线性无关的一组向量称为基。空间的每个向量在给定基下都有唯一分量，基向量的个数称为维数。唯一性可以直接证明：若同一向量有两种表示，相减得到基向量的一个零线性组合；线性无关迫使所有系数差为零。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m3-069}\hypertarget{edq-3}{}
+判断 $\vct v_1=(1,1),\vct v_2=(1,-1)$ 是否为平面的基，并表示 $(a,b)$。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-069}{给定的两个基候选向量与待表示向量}{
+\draw[->](-.4,0)--(3.8,0)node[right]{$ x $};\draw[->](0,-2.3)--(0,2.6)node[above]{$ y $};\draw[vecKin,->,thick](0,0)--(1.5,1.5)node[above]{$\vct v_1$};\draw[vecKin,->,thick](0,0)--(1.5,-1.5)node[below]{$\vct v_2$};\draw[->](0,0)--(2.5,.8)node[right]{$(a,b)$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-3}{}
+图\ref{fig:audit-m-q-069}给出两根不平行的向量。沿图\ref{fig:eg-3-1}的两个方向分解目标向量，再比较直角坐标分量，便能求出展开系数。
+
+为求任意向量的展开系数，设
+\[
+c_1(1,1)+c_2(1,-1)=(a,b),
+\]
+比较分量得 $c_1+c_2=a$、$c_1-c_2=b$。相加、相减分别得到
+\[
+c_1=\frac{a+b}{2},\qquad c_2=\frac{a-b}{2}.
+\]
+对任意 $a,b$ 都有且只有这一组系数，故两向量是平面的一组基。也可组成列矩阵 $P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$，其行列式为 $-2\ne0$，给出相同判断。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+\draw[bookaxis](-.4,0)--(4.1,0)node[right]{$x$};\draw[bookaxis](0,-1.5)--(0,2.8)node[above]{$y$};
+\draw[bookaxis](0,0)--(1,1)node[above left]{$\vct v_1$};\draw[bookaxis](0,0)--(1,-1)node[below right]{$\vct v_2$};
+\draw[bookaxis,thick](0,0)--(2,2)node[midway,above left]{$c_1\vct v_1$};
+\draw[bookaxis,thick](2,2)--(3,1)node[midway,above right]{$c_2\vct v_2$};
+\draw[bookaxis,thick](0,0)--(3,1)node[right]{$(a,b)$};\draw[bookguide](0,0)--(1,-1)--(3,1);
+\end{tikzpicture}
+\caption{例~\ref{src:ex:m3-069}：沿两个独立基方向分解目标向量。图取 $(a,b)=(3,1)$，对应 $c_1=2,c_2=1$；分量方程给出一般系数。}\label{fig:eg-3-1}
+\end{figure}
+
+再代回得 $((a+b+a-b)/2,(a+b-a+b)/2)=(a,b)$。这组基的两个方向相互正交，但模都为 $\sqrt2$；若需要正交单位基，还应各除以 $\sqrt2$。
+
+
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+单位方向矢量无量纲，展开系数与力同量纲。夹角接近零时，沿横向的力需要两路很大的反向分量。当两绳渐趋竖直时，每根绳的竖直分量趋向半个物重；在接近水平的一端，绳的竖直分量虽有限，所需的总拉力却随夹角迅速增大。
+\end{limitcheck}
+\begin{olympiadext}
+两根拉索与竖直成相同夹角 $\alpha$，支承重量 $W$。求每根拉力并判断拉索接近水平时的变化。（提示：先相消水平分量，再把两个竖直分量相加，保留各绳拉力的竖直投影再取极限，见图~\ref{edition:variant:1-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$\alpha/(1^\circ)$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$T/W$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((1/(2*cos((0+(78-(0))*\x/4.4))))-(0))/((3)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$78$};\node[left] at (0,2) {$3$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{矩阵与线性变换}
+\label{edition:sec:1-3}
+\begin{problem}
+两次光学操作的先后次序能否从出射光线看出来？
+\end{problem}
+\begin{solution}[推导]
+\subsection{矩阵的列记录基向量的像}
+设 $A$ 为 $m\times n$ 矩阵，$\vct y=A\vct x$，则 $y_i=\sum_jA_{ij}x_j$。矩阵的第$j$列，就是第$j$个标准基向量经过线性变换后的像。将输入写成$\vct x=\sum_jx_j\vct e_j$，由叠加原理，
+\[
+A\vct x=\sum_jx_jA\vct e_j
+=x_1\vct a_1+\cdots+x_n\vct a_n,
+\]
+其中$\vct a_j$为第$j$列。这既解释了矩阵乘法，也说明$A\vct x=\vct b$的有解条件：$\vct b$位于各列所张成的空间中。若列向量只张成一个平面，右侧在平面内才有解；若所有列又线性无关，生成这个右侧的系数就唯一。
+
+先做变换 $B$ 再做变换 $A$，合成矩阵为 $AB$，因为 $A(B\vct x)=(AB)\vct x$。一般 $AB\ne BA$，变换顺序有物理和几何意义。例如沿固定方向的伸缩与旋转通常依赖先后次序，先伸长某一轴再转向，与先转向再沿固定轴伸长不同。
+
+单位矩阵 $I$ 不改变向量。转置 $A^{\mathsf{T}}$ 交换行与列，满足 $(AB)^{\mathsf{T}}=B^{\mathsf{T}}A^{\mathsf{T}}$。对转置乘积的第$(i,j)$个元素，逐项写为
+\[
+[(AB)^{\mathsf{T}}]_{ij}=(AB)_{ji}
+=\sum_kA_{jk}B_{ki}
+=\sum_k(B^{\mathsf{T}})_{ik}(A^{\mathsf{T}})_{kj}.
+\]
+它正是$B^{\mathsf{T}}A^{\mathsf{T}}$的第$(i,j)$个元素，因而相乘顺序随转置反转。
+\end{solution}
+\begin{limitcheck}
+取坐标 $(y,\theta)$，传播矩阵右上元有长度量纲，薄透镜矩阵左下元有倒长度量纲。传播距离为零时，两种次序给出同一结果。选择焦距作传播距离的单位，倾角仍按弧度取数。透镜曲率变弱而焦距趋于无穷时，平行束在有限传播距离中保留原来的高度。
+\end{limitcheck}
+\begin{olympiadext}
+平行光线以高度 $y_0$ 入射。比较先过焦距 $f$ 的薄透镜再传播 $f$ 与先传播 $f$ 再过透镜的出射高度。（提示：分别追踪第二个元件处的高度和倾角，可将光线初始倾角直接取为零，见图~\ref{edition:variant:1-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$z/f$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$y/y_0$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((1-(0+(1-(0))*\x/4.4))-(0))/((1.3)-(0))});
+\draw[auxLine,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((1)-(0))/((1.3)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$1$};\node[left] at (0,2) {$1.3$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{行列式、逆与几何缩放}
+\label{edition:sec:1-4}
+\begin{problem}
+线性形变把一小块薄膜的面积放大几倍？
+\end{problem}
+\begin{solution}[推导]
+\subsection{行列式的意义与运算性质}
+二维矩阵的两列张成有向平行四边形，因此 $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$。三维行列式就是列向量的混合积。更高维行列式可由对各列的多线性、交换两列变号及 $\det I=1$ 定义。
+
+行列式为零说明列向量相关，变换把空间压到较低维。非零行列式的绝对值为体积缩放因子，负号表示定向翻转。由线性映射的合成或多线性性质可得 $\det(AB)=\det A\det B$。交换两行变号，一行乘 $c$ 使行列式乘 $c$，一行加上另一行的倍数不改变行列式。
+
+消元计算行列式时，逐次记录行交换的负号与行倍乘的系数。整理成上三角矩阵后，对角元的乘积再按这些系数还原，便得到原行列式。
+
+\subsection{可逆性与求解}
+方阵 $A$ 可逆，当且仅当它的秩满、行列式非零，也等价于 $A\vct x=\vct b$ 对任意右侧有唯一解。二维逆矩阵为
+\begin{equation}
+A^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
+\end{equation}
+这个式子可直接由两列的方程得到。求逆矩阵第一列，相当于解
+$au+bv=1,cu+dv=0$；第一式乘$d$、第二式乘$b$相减，得$(ad-bc)u=d$，类似地得$(ad-bc)v=-c$。第二列对应右侧$(0,1)^{\mathsf{T}}$，得到$u=-b/(ad-bc),v=a/(ad-bc)$。将两列合并，便得到上式。
+上述逆矩阵取$ad-bc\ne0$。数值求解的灵敏度还与各方向的相对缩放有关。例如$A=cI$的行列式为$c^n$，取很小的$c\ne0$时它很小，各方向却只是同等缩放，相对误差没有因此被放大。比较不同方向上的相对缩放时，先统一数据与参数的单位。后文将用测量矩阵的奇异值描述这种方向差异。
+
+对具体方程组，消元求解通常比先求整个逆矩阵更直接。写 $\vct x=A^{-1}\vct b$ 有概念上的价值，但计算机实际求解时不必显式构造 $A^{-1}$。
+\end{solution}
+\begin{limitcheck}
+若输入和输出都是长度，形变矩阵及其行列式均无量纲。两条变形后的边趋于平行时面积趋于零。若把薄膜两条边的长度都乘二，原面积变为四倍而面积比保持原值；单纯剪切只横移上边，下边长度及两边间的垂直距离均保持原值。
+\end{limitcheck}
+\begin{olympiadext}
+正方形薄膜先沿 $x$ 拉伸至两倍，再施加 $x'=x+y/2,\ y'=y$ 的剪切。求最终面积与原面积之比。（提示：用两条变形后边矢量的叉积取面积，将剪切前后两条水平边之间的距离同底边长度一起比较，见图~\ref{edition:variant:1-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[auxLine] (0,0) rectangle (2,1.2);\draw[physMain] (0,0)--(2,0)--(2.7,1.2)--(.7,1.2)--cycle;\draw[vecKin](0,1.5)--(.7,1.5) node[right] {$\Delta x$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{正交、投影与换基}
+\label{edition:sec:1-5}
+\begin{problem}
+单轴测力计能从斜向拉力中读取多少做功分量？
+\end{problem}
+\begin{solution}[推导]
+\subsection{子空间的正交分解与最近点}
+设$W$由正交非零向量$\vct u_1,\ldots,\vct u_r$张成。把$\vct y$在这些方向上的投影相加，定义
+\[
+ \widehat{\vct y}=\sum_{j=1}^r
+ \frac{\vct y\cdot\vct u_j}{\vct u_j\cdot\vct u_j}\vct u_j,
+ \qquad \vct z=\vct y-\widehat{\vct y}.
+\]
+对任一$\vct u_k$点乘，和式中只有第$k$项保留，故
+$\vct z\cdot\vct u_k=\vct y\cdot\vct u_k-\vct y\cdot\vct u_k=0$。于是$\widehat{\vct y}\in W$，$\vct z\perp W$。若另有这样的分解，两种$W$内分量之差同时属于$W$与其正交补，与自身的点积为零，因而差为零，分解唯一。
+
+图\ref{src:m3:projection-space}中，$\widehat{\vct y}$为垂足。对$W$中的任一点$\vct v$，
+\[
+ |\vct y-\vct v|^2
+ =|\vct z+(\widehat{\vct y}-\vct v)|^2
+ =|\vct z|^2+|\widehat{\vct y}-\vct v|^2.
+\]
+第二项在$\vct v=\widehat{\vct y}$时为零，所以投影是唯一最近点。由长度最小得到的结论将用于最小二乘；从独立向量逐次减去已张成子空间的投影，则得到正交化方法。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.8]
+ \draw[fill=gray!10](-1,-.6)--(3,-.6)--(4,1)--(0,1)--cycle;
+ \coordinate(H)at(1.4,.25);\coordinate(Y)at(1.4,2.6);\coordinate(V)at(3,.25);
+ \draw[physMain,thick](H)--(Y)--(V)--cycle;
+ \draw[physMain](1.4,.5)--(1.65,.5)--(1.65,.25);
+ \fill(H)circle(1.5pt)node[below]{$\widehat{\vct y}$};
+ \fill(Y)circle(1.5pt)node[above]{$\vct y$};\fill(V)circle(1.5pt)node[right]{$\vct v$};
+ \node[left]at(.0,.7){$W$};\node[left]at(1.4,1.5){$\vct z$};
+\end{tikzpicture}
+\caption{正交分解与最近点。图中的平面表示子空间$W$。}\label{src:m3:projection-space}
+\end{figure}
+
+\subsection{正交基如何简化分量}
+若单位基两两正交，向量分量直接由点积 $x_j=\vct e_j\cdot\vct x$ 得到。非正交基中，点积还包含其他基方向的贡献，坐标分量由各基向量的联立展开求出。
+
+从独立向量构造正交基，可用 Gram--Schmidt 方法。先令 $\vct e_1=\vct a_1/|\vct a_1|$；对第二向量减去已有方向的投影，$\vct b_2=\vct a_2-(\vct a_2\cdot\vct e_1)\vct e_1$，再归一化。后续每一步都减去全部已构造方向的投影。独立性保证剩余向量非零。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m3-071}\hypertarget{edq-4}{}
+将 $(1,1,0)$ 与 $(1,0,1)$ 正交化。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-071}{把第二向量分成投影与垂直剩余量}{
+\draw[vecKin,->,thick](0,0)--(3,0)node[right]{$\vct a=(1,1,0)$};
+\draw[vecKin,->,thick](0,0)--(1.5,2.59808)node[above]{$\vct b=(1,0,1)$};
+\draw[auxLine,dashed](1.5,2.59808)--(1.5,0);
+\fill(1.5,0)circle(1.5pt)node[below]{$P=\vct a/2$};
+\draw[physMain](1.3,0)--(1.3,.2)--(1.5,.2);
+\draw[physMain](.6,0)arc(0:60:.6);
+\node at(.9,.35){$60^\circ$};
+\node[below]at(1.5,-.8){在$\vct a,\vct b$张成的平面内作图};
+
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-4}{}
+图\ref{fig:audit-m-q-071}中，第二向量在第一方向上的投影终点为$P$。图\ref{fig:eg-3-3}将投影与垂直余量分开画出，正交化就是保留这个垂直余量，再将它归一化。
+
+令 $\vct a_1=(1,1,0)$、$\vct a_2=(1,0,1)$。先取第一单位方向
+\[
+\vct e_1=\frac{\vct a_1}{|\vct a_1|}=\frac{(1,1,0)}{\sqrt2}.
+\]
+第二向量在此方向上的标量投影为 $\vct a_2\cdot\vct e_1=1/\sqrt2$，投影向量为 $(1/2,1/2,0)$。减去它，得到
+\[
+\vct b_2=\vct a_2-(\vct a_2\cdot\vct e_1)\vct e_1
+=(1/2,-1/2,1),\quad |\vct b_2|=\sqrt{3/2}.
+\]
+再归一化，得到 $\vct e_2=(1,-1,2)/\sqrt6$。点积 $\vct e_1\cdot\vct e_2=(1-1)/\sqrt{12}=0$，两个模均为1。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.75]
+\draw[bookaxis](-.25,0)--(2.3,0)node[right]{$\vct e_1$};\draw[bookaxis](0,-.25)--(0,1.8)node[above]{$\vct e_2$};
+\draw[bookaxis,thick](0,0)--(1.414214,0)node[below]{$\vct a_1$};
+\draw[bookaxis,thick](0,0)--(.707107,1.224745)node[above right]{$\vct a_2$};
+\draw[bookguide](.707107,1.224745)--(.707107,0);\draw[bookaxis](0,0)--(0,1.224745)node[left]{$\vct b_2$};
+\draw[physMain](.587107,0)--(.587107,.12)--(.707107,.12);\node[right]at(1.05,.75){$|\vct b_2|=\sqrt{3/2}$};
+\node[below]at(.6,-.28){投影长度 $1/\sqrt2$};
+\end{tikzpicture}
+\caption{例~\ref{src:ex:m3-071}：在两输入向量张成的平面内，以构造出的 $\vct e_1,\vct e_2$ 为直角轴。去掉水平投影后得到竖直余量 $\vct b_2$。}\label{fig:eg-3-3}
+\end{figure}
+
+保留$\vct a_1,\vct b_2$即得一组正交向量；分别除以各自的模，就得到正交单位向量，两个方向保持相同。
+
+用这两根单位轴表示原向量，第一向量只沿第一轴，第二向量同时含两个分量，这便形成QR分解中的上三角系数。
+\end{solution}
+
+\subsection{正交矩阵}
+将正交单位基作为矩阵 $Q$ 的列，有 $Q^{\mathsf{T}}Q=I$，所以 $Q^{-1}=Q^{\mathsf{T}}$。于是
+\[
+|Q\vct x|^2=\vct x^{\mathsf{T}}Q^{\mathsf{T}}Q\vct x=|\vct x|^2,
+\]
+点积也保持不变。正交变换保持几何长度与角度。行列式为 $+1$ 的情形保持定向，为 $-1$ 的情形反转定向；旋转与镜像都属于正交变换，二者对定向的作用有别。
+
+\subsection{同一对象在不同基下的矩阵}
+新基在旧坐标中的列组成矩阵 $P$。同一向量的旧、新分量满足 $\vct x=P\vct x'$。若线性变换旧矩阵为 $A$，则 $P\vct y'=AP\vct x'$，所以
+\begin{equation}
+A'=P^{-1}AP.
+\end{equation}
+图\ref{fig:m3-change-basis}将两种计算顺序并排画出：可以先把新坐标换回旧坐标，再施加$A$；也可以先在新坐标中施加$A'$，再换回旧坐标。两条路径给出同一结果，故$AP=PA'$，左乘$P^{-1}$便得到相似变换。正交换基时，$P^{-1}=P^{\mathsf{T}}$，写成$Q^{\mathsf{T}}AQ$。矩阵中的数字随坐标改变，所描述的物理映射相同。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth]
+\node(Xp)at(0,1.4){$\vct x'$};\node(Yp)at(5.2,1.4){$\vct y'$};
+\node(X)at(0,-.4){$\vct x$};\node(Y)at(5.2,-.4){$\vct y$};
+\draw[->](Xp)--(Yp)node[midway,above]{$A'=P^{-1}AP$};
+\draw[->](X)--(Y)node[midway,below]{$A$};
+\draw[->](Xp)--(X)node[midway,left]{$P$};\draw[->](Yp)--(Y)node[midway,right]{$P$};
+\end{tikzpicture}
+\caption{换基前后的线性映射。两条路径对应$AP=PA'$，表示同一个输入、输出关系。}\label{fig:m3-change-basis}
+\end{figure}
+\end{solution}
+\begin{limitcheck}
+用单位方向投影后，读数仍以牛顿计。力与位移成直角时，该段功为零。力与运动方向完全重合时，每移动一米所做的功达到该力下的最大值；运动方向反向时，切向力的绝对值保持，功随位移的选向改变符号。
+\end{limitcheck}
+\begin{olympiadext}
+恒力 $(3,4)\,\mathrm N$ 作用于沿 $(4,3)$ 方向移动 $5\,\mathrm m$ 的滑块，求平均切向力及功。（提示：位移方向先除以其模长，再作点积，把沿斜轨的力与垂直斜轨的约束力分开，后者对这段运动的功为零，见图~\ref{edition:variant:1-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.9,0)node[right]{$x$};\draw[axis](0,0)--(0,2.4)node[above]{$y$};\draw[vecForce](0,0)--(1.35,1.8)node[above]{$\boldsymbol F$};\draw[auxLine](0,0)--(2.5,1.875);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{非正交坐标与度量矩阵}
+\label{edition:sec:1-6}
+\begin{problem}
+在斜轨架上读到两个刻度增量，实际位移有多长？
+\end{problem}
+\begin{solution}[推导]
+\subsection{坐标与点积投影}
+取平面基 $\vct b_1=(1,0),\vct b_2=(1,1)$。向量 $\vct r=c_1\vct b_1+c_2\vct b_2$ 的直角分量为 $(c_1+c_2,c_2)$，所以 $(x,y)$ 在这个基下的坐标是 $(x-y,y)$。沿$\vct b_1$的点积投影为$\vct r\cdot\vct b_1=x=c_1+c_2$，其中包含第二基方向的贡献；坐标$c_1=x-y$则是展开式中第一基矢的系数。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.2]
+\draw[bookaxis](0,0)--(2.8,0)node[right]{$x$};\draw[bookaxis](0,0)--(0,1.8)node[above]{$y$};
+\draw[bookaxis,thick](0,0)--(1,0)node[below]{$\vct b_1$};\draw[bookaxis,thick](0,0)--(1,1)node[above left]{$\vct b_2$};
+\draw[bookguide](1,0)--(2,1)--(1,1);\draw[bookaxis,thick](0,0)--(2,1)node[right]{$(2,1)$};
+\end{tikzpicture}
+\caption{非正交基下，向量$(2,1)$的坐标为$(1,1)$，实际长度为$\sqrt5$。}
+\label{fig:orig-059}
+\end{figure}
+
+将基向量作为 $P$ 的列，$\vct r=P\vct c$，则物理长度满足
+\[
+|\vct r|^2=\vct c^{\mathsf{T}}G\vct c,\qquad G=P^{\mathsf{T}}P.
+\]
+$G$ 称为这个基的度量矩阵。两向量内积为 $\vct c^{\mathsf{T}}G\vct d$。本例 $G=\begin{pmatrix}1&1\\1&2\end{pmatrix}$，坐标 $(1,1)$ 的长度平方为5。只有正交单位基才有 $G=I$。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m3-072}\hypertarget{edq-5}{}
+同一物理旋转在非正交基下得到矩阵 $A'$，它是否仍满足 $A'^{\mathsf{T}}A'=I$？以$\vct b_1=(1,0),\vct b_2=(2,1)$及逆时针$90^\circ$旋转为例说明。
+\end{example}
+% 题设配图；与解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-072}{非正交基与九十度物理旋转}{
+\draw[->](-.4,0)--(3.4,0)node[right]{$x$};\draw[->](0,-.3)--(0,2.3)node[above]{$y$};
+\draw[auxLine,dashed](0,0)circle(1.3);
+\draw[vecKin,->,thick](0,0)--(1.3,0)node[below]{$\vct b_1$};
+\draw[vecKin,->,thick](0,0)--(2.6,1.3)node[right]{$\vct b_2$};
+\draw[vecKin,->,thick](0,0)--(0,1.3)node[left]{$R\vct b_1$};
+\draw[->](.65,0)arc(0:90:.65);\node at(.9,.6){$90^\circ$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-5}{}
+图\ref{fig:audit-m-q-072}中基矢的长度和夹角进入度量矩阵，物理旋转保持的是这一度量定义的长度。
+图\ref{fig:eg-3-4}在原来的欧氏平面中画旋转，同时用非正交基分解旋转后的向量。
+
+设旧基为正交单位基，新基的列组成 $P$，旋转的旧矩阵为 $R$。新坐标下 $A'=P^{-1}RP$，而物理长度的平方是 $\vct x'^{\mathsf{T}}G\vct x'$，其中 $G=P^{\mathsf{T}}P$。因此保持物理长度的关系写为
+\begin{align*}
+A'^{\mathsf{T}}GA'&=(P^{-1}RP)^{\mathsf{T}}P^{\mathsf{T}}P(P^{-1}RP)\\
+&=P^{\mathsf{T}}R^{\mathsf{T}}RP=P^{\mathsf{T}}P=G.
+\end{align*}
+中间使用了 $(P^{-1})^{\mathsf{T}}P^{\mathsf{T}}=I$ 以及 $R^{\mathsf{T}}R=I$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.5]
+\draw[bookaxis](-1.2,0)--(2.7,0)node[right]{$x$};\draw[bookaxis](0,-.4)--(0,1.8)node[above]{$y$};
+\draw[bookguide](0,0)circle(1);\draw[bookaxis](0,0)--(2,1)node[above right]{$\vct b_2=(2,1)$};
+\draw[bookaxis,thick](0,0)--(1,0)node[below]{$\vct v$};\draw[bookaxis,thick](0,0)--(0,1)node[above left]{$R\vct v$};
+\draw[bookaxis,dashed](2,1)--(0,1)node[midway,above]{$-2\vct b_1$};
+\draw[->](.5,0)arc(0:90:.5);\node[right]at(.6,.45){$90^\circ$};
+\end{tikzpicture}
+\caption{例~\ref{src:ex:m3-072}：同一个单位物理向量旋转前后都在单位圆上；旋转后新坐标为 $(-2,1)$，因为 $R\vct v=-2\vct b_1+\vct b_2$。}\label{fig:eg-3-4}
+\end{figure}
+
+举例取 $P=\begin{pmatrix}1&2\\0&1\end{pmatrix}$，旋转为逆时针 $90^\circ$，则
+\[
+G=\begin{pmatrix}1&2\\2&5\end{pmatrix},\qquad
+A'=\begin{pmatrix}-2&-5\\1&2\end{pmatrix}.
+\]
+向量新坐标 $(1,0)$ 变成 $(-2,1)$，普通坐标平方和由1变成5，但按 $G$ 计算仍为 $4-8+5=1$。新坐标下的旋转保持由$G$表示的物理内积，即$A'^{\mathsf{T}}GA'=G$。
+
+旋转前后两向量的模均为1。新坐标的两基矢不正交，长度平方中须保留它们的交叉内积。
+\end{solution}
+
+\subsection{Gram--Schmidt 的分解意义}
+对满列秩矩阵 $A=(\vct a_1,\ldots,\vct a_n)$，逐列正交化得到单位向量组成的 $Q$。每个原向量由已经构造的前几列组合而成，因此 $A=QR$，$R$ 为上三角矩阵，且 $R_{ij}=\vct q_i\cdot\vct a_j$。这就是 QR 分解的一种构造。
+
+对最小二乘$A\vct x\approx\vct b$，先把数据分解为列空间内、外两部分：
+\[
+\vct b=QQ^{\mathsf{T}}\vct b+\vct b_\perp,
+\qquad Q^{\mathsf{T}}\vct b_\perp=0.
+\]
+代入$A=QR$，残差为$Q(R\vct x-Q^{\mathsf{T}}\vct b)-\vct b_\perp$。两项正交，且$Q^{\mathsf{T}}Q=I$，所以
+\[
+|A\vct x-\vct b|^2
+=|R\vct x-Q^{\mathsf{T}}\vct b|^2+|\vct b_\perp|^2.
+\]
+第二项不随参数改变，满列秩又保证上三角矩阵$R$可逆。因此唯一的最小二乘解由$R\vct x=Q^{\mathsf{T}}\vct b$确定，最小残差的模为$|\vct b_\perp|$。实际求解时，对$R$作回代即可。
+\end{solution}
+\begin{limitcheck}
+两条基轴均取单位矢量时，度量矩阵无量纲。夹角趋于直角，其交叉项随之消失。两根导轨夹角降至零时，沿两轴相等正读数产生的位移长度趋向读数的两倍；若读数等大反向，两个实际位移的合矢量反而趋于零。
+\end{limitcheck}
+\begin{olympiadext}
+两根导轨夹角 $60^\circ$，两轴读数均增加 $s$。若把第二根导轨的正向反转，写出描述同一位移的新读数和新度量矩阵。（提示：轴向反转同时改变一个坐标及度量矩阵的两个非对角元，见图~\ref{edition:variant:1-6}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[vecKin](0,0)--(2,0)node[right]{$\boldsymbol e_1$};\draw[vecKin](0,0)--(1,1.732)node[above]{$\boldsymbol e_2$};\draw[auxLine](2,0)--(3,1.732)--(1,1.732);\draw[physMain,->](0,0)--(3,1.732);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-6}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\chapter{本征方向与能量二次型}
+拉动动力学系统时，材料可能沿某些特殊方向独立响应。先从矩阵作用下保持的方向找出本征基，再将能量写到这组坐标上。
+
+\section{特征值、特征向量与对角化}
+\label{edition:sec:2-1}
+\begin{problem}
+反复通过同一光学元件，哪些偏振方向会保持？
+\end{problem}
+\begin{solution}[推导]
+特征方向在线性变换后只改变尺度，在线性动力学中对应保持形状的运动。这些方向能否组成一组基，决定能否用它们解耦方程。
+
+\subsection{特征方向与特征方程}
+若 $A\vct u=\lambda\vct u$ 且 $\vct u\ne0$，则 $\vct u$ 为特征向量，$\lambda$ 为特征值。该直线在变换后仍沿自身方向：$\lambda>0$时同向伸缩，$\lambda<0$时反向伸缩，$\lambda=0$时映到原点。存在非零解要求 $\det(A-\lambda I)=0$。
+
+先解特征多项式，得到可能的伸缩率；再对每个特征值解齐次系统，得到对应方向。特征值在多项式中的重复次数称为代数重数，对应特征子空间的维数称为几何重数，两者分别描述方程根和方向空间。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m3-073}\hypertarget{edq-6}{}
+求 $A=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$ 的特征结构。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-073}{矩阵的两列给出两坐标基矢的像}{
+\draw[->](-.4,0)--(3,0)node[right]{$ x $};\draw[->](0,-1.8)--(0,3)node[above]{$ y $};\draw[vecKin,->,thick](0,0)--(2,-1)node[right]{$A\vct e_1$};\draw[vecKin,->,thick](0,0)--(-1,2)node[left]{$A\vct e_2$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-6}{}
+图\ref{fig:audit-m-q-073}中的两箭头是给定矩阵作用于坐标基的结果，特征方向还需由平行条件求出。
+图\ref{fig:orig-062}把特征方向与单位圆的像画在一起；先由特征方程求出两条轴及各自伸缩率。
+
+先求特征多项式：
+\[
+\det(A-\lambda I)=(2-\lambda)^2-1
+=(\lambda-1)(\lambda-3).
+\]
+对 $\lambda_1=1$，方程 $(A-I)\vct u=0$ 给出 $u_x=u_y$；归一化可取 $\vct u_1=(1,1)^{\mathsf{T}}/\sqrt2$。对 $\lambda_2=3$，方程给出 $u_y=-u_x$，可取 $\vct u_2=(1,-1)^{\mathsf{T}}/\sqrt2$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.85]
+\draw[bookaxis](-2.6,0)--(2.8,0)node[right]{$x$};\draw[bookaxis](0,-2.6)--(0,2.8)node[above]{$y$};
+\draw[auxLine,dashed](0,0)circle(1);\draw[physMain,thick,rotate=-45](0,0)ellipse(3 and 1);
+\draw[bookaxis](0,0)--(45:1.35)node[above right]{$\vct u_1$};\draw[bookaxis](0,0)--(-45:2.9)node[below right]{$\vct u_2$};
+\end{tikzpicture}
+\caption{对称变换把单位圆变成椭圆；两条主轴是相互正交的特征方向。}
+\label{fig:orig-062}
+\end{figure}
+
+将它们作为列组成
+\[
+Q=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\quad Q^{\mathsf{T}}Q=I,
+\quad Q^{\mathsf{T}}AQ=\begin{pmatrix}1&0\\0&3\end{pmatrix}.
+\]
+因此沿同相方向的向量保持长度，沿反相方向伸长3倍。迹为4、行列式为3，分别等于两特征值之和与积。这里 $A$ 为实对称矩阵，才可进一步选到完整的正交特征基。
+
+像椭圆在同相轴的半轴长为1，在反相轴的半轴长为3，正好对应两个特征值。
+\end{solution}
+
+如果有 $n$ 个独立特征向量，将它们作为 $P$ 的列，则 $AP=P\Lambda$，因此 $P^{-1}AP=\Lambda$ 为对角矩阵。反过来，矩阵可对角化时，对角化变换的各列构成一组完整特征基。矩阵 $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ 虽有二重特征值1，却只有一个独立特征方向，不能对角化；单位矩阵虽然同样有重根，却可以用任何基对角化。
+
+\subsection{实对称矩阵的特殊性质}
+若 $A=A^{\mathsf{T}}$，不同特征值的特征向量正交。证明为
+\[
+\lambda\vct u^{\mathsf{T}}\vct v=(A\vct u)^{\mathsf{T}}\vct v
+=\vct u^{\mathsf{T}}A\vct v=\mu\vct u^{\mathsf{T}}\vct v.
+\]
+当 $\lambda\ne\mu$ 时点积必为零。实对称矩阵还能保证所有特征值为实数，并存在完整正交特征基。
+
+可以从二次型在单位球面的极值理解后一个结论。实连续函数$\vct x^{\mathsf{T}}A\vct x$在紧的单位球面上取到最大值。引入约束$\sum_i x_i^2=1$，对每个实分量求导：
+\[
+\partial_{x_i}(\vct x^{\mathsf{T}}A\vct x)
+=\sum_jA_{ij}x_j+\sum_jx_jA_{ji}
+=2(A\vct x)_i=2\lambda x_i.
+\]
+于是极值点$\vct u$满足$A\vct u=\lambda\vct u$，给出一个实单位特征向量。它的正交补空间在$A$下保持不变，因为对$\vct v\perp\vct u$，有$\vct u^{\mathsf{T}}A\vct v=(A\vct u)^{\mathsf{T}}\vct v=0$。在这个低一维空间重复同一过程，递归到一维，就得到$n$个两两正交的特征向量。
+\end{solution}
+\begin{limitcheck}
+作用在电场上的透射系数无量纲。连续通过 $n$ 个同轴相同元件，电场沿本征方向乘上该系数的 $n$ 次方。若沿某轴的透射率趋于零，每多通过一次，该方向的振幅又按相同比例降低；当两轴透射率相等时，任意线偏振的方位都保持原值。
+\end{limitcheck}
+\begin{olympiadext}
+某元件对两个正交方向的振幅透射率为 $1,1/2$；等振幅同相入射。通过三只同轴元件后求偏振角。（提示：沿两本征方向分别传播，最后再取分量比，最后把末态的分量比换算为与首轴的夹角，见图~\ref{edition:variant:2-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$n$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$E_y/E_x$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((2^(-(0+(3-(0))*\x/4.4)))-(0))/((1.25)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$3$};\node[left] at (0,2) {$1.25$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{线性变换的几何与特征方向}
+\label{edition:sec:2-2}
+\begin{problem}
+所有特征值都相同的平面形变能否改变刻线方向？
+\end{problem}
+\begin{solution}[推导]
+\subsection{面积缩放与剪切}
+矩阵 $A=\begin{pmatrix}1&s\\0&1\end{pmatrix}$ 将 $(x,y)$ 变为 $(x+sy,y)$。水平位置随高度改变，称为剪切。行列式为1，面积保持不变，但角度和长度一般改变。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.6]
+\draw[physMain,thick](0,0)rectangle(1,1);\draw[bookaxis](-.1,0)--(1.35,0);\draw[bookaxis](0,-.1)--(0,1.3);
+\draw[bookaxis](1.65,.5)--(2.2,.5)node[midway,above]{$A$};
+\begin{scope}[shift={(2.6,0)}]\draw[physMain,thick](0,0)--(1,0)--(1.7,1)--(.7,1)--cycle;\draw[bookaxis](-.1,0)--(2,0);\draw[bookaxis](0,-.1)--(0,1.3);\end{scope}
+\end{tikzpicture}
+\caption{单位正方形经剪切成为同面积的平行四边形。图取 $s=0.7$。}
+\label{fig:orig-061}
+\end{figure}
+
+实对称矩阵可以选择正交特征轴。二维非奇异情形下，它把单位圆变成主轴沿特征方向的椭圆，半轴长为特征值的绝对值；负特征值还反转相应轴向，零特征值则使图形退化。对$\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$，同相方向伸长$1$倍，反相方向伸长$3$倍。轴长与轴方向分别由特征值和特征向量确定。
+
+\subsection{等势线与稳定性图像}
+正定二次型的等值线为闭合椭圆，势能在所有方向离开原点时升高。不定二次型的等值线为双曲线，至少一个方向上势能降低。观察等值线可帮助理解矩阵特征值符号，但边际零方向仍需高阶项分析。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.9]
+\begin{scope}\foreach\r in{.5,.9,1.3}{\draw[physMain](0,0)circle(\r);}\draw[bookaxis](-1.6,0)--(1.6,0);\draw[bookaxis](0,-1.6)--(0,1.6);\node at(0,-2){$U=x^2+y^2$};\end{scope}
+\begin{scope}[shift={(4.6,0)}]
+\foreach\c in{.4,.8}{\draw[physMain,domain=-1.15:1.15,samples=100]plot({sqrt(\x*\x+\c)},\x);\draw[physMain,domain=-1.15:1.15,samples=100]plot({-sqrt(\x*\x+\c)},\x);\draw[auxLine,dashed,domain=-1.15:1.15,samples=100]plot(\x,{sqrt(\x*\x+\c)});\draw[auxLine,dashed,domain=-1.15:1.15,samples=100]plot(\x,{-sqrt(\x*\x+\c)});}
+\draw[bookaxis](-1.7,0)--(1.7,0);\draw[bookaxis](0,-1.7)--(0,1.7);\node at(0,-2){$U=x^2-y^2$};\end{scope}
+\end{tikzpicture}
+\caption{正定势能与鞍形势能的等值线。右图实线为正等值，虚线为负等值。}
+\label{fig:orig-063}
+\end{figure}
+
+\subsection{谱分解与各方向的独立作用}
+设实对称矩阵的正交单位特征向量为$\vct u_j$，相应特征值为$\lambda_j$。任意输入先展开为$\vct x=\sum_j(\vct u_j^{\mathsf{T}}\vct x)\vct u_j$，再作用$A$，得到
+\[
+ A\vct x=\sum_j\lambda_j\vct u_j\vct u_j^{\mathsf{T}}\vct x,
+ \qquad A=\sum_j\lambda_j\vct u_j\vct u_j^{\mathsf{T}}.
+\]
+矩阵$P_j=\vct u_j\vct u_j^{\mathsf{T}}$把输入投影到第$j$个特征方向。正交性给出$P_iP_j=0$（$i\ne j$）、$P_j^2=P_j$和$\sum_jP_j=I$，因此$A$的作用由投影、各方向伸缩与叠加组成。将恢复力写成这一形式，各项便分别沿正常模方向作用；下一节的二次势能也随这些方向分离。
+\end{solution}
+\begin{limitcheck}
+简单剪切量 $\gamma$ 是横移量与高度之比。$\gamma\to0$ 时每一根刻线回到原方向。剪切只给点的横坐标增加与高度成正比的长度；剪切量连续增大时，高处刻线端点的位移随之增加，图形的代数面积却始终等于原面积。
+\end{limitcheck}
+\begin{olympiadext}
+剪切映射为 $(x,y)\mapsto(x+\gamma y,y)$，求连续作用两次后保持方向的直线，以及单位正方形的面积。（提示：先思考水平刻线，再画竖直边第二次发生的横移，保持方向只要求平行，刻线本身还可平移，见图~\ref{edition:variant:2-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[auxLine] (0,0) rectangle (2,1.2);\draw[physMain] (0,0)--(2,0)--(2.7,1.2)--(.7,1.2)--cycle;\draw[vecKin](0,1.5)--(.7,1.5) node[right] {$\Delta x$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{二次型与平衡点稳定性}
+\label{edition:sec:2-3}
+\begin{problem}
+怎样从势能曲面判断平衡点最先失稳的方向？
+\end{problem}
+\begin{solution}[推导]
+二次型描述平衡点附近不同方向的势能变化。选取满足约束的独立坐标后，先写出各方向的二阶势能。正定性描述这些方向上势能共同升高的情形；若有零方向，保留高阶项以及它同其他方向的耦合。
+
+线性映射的换基与势能的换基在这里联系起来。若$\vct x=P\vct q$，代入二次势能，
+\[
+\tfrac12\vct x^{\mathsf{T}}K\vct x
+=\tfrac12\vct q^{\mathsf{T}}(P^{\mathsf{T}}KP)\vct q.
+\]
+二次型的矩阵因此按$K'=P^{\mathsf{T}}KP$变换，称为合同变换。在线性映射中则使用$P^{-1}KP$。当$P$为正交矩阵时，两种写法恰好相同，这就是用正交特征轴同时分离力和势能的原因。
+
+\subsection{从泰勒展开得到刚度矩阵}
+设平衡点取为 $\vct x=0$，势能足够光滑且一阶导数为零。二阶展开为
+\begin{equation}
+U(\vct x)=U_0+\tfrac12\vct x^{\mathsf{T}}K\vct x+O(|\vct x|^3),
+\end{equation}
+其中 $K_{ij}=\partial^2U/\partial x_i\partial x_j$ 是 Hessian 矩阵；在连续二阶偏导条件下它是对称的。线性恢复力为 $-K\vct x$。
+
+用正交矩阵对角化 $K$，二次型变为 $\tfrac12\sum\kappa_jq_j^2$。所有 $\kappa_j>0$ 时称正定，每个方向都有上升势能；存在负特征值时沿相应方向势能降低，平衡点在保守正质量小振动模型中线性不稳定。
+
+零特征值给出二阶势能平坦的方向。例如 $U=x^4+y^2$ 在原点仍是局部极小，而 $U=-x^4+y^2$ 沿 $x$ 方向下降；二者的二阶矩阵相同。当高阶项耦合两个坐标时，势能谷底可沿曲线弯离零方向。以无量纲坐标取 $U/U_*= (y-x^2)^2-x^6$，$U_*>0$。其二阶项为 $y^2$。沿零方向直线 $y=0$ 得到 $x^4-x^6>0$（$0<|x|<1$），而每个固定 $x$ 下的最低点由 $\partial U/\partial y=0$ 给出 $y=x^2$。沿此曲线 $U/U_*=-x^6<0$，原点是鞍点。先求有正曲率坐标的局部极小，再沿余下坐标展开，可以保留这种耦合。
+
+\subsection{二维正定条件与配方}
+对 $Q=ax^2+2bxy+cy^2$，若 $a>0$，可配方为
+\begin{equation}
+Q=a\left(x+\frac ba y\right)^2+\left(c-\frac{b^2}{a}\right)y^2.
+\end{equation}
+因此二维对称矩阵正定当且仅当 $a>0,ac-b^2>0$。配方中的第二系数还包含交叉项的贡献；即使两个对角元均为正，较大的交叉项仍会使某个斜方向的二次型取负值。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m3-074}\hypertarget{edq-7}{}
+对 $U=k(x^2+2\eta xy+y^2)/2$，$k>0$，判定二阶稳定性。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-074}{二次势能沿两个独立对角方向的变化}{
+\draw[->](-.4,0)--(3.3,0)node[right]{$ x $};\draw[->](0,-2.2)--(0,2.4)node[above]{$ y $};\draw[auxLine,dashed](-1.5,-1.5)--(1.5,1.5)node[above]{$x=y$};\draw[auxLine,dotted](-1.5,1.5)--(1.5,-1.5)node[below]{$x=-y$};\node[right]at(3.5,.9){$U=\frac{k}{2}(x^2+2\eta xy+y^2)$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-7}{}
+图\ref{fig:audit-m-q-074}中的两个对角方向分别对应势能曲率；正定要求所有非零方向都具有正的二次能量。
+将坐标转到同相、反相方向后，可用图\ref{fig:eg-3-6}中的闭合等势线或鞍形等势线理解系数的正负。
+
+先用正交坐标 $q_+=(x+y)/\sqrt2$、$q_-=(x-y)/\sqrt2$ 消去交叉项。逆变换代入给出
+\[
+x^2+y^2=q_+^2+q_-^2,\qquad 2xy=q_+^2-q_-^2,
+\]
+故
+\[
+U=\frac k2[(1+\eta)q_+^2+(1-\eta)q_-^2].
+\]
+当 $|\eta|<1$，两系数为正，原点是严格势能极小点；配合正定动能时，原点稳定。当 $|\eta|>1$，至少有一系数为负，沿该方向有任意小的位移使势能下降，原点不稳定。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.73]
+\begin{scope}
+\foreach\rr in{.5,.9,1.3}{\draw[physMain](0,0)circle(\rr);}
+\draw[bookaxis](-1.6,0)--(1.7,0)node[right]{$q_+$};\draw[bookaxis](0,-1.6)--(0,1.7)node[above]{$q_-$};\node at(0,-2.2){正定};
+\end{scope}
+\begin{scope}[shift={(4.8,0)}]
+\foreach\c in{.4,.8}{\draw[physMain,domain=-1.15:1.15,samples=100]plot({sqrt(\x*\x+\c)},\x);\draw[physMain,domain=-1.15:1.15,samples=100]plot({-sqrt(\x*\x+\c)},\x);\draw[auxLine,dashed,domain=-1.15:1.15,samples=100]plot(\x,{sqrt(\x*\x+\c)});\draw[auxLine,dashed,domain=-1.15:1.15,samples=100]plot(\x,{-sqrt(\x*\x+\c)});}
+\draw[bookaxis](-1.6,0)--(1.7,0)node[right]{$q_+$};\draw[bookaxis](0,-1.6)--(0,1.7)node[above]{$q_-$};\node at(0,-2.2){不定};
+\end{scope}
+\begin{scope}[shift={(9.6,0)}]
+\foreach\xx in{-.9,-.5,.5,.9}{\draw[physMain](\xx,-1.5)--(\xx,1.5);}
+\draw[bookaxis](-1.6,0)--(1.7,0)node[right]{$q_+$};\draw[bookaxis](0,-1.6)--(0,1.7)node[above]{$q_-$};\node at(0,-2.2){半正定（$\eta=1$）};
+\end{scope}
+\end{tikzpicture}
+\caption{特征坐标中的等势线。经尺度变换，正定情形为圆，不定情形为双曲线；半正定情形沿零方向平行延伸。}\label{fig:eg-3-6}
+\end{figure}
+
+当$\eta=1$，$q_-$方向二次项为零；当$\eta=-1$，$q_+$方向为零。若题式就是完整势能，沿零方向有自由运动$q_0(t)=q_0(0)+\dot q_0(0)t$。因此只扰动位置而保持静止时会停在另一平衡位置；若允许任意小的初速度扰动，则会逐渐离开原点，原点作为一个静止状态不具有李雅普诺夫稳定性。
+
+若题式只是势能的局部二阶展开，零方向的恢复作用还取决于高阶项，例如正四次项与负四次项给出不同结论。此时二阶判据不足，须保留高阶势能再判断。
+
+图中半正定情形的等势线沿零方向平行延伸，对应势能在该方向上保持相同。自由运动或高阶恢复作用，分别由完整二次模型或高阶势能决定。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+沿任一单位方向，位移平方乘势能曲率有焦耳的量纲，所以曲率与劲度同为牛顿每米。软方向的曲率降至零时，消失的是与位移成正比的回复力；另一主方向若仍有正曲率，该方向作等大的位移仍要提高势能。
+\end{limitcheck}
+\begin{olympiadext}
+取 $U=k(x^2+y^2+2cxy)/2$，$k>0$。随 $c$ 从零增大，判断出现软模时的位移方向。（提示：沿 $x=y$ 和 $x=-y$ 两条直线分别代入势能，取等长的两种位移，使两个方向的势能值可直接比较，并记下首先失去回复力的一支，见图~\ref{edition:variant:2-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$c$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$k_{\rm mode}/k$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((1-(0+(1.4-(0))*\x/4.4))-(-0.5))/((2.5)-(-0.5))});
+\draw[auxLine,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((1+(0+(1.4-(0))*\x/4.4))-(-0.5))/((2.5)-(-0.5))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$1.4$};\node[left] at (0,2) {$2.5$};
+\node[left] at (0,0) {$-0.5$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\chapter{矩阵动力学与模式叠加}
+把每块物体偏离平衡位置的位移放在一列中，回复力各列给出逐个移动物体的效应。质量与刚度共同确定一组可独立振动的位形。
+
+\section{两个耦合振子的正常模}
+\label{edition:sec:3-1}
+\begin{problem}
+成对振子同向和反向运动时，中间弹簧各伸长多少？
+\end{problem}
+\begin{solution}[推导]
+\subsection{从受力得到矩阵}
+两质量 $m$ 的物体由三根刚度 $k$ 的轻弹簧接在固定端之间。位移 $x_1,x_2$ 相对平衡位置测量，方向统一向右。中间弹簧形变量为 $x_2-x_1$，因此
+\begin{align}
+m\ddot x_1&=-kx_1+k(x_2-x_1),\\
+m\ddot x_2&=-kx_2-k(x_2-x_1).
+\end{align}
+写成矩阵即 $m\ddot{\vct x}+K\vct x=0$，$K=k\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$。非对角元的负号来自中间弹簧的相对形变量：一个物体右移，对另一个物体的弹簧力向右。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.83]
+\draw[physMain,thick](0,-.5)--(0,.5) (8,-.5)--(8,.5);
+\draw[decorate,decoration={coil,segment length=4pt,amplitude=3pt}](0,0)--(2,0);
+\draw[physMain](2,-.3)rectangle(3,.3);\node at(2.5,0){$m$};
+\draw[decorate,decoration={coil,segment length=4pt,amplitude=3pt}](3,0)--(5,0);
+\draw[physMain](5,-.3)rectangle(6,.3);\node at(5.5,0){$m$};
+\draw[decorate,decoration={coil,segment length=4pt,amplitude=3pt}](6,0)--(8,0);
+\foreach\x in{1,4,7}{\node at(\x,.55){$k$};}
+\draw[-{Stealth}](2.2,-.7)--(3.2,-.7)node[right]{$x_1$};
+\draw[-{Stealth}](5.2,-.7)--(6.2,-.7)node[right]{$x_2$};
+\end{tikzpicture}
+\caption{固定端双振子的弹簧连接}\label{fig:two-masses}
+\end{figure}
+
+设正常模为 $\vct x=\vct u\cos(\omega t+\varphi)$，代入得到 $K\vct u=m\omega^2\vct u$。正常模因此是刚度矩阵的特征方向，其特征值除以质量才是角频率平方。由此前计算，
+\begin{equation}
+\omega_1=\sqrt{k/m},\qquad\omega_2=\sqrt{3k/m}.
+\end{equation}
+低频模的两物体同相，中间弹簧不变形；高频模两物体反相，中间弹簧参与恢复作用，回复力较大，因而频率较高。
+
+\begin{statementwithdiagram}
+\textbf{算例：对称双振子的同相运动。} 两个质量均为$m$的物块由外侧弹簧接固定端，中间另有弹簧，各弹簧刚度均为 $k$。若二者始终同向等位移，中间弹簧是否伸长？求该运动的角频率。\hypertarget{edq-8}{}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-075}{固定端双振子的连接及给定初态}{
+\draw[physMain,thick](0,-.5)--(0,.8);\draw[exspring](0,.15)--(1.4,.15);\node[above]at(.7,.4){$ k $};\draw[physMain,thick](6.7,-.5)--(6.7,.8);\draw[exspring](5.3,.15)--(6.7,.15);\node[above]at(6,.4){$ k $};\draw[physMain](1.4,-.3)rectangle(2.4,.6);\node at(1.9,.15){$ m $};\draw[physMain](4.3,-.3)rectangle(5.3,.6);\node at(4.8,.15){$ m $};\draw[exspring](2.4,.15)--(4.3,.15);\node[above]at(3.35,.4){$ k $};\draw[->](1.4,-.8)--(2.7,-.8)node[right]{$x_1$};\draw[->](4.3,-.8)--(5.6,-.8)node[right]{$x_2$};\node[above]at(3.35,1.2){$x_1=x_2=x$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-8}{}
+按题设图\ref{fig:audit-m-q-075}的位移正方向，令两物块均从平衡位置向右移动$x$，其初态与解图\ref{fig:warm-3}一致。
+中间弹簧的伸长为$x_2-x_1=x-x=0$，两端弹簧对各自物块的力均为$-kx$。
+把这组位移代入完整方程，
+\[
+ m\ddot x_1=-kx_1+k(x_2-x_1),\qquad
+ m\ddot x_2=-kx_2-k(x_2-x_1),
+\]
+两式都化为$m\ddot x+kx=0$，所以等位移的条件能够保持。令$x\propto\ee^{\lambda t}$，特征方程为$m\lambda^2+k=0$，两根$\lambda=\pm\ii\sqrt{k/m}$给出
+角频率$\omega=\sqrt{k/m}$。
+也可把两块视为这一运动方向上的总质量$2m$：
+两端弹簧的总势能为$kx^2=\tfrac12(2k)x^2$，仍得到$\omega^2=2k/(2m)=k/m$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.9]
+\draw[physMain,thick](0,-.5)--(0,.7) (7.5,-.5)--(7.5,.7);\draw[exspring](0,0)--(2,0);\draw[exspring](3,0)--(4.5,0);\draw[exspring](5.5,0)--(7.5,0);
+\draw[physMain](2,-.4)rectangle(3,.4);\draw[physMain](4.5,-.4)rectangle(5.5,.4);\node at(2.5,0){$m$};\node at(5,0){$m$};
+\draw[bookaxis](2,.9)--(3.1,.9)node[midway,above]{$x$};\draw[bookaxis](4.5,.9)--(5.6,.9)node[midway,above]{$x$};
+\draw[bookaxis,thick](2.5,-.8)--(1.4,-.8)node[midway,below]{$-kx$};\draw[bookaxis,thick](5,-.8)--(3.9,-.8)node[midway,below]{$-kx$};\node[below]at(3.75,-1.6){中间弹簧伸长 $x_2-x_1=0$};
+\end{tikzpicture}
+\caption{对称双振子的同相运动：两物块同向等位移，中间弹簧不变形，各物块只受外侧弹簧回复力。}\label{fig:warm-3}
+\end{figure}
+\end{solution}
+
+\subsection{正常坐标与任意初值}
+取$q_1=(x_1+x_2)/\sqrt2,q_2=(x_1-x_2)/\sqrt2$。分别把两条受力方程相加、相减，再除以$\sqrt2$，中间弹簧项在和式中抵消，在差式中相加：
+\[
+m\ddot q_1=-kq_1,\qquad m\ddot q_2=-3kq_2.
+\]
+于是方程变为$\ddot q_j+\omega_j^2q_j=0$。其特征根为$\pm\ii\omega_j$，通解为$q_j=A_j\cos\omega_jt+B_j\sin\omega_jt$。将任意初值变换为正常坐标后，$A_j=q_j(0)$、$\omega_jB_j=\dot q_j(0)$，因此
+\begin{equation}
+q_j(t)=q_j(0)\cos\omega_jt+\frac{\dot q_j(0)}{\omega_j}\sin\omega_jt,
+\end{equation}
+再用 $x_1=(q_1+q_2)/\sqrt2,x_2=(q_1-q_2)/\sqrt2$ 还原。方程分离以后，初始位移和速度也要变换到正常坐标。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m3-076}\hypertarget{edq-9}{}
+只将第一个物体向右拉开 $a$，第二个在平衡点，二者由静止释放。求运动与总能量。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-076}{固定端双振子的连接及给定初态}{
+\draw[physMain,thick](0,-.5)--(0,.8);\draw[exspring](0,.15)--(1.4,.15);\node[above]at(.7,.4){$ k $};\draw[physMain,thick](6.7,-.5)--(6.7,.8);\draw[exspring](5.3,.15)--(6.7,.15);\node[above]at(6,.4){$ k $};\draw[physMain](1.4,-.3)rectangle(2.4,.6);\node at(1.9,.15){$ m $};\draw[physMain](4.3,-.3)rectangle(5.3,.6);\node at(4.8,.15){$ m $};\draw[exspring](2.4,.15)--(4.3,.15);\node[above]at(3.35,.4){$ k $};\draw[->](1.4,-.8)--(2.7,-.8)node[right]{$x_1$};\draw[->](4.3,-.8)--(5.6,-.8)node[right]{$x_2$};\node[above]at(3.35,1.2){$x_1(0)=a,\quad x_2(0)=0$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-9}{}
+图\ref{fig:audit-m-q-076}所给初态中，只有第一物块偏离平衡位置，需将其分解到两个正常模上。连接和位移正方向沿用图\ref{fig:two-masses}，所得运动曲线见图\ref{fig:eg-3-7}。
+
+三弹簧的连接已给出 $\omega_1=\sqrt{k/m}$、$\omega_2=\sqrt{3k/m}$。取正交正常坐标
+\[
+q_1=\frac{x_1+x_2}{\sqrt2},\qquad
+q_2=\frac{x_1-x_2}{\sqrt2}.
+\]
+每个正常坐标满足 $\ddot q_j+\omega_j^2q_j=0$。其特征根为 $\lambda=\pm\ii\omega_j$，实通解可写成
+\[
+q_j=C_j\cos\omega_jt+D_j\sin\omega_jt,
+\qquad
+\dot q_j=-\omega_j C_j\sin\omega_jt+\omega_j D_j\cos\omega_jt.
+\]
+初值 $x_1=a,x_2=0$、两速度为零，给出 $q_j(0)=a/\sqrt2$、$\dot q_j(0)=0$。于是 $C_j=a/\sqrt2$、$\omega_jD_j=0$；两频率均非零，故 $D_j=0$，从而
+\[
+q_1=\frac a{\sqrt2}\cos\omega_1t,\qquad
+q_2=\frac a{\sqrt2}\cos\omega_2t.
+\]
+逆变换得到
+\[
+x_1=\frac a2(\cos\omega_1t+\cos\omega_2t),\qquad
+x_2=\frac a2(\cos\omega_1t-\cos\omega_2t).
+\]
+初态第一根与中间弹簧的形变量分别为 $a,-a$，第三根为零，所以总能量为 $ka^2$。也可在正常坐标中相加：$E_1=ka^2/4$、$E_2=3ka^2/4$，和仍为 $ka^2$。两模的坐标振幅相同，频率平方的权重不同，所以能量之比为$1:3$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=.7cm,y=1.6cm]
+\draw[bookaxis](0,0)--(10.8,0)node[right]{$\tau=t\sqrt{k/m}$};\draw[bookaxis](0,-1.2)--(0,1.3)node[above]{$x_j/a$};
+\draw[bookcurve,domain=0:10,samples=200]plot(\x,{(cos(\x r)+cos(sqrt(3)*\x r))/2});
+\draw[auxLine,dashed,domain=0:10,samples=200]plot(\x,{(cos(\x r)-cos(sqrt(3)*\x r))/2});
+\fill(0,1)circle(1.5pt)node[left]{$1$};\foreach\t in{2,4,6,8,10}{\node[below]at(\t,0){$\t$};}
+\draw[physMain,thick](1.2,1.2)--(1.8,1.2)node[right]{$x_1/a$};\draw[auxLine,dashed](5.3,1.2)--(5.9,1.2)node[right]{$x_2/a$};
+\end{tikzpicture}
+\caption{例~\ref{src:ex:m3-076}：两个正常模叠加后得到两物块的完整运动。曲线在原点时刻分别从1和0出发，且初始切线均水平。}\label{fig:eg-3-7}
+\end{figure}
+
+图中两条运动曲线都含有两种频率。将它们相加得到同相模，相减得到反相模，与正常坐标的逆变换相对应。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+$k/m$ 的量纲是 $\mathrm{s}^{-2}$。中间弹簧变软到零时，两模频率重合。增大中间弹簧的刚度，同相移动的两端仍保持原有间距，因此同相频率维持原值；反相运动把中间弹簧的伸长加倍，该模的固有频率则随耦合增强而升高。
+\end{limitcheck}
+\begin{olympiadext}
+两相同质量各用弹簧 $k$ 系墙，中间弹簧劲度从 $k$ 改为 $2k$。哪个模的平方频率改变，改变多少？（提示：以等幅同向、反向位移分别代入中间弹簧的伸长，分别考察中间弹簧施在第一块上的力，见图~\ref{edition:variant:3-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$k_c/k$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$m\omega^2/k$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((1)-(0))/((5.5)-(0))});
+\draw[auxLine,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((1+2*(0+(2-(0))*\x/4.4))-(0))/((5.5)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$2$};\node[left] at (0,2) {$5.5$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{质量不同、零频模与质量归一化}
+\label{edition:sec:3-2}
+\begin{problem}
+一根弹簧连着两个自由滑块，零频运动如何同内部振动分开？
+\end{problem}
+\begin{solution}[]
+\subsection{一般质量矩阵}
+若两质量不同，或左右弹簧刚度不同，写 $M\ddot{\vct x}+K\vct x=0$，其中
+\[
+M=\diag(m_1,m_2),\qquad
+K=\begin{pmatrix}k_1+k_c&-k_c\\-k_c&k_2+k_c\end{pmatrix}.
+\]
+正常模满足广义特征方程 $K\vct u=\omega^2M\vct u$。频率由
+\begin{equation}
+(k_1+k_c-m_1\omega^2)(k_2+k_c-m_2\omega^2)-k_c^2=0
+\end{equation}
+求得。频率平方同时含有刚度与惯性响应，由$K-\omega^2M$的行列式确定。
+
+先看动能，便能知道为什么需要质量归一化。对角质量矩阵下，
+\[
+T=\tfrac12m_1\dot x_1^2+\tfrac12m_2\dot x_2^2.
+\]
+同样大小的坐标速度具有不同的动能权重。若令 $z_j=\sqrt{m_j}x_j$，恰有 $T=(\dot z_1^2+\dot z_2^2)/2$，各方向的动能系数变为相同。平方根权重恰好抵消动能系数$m_j$。
+
+对一般实对称正定质量矩阵，可先将它正交对角化，再对正特征值取平方根，由此定义 $M^{1/2}$。写 $\vct z=M^{1/2}\vct x$，将 $\vct x=M^{-1/2}\vct z$ 代回方程，再左乘 $M^{-1/2}$，得
+\[
+\ddot{\vct z}+B\vct z=0,\qquad B=M^{-1/2}KM^{-1/2}.
+\]
+由于 $B$ 实对称，存在正交矩阵 $U$，满足 $U^{\mathsf{T}}BU=\Lambda$。令 $\vct z=U\vct q$，则各正常坐标满足 $\ddot q_j+\omega_j^2q_j=0$。把两次变换合并，$\vct x=S\vct q$，其中 $S=M^{-1/2}U$。
+
+由$\vct z=M^{1/2}\vct x=U\vct q$，左乘$U^{\mathsf{T}}$，得到逆变换
+\[
+\vct q=U^{\mathsf{T}}M^{1/2}\vct x=S^{\mathsf{T}}M\vct x,
+\quad S^{\mathsf{T}}MS=I,\quad S^{\mathsf{T}}KS=\Lambda.
+\]
+速度按同样方式变换。将$\vct x=S\vct q$分别代入动能和势能，
+\[
+T=\tfrac12\dot{\vct q}^{\mathsf{T}}(S^{\mathsf{T}}MS)\dot{\vct q}
+=\frac12\sum_j\dot q_j^2,
+\qquad
+U_{\rm pot}=\tfrac12\vct q^{\mathsf{T}}(S^{\mathsf{T}}KS)\vct q
+=\frac12\sum_j\omega_j^2q_j^2.
+\]
+各正常坐标的惯性系数均为1，方程和能量由此一起分离。
+
+当 $M=\diag(m,2m)$ 时，
+\[
+M^{1/2}=\diag(\sqrt m,\sqrt{2m}),\qquad
+M^{-1/2}=\diag(1/\sqrt m,1/\sqrt{2m}).
+\]
+若两个模态列向量为 $\vct u_\pm=(1,r_\pm)^{\mathsf{T}}$，质量加权正交条件给出
+\[
+\vct u_-^{\mathsf{T}}M\vct u_+=0\quad\Longrightarrow\quad1+2r_-r_+=0.
+\]
+这个质量内积也可从广义特征方程直接得到。设$K\vct u_i=\omega_i^2M\vct u_i$，$K,M$均对称，则
+\[
+\vct u_i^{\mathsf{T}}K\vct u_j
+=\omega_j^2\vct u_i^{\mathsf{T}}M\vct u_j
+=(K\vct u_i)^{\mathsf{T}}\vct u_j
+=\omega_i^2\vct u_i^{\mathsf{T}}M\vct u_j.
+\]
+两频率平方不同，便有$\vct u_i^{\mathsf{T}}M\vct u_j=0$。图\ref{fig:m3-mass-metric}显示同一对振型在质量归一化前后的角度关系。质量权重来自实际动能，换到$\vct z=M^{1/2}\vct x$后，才成为普通的直角几何。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+\begin{scope}
+\draw[bookaxis](-.3,0)--(2.2,0)node[right]{$x_1$};\draw[bookaxis](0,-1.05)--(0,2.15)node[above]{$x_2$};
+\draw[bookaxis,thick](0,0)--(.9,1.2294)node[above]{$\vct u_-$};
+\draw[bookaxis,thick](0,0)--(1.7,-.6222)node[right]{$\vct u_+$};
+\node at(1,-1.45){物理位移坐标};
+\end{scope}
+\begin{scope}[shift={(5.2,0)}]
+\draw[bookaxis](-.3,0)--(2.4,0)node[right]{$z_1$};\draw[bookaxis](0,-1.05)--(0,2.15)node[above]{$z_2$};
+\draw[bookaxis,thick](0,0)--(.8275,1.5985)node[above]{$M^{1/2}\vct u_-$};
+\draw[bookaxis,thick](0,0)--(1.5985,-.8275)node[right]{$M^{1/2}\vct u_+$};
+\draw[physMain](.09194,.17762)--(.26956,.08568)--(.17762,-.09194);
+\node at(1,-1.45){质量归一化坐标};
+\end{scope}
+\end{tikzpicture}
+\caption{质量为$m,2m$的两个振型。箭头各自乘以正的尺度因子；右图的两方向正交，左图按质量内积正交。}\label{fig:m3-mass-metric}
+\end{figure}
+
+\subsection{自由双物体：整体平移与相对振动}
+两物体仅由一根弹簧 $k$ 相连，不接固定端，刚度矩阵为 $k\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$。整体同向平移不会改变弹簧长度，因此有零频模。
+
+取质心坐标 $X=(m_1x_1+m_2x_2)/(m_1+m_2)$、相对位移 $\xi=x_2-x_1$，直接相加与相减牛顿方程得
+\begin{equation}
+\ddot X=0,\qquad \ddot\xi+k\left(\frac1{m_1}+\frac1{m_2}\right)\xi=0.
+\end{equation}
+令约化质量$\mu_r=m_1m_2/(m_1+m_2)$，相对振动角频率为$\sqrt{k/\mu_r}$。动能的分离从逆变换展开：
+\[
+x_1=X-\frac{m_2}{m_1+m_2}\xi,\qquad
+x_2=X+\frac{m_1}{m_1+m_2}\xi.
+\]
+对两式求导，再代入$m_1\dot x_1^2/2+m_2\dot x_2^2/2$。交叉项的系数为
+$-m_1m_2/(m_1+m_2)+m_2m_1/(m_1+m_2)=0$，
+$\dot\xi^2$的系数则为
+\[
+\frac{m_1m_2^2+m_2m_1^2}{2(m_1+m_2)^2}
+=\frac{\mu_r}{2}.
+\]
+所以$T=(m_1+m_2)\dot X^2/2+\mu_r\dot\xi^2/2$。零频方向的解为常量加上线性时间项，表示整体匀速平移，单独一个常量只能表示其中静止的特例。
+\end{solution}
+\begin{limitcheck}
+质心坐标和相对位移均为长度。较重的滑块越来越重时，相对运动的约化质量趋于轻块质量。轻块受冲量后，总动量决定整体漂移，内部弹簧只能交换两个滑块的动量；两块以相同速度出发时，相对初速为零，内部振动的能量也为零。
+\end{limitcheck}
+\begin{olympiadext}
+质量 $m,3m$ 的滑块初始位移为零，仅轻块以 $u$ 向右出发。求质心速度及内部振动的能量。（提示：从总动能中减去整个系统随质心平动的动能，相对能量也可以实际相对速度乘约化质量计算，见图~\ref{edition:variant:3-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$m_2/m_1$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$\mu/m_1$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*(((0+(5-(0))*\x/4.4)/(1+(0+(5-(0))*\x/4.4)))-(0))/((1.1)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$5$};\node[left] at (0,2) {$1.1$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{不同质量双振子的完整求解}
+\label{edition:sec:3-3}
+\begin{problem}
+质量不等时，怎样从振型分量读出两块的动能份额？
+\end{problem}
+\begin{solution}[推导]
+仍取三根相同弹簧 $k$，但质量为 $m,2m$。令 $\lambda=m\omega^2/k$，广义特征方程变为
+\[
+\det\begin{pmatrix}2-\lambda&-1\\-1&2-2\lambda\end{pmatrix}=0,
+\quad 2\lambda^2-6\lambda+3=0.
+\]
+两个根为 $\lambda_\pm=(3\pm\sqrt3)/2$，频率为 $\omega_\pm=\sqrt{(k/m)\lambda_\pm}$。以第一分量为1，特征形状为 $\vct u_\pm=(1,r_\pm)^{\mathsf{T}}$，$r_\pm=2-\lambda_\pm=(1\mp\sqrt3)/2$。
+
+低频模 $r_->0$，两物体同向但幅值不同；高频模 $r_+<0$，二者反向。较大质量在低频模中的振幅约为较小质量的1.366倍，在高频模中约为0.366倍、方向相反。两种形状由惯性与全部弹簧共同决定。
+
+普通点积 $\vct u_-\cdot\vct u_+$ 不为零，但质量内积为
+\[
+\vct u_-^{\mathsf{T}}M\vct u_+=m(1+2r_-r_+)=0,
+\]
+因为 $r_-r_+=-1/2$。将各列除以 $\sqrt{m(1+2r_\pm^2)}$，得到质量归一化矩阵 $S$。令 $\vct x=S\vct q$，正常坐标由带质量权重的投影$\vct q=S^{\mathsf{T}}M\vct x$求出。在这种归一化下，动能为 $\dot{\vct q}^{\mathsf{T}}\dot{\vct q}/2$。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m3-077}\hypertarget{edq-10}{}
+设初始 $x_1=a,x_2=0$，速度均为零。用未归一化模态表示运动。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-077}{固定端双振子的连接及给定初态}{
+\draw[physMain,thick](0,-.5)--(0,.8);\draw[exspring](0,.15)--(1.4,.15);\node[above]at(.7,.4){$ k $};\draw[physMain,thick](6.7,-.5)--(6.7,.8);\draw[exspring](5.3,.15)--(6.7,.15);\node[above]at(6,.4){$ k $};\draw[physMain](1.4,-.3)rectangle(2.4,.6);\node at(1.9,.15){$ m $};\draw[physMain](4.3,-.3)rectangle(5.3,.6);\node at(4.8,.15){$ 2m $};\draw[exspring](2.4,.15)--(4.3,.15);\node[above]at(3.35,.4){$ k $};\draw[->](1.4,-.8)--(2.7,-.8)node[right]{$x_1$};\draw[->](4.3,-.8)--(5.6,-.8)node[right]{$x_2$};\node[above]at(3.35,1.2){$x_1(0)=a,\quad x_2(0)=0$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-10}{}
+图\ref{fig:audit-m-q-077}使用未归一化振型，系数须由给定初位移确定。在图\ref{fig:orig-065}中，每个振型均把第一物体的位移取为单位，第二物体的带符号位移为 $r_\pm$。
+
+两质量为$m,2m$，对应的未归一化振型为
+\[
+\vct u_\pm=(1,r_\pm)^{\mathsf{T}},\qquad
+r_-=(1+\sqrt3)/2,\quad r_+=(1-\sqrt3)/2.
+\]
+先保留两模的正弦与余弦项，写成
+\[
+\vct x=\sum_{j=\pm}\vct u_j(c_j\cos\omega_jt+d_j\sin\omega_jt).
+\]
+在 $t=0$ 求导，初速度条件成为
+\[
+\omega_-d_-\vct u_-+\omega_+d_+\vct u_+=0.
+\]
+两振型线性无关且两频率均非零，因此 $d_-=d_+=0$。再代入初始位置，得到
+\[
+c_-+c_+=a,\qquad r_-c_-+r_+c_+=0.
+\]
+第二式减去第一式的 $r_+$ 倍，得到 $(r_--r_+)c_-=-r_+a$。使用 $r_--r_+=\sqrt3$，可得
+\[
+c_-=\frac{\sqrt3-1}{2\sqrt3}a,\qquad
+c_+=\frac{\sqrt3+1}{2\sqrt3}a.
+\]
+所以
+\begin{align*}
+x_1&=\frac a{2\sqrt3}[(\sqrt3-1)\cos\omega_-t+(\sqrt3+1)\cos\omega_+t],\\
+x_2&=\frac a{2\sqrt3}(\cos\omega_-t-\cos\omega_+t).
+\end{align*}
+在$t=0$，余弦均为1、正弦均为零，恢复$x_1=a,x_2=0$及零初速度。初始能量仍为 $ka^2$，因为初态弹簧形变与质量无关；改变质量改变的是演化频率与模态权重。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.85]
+\foreach\y/\name in{0/低频模,-1.7/高频模}{\draw[physMain](0,\y)circle(.23);\draw[physMain](3,\y)circle(.32);\node[above]at(0,\y+.3){$m$};\node[above]at(3,\y+.4){$2m$};\node[left]at(-.6,\y){\name};}
+\draw[bookaxis,thick](.3,0)--(1.1,0);\draw[bookaxis,thick](3.4,0)--(4.493,0);
+\draw[bookaxis,thick](.3,-1.7)--(1.1,-1.7);\draw[bookaxis,thick](2.6,-1.7)--(2.307,-1.7);
+\end{tikzpicture}
+\caption{质量 $m,2m$ 的模态箭头。每行以第一物体位移为尺度，第二位移比例分别约为1.366和 $-0.366$。}
+\label{fig:orig-065}
+\end{figure}
+
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+在同一个实模态中，位移振幅乘角频率给出以米每秒计的速度振幅。质量乘速度振幅平方给出动能尺度，因而比较两块的动能份额时公共的频率因子消去；若一块的振幅趋于零，它所占的动能份额也趋于零。
+\end{limitcheck}
+\begin{olympiadext}
+某实测单模的位移振幅之比为 $2:1$，两块质量为 $m,4m$。求两块动能峰值之比及质量归一化振型。（提示：把每一个坐标分量的平方乘上相应质量后再归一化，给出相位同向时可取的一个整体符号，见图~\ref{edition:variant:3-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.3,0)--(3,0)node[right]{$u_1$};\draw[axis](0,-.4)--(0,2)node[above]{$u_2$};\draw[auxLine](0,0)--(2.8,1.4);\draw[vecKin](0,0)--(2,1)node[right]{$(2,1)$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{弱耦合、失谐与能量交换}\label{r1:lin:early-beats}
+\label{edition:sec:3-4}
+\begin{problem}
+为什么两个失谐振子会出现拍动，却只能转移一部分能量？
+\end{problem}
+\begin{solution}[推导]
+\subsection{先从对称性找运动形状}
+两物块质量均为 $m>0$，左右外侧弹簧刚度为 $k>0$，中间弹簧刚度为 $\kappa>0$；$\kappa=0$ 的独立振子情形可另取极限。位移从平衡位置向右量。若两物块同位移，中间弹簧不伸长，频率应为 $\omega_-=\sqrt{k/m}$；若两者反向等幅位移，中间弹簧的形变量是单个物块位移的两倍，频率应为 $\omega_+=\sqrt{(k+2\kappa)/m}$。将两种位移关系代入受力方程，分别得到这两个频率。
+
+矩阵写法为
+\[
+m\ddot{\vct x}+\begin{pmatrix}k+\kappa&-\kappa\\-\kappa&k+\kappa\end{pmatrix}\vct x=0.
+\]
+系统具有交换两个物块的对称性，所以先尝试 $(1,1)$、$(1,-1)$。矩阵用于确认结果，并为破坏对称性后的计算作准备。
+
+\subsection{完整解与缓慢包络}
+只将第一物块拉开$a$，两物块由静止释放。令$q_-=(x_1+x_2)/2$、$q_+=(x_1-x_2)/2$，将受力方程相加、相减，得到
+\[\ddot q_-+\omega_-^2q_-=0,\qquad
+\ddot q_++\omega_+^2q_+=0.\]
+每个方程取指数解，特征根为$\pm\ii\omega_\pm$，所以
+$q_\pm=C_\pm\cos\omega_\pm t+D_\pm\sin\omega_\pm t$。
+初位移给出$C_-=C_+=a/2$，初速度给出$\omega_-D_-=\omega_+D_+=0$，故两个$D$均为零。由$x_1=q_-+q_+$、$x_2=q_--q_+$还原，得到
+\begin{align}
+x_1&=\frac a2(\cos\omega_-t+\cos\omega_+t)
+=a\cos\bar\omega t\cos\frac{\Delta\omega t}{2},\\
+x_2&=\frac a2(\cos\omega_-t-\cos\omega_+t)
+=a\sin\bar\omega t\sin\frac{\Delta\omega t}{2},
+\end{align}
+其中 $\bar\omega=(\omega_++\omega_-)/2$，$\Delta\omega=\omega_+-\omega_-$。三角恒等变形是精确的；把前后两个因子分别看作快振动与慢包络，需要 $\Delta\omega\ll\bar\omega$。
+
+令$\epsilon=\kappa/k\ll1$，则$\omega_+=\omega_0\sqrt{1+2\epsilon}$、$\omega_-=\omega_0$。把
+$\sqrt{1+u}=1+u/2-u^2/8+O(u^3)$中的$u$取为$2\epsilon$，再相减，得到
+\[
+\Delta\omega=\omega_0\left(\epsilon-\frac{\epsilon^2}{2}+O(\epsilon^3)\right),\qquad\omega_0=\sqrt{k/m}.
+\]
+第一次接近完全的能量转移出现在 $t\simeq\pi/\Delta\omega$，所需时间约为振动周期的 $1/(2\epsilon)$ 倍。为观察完整转移，计算时间取到这个慢时间尺度。
+
+定义各外侧振子的局部能量$E_j=m\dot x_j^2/2+kx_j^2/2$，耦合弹簧能量$E_c=\kappa(x_2-x_1)^2/2$。精确守恒的是$E_1+E_2+E_c$，本题初值给出其总量$(k+\kappa)a^2/2$。
+
+令$c=\cos(\Delta\omega t/2)$、$s=\sin(\Delta\omega t/2)$，对两位移作乘积求导：
+\[\dot x_1=-a\bar\omega\sin\bar\omega t\,c
+-\frac{a\Delta\omega}{2}\cos\bar\omega t\,s,\]
+\[\dot x_2=a\bar\omega\cos\bar\omega t\,s
++\frac{a\Delta\omega}{2}\sin\bar\omega t\,c.\]
+弱耦合下$\Delta\omega/\bar\omega=O(\epsilon)$，所以每式第二项比典型第一项小一阶。一个快周期内，慢因子$c,s$的变化也为$O(\epsilon)$。取首阶平均时可固定它们，快正弦和余弦平方的平均均为$1/2$，故
+\[\langle E_1\rangle_{\rm fast}
+=\frac{a^2}{4}(m\bar\omega^2+k)c^2+O(\epsilon ka^2),\qquad
+\langle E_2\rangle_{\rm fast}
+=\frac{a^2}{4}(m\bar\omega^2+k)s^2+O(\epsilon ka^2).\]
+再用$m\bar\omega^2=k[1+O(\epsilon)]$，得到弱耦合首阶结果
+\[
+E_1\simeq E_*\cos^2(\Delta\omega t/2),\quad
+E_2\simeq E_*\sin^2(\Delta\omega t/2),\quad E_*=ka^2/2.
+\]
+平均能量中的相对修正为$O(\epsilon)$。在位移慢包络的零点，位移导数仍含慢因子的导数项；它给出这一时刻的小量动能，正是首阶交换图像所省略的贡献。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.5cm,y=2cm]
+\draw[bookaxis](0,0)--(6.7,0)node[right]{$\Delta\omega t$};\draw[bookaxis](0,0)--(0,1.35)node[above]{$E_j/E_*$};
+\draw[bookcurve,domain=0:6.283,samples=100]plot(\x,{cos(deg(\x/2))^2});
+\draw[auxLine,dashed,domain=0:6.283,samples=100]plot(\x,{sin(deg(\x/2))^2});
+\node[below]at(3.1416,0){$\pi$};\node[below]at(6.283,0){$2\pi$};\node[left]at(0,1){$1$};
+\node at(1,1.15){实线：$E_1$};\node at(4,1.15){虚线：$E_2$};
+\end{tikzpicture}
+\caption{弱耦合首阶的平均局部能量。精确总能量还包括中间弹簧的储能。}
+\label{fig:orig-066}
+\end{figure}
+
+\subsection{失谐后的振型与能量转移}
+将左右外侧弹簧分别改成 $k(1+\delta)$、$k(1-\delta)$，$|\delta|<1$。刚度矩阵为
+\[
+K=(k+\kappa)I+\begin{pmatrix}k\delta&-\kappa\\-\kappa&-k\delta\end{pmatrix}.
+\]
+后一个矩阵的平方为 $d^2I$，其中 $d=\sqrt{(k\delta)^2+\kappa^2}$，所以
+\begin{equation}\label{eq:detuned-frequencies}
+\omega_\pm^2=\frac{k+\kappa\pm d}{m}.
+\end{equation}
+为写出初值的投影，记上面的无迹矩阵为$H$，它满足$H^2=d^2I$。两个模态的投影矩阵可取
+\[P_\pm=\frac12\left(I\pm\frac Hd\right),\qquad
+HP_\pm=\pm \dd P_\pm,\quad P_++P_-=I.\]
+将初位移$\vct x_0=(a,0)^{\mathsf{T}}$代入，
+\[P_\pm\vct x_0
+=\frac a2\begin{pmatrix}1\pm k\delta/d\\\mp\kappa/d\end{pmatrix}.\]
+每个投影各自按$\omega_\pm$振动；初速度为零，使两模态的正弦系数都为零。因此
+$\vct x(t)=P_-\vct x_0\cos\omega_-t+P_+\vct x_0\cos\omega_+t$，逐分量得到
+\begin{align}
+x_1&=\frac a2\left[\left(1-\frac{k\delta}{d}\right)\cos\omega_-t+
+\left(1+\frac{k\delta}{d}\right)\cos\omega_+t\right],\\
+x_2&=\frac{a\kappa}{2d}(\cos\omega_-t-\cos\omega_+t).
+\end{align}
+第二物块位移可化为$(a\kappa/d)\sin\bar\omega t\sin(\Delta\omega t/2)$，其慢包络最大值为$a\kappa/d$。当$|\delta|\ll1$且$\kappa/k\ll1$时，按上面对快振动平均的方法，
+\[\langle E_2\rangle_{\rm fast}
+\simeq\frac{ka^2}{2}\frac{\kappa^2}{d^2}
+\sin^2\frac{\Delta\omega t}{2}.\]
+总能量的首阶值仍为$ka^2/2$，故最大平均能量转移比例为
+\begin{equation}\label{eq:transfer-fraction}
+\eta\simeq\frac{\kappa^2}{\kappa^2+(k\delta)^2}.
+\end{equation}
+失谐的影响由$|\delta|$相对$\kappa/k$的大小决定。若 $|\delta|=\kappa/k$，转移比例已约降为一半；若 $|\delta|\gg\kappa/k$，两个振子虽仍接近同频，能量转移也会受到明显抑制。
+
+\subsection{频率误差与相位积累}
+若以 $\Delta\omega\simeq\epsilon\omega_0$ 代替精确频差，频差误差为 $O(\epsilon^2\omega_0)$。经过时间 $t$，包络相位误差增长到 $O(\epsilon^2\omega_0t)$。在一次交换时间 $t=O(1/(\epsilon\omega_0))$ 内，它为 $O(\epsilon)$；若把同一近似延长到 $t=O(1/(\epsilon^2\omega_0))$，误差就可能达到1的量级。
+
+若实验要跟踪多个拍周期，可由精确模态频率求出频差误差 $\delta(\Delta\omega)$，再用 $|\delta(\Delta\omega)|t/2\ll1$ 选择能保持包络相位精度的观测时长。
+
+\subsection{双振子的初值与失谐}
+\begin{statementwithdiagram}
+\textbf{同相初值。} 固定端三弹簧双振子均取 $m,k$，初值为 $(a,a)$、速度为零，求运动及能量。\hypertarget{edq-11}{}
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-078}{固定端双振子的连接及给定初态}{
+\draw[physMain,thick](0,-.5)--(0,.8);\draw[exspring](0,.15)--(1.4,.15);\node[above]at(.7,.4){$ k $};\draw[physMain,thick](6.7,-.5)--(6.7,.8);\draw[exspring](5.3,.15)--(6.7,.15);\node[above]at(6,.4){$ k $};\draw[physMain](1.4,-.3)rectangle(2.4,.6);\node at(1.9,.15){$ m $};\draw[physMain](4.3,-.3)rectangle(5.3,.6);\node at(4.8,.15){$ m $};\draw[exspring](2.4,.15)--(4.3,.15);\node[above]at(3.35,.4){$ k $};\draw[->](1.4,-.8)--(2.7,-.8)node[right]{$x_1$};\draw[->](4.3,-.8)--(5.6,-.8)node[right]{$x_2$};\node[above]at(3.35,1.2){$x_1(0)=x_2(0)=a$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-11}{}
+题设图\ref{fig:audit-m-q-078}给出$x_1(0)=x_2(0)=a$，两初速度都为零；解图\ref{fig:class-3-1}把两物块的等位移及不变的中间距离画出。
+同相方向是正常模，因此两物块始终同位移$x(t)$，中间弹簧伸长$x_2-x_1=0$。
+每条运动方程均化为$m\ddot x+kx=0$。记$\omega_1=\sqrt{k/m}$，通解为$x=A\cos\omega_1t+B\sin\omega_1t$；初态给出$A=a$、$\omega_1B=0$，故$B=0$。因此
+\[
+ x_1(t)=x_2(t)=a\cos(\omega_1t),\qquad \omega_1=\sqrt{k/m}.
+\]
+为写出任意时刻的能量，令$\chi=\omega_1t$。两物块总动能和两端弹簧总势能分别为
+\[
+ T=2\cdot\frac12m a^2\omega_1^2\sin^2\chi
+   =ka^2\sin^2\chi,\qquad
+ U=2\cdot\frac12ka^2\cos^2\chi=ka^2\cos^2\chi.
+\]
+所以$E=T+U=ka^2$。图中不变形的中间弹簧始终不储能。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.83]
+\draw[physMain,thick](0,-.5)--(0,.5) (8,-.5)--(8,.5);
+\draw[decorate,decoration={coil,segment length=4pt,amplitude=3pt}](0,0)--(2,0);
+\draw[physMain](2,-.3)rectangle(3,.3);\node at(2.5,0){$m$};
+\draw[decorate,decoration={coil,segment length=4pt,amplitude=3pt}](3,0)--(5,0);
+\draw[physMain](5,-.3)rectangle(6,.3);\node at(5.5,0){$m$};
+\draw[decorate,decoration={coil,segment length=4pt,amplitude=3pt}](6,0)--(8,0);
+\foreach\x in{1,4,7}{\node at(\x,.55){$k$};}
+\draw[-{Stealth}](2.2,-.7)--(3.2,-.7)node[right]{$x_1$};
+\draw[-{Stealth}](5.2,-.7)--(6.2,-.7)node[right]{$x_2$};
+\draw[bookaxis](2.2,1.05)--(3.2,1.05)node[midway,above]{$a$};\draw[bookaxis](5.2,1.05)--(6.2,1.05)node[midway,above]{$a$};
+\end{tikzpicture}
+\caption{第三章同相初值解图：两位移始终相等，中间弹簧不形变，对应正常坐标中的同相轴。}\label{fig:class-3-1}
+\end{figure}
+\end{solution}
+
+\begin{statementwithdiagram}
+\textbf{反相初值。} 改为初值 $(a,-a)$、速度为零，运动与能量怎样变化？\hypertarget{edq-12}{}
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-079}{固定端双振子的连接及给定初态}{
+\draw[physMain,thick](0,-.5)--(0,.8);\draw[exspring](0,.15)--(1.4,.15);\node[above]at(.7,.4){$ k $};\draw[physMain,thick](6.7,-.5)--(6.7,.8);\draw[exspring](5.3,.15)--(6.7,.15);\node[above]at(6,.4){$ k $};\draw[physMain](1.4,-.3)rectangle(2.4,.6);\node at(1.9,.15){$ m $};\draw[physMain](4.3,-.3)rectangle(5.3,.6);\node at(4.8,.15){$ m $};\draw[exspring](2.4,.15)--(4.3,.15);\node[above]at(3.35,.4){$ k $};\draw[->](1.4,-.8)--(2.7,-.8)node[right]{$x_1$};\draw[->](4.3,-.8)--(5.6,-.8)node[right]{$x_2$};\node[above]at(3.35,1.2){$x_1(0)=a,\quad x_2(0)=-a$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-12}{}
+图\ref{fig:audit-m-q-079}的初位移为$(a,-a)$。按解图\ref{fig:class-3-2}中两箭头的方向，中间弹簧的有符号伸长为$x_2-x_1=-2a$。
+令$x_1=x,x_2=-x$代入第一物块的方程，
+\[
+ m\ddot x=-kx+k(-x-x)=-3kx.
+\]
+第二条方程在同一代入下也成立。特征方程$m\lambda^2+3k=0$给出$\omega_2=\sqrt{3k/m}$，于是$x=A\cos\omega_2t+B\sin\omega_2t$。初位移$x(0)=a$给出$A=a$，初速度$\dot x(0)=\omega_2B=0$给出$B=0$，因此
+\[
+ x_1=a\cos(\omega_2t),\qquad x_2=-a\cos(\omega_2t),
+ \qquad\omega_2=\sqrt{3k/m}.
+\]
+在释放时刻，两端弹簧总储能为$ka^2$，中间弹簧储能为$\tfrac12k(2a)^2=2ka^2$，
+故总能量$E=3ka^2$。任意时刻令$x=x_1$，则
+$T=m\dot x^2$、$U=kx^2+2kx^2=3kx^2$；代入上式仍得$T+U=3ka^2$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.9]
+\draw[physMain,thick](0,-.6)--(0,.6) (8,-.6)--(8,.6);\draw[exspring](0,0)--(2,0);\draw[exspring](3,0)--(5,0);\draw[exspring](6,0)--(8,0);
+\draw[physMain](2,-.4)rectangle(3,.4);\draw[physMain](5,-.4)rectangle(6,.4);\node at(2.5,0){$m$};\node at(5.5,0){$m$};
+\draw[bookaxis](2,.95)--(3.1,.95)node[midway,above]{$a$};\draw[bookaxis](6,.95)--(4.9,.95)node[midway,above]{$-a$};
+\node[below]at(4,-.75){中间弹簧形变 $-2a$，储能 $2ka^2$};
+\end{tikzpicture}
+\caption{第三章反相初值解图：两端弹簧各形变大小 $a$，中间弹簧形变大小 $2a$，总势能为 $3ka^2$。}\label{fig:class-3-2}
+\end{figure}
+\end{solution}
+
+\begin{statementwithdiagram}
+\textbf{加入失谐。} 对正文的失谐模型，$\delta\ne0$ 时同向等幅初值还能否只激发一个频率？\hypertarget{edq-13}{}
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-080}{失谐写入两端弹簧的不同刚度}{
+\draw[physMain,thick](0,-.5)--(0,.8);\draw[exspring](0,.15)--(1.4,.15);\node[above]at(.7,.4){$ k(1+\delta) $};\draw[physMain,thick](6.7,-.5)--(6.7,.8);\draw[exspring](5.3,.15)--(6.7,.15);\node[above]at(6,.4){$ k(1-\delta) $};\draw[physMain](1.4,-.3)rectangle(2.4,.6);\node at(1.9,.15){$ m $};\draw[physMain](4.3,-.3)rectangle(5.3,.6);\node at(4.8,.15){$ m $};\draw[exspring](2.4,.15)--(4.3,.15);\node[above]at(3.35,.4){$ \kappa $};\draw[->](1.4,-.8)--(2.7,-.8)node[right]{$x_1$};\draw[->](4.3,-.8)--(5.6,-.8)node[right]{$x_2$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-13}{}
+图\ref{fig:audit-m-q-080}的两端刚度相差$2k\delta$。把同相向量代入刚度矩阵，便可判断图\ref{fig:class-3-3}中的两个方向是否平行。令$\epsilon=\kappa/k$，则
+\[
+ \frac Kk\binom11=
+ \begin{pmatrix}1+\epsilon+\delta&-\epsilon\\-\epsilon&1+\epsilon-\delta\end{pmatrix}
+ \binom11=\binom{1+\delta}{1-\delta}.
+\]
+若$(1,1)$是振型，两分量应等于同一个比例因子，要求
+$1+\delta=1-\delta$，即$\delta=0$。
+因此在题设$\delta\ne0$时，初始加速度已不沿同相方向，两位移随即产生差别。
+对正定、等质量的刚度矩阵，可用两个正交特征向量展开初始位移；
+初位移偏离两条特征方向，因此在两个方向上的投影均非零。
+故同相零速度初态含有两个正常模；两个特征值不同，便出现两个频率。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.4]
+\draw[bookaxis](-.2,0)--(2.6,0)node[right]{$x_1$};\draw[bookaxis](0,-.2)--(0,2.4)node[above]{$x_2$};
+\draw[bookaxis,thick](0,0)--(1.4,1.4)node[above]{$(1,1)$};\draw[bookaxis,dashed](0,0)--(1.8,1)node[right]{$(1+\delta,1-\delta)$};
+\draw[bookguide](0,0)--(2.1,2.1);\node[below]at(1.6,-.45){示意 $\delta>0$};
+\end{tikzpicture}
+\caption{第三章失谐初值解图：刚度矩阵作用后的方向不再与同相位移平行，因此同向等幅初态不再是单一正常模。}\label{fig:class-3-3}
+\end{figure}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+弱耦合振幅方程中的失谐与耦合率均以每秒计。失谐远大于耦合率时，单周期内的转移份额趋零。当两路频率完全吻合，振动在慢变化的包络时间内可从一路全部移到另一路；把耦合率降为零而失谐保持有限，则两路能量各自保留。
+\end{limitcheck}
+\begin{olympiadext}
+慢振幅矩阵的对角元为 $\Delta/2,-\Delta/2$、非对角元为 $g$。原先只激发第一路，求最大转移份额为一半时的 $|\Delta|$。（提示：把半失谐与耦合率看成决定混合方向的两个直角分量，以最大值比较，毋需指定观测起点，见图~\ref{edition:variant:3-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$|\Delta|/(2g)$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$P_{2,\max}$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((1/(1+(0+(4-(0))*\x/4.4)*(0+(4-(0))*\x/4.4)))-(0))/((1.1)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$4$};\node[left] at (0,2) {$1.1$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{多振子链与边界条件}
+\label{edition:sec:3-5}
+\begin{problem}
+链端是否固定，怎样改变最长波长的振型？
+\end{problem}
+\begin{solution}[推导]
+局部耦合给出链内递推，端部约束选择允许振型。先求一般空间形式，再用固定、自由或周期边界确定离散频率。
+
+考虑 $n$ 个相同质量 $m$，由相同弹簧 $k$ 连接成链，两端固定。规定 $x_0=x_{n+1}=0$，方程为
+\begin{equation}
+m\ddot x_j=k(x_{j-1}-2x_j+x_{j+1}),\qquad j=1,\ldots,n.
+\end{equation}
+试探空间形状 $u_j=\sin(j\theta)$，利用 $\sin[(j-1)\theta]+\sin[(j+1)\theta]=2\cos\theta\sin j\theta$，得到 $m\omega^2=2k(1-\cos\theta)$。两端条件要求 $\theta_\ell=\ell\pi/(n+1)$，所以
+\begin{equation}
+\omega_\ell=2\sqrt{k/m}\sin\frac{\ell\pi}{2(n+1)},\qquad \ell=1,\ldots,n.
+\end{equation}
+归一化常数可由有限等比和确定。对$\theta_\ell=\ell\pi/(n+1)$，有
+$\sum_{j=0}^{n}\ee^{2\ii j\theta_\ell}=0$，取实部得$\sum_{j=1}^n\cos(2j\theta_\ell)=-1$。于是
+\[\sum_{j=1}^n\sin^2(j\theta_\ell)
+=\frac n2-\frac12\sum_{j=1}^n\cos(2j\theta_\ell)=\frac{n+1}{2}.\]
+对应单位特征向量可取$u_j^{(\ell)}=\sqrt{2/(n+1)}\sin[j\ell\pi/(n+1)]$。这些不同频率的振型因刚度矩阵实对称而正交，完整的$n$个方向构成正常模基。$n=2$时恢复前面的同相与反相模。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.6cm]
+\draw[auxLine,dashed](0,0)--(4,0);\draw[auxLine,dashed](0,-3)--(4,-3);\draw[auxLine,dashed](0,-6)--(4,-6);
+\draw[physMain,thick](0,0)--(1,.707)--(2,1)--(3,.707)--(4,0);
+\draw[physMain,thick](0,-3)--(1,-2)--(2,-3)--(3,-4)--(4,-3);
+\draw[physMain,thick](0,-6)--(1,-5.293)--(2,-7)--(3,-5.293)--(4,-6);
+\foreach\x in{1,2,3}{\fill(\x,{sin(\x*45)})circle(1.5pt);\fill(\x,{-3+sin(\x*90)})circle(1.5pt);\fill(\x,{-6+sin(\x*135)})circle(1.5pt);}
+\node[right]at(4.3,0){$\ell=1$};\node[right]at(4.3,-3){$\ell=2$};\node[right]at(4.3,-6){$\ell=3$};
+\end{tikzpicture}
+\caption{固定端三振子链的三个离散正常模}\label{fig:chain-modes}
+\end{figure}
+图中纵向画出每个物体的带符号位移，折线将离散位移值连接起来。三个图的纵向尺度相同；同一行整体乘以任意非零常数，振型方向相同。
+
+端部连接规定允许的$\theta$。图\ref{fig:m3-chain-ends}将固定、自由和周期连接分开画出。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.9]
+\foreach\yy/\name in{0/固定端,-1.8/自由端,-3.9/周期连接}{
+\begin{scope}[shift={(0,\yy)}]
+\node[left]at(-.4,0){\name};
+\foreach\xx in{1.3,3.6,5.9}{\draw[physMain](\xx,0)circle(.25);\node at(\xx,0){$m$};}
+\draw[exspring](1.55,0)--(3.35,0);\draw[exspring](3.85,0)--(5.65,0);
+\node[above]at(2.45,.15){$k$};\node[above]at(4.75,.15){$k$};
+\end{scope}}
+\draw[physMain,thick](0,-.4)--(0,.4) (7.2,-.4)--(7.2,.4);
+\draw[exspring](0,0)--(1.05,0);\draw[exspring](6.15,0)--(7.2,0);
+\draw[physMain](1.3,-3.65)--(1.3,-3.05);\draw[physMain](5.9,-3.65)--(5.9,-3.05);
+\draw[exspring](1.3,-3.05)--(5.9,-3.05)node[midway,above]{$k$};
+\end{tikzpicture}
+\caption{三种端部连接。图以三个物体示意；周期连接在首、尾之间再加一根弹簧，连线表示耦合关系。}\label{fig:m3-chain-ends}
+\end{figure}
+
+\subsection{自由端链的零频模与离散波数}
+两端自由且$n\ge2$时，最左物体只有右侧弹簧，最右物体只有左侧弹簧。因此端点方程为
+\[
+m\ddot x_1=k(x_2-x_1),\qquad
+m\ddot x_n=k(x_{n-1}-x_n).
+\]
+引入辅助端点$x_0=x_1,x_{n+1}=x_n$，这两式便与内部递推具有相同形式。取
+$u_j=\cos[(j-\tfrac12)\theta]$，左端有$u_0=u_1$，右端要求
+\begin{align*}
+0&=u_{n+1}-u_n\\
+&=\cos[(n+\tfrac12)\theta]-\cos[(n-\tfrac12)\theta]
+=-2\sin(n\theta)\sin(\theta/2).
+\end{align*}
+取$\theta_\ell=\ell\pi/n$、$\ell=0,\ldots,n-1$，即可得到$n$个独立振型；$\theta=\pi$时各个余弦都为零，故端点只取到$n-1$。内部递推仍给出$m\omega^2=2k(1-\cos\theta)$，所以
+\[
+\omega_\ell=2\sqrt{k/m}\sin\frac{\ell\pi}{2n}.
+\]
+$\ell=0$时各物体同位移，弹簧均不伸长，角频率为零。其单位振型为$u_j^{(0)}=1/\sqrt n$。对其他模，利用余弦有限和，
+\[
+\sum_{j=1}^n\cos[(2j-1)\theta]
+=\Rea\left[\ee^{\ii\theta}\frac{1-\ee^{2\ii n\theta}}{1-\ee^{2\ii\theta}}\right]=0,
+\qquad\theta=\frac{\ell\pi}{n},\quad1\le\ell<n.
+\]
+于是$\sum_j\cos^2[(j-\tfrac12)\theta]=n/2$，归一化振型为
+$u_j^{(\ell)}=\sqrt{2/n}\cos[(j-\tfrac12)\ell\pi/n]$。固定端和自由端的允许波数不同，来自图中外侧弹簧的增减。
+
+\subsection{周期连接的传播模}
+周期链满足$x_{j+n}=x_j$。将复空间形状$u_j=\ee^{\ii j\theta}$代入内部递推，
+\[
+m\omega^2u_j=k(2u_j-u_{j-1}-u_{j+1})
+=k(2-\ee^{-\ii\theta}-\ee^{\ii\theta})u_j
+=2k(1-\cos\theta)u_j.
+\]
+周期条件要求$\ee^{\ii n\theta}=1$，因此
+\[
+\theta_\ell=\frac{2\pi\ell}{n},\qquad
+\omega_\ell=2\sqrt{k/m}\sin\frac{\pi\ell}{n},
+\qquad\ell=0,\ldots,n-1.
+\]
+复振型可取$u_j^{(\ell)}=\ee^{2\pi\ii j\ell/n}/\sqrt n$。实际位移取实部；一对波数$\ell,n-\ell$具有相同频率，其实、虚部给出余弦型和正弦型的两个实振型。零波数为整体平移；$n$为偶数时，$\ell=n/2$另给出相邻物体交替反向的实振型。这样得到的$n$个实自由方向，与$n$个独立位移一一对应。
+\end{solution}
+\begin{limitcheck}
+晶格波数乘格距无量纲。自由链的所有质点一同平移时，弹簧伸长为零。把相邻块之间的弹簧同时加硬一倍，所有非零平方频率随之加倍，而平移模仍停留在零频；把整条链等比例加重，频率再按质量平方根的倒数降低。
+\end{limitcheck}
+\begin{olympiadext}
+三块相同质量以两根相同弹簧连成自由链，找出关于中点反对称的振型与频率。（提示：令中间块静止，比较两个端块各自所受的回复力，中间块受到左右两弹簧的力等大反向，见图~\ref{edition:variant:3-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[auxLine](-.5,0)--(4.6,0);\foreach \a/\b in {0/1,2/0,4/-1}{\draw[physMain](\a-.19,-.17)rectangle(\a+.19,.17);\draw[auxLine](\a,0)--(\a,\b);\fill[physMain](\a,\b)circle(2pt);}\draw[vecKin](-.25,.48)--(.58,.48);\draw[vecKin](4.25,.48)--(3.42,.48);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+
+\section{二阶对称张量与主轴对角化}
+\label{edition:sec:3-6}
+\begin{problem}
+同一薄板中的哪些截面只传递正应力？
+\end{problem}
+\begin{solution}[推导]
+同一刚体绕不同方向转动，动能和角动量的关系也会改变。先由质量微元构造张量，再用主轴把方向耦合分离。
+
+\subsection{从质点动能推导惯量矩阵}
+刚体绕参考点纯转动时，位置 $\vct r$ 的质元速度为 $\vct\omega\times\vct r$。用叉积模的恒等式，
+\[
+T=\frac12\int[\omega^2r^2-(\vct\omega\cdot\vct r)^2]\dd m
+=\frac12\vct\omega^{\mathsf{T}}I\vct\omega,
+\]
+其中
+\begin{equation}
+I_{ij}=\int(r^2\delta_{ij}-r_ir_j)\dd m.
+\end{equation}
+例如$I_{xx}=\int(y^2+z^2)\dd m$、$I_{xy}=-\int xy\dd m$。它是实对称矩阵。角动量也由质元积分得到。对内层速度用三重积恒等式展开，
+\[
+\begin{aligned}
+\vct L&=\int\vct r\times(\vct\omega\times\vct r)\dd m\\
+&=\int[r^2\vct\omega-(\vct r\cdot\vct\omega)\vct r]\dd m
+=I\vct\omega.
+\end{aligned}
+\]
+因此$\vct L$与$\vct\omega$一般不平行。对称矩阵的特征方向称为惯量主轴，特征值称为主惯量；沿主轴转动时二者平行。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m3-081}\hypertarget{edq-14}{}
+均匀细杆长 $\ell$、质量 $M$，沿 $x$ 轴放置，原点在质心。求惯量张量及任意过质心轴的惯量。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-081}{细杆沿横轴，取过质心的任意转轴}{
+\draw[physMain,very thick](-2,0)--(2,0);\fill(0,0)circle(2pt)node[below]{$C$};\draw[->](0,-1.6)--(0,2)node[above]{$z$};\draw[<->](-2,-.6)--(2,-.6)node[midway,below]{$\ell$};\draw[vecKin,->](0,0)--(1.5,1.5)node[right]{$\vct n$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-14}{}
+图\ref{fig:audit-m-q-081}中的轴向单位矢量$\vct n$决定到轴距离，惯量张量须按质点位置积分。
+图\ref{fig:orig-068}中的垂线给出质元到转轴的距离，沿杆坐标与这一垂距相差投影因子。
+
+杆上质元写成 $\vct r=(s,0,0)$，$\dd m=(M/\ell)\dd s$，$-\ell/2\le s\le\ell/2$。由惯量张量定义，
+\[
+I_{xx}=\int(y^2+z^2)\dd m=0,\qquad
+I_{yy}=I_{zz}=\frac M\ell\int_{-\ell/2}^{\ell/2}s^2\dd s
+=\frac M\ell\left[\frac{s^3}{3}\right]_{-\ell/2}^{\ell/2}
+=\frac{M\ell^2}{12}.
+\]
+每个交叉项都含 $y$ 或 $z$，故均为零，因而 $I=(M\ell^2/12)\diag(0,1,1)$。任意单位轴向 $\vct n=(n_x,n_y,n_z)$ 的轴惯量为
+\[
+I_n=\vct n^{\mathsf{T}}I\vct n
+=\frac{M\ell^2}{12}(n_y^2+n_z^2)
+=\frac{M\ell^2}{12}(1-n_x^2).
+\]
+若轴与杆夹角为 $\alpha$，$n_x=\cos\alpha$，故 $I_n=M\ell^2\sin^2\alpha/12$。从距离法看，质元到轴距离为 $|s|\sin\alpha$，把它平方后积分也给出同式。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1]
+\draw[line width=1.4pt](-2,0)--(2,0);\fill(0,0)circle(1.4pt)node[below]{$O$};
+\draw[bookaxis](-2.3,0)--(2.8,0)node[right]{杆的主轴};
+\draw[bookaxis,thick](-1.7,-1.7)--(1.9,1.9)node[above]{$\vct n$};
+\coordinate(A)at(1.6,0);\coordinate(H)at(.8,.8);\fill(A)circle(1.4pt)node[below]{$\dd m$};
+\draw[bookguide](A)--(H);\draw[physMain](.66,.66)--(.80,.52)--(.94,.66);
+\node[right]at(1.15,.45){$d_\perp$};\draw[physMain](.55,0)arc(0:45:.55);\node at(23:.83){$\alpha$};
+\end{tikzpicture}
+\caption{细杆相对倾斜轴的距离。杆上位置 $s$ 的质元到轴距离为 $|s|\sin\alpha$，轴惯量由这一距离的平方积分得到。}
+\label{fig:orig-068}
+\end{figure}
+
+当轴垂直杆时恢复 $M\ell^2/12$；当轴沿杆时为零，这是理想零厚度模型的结果。真实杆有截面，沿杆轴的惯量虽小但不为零。若角速度同时含沿杆和垂直杆的分量，角动量只含后者的贡献，一般不与角速度平行。
+
+图中 $d_\perp=|s|\sin\alpha$，平方后积分得到 $\sin^2\alpha$ 因子，与张量投影的结果相同。
+\end{solution}
+
+\subsection{平行轴定理的矩阵形式}
+以质心为原点的质元位置为$\vct r$，换到相距$\vct a$的参考点时新位置为$\vct r-\vct a$。先展开惯量积分中的矩阵核：
+\[
+\begin{aligned}
+&|\vct r-\vct a|^2I_3-(\vct r-\vct a)(\vct r-\vct a)^{\mathsf{T}}\\
+&\quad=(r^2I_3-\vct r\vct r^{\mathsf{T}})+(a^2I_3-\vct a\vct a^{\mathsf{T}})\\
+&\qquad-2(\vct r\cdot\vct a)I_3
++\vct r\vct a^{\mathsf{T}}+\vct a\vct r^{\mathsf{T}}.
+\end{aligned}
+\]
+最后三个交叉项积分后均含$\int\vct r\dd m$，由质心条件为零；不含$\vct r$的两项积分后乘总质量$M$。于是
+\begin{equation}
+I'=I_{\rm cm}+M(a^2I_3-\vct a\vct a^{\mathsf{T}}),
+\end{equation}
+其中 $I_3$ 为三维单位矩阵。对单位轴向 $\vct n$ 取二次型，增加量为 $M[a^2-(\vct a\cdot\vct n)^2]=Md_\perp^2$，恢复熟悉的平行轴定理。平行轴项使用的是两轴之间的垂直距离。
+
+\subsection*{同一根轴怎样从应力与应变中读出}
+惯量张量把转轴方向映到角动量方向，主轴上两者平行。在连续介质中，把截面法向 $\boldsymbol n$ 映到单位面积所受力 $\boldsymbol t$ 的线性变换是应力张量，$\boldsymbol t=\sigma\boldsymbol n$。微小物块角动量平衡、体内无独立偶力时，$\sigma$ 对称。把位移 $\boldsymbol u$ 的梯度分成对称与反对称两份，$\varepsilon=(\nabla\boldsymbol u+(\nabla\boldsymbol u)^{\mathsf{T}})/2$ 的二次型 $\boldsymbol n^{\mathsf{T}}\varepsilon\boldsymbol n$ 给该方向的相对伸长；另一份描述刚体微转。惯量、应力、应变可以用同一种对称矩阵运算寻找主轴，但其量纲分别是 $\mathrm{kg\,m^2}$、$\mathrm{Pa}$ 和一。
+
+\begin{statementwithdiagram}
+\begin{example}[一块薄板的主截面与应变片读数]\hypertarget{edq-15}{}
+薄板在 $xy$ 面内受力，垂直板面的两表面自由。某点的面内应力分量为 $\sigma_{xx}=8\,\mathrm{MPa}$、$\sigma_{yy}=0$、$\sigma_{xy}=3\,\mathrm{MPa}$，拉应力取正。材料处在线性各向同性弹性范围，杨氏模量 $E=200\,\mathrm{GPa}$，泊松比 $\nu=0.30$。求面内无切向应力的两个截面法向，并求沿它们粘贴的应变片读数。
+\ExpansionDiagram{lv:stress-q}{取物块正 $x$、正 $y$ 面上的应力分量；箭头表示拉伸与正剪切}{
+\draw[highlightFill](-.8,-.8)rectangle(.8,.8);\draw[physMain](-.8,-.8)rectangle(.8,.8);
+\draw[vecForce,->](.8,0)--(2.3,0)node[right]{$8$};\draw[vecForce,->](.82,-.38)--(.82,.65)node[right]{$3$};
+\draw[vecForce,->](-.55,.82)--(.52,.82)node[above]{$3$};\draw[auxLine,->](-1.15,-1.18)--(.35,-1.18)node[right]{$x$};
+\draw[auxLine,->](-1.15,-1.18)--(-1.15,.25)node[left]{$y$};\node at(2.35,1.05){单位 $\mathrm{MPa}$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-15}{}
+图~\ref{lv:stress-q} 的两个面分别给矩阵的第一、第二列。在法向为 $\boldsymbol n$ 的截面上，切向应力为零等价于 $\sigma\boldsymbol n=\lambda\boldsymbol n$。以 MPa 为单位，特征方程是 $(8-\lambda)(-\lambda)-9=0$，给 $\lambda_1=9,\lambda_2=-1$。第一行给 $n_y=n_x/3$ 或 $n_y=-3n_x$，故两法向可取 $(3,1)/\sqrt{10}$、$(-1,3)/\sqrt{10}$。图~\ref{lv:stress-s}里第一法向转过 $\arctan(1/3)$，对应的截面与它垂直。
+
+\ExpansionDiagram{lv:stress-s}{实线为主截面，长箭头为其法向，第一个主方向的读数为伸长}{
+\draw[auxLine,->](-1.45,0)--(2.25,0)node[right]{$x$};\draw[auxLine,->](0,-1.1)--(0,1.8)node[above]{$y$};
+\draw[physMain](.35,-1.05)--(-.47,1.41);\draw[vecKin,->](0,0)--(1.85,.617)node[right]{$\boldsymbol n_1$};
+\draw[vecKin,->](0,0)--(-.45,1.35)node[above left]{$\boldsymbol n_2$};
+\draw[vecForce,->](.72,.24)--(1.39,.463)node[midway,above]{$\boldsymbol t_1$};}
+在这组主轴上，拉伸一个方向同时通过泊松效应影响另一个方向。平面应力给出
+\[
+ \boxed{\varepsilon_1=\frac{\lambda_1-\nu\lambda_2}{E}=46.5\times10^{-6}},\qquad
+ \boxed{\varepsilon_2=\frac{\lambda_2-\nu\lambda_1}{E}=-18.5\times10^{-6}}.
+\]
+面外虽无应力，板厚仍有相对变化 $-\nu(\lambda_1+\lambda_2)/E=-12\times10^{-6}$。各向同性的本构关系使此例的应力、应变主轴重合；若换各向异性薄板，应从给定的弹性常数重新求应变。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+应力本征值以帕计，应变本征值无量纲。各向同性线弹性板在弹性模量趋大时，相同应力产生的应变趋零。在原应力上叠加任意均匀面内压力时，各主应力同减一个有压强单位的常量；两主应力之差为零时，每个面内法向都可以作为主方向。
+\end{limitcheck}
+\begin{olympiadext}
+沿例题同一块薄板再施加各向相同的面内拉应力 $2\,\mathrm{MPa}$，原板厚方向仍自由。求新的主应力和主方向。（提示：单位阵作用在任意主方向上都保持该方向，用主应力差判断两个主方向是否仍各自确定，见图~\ref{edition:variant:3-6}，原图~\ref{lv:stress-s}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+
+\draw[auxLine,->](-1.45,0)--(2.25,0)node[right]{$x$};\draw[auxLine,->](0,-1.1)--(0,1.8)node[above]{$y$};
+\draw[physMain](.35,-1.05)--(-.47,1.41);\draw[vecKin,->](0,0)--(1.85,.617)node[right]{$\boldsymbol n_1$};
+\draw[vecKin,->](0,0)--(-.45,1.35)node[above left]{$\boldsymbol n_2$};
+\draw[vecForce,->](.72,.24)--(1.39,.463)node[midway,above]{$\boldsymbol t_1$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-6}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{矩阵指数与线性微分方程（选读）}
+\label{edition:sec:3-7}
+\begin{problem}
+无阻尼振子的状态怎样依靠一个矩阵推进任意时长？
+\end{problem}
+\begin{solution}[推导]
+\subsection{常系数系统的演化矩阵}
+对 $\dot{\vct y}=A\vct y$，定义
+\[
+\ee^{At}=I+At+\frac{A^2t^2}{2!}+\cdots.
+\]
+级数及其导数在有限时间闭区间上一致收敛，可以逐项求导：
+\[\frac{\dd\ee^{At}}{\dd t}
+=\sum_{n=1}^{\infty}\frac{A^nnt^{n-1}}{n!}
+=A\sum_{j=0}^{\infty}\frac{A^jt^j}{j!}=A\ee^{At}.\]
+又有$\ee^{A0}=I$，所以$\vct y(t)=\ee^{At}\vct y(0)$满足方程和初值。当$A=P\Lambda P^{-1}$可对角化时，$A^n=P\Lambda^nP^{-1}$，代回级数得到$\ee^{At}=P\diag(\ee^{\lambda_jt})P^{-1}$。特征方向各自独立增长或衰减，换回原变量后表现为耦合。
+
+上述指数级数使用固定矩阵$A$。若系统在两个时段分别由$A_1,A_2$控制，先后演化的矩阵为$\ee^{A_2\Delta t_2}\ee^{A_1\Delta t_1}$，最先作用的因子写在右侧。两个矩阵交换时，这个乘积可合并为$\ee^{A_1\Delta t_1+A_2\Delta t_2}$；一般时变系统则按各时段的先后次序相乘，极限形成演化矩阵。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m3-082}\hypertarget{edq-16}{}
+$A=\begin{pmatrix}0&-\omega\\\omega&0\end{pmatrix}$。求演化矩阵。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-082}{线性演化矩阵把位置转为垂直速度}{
+\draw[->](-.4,0)--(3.6,0)node[right]{$ x $};\draw[->](0,-0.3)--(0,2.8)node[above]{$ y $};\draw[vecKin,->,thick](0,0)--(2,0)node[below]{$\vct y_0$};\draw[vecKin,->,thick](2,0)--(2,1.6)node[right]{$A\vct y_0$};\draw[auxLine,dashed](2,0)arc(0:70:2);
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-16}{}
+图\ref{fig:audit-m-q-082}中初始速度垂直初始状态，矩阵指数仍应由方程与单位初值确定。
+图\ref{fig:eg-3-10}显示该矩阵场处处沿圆周切向。将指数幂级数按奇偶次分组，就能得到图中的转角。
+
+直接计算 $A^2=-\omega^2I$，所以任意偶次幂与奇次幂分别为
+\[
+A^{2n}=(-1)^n\omega^{2n}I,\qquad
+A^{2n+1}=(-1)^n\omega^{2n}A.
+\]
+在指数级数中按奇偶分组，得
+\begin{align*}
+\ee^{At}&=I\sum_{n=0}^\infty\frac{(-1)^n(\omega t)^{2n}}{(2n)!}\\
+&\quad+\frac A\omega\sum_{n=0}^\infty\frac{(-1)^n(\omega t)^{2n+1}}{(2n+1)!}\\
+&=\begin{pmatrix}\cos\omega t&-\sin\omega t\\\sin\omega t&\cos\omega t\end{pmatrix}.
+\end{align*}
+这就是旋转矩阵 $R(\omega t)$，其转置乘自身为单位阵，故状态长度保持不变。它在$t=0$等于$I$，对时间求导满足$\dot R=AR$，与给定的初值演化相符。上面的分组写法暂设 $\omega\ne0$；若 $\omega=0$，则 $A=0$，直接有 $\ee^{At}=I$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.2]
+\draw[bookaxis](-1.9,0)--(2.5,0)node[right]{$y_1$};\draw[bookaxis](0,-1.8)--(0,2.1)node[above]{$y_2$};
+\draw[bookguide](0,0)circle(1.4);\draw[bookaxis,thick](0,0)--(1.4,0)node[below right]{$\vct y(0)$};
+\draw[bookaxis,thick](0,0)--(55:1.4)node[above right]{$\vct y(t)$};
+\draw[->](.6,0)arc(0:55:.6);\node at(28:.95){$\omega t$};
+\draw[bookaxis](55:1.4)--({1.4*cos(55)-.75*sin(55)},{1.4*sin(55)+.75*cos(55)})node[above left]{$A\vct y$};
+\end{tikzpicture}
+\caption{例~\ref{src:ex:m3-082}：$\omega>0$ 时速度 $A\vct y$ 沿圆周切向，演化矩阵把状态逆时针转过 $\omega t$，保持长度。}\label{fig:eg-3-10}
+\end{figure}
+
+矩阵在 $t=0$ 为单位阵，转角随时间增加为 $\omega t$；与图中的逆时针切向速度一致。
+\end{solution}
+
+\subsection{复特征值的实解与相图}
+若实矩阵有特征值$\lambda=\alpha+\ii\beta$，其中$\beta\ne0$，对应特征向量为$\vct u+\ii\vct v$，指数型复解为$\ee^{\lambda t}(\vct u+\ii\vct v)$。先展开复指数并相乘，
+\[
+\ee^{\lambda t}(\vct u+\ii\vct v)
+=\ee^{\alpha t}\big[(\vct u\cos\beta t-\vct v\sin\beta t)
++\ii(\vct u\sin\beta t+\vct v\cos\beta t)\big].
+\]
+矩阵为实数，将方程的实、虚部分开，每一部分各自满足原实方程。因此两条实解为
+\begin{align*}
+\vct y_1&=\ee^{\alpha t}(\vct u\cos\beta t-\vct v\sin\beta t),\\
+\vct y_2&=\ee^{\alpha t}(\vct u\sin\beta t+\vct v\cos\beta t).
+\end{align*}
+实部 $\alpha$ 控制增减，虚部 $\beta$ 控制振动。对二维线性系统，实负根给衰减方向，一正一负根形成鞍点，纯虚共轭根给出闭合椭圆轨道和中心，具有负实部的复根给稳定焦点。重根对应非平凡Jordan块时，解还含有时间的多项式因子。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.75]
+\begin{scope}\draw[bookaxis](-1.7,0)--(1.7,0);\draw[bookaxis](0,-1.7)--(0,1.7);\draw[physMain](0,0)circle(1.2);\draw[bookaxis](30:1.2)arc(30:70:1.2);\node at(0,-2){中心};\end{scope}
+\begin{scope}[shift={(4.2,0)}]\draw[bookaxis](-1.7,0)--(1.7,0);\draw[bookaxis](0,-1.7)--(0,1.7);\draw[physMain,domain=0:17,samples=300]plot({1.4*exp(-.13*\x)*cos(deg(\x))},{1.4*exp(-.13*\x)*sin(deg(\x))});\foreach\tt in{2,7,12}{\draw[bookaxis,domain=\tt:{\tt+.4},samples=100]plot({1.4*exp(-.13*\x)*cos(deg(\x))},{1.4*exp(-.13*\x)*sin(deg(\x))});}\node at(0,-2){稳定焦点};\end{scope}
+\begin{scope}[shift={(8.4,0)}]\draw[bookaxis](-1.7,0)--(1.7,0);\draw[bookaxis](0,-1.7)--(0,1.7);\foreach\c in{-.5,-.2,.2,.5}{\draw[physMain,domain=.35:1.5,samples=100]plot(\x,{\c/\x});\draw[physMain,domain=.35:1.5,samples=100]plot(-\x,{-\c/\x});\draw[bookaxis,domain=.75:1.0,samples=100]plot(\x,{\c/\x});\draw[bookaxis,domain=.75:1.0,samples=100]plot(-\x,{-\c/\x});}\node at(0,-2){鞍点};\end{scope}
+\end{tikzpicture}
+\caption{二维线性系统的典型相图。中心保持轨道，焦点逐渐趋近原点，鞍点含增长方向。}
+\label{fig:orig-069}
+\end{figure}
+
+\subsection{重特征值与时间多项式}
+对$A=\lambda I+N$，若$N^2=0$且$N\ne0$，矩阵$\lambda I$与$N$交换，因此可分解指数。再按幂级数计算，二次及更高次的$N$均为零，故
+\[
+\ee^{At}=\ee^{\lambda t}\ee^{Nt}
+=\ee^{\lambda t}\left(I+tN+\frac{t^2N^2}{2!}+\cdots\right)
+=\ee^{\lambda t}(I+tN).
+\]
+例如$\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}$的解包含$t\ee^{\lambda t}$。两个独立初值分别决定指数项和含$t$项的系数，重根的耦合结构因此保留在解中。
+
+临界阻尼简谐振子的状态矩阵为 $A=\begin{pmatrix}0&1\\-1&-2\end{pmatrix}$，有 $(A+I)^2=0$。因此 $\ee^{At}=\ee^{-t}[I+t(A+I)]$。初值 $(1,0)$ 给出 $q=(1+t)\ee^{-t},p=-t\ee^{-t}$，满足无量纲临界阻尼方程 $\ddot q+2\dot q+q=0$。Jordan 结构解释了它为何多出一个时间因子。
+\end{solution}
+\begin{limitcheck}
+把状态写成 $(x,v/\omega)$ 后两坐标都以长度计。经过一个周期后，状态转动矩阵回到单位阵。时间缩短到零，推进矩阵趋向单位阵，初始位移与速度都应连续；只经过四分之一周期时，归一化速度轴和位移轴交换，符号取决于转动方向。
+\end{limitcheck}
+\begin{olympiadext}
+若初始状态为 $(0,u)$（第二项是速度），依次推进 $T/6$ 与 $T/3$，求最终位置和速度。（提示：两段相位相加为半周，再把状态纵坐标换回速度，用周期的分数给出最终相位，注意半周处速度箭头的方向，见图~\ref{edition:variant:3-7}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-1.5,0)--(1.75,0)node[right]{$x$};\draw[axis](0,-1.5)--(0,1.58)node[above]{$v/\omega$};\draw[physMain](0,0)circle(1.1);\draw[vecKin](0,1.1)arc(90:45:1.1);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-7}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{强迫耦合系统与反共振}
+\label{edition:sec:3-8}
+\begin{problem}
+外力只施在一块上时，哪一频率让它停在原处？
+\end{problem}
+\begin{solution}[推导]
+耦合系统的受迫运动由外力的施加位置和各振型共同决定。先建立频域方程，再区分固有频率附近的共振与某个坐标响应为零的反共振。
+
+\subsection{从正常模到频率响应}
+机械系统 $M\ddot{\vct x}+B\dot{\vct x}+K\vct x=\Rea[\vct F\ee^{\ii\omega t}]$ 的稳态相量满足
+\[
+(K-\omega^2M+\ii\omega B)\vct X=\vct F.
+\]
+计算这个线性方程组即可得到每个物体的幅值与相位。各物体的幅值通过非对角耦合项联系，在同一组相量方程中联立求出。
+
+若阻尼为 $B=\alpha M+\beta K$，质量归一化正常坐标仍可将方程拆开，各模阻尼系数为 $\alpha+\beta\omega_j^2$。对一般阻尼矩阵，刚度正常模下的阻尼项未必对角，模态之间仍可能耦合。模态阻尼为对角矩阵时，各模的受迫方程才逐个分离。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m3-083}\hypertarget{edq-17}{}
+固定端双振子质量与弹簧均相同，忽略阻尼，只给第一物体驱动力 $F_0\cos\omega t$。求远离共振时的稳态，指出第一物体可能不动的频率。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-083}{外力只加在固定端双振子的第一物体上}{
+\draw[physMain,thick](0,-.5)--(0,.8);\draw[exspring](0,.15)--(1.4,.15);\node[above]at(.7,.4){$ k $};\draw[physMain,thick](6.7,-.5)--(6.7,.8);\draw[exspring](5.3,.15)--(6.7,.15);\node[above]at(6,.4){$ k $};\draw[physMain](1.4,-.3)rectangle(2.4,.6);\node at(1.9,.15){$ m $};\draw[physMain](4.3,-.3)rectangle(5.3,.6);\node at(4.8,.15){$ m $};\draw[exspring](2.4,.15)--(4.3,.15);\node[above]at(3.35,.4){$ k $};\draw[->](1.4,-.8)--(2.7,-.8)node[right]{$x_1$};\draw[->](4.3,-.8)--(5.6,-.8)node[right]{$x_2$};\draw[vecForce,->,thick](1.9,1.25)--(3.2,1.25)node[right]{$F_0\cos\omega t$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-17}{}
+图\ref{fig:audit-m-q-083}中只有第一分量含外力，联立两条相量方程后才能判断某物体的反共振。
+图\ref{fig:orig-070}用带符号系数区分同相与反相；零点与两侧的极点来自不同的代数条件。
+
+位移方向都取向右。第一物块受外侧弹簧力 $-kx_1$ 和中间弹簧力 $k(x_2-x_1)$，第二物块类似。因此
+\[
+m\ddot x_1+2kx_1-kx_2=F_0\cos\omega t,
+\qquad m\ddot x_2+2kx_2-kx_1=0.
+\]
+取纯谐特解后，记$d=2k-m\omega^2$，相量方程为$dX_1-kX_2=F_0$、$-kX_1+dX_2=0$。将第一式乘$d$、第二式乘$k$相加，得$(d^2-k^2)X_1=dF_0$；将第一式乘$k$、第二式乘$d$相加，得$(d^2-k^2)X_2=kF_0$。两步均未除以$d$，故也保留$d=0$的反共振情形。于是
+\[
+D=d^2-k^2=(k-m\omega^2)(3k-m\omega^2),
+\quad X_1=\frac{dF_0}{D},\quad X_2=\frac{kF_0}{D}.
+\]
+要求 $D\ne0$，故不含两个固有频率 $\sqrt{k/m},\sqrt{3k/m}$。令第一位移为零，需要 $d=0$，即 $\omega^2=2k/m$。此时 $D=-k^2\ne0$，
+\[
+X_1=0,\qquad X_2=-F_0/k.
+\]
+第一物体上的中间弹簧力与外力逐时抵消，第二物体仍在运动。负相量表示反相，物理幅值取其绝对值。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.4cm,y=.58cm]
+\begin{scope}\clip(0,-3)rectangle(4,3);
+\foreach\a/\b in{0/.91,1.09/2.91,3.09/4}{\draw[physMain,thick,domain=\a:\b,samples=100]plot(\x,{(2-\x)/((2-\x)^2-1)});\draw[auxLine,dashed,domain=\a:\b,samples=100]plot(\x,{1/((2-\x)^2-1)});}
+\end{scope}
+\draw[bookaxis](0,0)--(4.4,0)node[right]{$s=m\omega^2/k$};\draw[bookaxis](0,-3.2)--(0,3.3)node[above]{$kX_j/F_0$};
+\draw[auxLine,dotted](1,-3)--(1,3) (3,-3)--(3,3);\foreach\t in{1,2,3,4}{\node[below]at(\t,0){$\t$};}\fill(2,0)circle(1.5pt);
+\end{tikzpicture}
+\caption{无阻尼双振子的带符号稳态系数，实线为第一物体，虚线为第二物体；共振附近已截去，$s=2$ 处第一物体反共振。}
+\label{fig:orig-070}
+\end{figure}
+
+给定初值的完整运动由上述纯谐特解与自由模的叠加组成，无阻尼模型中的自由部分持续存在。两个固有频率处，受驱动的正常坐标出现随时间增长的共振项；驱动和观察的位置则决定哪个输出出现反共振。
+
+图中实线在 $s=2$ 穿过零点，而虚线仍为负；它表示第二物体运动所产生的弹簧力抵消了第一物体上的外力。
+\end{solution}
+
+\subsection{非谐波驱动的变参数公式}
+对常系数一阶系统$\dot{\vct y}=A\vct y+\vct f(t)$，令$\vct y=\ee^{At}\vct c(t)$，乘积求导为
+\[\dot{\vct y}=A\ee^{At}\vct c+\ee^{At}\dot{\vct c}.\]
+代回原方程，两边的$A\ee^{At}\vct c$相消，故$\ee^{At}\dot{\vct c}=\vct f$。左乘$\ee^{-At}$，再用$\vct c(0)=\vct y(0)$积分，得到
+\[\vct c(t)=\vct y(0)+\int_0^t\ee^{-As}\vct f(s)\dd s.\]
+乘回$\ee^{At}$，利用同一矩阵指数相乘可合并为$\ee^{A(t-s)}$，于是
+\[
+\vct y(t)=\ee^{At}\vct y(0)+\int_0^t\ee^{A(t-s)}\vct f(s)\dd s.
+\]
+第一项是初值的自由演化，积分项是每个时刻输入经过剩余时间传播后的叠加。这个式子将初值响应和强迫响应明确分开，可与逐时间步累积输入的数值计算相比较。
+\end{solution}
+\begin{limitcheck}
+无阻尼系统的动刚度 $K-\omega^2M$ 与弹簧劲度同量纲。驱动点静止时，另一块仍可振动并传递弹簧力。若第二块对地弹簧逐渐变软，反共振的平方频率趋于块间弹簧劲度除以第二块质量；两弹簧俱趋于零时，孤立第二块上只余自由平动。
+\end{limitcheck}
+\begin{olympiadext}
+驱动第一块；第二块质量 $m$，分别由 $k$ 接第一块、由 $3k$ 接墙。求第一块稳态振幅为零时的角频率。（提示：将第一块的振幅置零，直接读第二块的无驱动方程，由被动块的质量与总回复劲度确定该频率，见图~\ref{edition:variant:3-8}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](-.15,0)--(4.5,0);\foreach \x/\s in {1/1,3/2}{\draw[fill=white](\x-.26,-.22)rectangle(\x+.26,.22);\node[above]at(\x,.25){$\s$};}\draw[vecForce](-.5,.55)--(.75,.55)node[midway,above]{$F$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-8}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+\section*{本讲小结}\addcontentsline{toc}{section}{本讲小结}
+\label{edition:sec:3-s118208}
+\begin{problem}
+从一次拍频和一次同相振动测量，怎样反算两种刚度？
+\end{problem}
+\begin{solution}[]
+线性组合将多个输入的作用相加，矩阵各列记录基向量的像。消元把独立条件、自由方向和矛盾条件分别显现出来；行列式则从空间缩放的角度说明可逆性。
+
+换基时，坐标和矩阵一起变化。正交单位基使长度直接写成分量平方和，非正交基的长度由度量矩阵表示。二次势能按合同变换改写，线性映射按相似变换改写；正交换基使两种变换相合。
+
+在小振动中，质量矩阵规定动能的权重，刚度矩阵规定势能的曲率。先按质量归一化，再沿对称矩阵的特征方向分解，就得到独立的正常坐标。初始位移、速度和外力也随坐标变换投影到各个模中。耦合、失谐、端部连接和驱动位置共同决定频率、振型与响应。
+\end{solution}
+\begin{limitcheck}
+由 $m\omega^2$ 得到的是弹簧劲度。两条频线重合时，中间弹簧的劲度由频差给出的值趋零。若只改变两个墙弹簧而保持耦合弹簧，两条平方频率的差保持原值；中间弹簧很硬时，反相模的周期远短于同相模，而同相模仍由墙弹簧定标。
+\end{limitcheck}
+\begin{olympiadext}
+两相同质量均为 $m$，墙弹簧为 $k$，中间为 $k_c$；测得同相、反相频率之比为 $1:2$，求 $k_c/k$。（提示：用两个平方频率相减消去墙弹簧，用同相模独立读出墙弹簧劲度，再把另一条频率带入反相模关系，见图~\ref{edition:variant:3-s118208}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$k_c/k$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$\omega_-/\omega_+$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((sqrt(1+2*(0+(2-(0))*\x/4.4)))-(0))/((2.5)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$2$};\node[left] at (0,2) {$2.5$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-s118208}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section*{基础练习 A}\addcontentsline{toc}{section}{基础练习 A}
+\label{edition:sec:3-s105918}
+\begin{problem}
+改变初态怎样单独选择一个简正模？
+\end{problem}
+\begin{solution}[]
+\begin{enumerate}[label=A.\arabic*]
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-18}{}
+对正文三元方程组写出系数矩阵，计算行列式并解释唯一解；当右侧任意改变时，唯一性是否保持？
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-084}{同一系数矩阵对应三个平面法向}{
+\begin{scope}[x={(1cm,0cm)},y={(-.45cm,.3cm)},z={(0cm,.8cm)}]\filldraw[fill=gray!10](0,0,2)--(2,0,0)--(2,1,-1)--(0,1,1)--cycle;\filldraw[fill=gray!25,opacity=.7](0,0,1.6667)--(2,0,.3333)--(2,1,0)--(0,1,1.3333)--cycle;\draw[physMain,thick](0,0,0)--(2,0,-2)--(2,1,-1)--(0,1,1)--cycle;\end{scope}\node[right,align=left]at(2.6,1){$x+y+z=2$\\$2x+y+3z=5$\\$x-y+z=0$};
+}
+
+\end{minipage}
+
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-19}{}
+分别讨论 $x+y=2,2x+2y=c$ 的解，给出系数矩阵和增广矩阵的秩；写出有解时的解空间方向与一个特解。
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-085}{比例相同的两条直线可能重合或平行}{
+\draw[->](-.4,0)--(4,0)node[right]{$ x $};\draw[->](0,-0.3)--(0,3)node[above]{$ y $};\draw[physMain,thick](-.3,2.3)--(2.3,-.3)node[below left]{$x+y=2$};\draw[auxLine,dashed](.7,2.8)--(3.8,-.3);\node[right]at(3,1.8){$2x+2y=c$};
+}
+
+\end{minipage}
+
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-20}{}
+将 $(1,1,0),(1,0,1)$ 正交归一化，并用叉积补出右手正交单位基。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-086}{Gram--Schmidt投影和第三方向的右手约定}{
+\draw[vecKin,->,thick](0,0)--(3,0)node[right]{$\vct a=(1,1,0)$};
+\draw[vecKin,->,thick](0,0)--(1.5,2.59808)node[above]{$\vct b=(1,0,1)$};
+\draw[auxLine,dashed](1.5,2.59808)--(1.5,0);
+\fill(1.5,0)circle(1.5pt)node[below]{$P=\vct a/2$};
+\draw[physMain](1.3,0)--(1.3,.2)--(1.5,.2);
+\draw[physMain](.6,0)arc(0:60:.6);
+\node at(.9,.35){$60^\circ$};
+\node[below]at(1.5,-.8){在$\vct a,\vct b$张成的平面内作图};
+
+}
+
+\end{minipage}
+
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-21}{}
+固定端双振子取 $m=1\,\mathrm{kg},k=4\,\mathrm{N/m}$，只将第一个拉开 $0.10\,\mathrm m$ 由静止释放。求完整位移与初始总能量。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-087}{数值初态下的固定端双振子}{
+\draw[physMain,thick](0,-.5)--(0,.8);\draw[exspring](0,.15)--(1.4,.15);\node[above]at(.7,.4){$ 4 $};\draw[physMain,thick](6.7,-.5)--(6.7,.8);\draw[exspring](5.3,.15)--(6.7,.15);\node[above]at(6,.4){$ 4 $};\draw[physMain](1.4,-.3)rectangle(2.4,.6);\node at(1.9,.15){$ 1 $};\draw[physMain](4.3,-.3)rectangle(5.3,.6);\node at(4.8,.15){$ 1 $};\draw[exspring](2.4,.15)--(4.3,.15);\node[above]at(3.35,.4){$ 4 $};\draw[->](1.4,-.8)--(2.7,-.8)node[right]{$x_1$};\draw[->](4.3,-.8)--(5.6,-.8)node[right]{$x_2$};\node[above]at(3.35,1.2){$x_1(0)=0.10,\quad x_2(0)=0$};
+}
+
+\end{minipage}
+
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-22}{}
+自由双物体取 $m_1=1\,\mathrm{kg},m_2=2\,\mathrm{kg},k=6\,\mathrm{N/m}$，初始位移 $x_1=0.10\,\mathrm m,x_2=0$，速度为零。求两频率和两物体的完整运动。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-088}{没有外侧固定弹簧的不等质量双物体}{
+\draw[physMain](1.4,-.3)rectangle(2.4,.6);\node at(1.9,.15){$ 1 $};\draw[physMain](4.3,-.3)rectangle(5.3,.6);\node at(4.8,.15){$ 2 $};\draw[exspring](2.4,.15)--(4.3,.15);\node[above]at(3.35,.4){$ 6 $};\draw[->](1.4,-.8)--(2.7,-.8)node[right]{$x_1$};\draw[->](4.3,-.8)--(5.6,-.8)node[right]{$x_2$};\node[above]at(3.3,1.2){$x_1(0)=0.10,\quad x_2(0)=0$};
+}
+
+\end{minipage}
+
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-23}{}
+固定端三振子链取相同 $m,k$，求三个角频率和归一化模态；解释每个模中的节点和符号。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-089}{三物块四弹簧链的固定端边界}{
+\draw[physMain,thick](0,-.4)--(0,.7);\draw[physMain,thick](7,-.4)--(7,.7);\foreach \x/\j in {1.4/1,3.5/2,5.6/3}{\draw[physMain](\x-.35,-.2)rectangle(\x+.35,.5);\node at(\x,.15){$m$};\node[below]at(\x,-.5){$x_\j$};}\draw[exspring](0,.15)--(1.05,.15);\draw[exspring](1.75,.15)--(3.15,.15);\draw[exspring](3.85,.15)--(5.25,.15);\draw[exspring](5.95,.15)--(7,.15);\node[above]at(3.5,1){四条弹簧均为$k$};
+}
+
+\end{minipage}
+
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-24}{}
+对 $U=k(x^2+2\eta xy+y^2)/2$ 讨论稳定性；在 $\eta=1$ 的零方向上分别补加正、负四次项，说明二阶结论的局限。
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-090}{零二次曲率方向需要继续考察高阶项}{
+\draw[->](-.4,0)--(3.3,0)node[right]{$ x $};\draw[->](0,-2.2)--(0,2.4)node[above]{$ y $};\draw[auxLine,dashed](-1.5,-1.5)--(1.5,1.5)node[above]{$x=y$};\draw[auxLine,dotted](-1.5,1.5)--(1.5,-1.5)node[below]{$x=-y$};\node[right]at(3.5,.9){$U=\frac{k}{2}(x^2+2\eta xy+y^2)$};
+}
+
+\end{minipage}
+
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-25}{}
+均匀细杆长 $\ell$、质量 $M$，求过一端、与杆夹角 $45^\circ$ 的轴的惯量。分别用直接积分和平行轴定理求解。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-091}{过杆端且倾斜四十五度的转轴}{
+\draw[physMain,very thick](0,0)--(4,0);\fill(0,0)circle(2pt)node[below]{$O$};\draw[vecKin,->](0,0)--(2.3,2.3)node[above]{$\vct n$};\draw[physMain](.7,0)arc(0:45:.7);\node[right]at(.8,.3){$45^\circ$};\draw[auxLine,dashed](2.5,0)--(1.25,1.25);\node[below]at(2.5,0){$s$};\node[below]at(4,0){$\ell$};
+}
+
+\end{minipage}
+
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-26}{}
+对基矩阵 $P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$，求度量 $G$ 和逆时针 $90^\circ$ 物理旋转在该基下的矩阵 $A'$。验证 $A'^{\mathsf{T}}GA'=G$。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-092}{给定基矩阵的两列是非正交基矢}{
+\draw[->](-.4,0)--(4,0)node[right]{$ x $};\draw[->](0,-0.3)--(0,2.6)node[above]{$ y $};\draw[vecKin,->,thick](0,0)--(2,0)node[above]{$\vct b_1$};\draw[vecKin,->,thick](0,0)--(2,2)node[above]{$\vct b_2$};\draw[auxLine,dashed](2,0)--(4,2)--(2,2);\draw[->](1,0)arc(0:90:1);\node[above left]at(.7,.7){物理旋转};
+}
+
+\end{minipage}
+
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-27}{}
+两个摆球分别由长 $\ell$ 的轻质刚杆悬挂，摆球质量均为 $m$，悬点高度可不同。轻弹簧刚度为 $\kappa$，连接在距各自悬点$h_1,h_2$的位置，$0\le h_j\le\ell$；悬点位置使静止时弹簧水平且不伸长。\textbf{小摆角从竖直向下方向同向量起}。由动能、势能建立质量与刚度矩阵，求两个频率与模态形状。为什么最低频模不一定等幅？
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-093}{不同连接高度使弹簧伸长依赖两种摆角权重}{
+\fill(0,2.5)circle(2pt)node[above]{$O_1$};\fill(3.7,3)circle(2pt)node[above]{$O_2$};\draw[physMain,thick](0,2.5)--(0,0);\draw[physMain,thick](3.7,3)--(3.7,.5);\fill(0,0)circle(3pt)node[below]{$m$};\fill(3.7,.5)circle(3pt)node[below]{$m$};\fill(0,1.25)circle(1.6pt);\fill(3.7,1.25)circle(1.6pt);\draw[exspring](0,1.25)--(3.7,1.25);\node[above]at(1.85,1.4){$\kappa$};\draw[<->](-.5,2.5)--(-.5,1.25)node[midway,left]{$h_1$};\draw[<->](4.3,3)--(4.3,1.25)node[midway,right]{$h_2$};\node[right]at(.1,.5){$\ell$};\node[right]at(3.8,.8){$\ell$};\node[below]at(1.85,-.6){静止位置，弹簧水平且为原长};
+}
+
+\end{minipage}
+
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-28}{}
+【选做】求系统 $\dot{\vct y}=\begin{pmatrix}-1&4\\0&-1\end{pmatrix}\vct y$、初值 $(0,1)$ 的解。两个特征值都为负，是否保证每个分量或欧氏长度始终单调减小？
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-094}{初始状态及矩阵给出的瞬时速度}{
+\draw[->](-.4,0)--(4.5,0)node[right]{$ y_1 $};\draw[->](0,-0.3)--(0,2.6)node[above]{$ y_2 $};\fill(0,1)circle(2pt)node[left]{$(0,1)$};\draw[vecKin,->,thick](0,1)--(3,.25)node[above right]{$A\vct y(0)=(4,-1)$};\draw[auxLine,dashed](0,0)circle(1);
+}
+
+\end{minipage}
+
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-29}{}
+固定端同质量双振子的驱动力改为只作用于第二物体。求两位移相量，并判断同样的 $\omega^2=2k/m$ 处，哪个物体静止。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-095}{外力改到第二物体，连接关系保持不变}{
+\draw[physMain,thick](0,-.5)--(0,.8);\draw[exspring](0,.15)--(1.4,.15);\node[above]at(.7,.4){$ k $};\draw[physMain,thick](6.7,-.5)--(6.7,.8);\draw[exspring](5.3,.15)--(6.7,.15);\node[above]at(6,.4){$ k $};\draw[physMain](1.4,-.3)rectangle(2.4,.6);\node at(1.9,.15){$ m $};\draw[physMain](4.3,-.3)rectangle(5.3,.6);\node at(4.8,.15){$ m $};\draw[exspring](2.4,.15)--(4.3,.15);\node[above]at(3.35,.4){$ k $};\draw[->](1.4,-.8)--(2.7,-.8)node[right]{$x_1$};\draw[->](4.3,-.8)--(5.6,-.8)node[right]{$x_2$};\draw[vecForce,->,thick](4.8,1.25)--(6.1,1.25)node[right]{$F_0\cos\omega t$};
+}
+
+\end{minipage}
+
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-30}{}
+对 $M,K$ 的质量归一化模态 $S$，设 $B=\alpha M+\beta K$。推导模态阻尼系数和阻尼比，并给出各模欠阻尼的条件。
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-096}{各模态在质量内积下作正交投影}{
+\draw[vecKin,->](0,0)--(3,0)node[right]{$\vct s_1$};\draw[vecKin,->](0,0)--(1.1,2.1)node[above]{$\vct s_2$};\node[right,align=left]at(3.6,1){$S^{\mathsf{T}}MS=I$\\$B=\alpha M+\beta K$};
+}
+
+\end{minipage}
+
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-31}{}
+两质点各质量 $m$，位置为 $\pm(a,b,0)$。求相对原点的惯量张量、主轴与主惯量；说明零主惯量方向的几何原因。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-097}{两点质量关于原点对称，连线也是过原点的轴}{
+\draw[->](-.4,0)--(3,0)node[right]{$ x $};\draw[->](0,-2.1)--(0,2.6)node[above]{$ y $};\fill(1.6,1.2)circle(3pt)node[above right]{$m:(a,b,0)$};\fill(-1.6,-1.2)circle(3pt)node[below left]{$m:(-a,-b,0)$};\draw[auxLine,dashed](-2.2,-1.65)--(2.2,1.65);
+}
+
+\end{minipage}
+
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-32}{}
+取正文的等质量失谐双振子，$\kappa/k=0.02$，初位移$x_1(0)=a,x_2(0)=0$，两初速度均为零。求 $\delta=0,0.02,0.06$ 时精确频率与第二物块包络上界；若要求首阶最大能量转移比例至少为90\%，求 $|\delta|$ 的允许范围。估计用首阶频差预报多次交换时的累积误差。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-098}{耦合与失谐共同决定两个振型}{
+\draw[physMain,thick](0,-.5)--(0,.8);\draw[exspring](0,.15)--(1.4,.15);\node[above]at(.7,.4){$ k(1+\delta) $};\draw[physMain,thick](6.7,-.5)--(6.7,.8);\draw[exspring](5.3,.15)--(6.7,.15);\node[above]at(6,.4){$ k(1-\delta) $};\draw[physMain](1.4,-.3)rectangle(2.4,.6);\node at(1.9,.15){$ m $};\draw[physMain](4.3,-.3)rectangle(5.3,.6);\node at(4.8,.15){$ m $};\draw[exspring](2.4,.15)--(4.3,.15);\node[above]at(3.35,.4){$ \kappa $};\draw[->](1.4,-.8)--(2.7,-.8)node[right]{$x_1$};\draw[->](4.3,-.8)--(5.6,-.8)node[right]{$x_2$};\node[above]at(3.4,1.2){$\kappa/k=0.02$};
+}
+
+\end{minipage}
+
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-33}{}
+一维势能 $U(q)=\alpha q^2/2+\beta q^4/4$，$\beta>0$，动能为 $m\dot q^2/2$。分别讨论 $\alpha>0,\alpha=0,\alpha<0$ 的平衡位置与稳定性，求稳定平衡附近存在时的非零线性振动频率。
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-099}{二次项符号可变，而四次项系数为正}{
+\draw[->](-.4,0)--(3.2,0)node[right]{$ q $};\draw[->](0,-1.8)--(0,2.6)node[above]{$ U $};\draw[physMain,thick,domain=-1.7:1.7,samples=100]plot(\x,{.23*(\x)^4});\draw[auxLine,dashed,domain=-1.7:1.7]plot(\x,{.45*\x*\x});\draw[auxLine,dotted,domain=-1.7:1.7]plot(\x,{-.45*\x*\x});\node[right]at(2,2){$\beta q^4/4$};\node[right]at(2,.9){$\alpha q^2/2$};
+}
+
+\end{minipage}
+
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-34}{}
+主物体 $m$ 由弹簧 $k$ 接固定端，并受 $F\cos\omega t$ 驱动；辅助物体 $\mu$ 仅通过弹簧 $\kappa$ 接主物体。忽略阻尼，求两个位移相量。选择 $\kappa$ 使主物体在指定非零频率 $\omega_d$ 下的纯谐稳态位移为零，求辅助物体位移。说明这一频率与固有频率的关系。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-100}{辅助物体只连接主物体，不另接固定端}{
+\draw[physMain,thick](0,-.5)--(0,.8);\draw[exspring](0,.15)--(1.4,.15);\node[above]at(.7,.4){$ k $};\draw[physMain](1.4,-.3)rectangle(2.4,.6);\node at(1.9,.15){$ m $};\draw[physMain](4.3,-.3)rectangle(5.3,.6);\node at(4.8,.15){$ \mu $};\draw[exspring](2.4,.15)--(4.3,.15);\node[above]at(3.35,.4){$ \kappa $};\draw[->](1.4,-.8)--(2.7,-.8)node[right]{$x$};\draw[->](4.3,-.8)--(5.6,-.8)node[right]{$y$};\draw[vecForce,->,thick](1.9,1.25)--(3.2,1.25)node[right]{$F\cos\omega t$};
+}
+
+\end{minipage}
+
+\item \begin{minipage}[t]{\linewidth}\hypertarget{edq-35}{}
+将例\ref{r1:lin:beam}的三根弹簧都改为同一劲度 $k$。将载荷 $W$ 从 $B$ 沿梁向 $C$ 缓慢移动，作用点 $P$ 满足 $BP=b$，$0\le b\le\ell$。弹簧只受压，梁的位移和倾角均小。求三反力随 $b$ 的变化，并求首先失去接触的支点与对应的 $b$。
+\ExpansionDiagram{r1:lin:ecc-q}{载荷沿梁从 $B$ 移向 $C$，三个支点的间距均为 $\ell$}{
+ \draw[physMain,very thick](-2.5,.15)--(2.5,.15);
+ \foreach \x/\lab in {-2/A,0/B,2/C}{\draw[exspring](\x,.15)--(\x,-.68);\node[below]at(\x,-.71){$\lab$};}
+ \draw[->,thick](1,1.35)--(1,.23)node[midway,right]{$W$};
+ \node[above left]at(1,.17){$P$};\draw[<->](0,1.64)--(1,1.64)node[midway,above]{$b$};}
+\end{minipage}
+\end{enumerate}
+\end{solution}
+\begin{limitcheck}
+位移比与速度比均可用无量纲振型分量表示。初速度趋零时，仅有各模的余弦振幅留下。只给等幅反向的初始位移时，质心坐标保持零；若再给同向速度，两模可同时被激发，各自的余弦和正弦系数分别带长度及由速度除频率得到的长度。
+\end{limitcheck}
+\begin{olympiadext}
+两个等质量对称振子初位移 $(a,-a)$、初速度 $(u,u)$。分别写出同相和反相模的初始坐标与速度，取坐标为半和及半差。（提示：对位移和速度各作一次求和、求差，注明两种模的位移与速度的符号，见图~\ref{edition:variant:3-s105918}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.4,0)--(2.6,0)node[right]{$1$};\draw[axis](0,-1.6)--(0,1.7)node[above]{$2$};\draw[vecKin](0,0)--(1.4,1.4)node[right]{同相};\draw[vecKin](0,0)--(1.4,-1.4)node[right]{反相};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-s105918}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section*{练习解答}\addcontentsline{toc}{section}{练习解答}
+\label{edition:sec:3-s119386}
+\begin{problem}
+怎样判断从两次位移读数重建出来的振型是否质量正交？
+\end{problem}
+\begin{solution}[]
+\subsection*{基础练习 A.1}
+\begin{solution}\hypertarget{eda-18}{}
+图\ref{fig:audit-m-q-084}中改变右端相当于平移三个平面，法向与系数矩阵保持不变。
+图\ref{fig:hw-3-1}给出本方程组消元后的交点。这里用行列式说明交点唯一性与右侧的关系。
+
+将未知量按 $(x,y,z)$ 排列，系数矩阵为
+\[
+A=\begin{pmatrix}1&1&1\\2&1&3\\1&-1&1\end{pmatrix}.
+\]
+用第二行减第一行的两倍、第三行减第一行，这些行变换不改变行列式，得
+\[
+\det A=\det\begin{pmatrix}1&1&1\\0&-1&1\\0&-2&0\end{pmatrix}
+=(-1)\times0-1\times(-2)=2.
+\]
+因此 $A$ 可逆，$\rank A=3$。对任意右侧列 $\vct b$，均有且仅有一个解 $\vct x=A^{-1}\vct b$。右侧改变只会改变这个解的位置，系数矩阵、秩和可逆性都未改变。也可从齐次方程看唯一性：若有两个解，其差满足 $A\Delta\vct x=0$；可逆性迫使差为零。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.2]
+\draw[bookaxis](-.3,0)--(2.8,0)node[right]{$y$};\draw[bookaxis](0,-.2)--(0,3.8)node[above]{$z$};
+\draw[bookcurve](0,1)--(2.5,3.5)node[right]{$-y+z=1$};\draw[bookcurve](1,-.1)--(1,3.5)node[above]{$y=1$};
+\fill(1,2)circle(1.8pt)node[right]{$(1,2)$};\draw[bookguide](0,2)--(1,2);\node[left]at(0,2){$2$};\node[below]at(1,0){$1$};
+\end{tikzpicture}
+\caption{基础练习 A.1：消元把三元问题化为 $yz$ 平面中两直线求交；唯一交点确定 $y,z$，再回代求 $x$。}\label{fig:hw-3-1}
+\end{figure}
+
+改变右侧会平移消元后的约束线，但系数所决定的独立方向不变；行列式非零保证它们仍有唯一交点。
+\end{solution}
+
+\subsection*{基础练习 A.2}
+\begin{solution}\hypertarget{eda-19}{}
+图\ref{fig:audit-m-q-085}的两条直线法向平行。图\ref{fig:hw-3-2}分别画出重合与分离的情形，行变换会把这一区别归结为右侧的$c-4$。
+
+系数矩阵与增广矩阵分别为
+\[
+A=\begin{pmatrix}1&1\\2&2\end{pmatrix},\qquad
+(A\mid\vct b)=\begin{pmatrix}1&1&2\\2&2&c\end{pmatrix}.
+\]
+第二行减第一行的两倍后，增广矩阵变为
+\[
+\begin{pmatrix}1&1&2\\0&0&c-4\end{pmatrix}.
+\]
+系数矩阵始终秩为1。若 $c=4$，增广矩阵也秩为1，只剩独立条件 $x+y=2$。以 $y=s$ 为自由参数，解为 $(x,y)=(2,0)+s(-1,1)$。其中 $(2,0)$ 是一个特解，$(-1,1)$ 给出齐次解空间的方向。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.9]
+\foreach\a in{0,5.8}{\begin{scope}[shift={(\a,0)}]\draw[bookaxis](-.3,0)--(3.7,0)node[right]{$x$};\draw[bookaxis](0,-.3)--(0,3.8)node[above]{$y$};\draw[bookcurve](-.2,2.2)--(2.2,-.2);\end{scope}}
+\draw[bookaxis](.5,1.5)--(1,1);\fill(2,0)circle(1.6pt)node[below]{$(2,0)$};\node at(1.5,3.45){$c=4$：两线重合};
+\draw[auxLine,dashed](5.8,3)--(8.8,0);\node at(7.3,3.45){$c=6$：两线平行};
+\node[above right]at(6.3,1.5){$x+y=2$};\node[above right]at(8,1.1){$x+y=3$};
+\end{tikzpicture}
+\caption{基础练习 A.2：相关的系数只确定同一法向。右侧一致时有一条解直线，右侧不一致时无交点；左图箭头与齐次方向平行。}\label{fig:hw-3-2}
+\end{figure}
+
+若 $c\ne4$，增广矩阵秩为2，第二行要求 $0=c-4$，矛盾，因而无解。有解时整条仿射直线不过原点；经过原点的齐次解直线给出方向，再平移到特解所在的位置，便得到原方程的仿射解集。
+
+
+\end{solution}
+
+\subsection*{基础练习 A.3}
+\begin{solution}\hypertarget{eda-20}{}
+图\ref{fig:audit-m-q-086}中先消去第二向量在第一方向的投影，再归一化；第三方向由有序叉积确定。
+投影分解见图\ref{fig:eg-3-3}，空间定向见图\ref{fig:ex-3-3}。先算两单位方向，再用叉积固定第三方向。
+
+令 $\vct a=(1,1,0)$、$\vct b=(1,0,1)$。先归一化第一向量：$\vct e_1=\vct a/|\vct a|=(1,1,0)/\sqrt2$。从第二向量中扣除沿 $\vct e_1$ 的分量，得
+\[
+\vct b_\perp=\vct b-(\vct b\cdot\vct e_1)\vct e_1
+=(1,0,1)-\tfrac12(1,1,0)=(1/2,-1/2,1).
+\]
+其模为 $\sqrt6/2$，故 $\vct e_2=(1,-1,2)/\sqrt6$。为固定空间定向，取
+\[
+\vct e_3=\vct e_1\times\vct e_2
+=\frac{(2,-2,-2)}{\sqrt{12}}
+=\frac{(1,-1,-1)}{\sqrt3}.
+\]
+直接点乘可得三个模均为1、两两点积均为零；且 $(\vct e_1\times\vct e_2)\cdot\vct e_3=1$，因此是右手正交单位基。单独把第三向量变号仍保持正交，但会改变定向。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+\draw[bookaxis](0,0)--(3,0)node[right]{$x$};\draw[bookaxis](0,0)--(-1.4,-1)node[below left]{$y$};\draw[bookaxis](0,0)--(0,2.5)node[above]{$z$};
+\draw[bookguide](1.5,0)--(.8,-.5)--(-.7,-.5);
+\draw[bookguide](1.5,0)--(1.5,1.4)--(0,1.4);
+\draw[bookaxis,thick](0,0)--(.8,-.5)node[below left]{$\vct a$};
+\draw[bookaxis,thick](0,0)--(1.5,1.4)node[above right]{$\vct b=(1,0,1)$};
+\node[below right]at(0,0){$O$};
+\draw[bookaxis,dashed](0,0)--(2.2,-.9)node[below right]{$\vct e_3\parallel(1,-1,-1)$};
+\end{tikzpicture}
+\caption{基础练习 A.3：实箭头是输入向量，虚箭头给出由叉积确定的第三正交方向。三维投影不保持图上夹角。}\label{fig:ex-3-3}
+\end{figure}
+
+第三方向垂直前两输入向量张成的平面；右手规则固定了符号，单独变号会改成左手基。
+\end{solution}
+
+\subsection*{基础练习 A.4}
+\begin{solution}\hypertarget{eda-21}{}
+图\ref{fig:audit-m-q-087}中三弹簧均参与势能，初态应投影到同相、反相两个振型。
+图\ref{fig:ex-3-4}把三个弹簧的伸长依次标为 $x_1,x_2-x_1,-x_2$；将三个伸长的平方相加，就得到刚度矩阵中的各项。
+
+两位移都以平衡位置为零、向右为正。中间弹簧的伸长为 $x_2-x_1$，所以
+\[
+\begin{pmatrix}\ddot x_1\\\ddot x_2\end{pmatrix}
++4\begin{pmatrix}2&-1\\-1&2\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\end{pmatrix}=0.
+\]
+沿 $(1,1)$、$(1,-1)$ 的刚度特征值分别为4、12，角频率为 $2$、$2\sqrt3\,\mathrm{rad/s}$。初始位移满足
+\[
+\begin{pmatrix}0.10\\0\end{pmatrix}
+=0.05\begin{pmatrix}1\\1\end{pmatrix}
++0.05\begin{pmatrix}1\\-1\end{pmatrix}.
+\]
+每个模态的通解为$q_j=C_j\cos\omega_jt+D_j\sin\omega_jt$。上面的初位移分解给出$C_1=C_2=0.05\,\mathrm m$；初速度为零给出$\omega_jD_j=0$，故两个$D_j$均为零。还原物理坐标，得
+\begin{align*}
+x_1(t)&=0.05(\cos2t+\cos2\sqrt3t)\,\mathrm m,\\
+x_2(t)&=0.05(\cos2t-\cos2\sqrt3t)\,\mathrm m.
+\end{align*}
+初始时外侧第一根和中间弹簧各形变0.10 m，另一根不变形，故 $E=\tfrac12k(0.10)^2+\tfrac12k(0.10)^2=0.040\,\mathrm J$。中间弹簧随相对位移储能，并向两物体传递能量；三根弹簧的势能与两物体动能相加，组成守恒的系统能量。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[physMain,thick](0,-.55)--(0,.55) (5.5,-.55)--(5.5,.55);
+\draw[exspring](0,0)--(0.95,0);\node[above]at(0.475,.28){$k$};
+\draw[physMain,thick](0.95,-.4)rectangle(1.95,.4);\node at(1.45,0){$m$};
+\draw[bookaxis](0.95,-.85)--(2.3,-.85)node[right]{$x_1$};
+\draw[exspring](1.95,0)--(3.4000000000000004,0);\node[above]at(2.6750000000000003,.28){$k$};
+\draw[physMain,thick](3.4000000000000004,-.4)rectangle(4.4,.4);\node at(3.9000000000000004,0){$m$};
+\draw[bookaxis](3.4000000000000004,-.85)--(4.75,-.85)node[right]{$x_2$};
+\draw[exspring](4.4,0)--(5.5,0);\node[above]at(4.95,.28){$k$};
+\node[below]at(.48,-1.3){$x_1$};\node[below]at(2.67,-1.3){$x_2-x_1$};\node[below]at(4.95,-1.3){$-x_2$};
+\end{tikzpicture}
+\caption{基础练习 A.4：上方标刚度，下方依次标三根弹簧的有向伸长；弹性势能对各伸长平方后相加。}\label{fig:ex-3-4}
+\end{figure}
+
+初态在图中只有第一根与中间弹簧形变，因而总能量包含两项 $ka^2/2$；完整位移的形状还可与图\ref{fig:eg-3-7}比较。
+\end{solution}
+
+\subsection*{基础练习 A.5}
+\begin{solution}\hypertarget{eda-22}{}
+图\ref{fig:audit-m-q-088}与图\ref{fig:ex-3-5}中的两物体仅由一根内弹簧相连。整体平移保持弹簧长度，相对运动改变其伸长，因而适合用质心坐标和相对坐标分解。
+
+记相对伸长 $\xi=x_2-x_1$，则 $m_1\ddot x_1=k\xi$、$m_2\ddot x_2=-k\xi$。两式相加给出质心匀速，作差给出
+\[
+\ddot\xi+k\left(\frac1{m_1}+\frac1{m_2}\right)\xi=0.
+\]
+因此整体平移模频率为零，相对模角频率为 $\sqrt{6(1+1/2)}=3\,\mathrm{rad/s}$。本题初速为零，质心位置
+\[
+X=\frac{x_1+2x_2}{3}=\frac1{30}\,\mathrm m
+\]
+保持不变。这也可由$\ddot X=0$两次积分得到：$\dot X=V_C$、$X=X_0+V_Ct$，初态确定$V_C=0,X_0=1/30\,\mathrm m$。相对方程的特征根为$\pm3\ii$，故$\xi=A\cos3t+B\sin3t$；由$\xi(0)=-0.10\,\mathrm m,\dot\xi(0)=3B=0$，得$A=-0.10\,\mathrm m,B=0$。再由$x_1=X-2\xi/3,x_2=X+\xi/3$还原：
+\begin{align*}
+x_1(t)&=\left(\frac1{30}+\frac1{15}\cos3t\right)\mathrm m,\\
+x_2(t)&=\left(\frac1{30}-\frac1{30}\cos3t\right)\mathrm m.
+\end{align*}
+两物体的振幅比为2，方向相反，使总动量始终为零。总能量为初始弹性势能 $k\xi(0)^2/2=0.030\,\mathrm J$。零频模对应没有回复力的质心自由运动。本题初速度为零，质心停在由初位移确定的位置；其他初速度则给出质心匀速移动。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[physMain,thick](0,-.4)rectangle(1,.4) (3.2,-.4)rectangle(4.6,.4);\node at(.5,0){$m_1$};\node at(3.9,0){$m_2$};
+\draw[exspring](1,0)--(3.2,0);\node[above]at(2.1,.3){$k$};\draw[bookguide](-.5,-.45)--(5.1,-.45);
+\draw[bookaxis](0,-.95)--(1.35,-.95)node[right]{$x_1$};\draw[bookaxis](3.2,-.95)--(4.6,-.95)node[right]{$x_2$};
+\node[above]at(2.3,1){两端均不接固定物};
+\end{tikzpicture}
+\caption{基础练习 A.5：仅由一根弹簧相连的自由双物体，水平面光滑。}\label{fig:ex-3-5}
+\end{figure}
+
+图中的两个自由方向分别改变质心位置与弹簧伸长，得到的两种运动再相加还原各物体的位置。
+\end{solution}
+
+\subsection*{基础练习 A.6}
+\begin{solution}\hypertarget{eda-23}{}
+图\ref{fig:audit-m-q-089}中两端固定，因此振型的两个端部位移均为零。
+连接图\ref{fig:ex-3-6}决定三对角矩阵；图\ref{fig:chain-modes}给出对应的三个模态符号和节点。
+
+设三个位移为 $x_1,x_2,x_3$，固定端位移为零。每个物块相邻的两根弹簧给出
+\[
+M=mI_3,\qquad K=k\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}.
+\]
+令 $\lambda=m\omega^2/k$，沿首行展开特征行列式，得
+\[
+\det(K/k-\lambda I_3)
+=(2-\lambda)[(2-\lambda)^2-1]-(2-\lambda)
+=(2-\lambda)[(2-\lambda)^2-2]=0.
+\]
+三个根为 $2-\sqrt2,2,2+\sqrt2$，所以角频率依次为
+\[
+\sqrt{\frac km}\sqrt{2-\sqrt2},\qquad
+\sqrt{\frac{2k}m},\qquad
+\sqrt{\frac km}\sqrt{2+\sqrt2}.
+\]
+将各根代回首行$(2-\lambda)u_1-u_2=0$。对$\lambda=2-\sqrt2$，有$u_2=\sqrt2u_1$，第三行再给出$u_3=u_1$；模长平方为$4u_1^2$，取$u_1=1/2$即得单位振型。对$\lambda=2$，首行给出$u_2=0$，第二行给出$u_3=-u_1$，取$u_1=1/\sqrt2$。对$\lambda=2+\sqrt2$，同样得到$u_2=-\sqrt2u_1,u_3=u_1$，取$u_1=1/2$。因此可取
+\[
+\vct u_1=\begin{pmatrix}1/2\\1/\sqrt2\\1/2\end{pmatrix},\quad
+\vct u_2=\begin{pmatrix}1/\sqrt2\\0\\-1/\sqrt2\end{pmatrix},\quad
+\vct u_3=\begin{pmatrix}1/2\\-1/\sqrt2\\1/2\end{pmatrix}.
+\]
+这里采用欧氏单位长度；如要质量归一化，再各除以 $\sqrt m$。第一模全部同向，第二模中间物块为节点、两端反相，第三模中间物块与两端反相。外侧固定端始终是节点。模态整体变号只改变时间相位，不产生新的模态。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.98]
+\draw[physMain,thick](0,-.55)--(0,.55) (7.95,-.55)--(7.95,.55);
+\draw[exspring](0,0)--(0.95,0);\node[above]at(0.475,.28){$k$};
+\draw[physMain,thick](0.95,-.4)rectangle(1.95,.4);\node at(1.45,0){$m$};
+\draw[bookaxis](0.95,-.85)--(2.3,-.85)node[right]{$x_1$};
+\draw[exspring](1.95,0)--(3.4000000000000004,0);\node[above]at(2.6750000000000003,.28){$k$};
+\draw[physMain,thick](3.4000000000000004,-.4)rectangle(4.4,.4);\node at(3.9000000000000004,0){$m$};
+\draw[bookaxis](3.4000000000000004,-.85)--(4.75,-.85)node[right]{$x_2$};
+\draw[exspring](4.4,0)--(5.8500000000000005,0);\node[above]at(5.125,.28){$k$};
+\draw[physMain,thick](5.8500000000000005,-.4)rectangle(6.8500000000000005,.4);\node at(6.3500000000000005,0){$m$};
+\draw[bookaxis](5.8500000000000005,-.85)--(7.2,-.85)node[right]{$x_3$};
+\draw[exspring](6.8500000000000005,0)--(7.95,0);\node[above]at(7.4,.28){$k$};
+\end{tikzpicture}
+\caption{基础练习 A.6：三物体、四弹簧的固定端振子链。}\label{fig:ex-3-6}
+\end{figure}
+
+第二模的中间物体是节点，最低模全同向，最高模相邻反相。最低模没有内部节点；第二模有一个中间节点；最高模相邻位移交替变号，这与频率随空间变化程度增加相对应。
+\end{solution}
+
+\subsection*{基础练习 A.7}
+\begin{solution}\hypertarget{eda-24}{}
+图\ref{fig:audit-m-q-090}中二次型在临界参数下可能出现零方向，此时须沿该方向保留四次项。
+先用同相、反相方向化二次型；图\ref{fig:hw-3-7}画出$\eta=1$时沿零方向的四次势能。
+
+假定 $k>0$。用正交坐标 $q_+=(x+y)/\sqrt2,q_-=(x-y)/\sqrt2$，二次势能化为
+\[
+U=\frac k2\big[(1+\eta)q_+^2+(1-\eta)q_-^2\big].
+\]
+当 $|\eta|<1$，两系数均正，原点为严格极小点；当 $|\eta|>1$，有一个负系数，沿相应方向离开原点会降低势能，原点不稳定。当 $|\eta|=1$，势能半正定，有一个零方向，线性模型沿该方向没有回复力。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.4cm,y=1.5cm]
+\draw[bookaxis](-1.5,0)--(1.7,0)node[right]{$s=x-y$};\draw[bookaxis](0,-1.4)--(0,1.5)node[above]{$\Delta U$};
+\draw[bookcurve,domain=-1.05:1.05,samples=100]plot(\x,{(\x)^4});\draw[auxLine,dashed,domain=-1.05:1.05,samples=100]plot(\x,{-(\x)^4});
+\node[right]at(1.05,1.05){$+\alpha s^4$};\node[right]at(1.05,-1.05){$-\alpha s^4$};\fill(0,0)circle(1.3pt);
+\end{tikzpicture}
+\caption{基础练习 A.7：沿二次势能的零方向展开四阶项。两条曲线在原点二阶导数同为零，局部稳定性却相反；纵轴按 $\alpha$ 缩放。}\label{fig:hw-3-7}
+\end{figure}
+
+具体取 $\eta=1$，则 $U=k(x+y)^2/2$，零方向为 $x=-y$。分别补上 $+\alpha(x-y)^4$ 和 $-\alpha(x-y)^4$，$\alpha>0$。前者在所有非零的小位移处都比原点势能高，原点成为严格极小点；后者沿 $x=-y$ 降低，原点不稳定。两种势能在原点的二阶导数完全相同。这里四次项只含零方向的坐标，因此两方向分离，势能的升降可由两项逐一读出。
+
+两条曲线在原点的二阶曲率同为零。沿零方向保留四次项后，一条势能升高，另一条降低，稳定性才得以区分。
+\end{solution}
+
+\subsection*{基础练习 A.8}
+\begin{solution}\hypertarget{eda-25}{}
+图\ref{fig:audit-m-q-091}中杆上位置$s$到转轴的垂距为$s\sin45^\circ$，平行轴路线也应使用同一条轴。
+图\ref{fig:ex-3-8}先画质元到端点轴的垂距，再画两平行轴的最短距离。两次计算分别使用这两条垂线。
+
+取沿杆的长度坐标 $s\in[0,\ell]$，线密度为 $M/\ell$。质元到所给轴的垂距为 $s\sin45^\circ$，直接积分得
+\[
+I=\frac M\ell\int_0^\ell s^2\sin^245^\circ\dd s
+=\frac{M}{2\ell}\left[\frac{s^3}{3}\right]_0^\ell
+=\frac{M\ell^2}{6}.
+\]
+改用平行轴定理时，先过质心作与原轴平行的轴。用中心长度坐标 $s\in[-\ell/2,\ell/2]$，该轴的惯量为
+\[
+I_C=\frac M\ell\int_{-\ell/2}^{\ell/2}s^2\sin^245^\circ\dd s
+=\frac{M}{2\ell}\left[\frac{s^3}{3}\right]_{-\ell/2}^{\ell/2}
+=\frac{M\ell^2}{24}.
+\]
+两轴间的最短距离为$d=(\ell/2)\sin45^\circ$。因此 $I=I_C+Md^2=M\ell^2/24+M\ell^2/8=M\ell^2/6$。两种算法分别在质元距离和轴间距中保留相同的倾角投影。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.15]
+\coordinate(O)at(0,0);\coordinate(C)at(2,0);\coordinate(H)at(1,1);
+\draw[line width=1.4pt](O)--(4,0);\fill(C)circle(1.7pt)node[below]{$C$};\fill(O)circle(1.7pt)node[below]{$O$};
+\draw[bookaxis](-.3,-.3)--(2.8,2.8)node[above]{$\mathcal A$};\draw[bookguide](1.6,-.4)--(4,2)node[right]{$\mathcal A_C$};
+\draw[bookguide](C)--(H);\draw[physMain](.86,.86)--(1,.72)--(1.14,.86);\node[right]at(1.5,.7){$d$};
+\draw[<->](0,-.55)--(2,-.55)node[midway,below]{$\ell/2$};\draw[physMain](.6,0)arc(0:45:.6);\node at(22.5:1){$45^\circ$};
+\end{tikzpicture}
+\caption{基础练习 A.8：从质心向端点轴作垂线，得到两平行轴间距 $d=(\ell/2)\sin45^\circ$。这条垂距进入平行轴项$Md^2$。}\label{fig:ex-3-8}
+\end{figure}
+
+图中 $OC=\ell/2$ 沿杆，不垂直转轴；只有它在转轴法向的投影 $d$ 才能进入平行轴项。
+\end{solution}
+
+\subsection*{基础练习 A.9}
+\begin{solution}\hypertarget{eda-26}{}
+图\ref{fig:audit-m-q-092}中的$\vct b_1=(1,0),\vct b_2=(1,1)$为$P$的两列，长度由这组基的度量矩阵计算。
+图\ref{fig:ex-3-9}把真实旋转和新基分解同时画出，其中的向量分解给出$A'$的第一列。
+
+物理向量与新坐标满足 $\vct r=P\vct r'$，所以 $|\vct r|^2=\vct r'^{\mathsf T}G\vct r'$，其中
+\[
+G=P^{\mathsf{T}}P=\begin{pmatrix}1&1\\1&2\end{pmatrix},\qquad
+P^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}.
+\]
+在原正交基下，逆时针旋转90度为 $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$。由于先用 $P$ 还原物理向量，再旋转，最后用 $P^{-1}$ 写回新坐标，故
+\[
+RP=\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+\begin{pmatrix}1&1\\0&1\end{pmatrix}
+=\begin{pmatrix}0&-1\\1&1\end{pmatrix},
+\]
+再将旋转后的向量写回新坐标，
+\[
+A'=P^{-1}RP
+=\begin{pmatrix}1&-1\\0&1\end{pmatrix}
+\begin{pmatrix}0&-1\\1&1\end{pmatrix}
+=\begin{pmatrix}-1&-2\\1&1\end{pmatrix}.
+\]
+逐项相乘，得到
+\[
+GA'=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+A'^{\mathsf{T}}GA'=\begin{pmatrix}1&1\\1&2\end{pmatrix}=G.
+\]
+而 $A'^{\mathsf T}A'=\begin{pmatrix}2&3\\3&5\end{pmatrix}\ne I$。真实长度保持相同。用非正交坐标计算时，度量中的交叉项计入两根基矢的夹角。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.3]
+\draw[bookaxis](-.5,0)--(2.8,0)node[right]{$x$};\draw[bookaxis](0,-.4)--(0,2.3)node[above]{$y$};
+\draw[bookaxis](0,0)--(1,1)node[above right]{$\vct b_2$};\draw[bookaxis,thick](0,0)--(1,0)node[below]{$\vct b_1$};
+\draw[bookaxis,thick](0,0)--(0,1)node[above left]{$R\vct b_1$};\draw[bookaxis,dashed](1,1)--(0,1)node[midway,above]{$-\vct b_1$};
+\draw[->](.5,0)arc(0:90:.5);\node[right]at(.65,.4){$90^\circ$};\draw[bookguide](0,0)circle(1);
+\end{tikzpicture}
+\caption{基础练习 A.9：旋转后的第一基矢满足 $R\vct b_1=-\vct b_1+\vct b_2$，直接读出 $A'$ 的第一列 $(-1,1)^{\mathsf T}$。}\label{fig:ex-3-9}
+\end{figure}
+
+把 $(-1,1)$ 代回度量得到 $1-2+2=1$，与图中单位圆半径相同；按普通平方和却得到2。
+\end{solution}
+
+\subsection*{基础练习 A.10}
+\begin{solution}\hypertarget{eda-27}{}
+图\ref{fig:audit-m-q-093}中弹簧连接点的位移分别含$h_1\theta_1,h_2\theta_2$，分别对应弹簧连接点的力臂。
+图\ref{fig:ex-3-10}画出平衡杆位及一阶水平位移，弹簧两端位移之差就是所需的几何约束。
+
+小角下两弹簧连接点的水平位移分别为 $h_1\theta_1,h_2\theta_2$，竖直位移为二阶小量。因弹簧静止时水平且不伸长，求二次势能只需其伸长的一阶项 $\Delta\ell=h_2\theta_2-h_1\theta_1$。于是
+\begin{align*}
+T&=\tfrac12m\ell^2(\dot\theta_1^2+\dot\theta_2^2),\\
+U&=\tfrac12mg\ell(\theta_1^2+\theta_2^2)
++\tfrac12\kappa(h_2\theta_2-h_1\theta_1)^2.
+\end{align*}
+按 $T=\dot{\vct\theta}^{\mathsf T}M\dot{\vct\theta}/2$、$U=\vct\theta^{\mathsf T}K\vct\theta/2$ 读出
+\[
+M=m\ell^2I,\qquad
+K=mg\ell I+\kappa\begin{pmatrix}h_1^2&-h_1h_2\\-h_1h_2&h_2^2\end{pmatrix}.
+\]
+设 $h_1^2+h_2^2>0$。弹簧贡献的矩阵乘 $(h_2,h_1)^{\mathsf T}$ 为零，乘 $(h_1,-h_2)^{\mathsf T}$ 为原向量的 $h_1^2+h_2^2$ 倍。因此
+\begin{align*}
+\omega_-^2&=g/\ell,&\vct u_-&\propto(h_2,h_1),\\
+\omega_+^2&=g/\ell+\frac{\kappa(h_1^2+h_2^2)}{m\ell^2},
+&\vct u_+&\propto(h_1,-h_2).
+\end{align*}
+低频模满足 $h_1\theta_1=h_2\theta_2$，连接点水平位移相同。摆长虽相同，连接臂长却可不同，所以摆球的振幅一般不等；$h_1=h_2$ 时才成为通常的等幅同相模。若 $h_1=h_2=0$，弹簧不起耦合作用，两频率相同，任意两个独立方向均可取作模态。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.05]
+\coordinate(O1)at(0,2.8);\coordinate(O2)at(4.5,2.3);
+\coordinate(P1)at({2.8*sin(12)},{2.8-2.8*cos(12)});\coordinate(P2)at({4.5+2.8*sin(8)},{2.3-2.8*cos(8)});
+\coordinate(A)at({1.4*sin(12)},{2.8-1.4*cos(12)});\coordinate(B)at({4.5+.9*sin(8)},{2.3-.9*cos(8)});
+\draw[physMain,thick](-.3,2.8)--(.4,2.8) (4.2,2.3)--(4.9,2.3);
+\draw[bookguide](O1)--(0,-.3) (O2)--(4.5,-.8);
+\draw[physMain,thick](O1)--(P1);\draw[physMain,thick](O2)--(P2);\fill(P1)circle(2.6pt)node[right]{$m$};\fill(P2)circle(2.6pt)node[right]{$m$};
+\fill(A)circle(1.5pt);\fill(B)circle(1.5pt);\draw[exspring](A)--(B)node[midway,above]{$\kappa$};
+\draw[bookaxis](0,1.06)--({1.4*sin(12)},1.06)node[below]{$h_1\sin\theta_1$};
+\draw[bookaxis](4.5,1.06)--({4.5+.9*sin(8)},1.06);\node[right]at(4.95,1.1){$h_2\sin\theta_2$};
+\draw[<->](-.5,1.4)--(-.5,2.8)node[midway,left]{$h_1$};\draw[<->](5.35,1.4)--(5.35,2.3)node[midway,right]{$h_2$};
+\draw[physMain](0,2.2)arc(-90:-78:.6);\node[right]at(.2,2.15){$\theta_1$};\draw[physMain](4.5,1.75)arc(-90:-82:.55);\node[right]at(4.7,1.95){$\theta_2$};
+\node[below]at(2.4,-1.05){$\Delta\ell\simeq h_2\theta_2-h_1\theta_1$};
+\end{tikzpicture}
+\caption{基础练习 A.10的杆位与连接点。虚线为竖直平衡位置，两杆等长；连接点水平位移的一阶项之差给出弹簧伸长。}\label{fig:ex-3-10}
+\end{figure}
+
+最低模要求连接点水平位移相同，而非摆角相同；图中的不同臂长使 $h_1\theta_1=h_2\theta_2$ 一般对应不等幅摆球运动。
+\end{solution}
+
+\subsection*{基础练习 A.11}
+\begin{solution}\hypertarget{eda-28}{}
+图\ref{fig:audit-m-q-094}中初速度带有明显的水平分量，欧氏长度的逐时变化还包含这一耦合分量的贡献。
+图\ref{fig:hw-3-11}比较两个分量及欧氏长度；各曲线的升降由相应的时间导数确定。
+
+将方程按分量写开，先解$\dot y_2=-y_2$。乘积分因子$\ee^t$后，$(\ee^ty_2)'=0$，积分得$\ee^ty_2=C$，初值$y_2(0)=1$确定$C=1$。所以$y_2=\ee^{-t}$。代入另一式，
+\[
+\dot y_1+y_1=4\ee^{-t},\qquad
+\frac{\dd}{\dd t}(\ee^t y_1)=4.
+\]
+从$0$到$t$积分，$\ee^ty_1(t)-y_1(0)=\int_0^t4\dd s=[4s]_0^t=4t$。再用$y_1(0)=0$，得到$y_1=4t\ee^{-t}$。两个特征值均为$-1$，解的两个分量长期趋于零。乘积求导却给出$\dot y_1=4\ee^{-t}-4t\ee^{-t}=4(1-t)\ee^{-t}$，在$0<t<1$为正，第一分量先增长，在$t=1$达到$4/\ee$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.3cm,y=1.7cm]
+\draw[bookaxis](0,0)--(5.6,0)node[right]{$t$};\draw[bookaxis](0,0)--(0,1.9);
+\draw[bookcurve,domain=0:5,samples=130]plot(\x,{4*\x*exp(-\x)});\draw[auxLine,dashed,domain=0:5,samples=100]plot(\x,{exp(-\x)});
+\draw[auxLine,dotted,domain=0:5,samples=130]plot(\x,{exp(-\x)*sqrt(16*(\x)^2+1)});
+\draw[bookguide](1,0)--(1,{4/exp(1)});\fill(1,{4/exp(1)})circle(1.7pt)node[above right]{$4/\ee$};\node[below]at(1,0){$1$};
+\node[align=left]at(3.5,1.6){实线：$y_1$\\虚线：$y_2$\\点线：$|\vct y|$};
+\end{tikzpicture}
+\caption{基础练习 A.11：实线$y_1$在$t=1$达到最大值；点线$|\vct y|$先略减小，随后增大，再趋于零。两者的极大时刻不同。}\label{fig:hw-3-11}
+\end{figure}
+
+欧氏长度的平方为$L^2=(1+16t^2)\ee^{-2t}$。求导得
+\[
+\frac{\dd L^2}{\dd t}
+=32t\ee^{-2t}-2(1+16t^2)\ee^{-2t}
+=-2\ee^{-2t}(16t^2-16t+1).
+\]
+令括号为零，二次公式给出$t_\pm=(16\pm\sqrt{16^2-4\cdot16})/32=(2\pm\sqrt3)/4$。
+因此在$0<t<t_-$时长度减小，在$t_-<t<t_+$时增大，在$t>t_+$时又减小。初始长度为1，$t=1$时为$\sqrt{17}/\ee>1$，说明中间的增长已经超过初始值。最初的下降对应图中很短的区间$0<t<t_-$。负实部特征值决定长期衰减，耦合项则使第一分量和总长度各自在一段时间内增长。
+
+
+\end{solution}
+
+\subsection*{基础练习 A.12}
+\begin{solution}\hypertarget{eda-29}{}
+按图\ref{fig:audit-m-q-095}和图\ref{fig:ex-3-12}的连接，回复力矩阵不变，驱动力改为进入第二条方程。求出两个位移相量后，再由各自分子的零点判断哪个物体发生反共振。
+
+取 $x_j=\Rea(X_j\ee^{\ii\omega t})$，令 $d=2k-m\omega^2$。驱动力只在第二物块上，相量方程为
+\[
+\begin{pmatrix}d&-k\\-k&d\end{pmatrix}
+\begin{pmatrix}X_1\\X_2\end{pmatrix}=\begin{pmatrix}0\\F_0\end{pmatrix}.
+\]
+在 $D=d^2-k^2\ne0$ 时，逆矩阵给出
+\[
+\begin{pmatrix}X_1\\X_2\end{pmatrix}
+=\frac1D\begin{pmatrix}d&k\\k&d\end{pmatrix}
+\begin{pmatrix}0\\F_0\end{pmatrix}
+=\frac1D\begin{pmatrix}kF_0\\dF_0\end{pmatrix},
+\]
+即
+\[
+X_1=\frac{kF_0}{D},\qquad X_2=\frac{dF_0}{D}.
+\]
+代入 $\omega^2=2k/m$，有 $d=0,D=-k^2$，因此 $X_1=-F_0/k,X_2=0$。这次静止的是受驱动的第二物体；第一物体通过中间弹簧对第二物体施力，逐时抵消作用于第二物体的驱动力。固有频率仍由同一个 $D=0$ 决定，驱动位置改变了响应的分子及反共振所在的输出。以上静止指选定纯谐特解，无阻尼任意初值下还可叠加自由振动。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1]
+\draw[physMain,thick](0,-.55)--(0,.55) (5.5,-.55)--(5.5,.55);
+\draw[exspring](0,0)--(0.95,0);\node[above]at(0.475,.28){$k$};
+\draw[physMain,thick](0.95,-.4)rectangle(1.95,.4);\node at(1.45,0){$m$};
+\draw[bookaxis](0.95,-.85)--(2.3,-.85)node[right]{$x_1$};
+\draw[exspring](1.95,0)--(3.4000000000000004,0);\node[above]at(2.6750000000000003,.28){$k$};
+\draw[physMain,thick](3.4000000000000004,-.4)rectangle(4.4,.4);\node at(3.9000000000000004,0){$m$};
+\draw[bookaxis](3.4000000000000004,-.85)--(4.75,-.85)node[right]{$x_2$};
+\draw[bookaxis,thick](3.9,.8)--(5.35,.8)node[above]{$F_0\cos\omega t$};
+\draw[exspring](4.4,0)--(5.5,0);\node[above]at(4.95,.28){$k$};
+\end{tikzpicture}
+\caption{基础练习 A.12：驱动力改作用于第二物体，连接方式与位移正方向保持不变。}\label{fig:ex-3-12}
+\end{figure}
+
+\end{solution}
+
+\subsection*{基础练习 A.13}
+\begin{solution}\hypertarget{eda-30}{}
+图\ref{fig:audit-m-q-096}中正交性按质量内积定义，阻尼矩阵也须作同一模态变换。
+图\ref{fig:hw-3-13}把质量归一化后的每个正常坐标画成独立单位质量振子，其中标明变换后的模态系数。
+
+从 $M\ddot{\vct x}+B\dot{\vct x}+K\vct x=\vct f$ 出发，令 $\vct x=S\vct q$，左乘 $S^{\mathsf T}$。质量归一化给出
+\[
+S^{\mathsf{T}}MS=I,\qquad
+S^{\mathsf{T}}KS=\diag(\omega_j^2).
+\]
+故比例阻尼变为
+\[
+S^{\mathsf{T}}BS=\alpha I+\beta\diag(\omega_j^2)
+=\diag(d_j),\qquad d_j=\alpha+\beta\omega_j^2.
+\]
+各模独立满足$\ddot q_j+d_j\dot q_j+\omega_j^2q_j=F_j$，$F_j$是$S^{\mathsf T}\vct f$的第$j$分量。对$\omega_j>0$，阻尼比为$\zeta_j=d_j/(2\omega_j)$。齐次特征方程为
+\[\lambda^2+d_j\lambda+\omega_j^2=0,
+\qquad\left(\lambda+\frac{d_j}{2}\right)^2
+=\frac{d_j^2}{4}-\omega_j^2.\]
+两根为$-d_j/2\pm\sqrt{d_j^2/4-\omega_j^2}$。要求复根且实部为负，分别给出$d_j^2<4\omega_j^2$及$d_j>0$，合并得到$0<d_j<2\omega_j$。$d_j=0$是无阻尼振动，$d_j=2\omega_j$为临界阻尼，$d_j<0$则存在增长。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+\draw[physMain,thick](0,-.7)--(0,.8);\draw[exspring](0,.35)--(3,.35)node[midway,above]{$\omega_j^2$};
+\draw[physMain](0,-.35)--(1,-.35);\draw[physMain](1,-.6)--(1,-.1)--(2,-.1);\draw[physMain](1,-.6)--(2,-.6);\draw[physMain](1.6,-.55)--(1.6,-.15);\draw[physMain](1.6,-.35)--(3,-.35);\node[below]at(1.5,-.7){$d_j=\alpha+\beta\omega_j^2$};
+\draw[physMain,thick](3,-.6)rectangle(4,.65);\node at(3.5,0){$1$};\draw[bookaxis](4,0)--(5.5,0)node[right]{$F_j$};\draw[bookaxis](3,-1.3)--(4.8,-1.3)node[right]{$q_j$};
+\end{tikzpicture}
+\caption{基础练习 A.13：质量归一化后，第 $j$ 个正常坐标相当于单位质量、刚度 $\omega_j^2$、阻尼 $d_j$ 的独立振子。图中系数属于模态坐标。}\label{fig:hw-3-13}
+\end{figure}
+
+若 $\omega_j=0$，该模变为 $\ddot q_j+\alpha\dot q_j=F_j$，其速度满足一阶方程，位置由速度积分得到。对所有正频模，$d_j=\alpha+\beta\omega_j^2$直接决定衰减或增长。
+
+图上刚度是 $\omega_j^2$，阻尼是 $d_j$，因此临界条件直接为 $d_j=2\omega_j$；零刚度模应另行处理。
+\end{solution}
+
+\subsection*{基础练习 A.14}
+\begin{solution}\hypertarget{eda-31}{}
+图\ref{fig:audit-m-q-097}中两点的外积相同；沿连线转动时每个质点到轴的距离均为零。
+图\ref{fig:ex-3-14}先标出穿过两质点的轴，再在其垂直平面内选另两轴。
+
+点质量位于 $\vct r$ 时的惯量张量为 $m(r^2I_3-\vct r\vct r^{\mathsf T})$。两个位置互为相反数，外积相同，故
+\[
+I=2m\begin{pmatrix}b^2&-ab&0\\-ab&a^2&0\\0&0&a^2+b^2\end{pmatrix}.
+\]
+假定 $a^2+b^2>0$，令 $r_0=\sqrt{a^2+b^2}$，取单位轴
+\[
+\vct n_1=(a,b,0)/r_0,\quad
+\vct n_2=(-b,a,0)/r_0,\quad
+\vct n_3=(0,0,1).
+\]
+用$\vct r=(a,b,0)^{\mathsf T}$将张量写成$I=2m(r_0^2I_3-\vct r\vct r^{\mathsf T})$。第一轴平行$\vct r$，有$\vct r\cdot\vct n_1=r_0$；另外两轴都与$\vct r$垂直，内积为零，所以
+\[
+I\vct n_1=2m(r_0^2\vct n_1-r_0\vct r)=0,
+\qquad I\vct n_2=2mr_0^2\vct n_2,
+\quad I\vct n_3=2mr_0^2\vct n_3.
+\]
+主惯量由此为$0,2mr_0^2,2mr_0^2$。第一轴沿两质点的连线，各点到轴的距离均为零，所以主惯量为零。另两个主惯量相等，在垂直第一轴的平面内任取一对正交轴也都是主轴。若 $a=b=0$，两个理想质点均在原点，惯量张量整体为零，所有轴等价。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+\draw[bookaxis](-2.8,0)--(3,0)node[right]{$x$};\draw[bookaxis](0,-2.1)--(0,2.2)node[above]{$y$};
+\draw[bookguide](-2,-1.3)--(2,1.3);\fill(2,1.3)circle(3pt)node[below right]{$m,\ (a,b,0)$};\fill(-2,-1.3)circle(3pt)node[below]{$m,\ (-a,-b,0)$};
+\draw[bookguide](2,0)--(2,1.3)--(0,1.3);\node[below]at(2,0){$a$};\node[left]at(0,1.3){$b$};
+\draw[physMain](0,0)circle(.13);\fill(0,0)circle(1pt);\node[above left]at(-.13,.13){$z$};\node[below right]at(0,0){$O$};
+\draw[bookaxis,thick](0,0)--(2.55,1.6575)node[right]{$\vct n_1$};\draw[bookaxis,dashed](0,0)--(-1.15,1.76923)node[left]{$\vct n_2$};
+\end{tikzpicture}
+\caption{基础练习 A.14：连线方向为零主惯量轴 $\vct n_1$，平面内垂直方向为 $\vct n_2$，第三轴为出纸面的 $z$ 轴。图示取 $a,b>0$。}\label{fig:ex-3-14}
+\end{figure}
+
+连线轴上两质点的垂距都为零；另外任意一根垂直轴到各点的距离均为 $\sqrt{a^2+b^2}$，解释了两重主惯量。
+\end{solution}
+
+\subsection*{基础练习 A.15}
+\begin{solution}\hypertarget{eda-32}{}
+图\ref{fig:audit-m-q-098}中失谐在两端刚度中取相反符号，频率和包络应由同一刚度矩阵求出。
+图\ref{fig:ex-3-15}把失谐写成两外侧刚度之差，先读出对角元，再算频差与混合程度。
+
+令 $\omega_0=\sqrt{k/m}$、$\epsilon=\kappa/k=0.02$、$d=\sqrt{\epsilon^2+\delta^2}$。无量纲刚度矩阵的特征值为 $1+\epsilon\pm d$，故
+\[
+\omega_\pm/\omega_0=\sqrt{1+\epsilon\pm d}.
+\]
+将无量纲刚度矩阵写为$(1+\epsilon)I+H$，其中
+\[
+H=\begin{pmatrix}\delta&-\epsilon\\-\epsilon&-\delta\end{pmatrix},
+\qquad H^2=d^2I.
+\]
+两个投影为$P_\pm=(I\pm H/d)/2$。作用在初位移$\vct x_0=(a,0)^{\mathsf T}$上，
+\[
+P_\pm\vct x_0=\frac a2
+\begin{pmatrix}1\pm\delta/d\\\mp\epsilon/d\end{pmatrix}.
+\]
+各投影满足各自频率的简谐方程；初速度为零，故以余弦乘回相应投影。两者的第二分量相加，得到
+\[
+x_2=\frac{a\epsilon}{2d}(\cos\omega_-t-\cos\omega_+t).
+\]
+用和差化积，两个正弦因子之一描述慢包络，其上界为 $a\epsilon/d$。代入三组参数：
+\[
+\begin{array}{c|ccc}
+\delta&\omega_-/\omega_0&\omega_+/\omega_0&\text{包络上界}\\\hline
+0&1&1.0198039&a\\
+0.02&0.9958493&1.0238575&a/\sqrt2\\
+0.06&0.9781383&1.0407908&a/\sqrt{10}
+\end{array}
+\]
+弱耦合首阶的最大平均能量转移比例为 $\eta\simeq\epsilon^2/(\epsilon^2+\delta^2)$，要求其不小于0.9，给出 $\delta^2\le\epsilon^2/9$，即 $|\delta|\lesssim0.006667$。这是平均能量近似的判据；包络上界由线性精确解的慢因子给出，快速振动还由另一个正弦因子调制。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[physMain,thick](0,-.55)--(0,.55) (5.5,-.55)--(5.5,.55);
+\draw[exspring](0,0)--(0.95,0);\node[above]at(0.475,.28){$k(1+\delta)$};
+\draw[physMain,thick](0.95,-.4)rectangle(1.95,.4);\node at(1.45,0){$m$};
+\draw[bookaxis](0.95,-.85)--(2.3,-.85)node[right]{$x_1$};
+\draw[exspring](1.95,0)--(3.4000000000000004,0);\node[above]at(2.6750000000000003,.28){$\kappa$};
+\draw[physMain,thick](3.4000000000000004,-.4)rectangle(4.4,.4);\node at(3.9000000000000004,0){$m$};
+\draw[bookaxis](3.4000000000000004,-.85)--(4.75,-.85)node[right]{$x_2$};
+\draw[exspring](4.4,0)--(5.5,0);\node[above]at(4.95,.28){$k(1-\delta)$};
+\end{tikzpicture}
+\caption{基础练习 A.15：失谐来自两外侧弹簧刚度不同，中间弹簧满足 $\kappa/k=0.02$。}\label{fig:ex-3-15}
+\end{figure}
+
+取$\delta=0$计算长时间误差，精确频差为
+\[
+\Delta\omega=\omega_0(\sqrt{1+2\epsilon}-1)
+=\omega_0(\epsilon-\epsilon^2/2+O(\epsilon^3)).
+\]
+若仅用$\epsilon\omega_0$，频差误差约为$\epsilon^2\omega_0/2$。经历$n$次单程转移，时间量级为$t\sim n\pi/(\epsilon\omega_0)$，所以两个模之间的相位差$\Delta\omega t$的误差约为$n\pi\epsilon/2$。包络中的慢正弦使用相位$\Delta\omega t/2$，其相位误差为前者的一半，即$n\pi\epsilon/4$。即使耦合很弱，交换次数足够多后仍须使用精确频率。
+
+表中三组数值显示，失谐增大时频差拉大，振幅转移的上界随之降低。
+\end{solution}
+
+\subsection*{基础练习 A.16}
+\begin{solution}\hypertarget{eda-33}{}
+图\ref{fig:audit-m-q-099}中虚线表示二次项的两种符号，平衡和稳定性需由两项相加后的总势能判断。
+图\ref{fig:hw-3-16}画出三种势能形状；每个平衡点和频率都需在相应曲线的极值处求导。
+
+对势能逐项求导，
+\[
+U'(q)=\frac\alpha2(2q)+\frac\beta4(4q^3)
+=\alpha q+\beta q^3=q(\alpha+\beta q^2),
+\qquad U''(q)=\alpha+3\beta q^2.
+\]
+平衡点满足$U'(q_e)=0$。在其附近令$q=q_e+\xi$，将恢复力展开为$-U'(q_e+\xi)=-U''(q_e)\xi+O(\xi^2)$，线性方程为$m\ddot\xi+U''(q_e)\xi=0$。取指数形式$\xi\propto\ee^{\lambda t}$，得到$m\lambda^2+U''(q_e)=0$；正曲率给出$\lambda=\pm\ii\sqrt{U''(q_e)/m}$，因此线性角频率由曲率除以质量再开方得到。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=.9cm,y=1.3cm]
+\foreach\s/\a/\title in{0/1/\alpha>0,4/0/\alpha=0,8/-1/\alpha<0}{\begin{scope}[shift={(\s,0)}]
+\draw[bookaxis](-1.6,0)--(1.7,0)node[right]{$q$};\draw[bookaxis](0,-.5)--(0,2.1)node[above]{$U$};
+\draw[bookcurve,domain=-1.4:1.4,samples=100]plot(\x,{\a*(\x)^2/2+(\x)^4/4});\node at(0,2.5){$\title$};\end{scope}}
+\fill(0,0)circle(1.5pt);\fill(4,0)circle(1.5pt);\fill(8,0)circle(1.5pt);\fill(7,-.25)circle(1.5pt);\fill(9,-.25)circle(1.5pt);
+\end{tikzpicture}
+\caption{基础练习 A.16：示意取 $\beta=1$、$\alpha=1,0,-1$。正曲率单谷经过平坦四次谷变为双谷；频率由各平衡点处的曲率计算。}\label{fig:hw-3-16}
+\end{figure}
+
+当 $\alpha>0$，只有 $q_e=0$，曲率 $\alpha>0$，为稳定极小点，角频率 $\sqrt{\alpha/m}$。当 $\alpha=0$，势能为正四次函数，原点仍为严格极小点，但曲率为零，没有非零线性振动频率；有限振幅的周期由四次势能的能量积分求出。
+
+当 $\alpha<0$，原点曲率为负，不稳定；另有 $q_\pm=\pm\sqrt{-\alpha/\beta}$。在两点均有 $U''(q_\pm)=\alpha-3\alpha=-2\alpha>0$，故均稳定，小振动角频率同为 $\sqrt{-2\alpha/m}$。频率应在新的平衡点展开得到，相应曲率取在新的稳定平衡位置。
+
+中图虽在原点形成严格极小值，切线及二阶曲率都为零；右图的两个新谷底各自具有正曲率。
+\end{solution}
+
+\subsection*{基础练习 A.17}
+\begin{solution}\hypertarget{eda-34}{}
+图\ref{fig:audit-m-q-100}中，辅助物体经弹簧连接主物体。按图\ref{fig:ex-3-17}的位移方向，这根弹簧的伸长为$y-x$，两物体所受的弹簧力由同一个相对位移给出。
+
+以平衡位置为零，位移 $x,y$ 均向右为正。两物体的方程为
+\begin{align*}
+m\ddot x+(k+\kappa)x-\kappa y&=F\cos\omega t,\\
+\mu\ddot y+\kappa y-\kappa x&=0.
+\end{align*}
+取纯谐响应，记$A=k+\kappa-m\omega^2$、$B=\kappa-\mu\omega^2$，相量方程为$AX-\kappa Y=F$、$-\kappa X+BY=0$。第一式乘$B$、第二式乘$\kappa$后相加，得$(AB-\kappa^2)X=BF$；第一式乘$\kappa$、第二式乘$A$后相加，得$(AB-\kappa^2)Y=\kappa F$。记$D=AB-\kappa^2$，在$D\ne0$时得到
+\begin{align*}
+D&=(k+\kappa-m\omega^2)(\kappa-\mu\omega^2)-\kappa^2,\\
+X&=\frac{F(\kappa-\mu\omega^2)}D,\qquad Y=\frac{F\kappa}D.
+\end{align*}
+指定非零频率 $\omega_d$，选 $\kappa=\mu\omega_d^2$，则 $D(\omega_d)=-\kappa^2\ne0$，于是 $X=0,Y=-F/\kappa$。主物体不动时，辅助弹簧对它的力为 $\kappa y=-F\cos\omega_dt$，逐时抵消驱动力。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[physMain,thick](0,-.55)--(0,.55);\draw[exspring](0,0)--(1.6,0);\node[above]at(.8,.3){$k$};
+\draw[physMain,thick](1.6,-.5)rectangle(2.8,.5);\node at(2.2,0){$m$};\draw[exspring](2.8,0)--(4.6,0);\node[above]at(3.7,.3){$\kappa$};
+\draw[physMain,thick](4.6,-.4)rectangle(5.5,.4);\node at(5.05,0){$\mu$};\draw[bookguide](.2,-.55)--(5.9,-.55);
+\draw[bookaxis,thick](2.2,.8)--(3.8,.8)node[above]{$F\cos\omega t$};
+\draw[bookaxis](1.6,-1)--(3,-1)node[right]{$x$};\draw[bookaxis](4.6,-1)--(5.9,-1)node[right]{$y$};
+\end{tikzpicture}
+\caption{基础练习 A.17：辅助物体只通过弹簧 $\kappa$ 接主物体，自身不接固定端。}\label{fig:ex-3-17}
+\end{figure}
+
+再令$\lambda=\omega^2$，将行列式展开为
+\[
+D(\lambda)=m\mu\lambda^2-[\mu(k+\kappa)+m\kappa]\lambda+k\kappa.
+\]
+这是一条开口向上的二次曲线。在$\lambda=0$处，$D=k\kappa>0$；吸振频率对应$\lambda_d=\kappa/\mu$，此处$D=-\kappa^2<0$；当$\lambda\to+\infty$时，$D\to+\infty$。因此两个零点分别位于$(0,\lambda_d)$和$(\lambda_d,+\infty)$，给出
+\[
+0<\omega_-<\omega_d<\omega_+.
+\]
+图\ref{fig:m3-absorber-zeros}中，调谐后的位移零点位于两固有频率之间。给定任意初值时，完整运动还包含不衰减的自由模；上述零位移对应纯谐特解。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.6cm,y=.9cm]
+\draw[bookaxis](-.15,0)--(3.3,0)node[right]{$\lambda=\omega^2$};\draw[bookaxis](0,-1.3)--(0,1.7)node[above]{$D$};
+\draw[bookcurve,domain=0:3.15,samples=110]plot(\x,{.7*(\x-.4)*(\x-2.6)});
+\fill(.4,0)circle(1.5pt)node[below left]{$\omega_-^2$};\fill(2.6,0)circle(1.5pt)node[below right]{$\omega_+^2$};
+\draw[bookguide](1.2,0)--(1.2,-.784);\fill(1.2,-.784)circle(1.6pt)node[below]{$D=-\kappa^2$};
+\node[above]at(1.2,0){$\lambda_d$};\node[below left]at(0,0){$0$};
+\end{tikzpicture}
+\caption{吸振点与固有频率。行列式在吸振点取负值，两个正零点分居其两侧；图示曲线保留这三个位置的顺序。}\label{fig:m3-absorber-zeros}
+\end{figure}
+
+当主物体静止时，图中辅助弹簧的回复力由 $y$ 决定；调谐后它与外力大小相等、方向相反，形成位移零点。
+\end{solution}
+
+\subsection*{基础练习 A.18}
+\begin{solution}\hypertarget{eda-35}{}
+图\ref{r1:lin:ecc-q}中取 $B$ 为矩心，记 $p=b/\ell$。合力给 $N_A+N_B+N_C=W$，载荷 $W$ 的顺时针力矩给 $N_C-N_A=Wp$。三处都接触时，刚梁几何和相同弹簧劲度给出 $N_A+N_C=2N_B$。先由合力式得 $N_B=W/3$，再用两端力的和与差得到
+\[
+ N_A=W(1/3-p/2),\quad N_B=W/3,\quad N_C=W(1/3+p/2).
+\]
+图\ref{r1:lin:ecc-s}中 $A$ 支的斜线首先落到零，即 $b=2\ell/3$。继续右移时，$A$ 处弹簧恢复原长，只有 $B,C$ 接触。对 $B$ 的力矩方程立即给 $N_C=Wp$，合力方程给 $N_B=W(1-p)$。
+\ExpansionDiagram{r1:lin:ecc-s}{横轴为 $p=b/\ell$。实线、虚线和点线分别给 $C,B,A$ 处反力，转折处 $A$ 支脱开}{
+ \begin{scope}[x=5cm,y=2.25cm]
+ \draw[->](0,0)--(1.15,0)node[right]{$p$};\draw[vecForce,->](0,0)--(0,1.17)node[above]{$N/W$};
+ \draw[physMain,thick](0,.3333)--(.6667,.6667)--(1,1)node[right]{$C$};
+ \draw[auxLine,dashed,thick](0,.3333)--(.6667,.3333)--(1,0);
+ \draw[auxLine,dotted,very thick](0,.3333)--(.6667,0)--(1,0);
+ \node[above]at(.42,.335){$B$};\node[below left]at(.45,.12){$A$};
+ \draw[auxLine,dashed,thin](.6667,0)--(.6667,.6667);
+ \node[below]at(.6667,0){$2/3$};\node[below]at(1,0){$1$};
+ \node[left]at(0,.3333){$1/3$};\end{scope}}
+由仍接触的两点确定梁高，再延长到 $A$，其向下位移为 $2N_B/k-N_C/k=W(2-3p)/k$。当 $p>2/3$，这个量为负，梁确实抬离 $A$ 弹簧。载荷到 $C$ 时 $N_C=W$，$B$ 的反力也降至零。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+质量内积有质量乘两分量量纲的乘积。质量相等时，质量正交化为普通分量点积为零。若把一个模的所有分量同时放大相同倍数，质量内积同倍改变，原有的零内积仍为零；重块的权重加大时，需要较小的反向分量便能抵消轻块贡献。
+\end{limitcheck}
+\begin{olympiadext}
+两个振型的分量分别为 $(1,1)$ 和 $(2,-1)$。已知系统为无阻尼保守系统且频率不同，求 $m_2/m_1$。（提示：用异频模的质量内积为零列一个质量比方程，两种振型均可整体换号，质量比不随换号而变，见图~\ref{edition:variant:3-s119386}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.4,0)--(2.6,0)node[right]{$1$};\draw[axis](0,-1.6)--(0,1.7)node[above]{$2$};\draw[vecKin](0,0)--(1.4,1.4)node[right]{同相};\draw[vecKin](0,0)--(1.4,-1.4)node[right]{反相};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-s119386}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

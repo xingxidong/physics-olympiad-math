@@ -1,0 +1,290 @@
+\chapter{随机轨迹能测出多大的物体}
+在气泡室的一张截面照片上，可以标注许多近似直的粒子轨迹。若轨迹的方向均匀、位置也均匀，数一数它们穿过某物体投影轮廓的次数，就能估计轮廓周长。这里首先要说明，怎样用两个可重复的操作产生一条“随机直线”。不同的操作给直线赋予不同的权重，得到的平均轨迹长度也会随之改变。
+
+\section{用法线方向和距原点的有向距离记一条线}
+\label{edition:sec:6-1}
+\begin{problem}
+用直线的法距描述命中时，为何不会过采长弦？
+\end{problem}
+\begin{solution}[推导]
+对于无方向的直线，取 $0\le\varphi<\pi$、$-\infty<s<\infty$，写为
+\[
+ \boxed{x\cos\varphi+y\sin\varphi=s} .
+\]
+图\ref{geo-line}中 $\boldsymbol n=(\cos\varphi,\sin\varphi)$ 垂直于轨迹。$|s|$ 为原点到直线的距离，正负号给出它在原点哪一侧。将所有直线整体旋转，角度 $\varphi$ 在长为 $\pi$ 的区间内循环；整体平移 $\boldsymbol a$，给方向 $\varphi$ 上的 $s$ 加上 $\boldsymbol n\cdot\boldsymbol a$。法线角越过 $\pi$ 时按 $(\varphi+\pi,s)\sim(\varphi,-s)$ 记为同一条无向直线。因此均匀直线束适合用联合测度 $\dd \varphi\,ds$ 描述。平面上的这个不变测度总量无限。实验可将靶物包在以原点为心、半径 $R$ 的圆窗内，使所有角度都用相同的偏移区间 $[-R,R]$；独立均匀地取角度和偏移，再保留命中记录。若改用宽度 $w(\varphi)$ 随方向变化的窗口，并在每个方向只从命中窗口的偏移中均匀选线，则方向应按 $w(\varphi)$ 加权，才与先采样均匀直线束再截取窗口等价。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](-.5,0)--(3.6,0)node[right]{$x$};\draw[->](0,-.4)--(0,2.9)node[above]{$y$};
+\draw[physMain,thick](.8,2.7)--(2.75,-.55);\draw[vecKin,->](0,0)--(1.78,1.07)node[midway,above left]{$s\boldsymbol n$};
+\draw[physMain](.71,0)arc(0:31:.71);\node at(1.0,.23){$\varphi$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{geo-line}{\small 图\thefigure\quad 一条无向轨迹的法向与有向距离}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+直线束密度按单位法距计，量纲含长度倒数。圆形样品的方向投影宽度总为直径。样品整体移动时，命中线的法距上限和下限同时增减，区间宽度保持不变；在规定的轨迹密度下，一次平移可以改变命中的是哪些线而保持命中数的均值。
+\end{limitcheck}
+\begin{olympiadext}
+设样品始终完全位于均匀平行线束中，标定法距的原点与法向正方向固定在实验台上。尺度相同的凸样品发生平移，固定方向下命中直线的法距区间如何变？（提示：把样品平移向量向法线投影，见图~\ref{edition:variant:6-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\Delta\boldsymbol r\cdot\boldsymbol n$};\draw[axis](0,0)--(0,1.65)node[above]{$\Delta p$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{例题一\quad 命中圆形样品的穿越长度}\hypertarget{edq-34}{}
+\label{edition:sec:6-2}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+取半径为 $R$ 的圆片，轨迹按上述均匀直线测度生成，只登记命中圆片者。图\ref{geo-diskq}中材料内的路程为弦长 $L$。求 $P(L>\sqrt3R)$、弦长密度及平均路程。若改成在圆周上独立均匀选两个端点，将它们连成弦，第一问的概率怎样变化？
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](0,0)circle(1.5);\draw[->](-2.05,.7)--(2,.7);\draw[auxLine,dashed](0,0)--(0,.7);
+\node[below]at(0,0){$O$};\node[right]at(0,.35){$b$};\fill(-1.327,.7)circle(2pt)node[above left]{$P$};
+\fill(1.327,.7)circle(2pt)node[above right]{$Q$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{geo-diskq}{\small 图\thefigure\quad 以一条弦表示粒子通过样品的轨迹}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\end{problem}
+\begin{solution}
+在固定法向下，命中条件为 $-R\le s\le R$，与角度无关。令 $b=|s|$，则 $b$ 在 $[0,R]$ 均匀。图\ref{geo-right}把半弦作为直角三角形的一条边，给出 $L=2\sqrt{R^2-b^2}$。所以 $L>\sqrt3R$ 恰好是 $b<R/2$，概率为 $1/2$。对 $0<l<2R$，\hypertarget{eda-34}{}
+\[
+ P(L>l)=\frac{\sqrt{R^2-l^2/4}}{R},\qquad
+ f_L(l)=\frac{l}{4R\sqrt{R^2-l^2/4}}.
+\]
+靠近直径时，$L$ 对 $b$ 的一阶变化很小，许多不同的偏移落在同一个窄弦长区间里，这解释了密度在右端升高。平均值可直接用 $b$ 积分，积分图形是四分之一圆：
+\[
+ \boxed{E(L)=\frac2R\int_0^R\sqrt{R^2-b^2}\,db=\frac{\pi R}{2}}.
+\]
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](0,0)--(0,1.1)--(2.1,1.1)--cycle;
+\node[left]at(0,.55){$b$};\node[above]at(1.05,1.1){$L/2$};\node[below right]at(1.05,.55){$R$};
+\draw[physMain](0,.88)--(.22,.88)--(.22,1.1);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{geo-right}{\small 图\thefigure\quad 半弦、圆心距与半径组成直角三角形}\end{minipage}
+\end{center}
+
+再看独立端点。由转动对称性可固定第一点，第二点仍均匀分布在整周。设圆心处的较小夹角为 $\alpha$，则 $\alpha$ 在 $[0,\pi]$ 均匀，弦长为 $2R\sin(\alpha/2)$。要超过 $\sqrt3R$，须 $\alpha>2\pi/3$，概率为 $1/3$。两种选择分别把“横向偏移”等分和把“圆周端点”等分，实验步骤清楚地给出了应使用的概率测度。
+\end{solution}
+\begin{limitcheck}
+弦长与半径同量纲。切线极限 $|p|\to R$ 时弦长按 $\sqrt{R-|p|}$ 缩短。在外侧窄带中把法距再向边缘推进同样的一小段，弦长的改变量逐渐增大；穿过圆心的极限对应最大弦长，任何其他命中直线留在样品内的路径都较短。
+\end{limitcheck}
+\begin{olympiadext}
+先固定轨迹方向，沿垂直于它的方向均匀平移直线，只保留确实穿过样品内部的记录。平移等密直线束中，超过直径一半的弦占已命中直线的多少？（提示：将 $\ell=2\sqrt{R^2-p^2}$ 化为对 $|p|$ 的条件，见图~\ref{edition:variant:6-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$|p|/R$};\draw[axis](0,0)--(0,1.65)node[above]{$\ell/(2R)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(sqrt(max(0,1-\x*\x)))});\draw[thin](2.55,-.035)--(2.55,.035);\node[below] at(2.55,-.035){\scriptsize$1$};\draw[thin](-.035,1.36)--(.035,1.36);\node[left] at(-.035,1.36){\scriptsize$1$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{例题二\quad 凸轮廓的平均宽度与周长}\hypertarget{edq-35}{}
+\label{edition:sec:6-3}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+一个凸多边形位于半径 $R$ 的圆形窗口内部，周长 $P$、面积 $A$。先在 $[0,\pi)$ 均匀选法向角，再独立地在 $[-R,R]$ 均匀选偏移。参见图\ref{geo-widthq}。求一条轨迹命中多边形的概率及命中后在多边形内的平均路程，由此给出用照片估计 $P$ 的办法。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\fill[highlightFill](0,0)--(1.5,-.3)--(2.65,.39)--(2.25,1.55)--(.65,1.85)--cycle;
+\draw[physMain,thick](0,0)--(1.5,-.3)--(2.65,.39)--(2.25,1.55)--(.65,1.85)--cycle;
+\draw[auxLine,dashed](0,-.55)--(0,2.15) (2.65,-.55)--(2.65,2.15);
+\draw[<->](0,-.65)--node[below]{$w(\varphi)$}(2.65,-.65);\draw[vecKin,->](3.05,.85)--(4.1,.85)node[right]{$\boldsymbol n$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{geo-widthq}{\small 图\thefigure\quad 固定法向时的两条支撑线限定可命中的偏移}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+\end{problem}
+\begin{solution}
+对某一法向角，命中概率为该方向投影宽度 $w(\varphi)$ 除以 $2R$。沿凸轮廓走一周，法向投影先从最小值升至最大值，再由另一侧返回。将每条边长 $l_j$ 的投影取绝对值后相加，恰好得到宽度的两倍。图\ref{geo-edges}中上下两条轮廓各贡献一次全宽；若第 $j$ 边与 $x$ 轴成 $\beta_j$，就有\hypertarget{eda-35}{}
+\[
+ 2w(\varphi)=\sum_j l_j|\cos(\beta_j-\varphi)| .
+\]
+因为 $\int_0^\pi|\cos(\beta-\varphi)|\dd \varphi=2$ 与 $\beta$ 无关，积分得 $\int_0^\pi w(\varphi)\dd \varphi=\sum_j l_j=P$。故
+\[
+ p_{\rm hit}=\frac{P}{2\pi R}.
+\]
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[thick,->](0,0)--(1.35,1.12)--(3,0);\draw[thick,->](3,0)--(1.25,-.56)--(0,0);
+\draw[auxLine,dashed](0,.12)--(0,1.55) (3,.12)--(3,1.55);
+\draw[<->](0,1.45)--node[above]{$w$}(3,1.45);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{geo-edges}{\small 图\thefigure\quad 沿两侧轮廓行走时投影各覆盖一次全宽}\end{minipage}
+\end{center}
+
+再求路程。固定 $\varphi$，按偏移 $s$ 把多边形切成薄带，每一带的面积为 $L(s,\varphi)ds$，所以 $\int_{-R}^R L(s,\varphi)ds=A$，未命中时把 $L$ 记为零。于是全体记录的 $E(L)=A/(2R)$。只取命中轨迹，平均路程即
+\[
+ \boxed{E(L\mid\mathrm{hit})=\frac{A/(2R)}{P/(2\pi R)}=\frac{\pi A}{P}}.
+\]
+对圆形靶，$\pi A/P=\pi R_{\text{靶}}/2$，和例题一一致。若拍到 $N$ 条独立的窗口轨迹，其中 $H$ 条命中多边形，则 $\widehat P=2\pi R H/N$。其计数标准差为 $2\pi R\sqrt{p_{\rm hit}(1-p_{\rm hit})/N}$；实际报告误差可在计数充足时用 $H/N$ 估计其中的概率。
+\end{solution}
+\begin{limitcheck}
+平均宽度具有长度量纲，等于平面凸轮廓周长除以 $\pi$。图形整体放大时它线性增长。平均宽度除以发射区域的参考直径可化成命中概率。保持样品在束流中的可见部分完整时，改变自身朝向只平移方位角的积分起点，各向平均值保持不变。
+\end{limitcheck}
+\begin{olympiadext}
+在足够大的平面均匀轨迹场中放置同周长的矩形样品，长度比不同，所有入射方向均按相同测度计入。矩形两边为 $a,b$，若保持周长而改变长宽比，各向平均命中率如何？（提示：平均 $a|\cos\phi|+b|\sin\phi|$，见图~\ref{edition:variant:6-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\phi$};\draw[axis](0,0)--(0,1.65)node[above]{$w$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(.6*cos(90*\x)+.4*sin(90*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{例题三\quad 荧光屏上最近的亮点}\hypertarget{edq-36}{}
+\label{edition:sec:6-4}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+一次短曝光后，在均匀样品的荧光屏图像上得到许多亮点。设不相交区域中的点数独立，面积为 $A$ 的区域计数为均值 $\lambda A$ 的泊松量。实验者在看照片前就在屏上选好标记 $O$，以它为圆心的半径 $R$ 区域全部落在成像范围内。图\ref{geo-pointq}中从 $O$ 量到最近亮点的距离记为 $D$。先按无限平面求分布和平均距离，再说明有限视野怎样留下可用信息。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[auxLine,dashed](0,0)circle(1.10);\draw[->](0,0)--(.72,.83)node[midway,left]{$r$};
+\fill(0,0)circle(1.3pt)node[below left]{$O$};
+\foreach \x/\y in {1.23/.42,-.8/1.4,1.8/-.52,-1.6/-.35,.55/-1.61,2.16/1.33}{\fill(\x,\y)circle(2.2pt);}
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{geo-pointq}{\small 图\thefigure\quad 以预先选定的标记为起点逐渐扩大搜索圆}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+\end{problem}
+\begin{solution}
+最近点还在半径 $r$ 之外，当且仅当图\ref{geo-pointq}的整块圆盘内没有亮点。因而\hypertarget{eda-36}{}
+\[
+ \boxed{P(D>r)=\mathrm{e}^{-\lambda\pi r^2},\qquad
+ f_D(r)=2\pi\lambda r \mathrm{e}^{-\lambda\pi r^2}}.
+\]
+图\ref{geo-pointa}里厚度 $dr$ 的薄环给出因子 $2\pi r\,dr$；里面空着与环中出现一点是两块不相交区域中的事件。利用生存概率求均值，再令 $u=r\sqrt{\pi\lambda}$，
+\[
+ E(D)=\int_0^\infty \mathrm{e}^{-\lambda\pi r^2}\dd r
+ =\frac{1}{\sqrt{\pi\lambda}}\int_0^\infty \mathrm{e}^{-u^2}du
+ =\frac{1}{2\sqrt\lambda}.
+\]
+亮点面密度增至四倍，最近距离的平均值减半。在有限视野中，$0\le r\le R$ 的空圆概率仍由同一公式给出。如果以 $O$ 为心的半径 $R$ 圆内没有亮点，这张照片记录了 $D>R$；重复做许多次独立曝光，空窗的频率可用来估计 $\mathrm{e}^{-\lambda\pi R^2}$。用不同半径画 $-\ln P(D>r)$ 对 $\pi r^2$ 的图，直线斜率就是面密度。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\fill[black!16](0,0)circle(1.43);\fill[white](0,0)circle(1.18);\draw[physMain](0,0)circle(1.43) (0,0)circle(1.18);
+\draw[->](0,0)--(-.84,.83)node[midway,above]{$r$};\fill(1.18,.56)circle(2pt);
+\node[right]at(1.48,.56){亮点};\node at(0,-.36){空圆};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{geo-pointa}{\small 图\thefigure\quad 半径 $r$ 以内全空，最近亮点落在相邻薄环中}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+若单位面积亮点密度为 $\eta$，则 $\eta\pi r^2$ 无量纲。很小区域内至少有一点的概率由面积决定。由面积密度所能构成的单一长度是密度平方根的倒数；当平均间距远小于观察屏尺寸时，远处屏边对最近邻的影响趋小，此距离与局部点密度共同定标。
+\end{limitcheck}
+\begin{olympiadext}
+只记录距离给定屏中心最近的一点，每次曝光重新产生独立亮点，屏足够大可忽略四周边缘。平均密度加至四倍，最近亮点的中位距离如何变？（提示：从空圆概率 $\mathrm{e}^{-\eta\pi r^2}=1/2$ 解出长度，见图~\ref{edition:variant:6-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$r\sqrt{\pi\eta}$};\draw[axis](0,0)--(0,1.65)node[above]{$P(R_1>r)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(exp(-4*\x*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{练习}
+\label{edition:sec:6-5}
+\begin{problem}
+怎样从投针交叉数估计平行刻线的间距？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\subsection*{1\quad 两种截面的平均路程}\hypertarget{edq-37}{}
+圆片与长方形的面积相同。图\ref{geo-ex1}中长方形两边为 $a,4a$。均匀直线束分别照射两块样品，并各自只保留命中轨迹。求圆片平均路程与长方形平均路程之比。再求入射方向被限定为平行于长边时，长方形的平均路程。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](0,0)circle(.90);\draw[physMain,thick](1.8,-.40)rectangle(5,.40);
+\node[below]at(3.4,-.4){$4a$};\node[right]at(5,0){$a$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{geo-ex1}{\small 图\thefigure\quad 等面积、不同周长的两个样品截面}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\subsection*{2\quad 细针穿过平行刻线的频率}\hypertarget{edq-38}{}
+纸上等距画有间隔为 $d$ 的平行刻线，将一长度 $0<l\le d$ 的细针随机平放，针的中心相对条纹的横向位置均匀、取向均匀且独立。图\ref{geo-ex2}中，求至少穿过一条刻线的概率。说明若细针具有方向偏好，结果中应替换哪一项。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\foreach \y in {-.8,.6,2}{\draw[physMain](-.5,\y)--(3.4,\y);}
+\draw[physMain,thick](.28,.15)--(2.65,1.48);\fill(1.465,.815)circle(2pt);\draw[auxLine,dashed](1.465,.815)--(1.465,.6);
+\node[right]at(2.65,1.48){针};\draw[<->](3.72,.6)--node[right]{$d$}(3.72,2);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{geo-ex2}{\small 图\thefigure\quad 细针中心到最近刻线的距离与半针垂直投影}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+针长与线距之比无量纲，短针的相交概率只含这一比值和方向平均给出的纯数。针长趋于零，平均相交次数随针长趋零；若固定方向使针几乎平行于刻线，针在法线上的投影也趋零，此时只有针心十分接近刻线的投放可以相交。
+\end{limitcheck}
+\begin{olympiadext}
+针的中点在一条完整线距内均匀，针的方向也均匀，两项相互独立，且每次投下之后重新取样。刻线间距加倍而针长不变，预计相交比例变为多少？（提示：先沿垂直刻线方向取投影，再对角度平均，见图~\ref{edition:variant:6-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\ell/d$};\draw[axis](0,0)--(0,1.65)node[above]{$P_{\rm cross}$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习解答}
+\label{edition:sec:6-6}
+\begin{problem}
+命中概率与已命中样本的平均穿越长度怎样分开？
+\end{problem}
+\begin{solution}[]
+\subsection*{1\quad 两种截面的平均路程}\hypertarget{eda-37}{}
+长方形面积为 $4a^2$，周长为 $10a$。圆片半径为 $2a/\sqrt\pi$，周长为 $4a\sqrt\pi$。图\ref{geo-perim}标出两块样品使用的相同面元和不同轮廓，平均路程均为 $\pi A/P$，所以圆片与长方形之比为 $10/(4\sqrt\pi)=5/(2\sqrt\pi)$。固定沿长边入射时，每条命中轨迹都有长度 $4a$，平均值也为 $4a$。指定方向的平均要使用该方向的投影宽度，均匀方向的结果则与全周长有关。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](0,0)rectangle(4,1);\foreach \y in {.22,.5,.78}{\draw[->](-.6,\y)--(4.55,\y);}
+\draw[<->](0,-.28)--node[below]{$4a$}(4,-.28);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{geo-perim}{\small 图\thefigure\quad 定向平行束在长方形内的轨迹等长}\end{minipage}
+\end{center}
+
+\subsection*{2\quad 细针穿过平行刻线的频率}\hypertarget{eda-38}{}
+记针与刻线的锐角为 $\alpha$，则 $\alpha$ 均匀分布在 $[0,\pi/2]$。图\ref{geo-needle}中中心到最近刻线的距离 $z$ 均匀分布在 $[0,d/2]$；相交要求 $z\le(l/2)\sin\alpha$。固定角后，相交概率为 $l\sin\alpha/d$，最后按角度平均：
+\[
+ p=\frac{2}{\pi}\int_0^{\pi/2}\frac{l\sin\alpha}{d}\,\dd \alpha
+ =\frac{2l}{\pi d}.
+\]
+若角度服从已知密度 $f(\alpha)$，而横向位置仍独立且均匀，则角度因子改为 $E(\sin\alpha)=\int_0^{\pi/2}\sin\alpha f(\alpha)\dd \alpha$。这个因子能从照片上的方向直方图独立估计。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\fill[highlightFill](0,-.48) rectangle(4.75,.48);\draw[physMain](0,0)--(4.75,0);\draw[auxLine,dashed](0,.48)--(4.75,.48);
+\draw[physMain,thick](1,0)--(2.55,.96);\fill(1.775,.48)circle(2pt);\draw[<->](4.15,0)--(4.15,.48);
+\node[above]at(3.95,.54){$(l/2)\sin\alpha$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{geo-needle}{\small 图\thefigure\quad 中心能落入的有利条带由半针的垂直投影决定}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+穿越弦长随尺度放大而线性增长，命中宽度也线性增长。二者乘积按面积增长。总穿越长度除以样品面积后给出线密度的一个度量；对于保持入射线密度的放大实验，缩小样品一半时，命中轨迹和每条弦分别约减半。
+\end{limitcheck}
+\begin{olympiadext}
+保持发光效率和轨迹的曝光时间，按同一套光学刻度计量所有被照亮的线段。把同一片圆形荧光片放大一倍，固定线密度下全部被照亮的线段总长增为几倍？（提示：分别计算命中数和每条命中线的平均弦长，见图~\ref{edition:variant:6-6}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$R$};\draw[axis](0,0)--(0,1.65)node[above]{$\sum\ell$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x*\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-6}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

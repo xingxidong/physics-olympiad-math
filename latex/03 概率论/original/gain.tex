@@ -1,0 +1,183 @@
+\chapter{一次脉冲包含多少次随机贡献}
+光电探测中的计数有两层。首先随机确定产生几个初级电子；随后每个电子带来一脉冲电荷，脉冲的大小也会起伏。直接把输出电荷除以平均单电子电荷可以得到无偏的输入数估计，但输出方差中还保留了每个电子自身增益的波动。
+
+\section{随机个数的随机和}
+\label{edition:sec:13-1}
+\begin{problem}
+何时入射数与单次增益都会出现在读数方差中？
+\end{problem}
+\begin{solution}[推导]
+设光脉冲产生非负整数 $N$ 个初级电子，单电子输出电荷为 $Q_j$，相互独立同分布，且不依赖 $N$。总电荷 $S=\sum_{j=1}^N Q_j$，空和取零。记 $E Q_j=q$、$\operatorname{Var}Q_j=v$，先固定 $N$，
+\[
+ E(S\mid N)=Nq,\qquad \operatorname{Var}(S\mid N)=Nv .
+\]
+再对 $N$ 的分布求平均，得到
+\[
+ \boxed{E S=q E N,\qquad
+ \operatorname{Var}S=v EN+q^2\operatorname{Var}N}.
+\]
+第一项来自同等输入数下的增益起伏，第二项来自输入数随脉冲改变。若输入为均值 $\lambda$ 的泊松计数，则 $\operatorname{Var} S=\lambda E(Q^2)$。对带量纲的 $S$，比较输入计数涨落时要先除以单电子平均增益 $q$；$\operatorname{Var}(S/q)/(EN)=1+v/q^2$。
+
+\subsection{生成函数的复合}
+若单电子输出按电子个数计，$G(z)=E(z^Q)$，输入数的生成函数为 $H(z)=E(z^N)$。固定 $N=n$ 的总输出生成函数是 $G(z)^n$；按 $n$ 求平均得到 $G_S(z)=H(G(z))$。在连续电荷情形，改用特征函数 $\phi_Q(t)=E\ee^{\mathrm itQ}$，仍有 $\phi_S(t)=H(\phi_Q(t))$。输入泊松时，
+\[
+ \phi_S(t)=\exp\{\lambda[\phi_Q(t)-1]\}.
+\]
+称此分布为复合泊松分布。将指数关于 $t$ 展开可读出高阶累积量 $\kappa_r(S)=\lambda E(Q^r)$，只要所用矩存在。方差涉及 $EQ^2$，而第三累积量包含 $EQ^3$，所以即使均值和方差相同，单电子脉冲的长尾也会改变多电子谱峰的偏斜。
+
+\begin{statementwithdiagram}
+\begin{example}[双峰单电子增益怎样传到总读数]\hypertarget{edq-109}{}
+标定时发现，每个初级电子独立地给出 $q_0$ 或 $2q_0$ 两种脉冲电荷，各占一半。入射的初级电子数为均值 $\lambda$ 的泊松随机变量，$q_0>0$。求用 $q_0$ 为单位的总电荷 $K$ 的生成函数、均值和方差，再求恰读出两个电荷单位的概率。
+\Diagram{fig:gain-double-q}{每个初级电子各自选择一单位或两单位支路，最后把电荷相加}{
+\node[draw](i)at(0,.5){一个电子};\node[draw](a)at(3,1.25){$q_0$};\node[draw](b)at(3,-.25){$2q_0$};\draw[->](i)--(a)node[midway,above]{$1/2$};\draw[->](i)--(b)node[midway,below]{$1/2$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-109}{}
+图\ref{fig:gain-double-q}的一次输出生成函数为 $G(z)=(z+z^2)/2$。于是
+\[
+ G_K(z)=\exp\{\lambda[(z+z^2)/2-1]\},\quad
+ EK=3\lambda/2,\quad\operatorname{Var}K=5\lambda/2 .
+\]
+最后一式用了 $E[(Q/q_0)^2]=(1^2+2^2)/2=5/2$。图\ref{fig:gain-double-a}列出读数 $K=2$ 的两个互斥来源：一个电子走大增益支路，或两个电子都走小增益支路。因此
+\[
+ P(K=2)=\ee^{-\lambda}\frac{\lambda}{2}
+       +\ee^{-\lambda}\frac{\lambda^2}{2!}\frac1{2^2}.
+\]
+从谱中看到两单位尖峰，便要把这两种贡献都计入；其相对权重会随入射光强变化。
+\Diagram{fig:gain-double-a}{通向同一总电荷的两种初级电子数，其概率相加}{
+\node[draw](a)at(0,1){一个大脉冲};\node[draw](b)at(0,-.2){两个小脉冲};\node[draw](c)at(4,.4){$K=2$};\draw[->](a)--(c);\draw[->](b)--(c);}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+单次输出电荷的方差与平均电荷的平方同量纲，分别乘初级数的均值和方差，都得到电荷平方。把倍增器调到每次输出相同电荷，前一项消失，后一项保留。若再逐次固定初级数，总电荷的分布便收缩成一点。
+\end{limitcheck}
+\begin{olympiadext}
+用同一束光反复照射倍增器，初级电子数服从泊松分布。把每个电子的固定输出电荷加倍，求总输出电荷均值和方差各自的倍率。（提示：固定初级电子数时，总电荷等于该数乘单个电子的输出电荷，见图~\ref{edition:variant:13-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$q$};\draw[axis](0,0)--(0,1.65)node[above]{$\operatorname{Var}Q$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x*\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:13-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{逐级放大与灭绝概率}
+\label{edition:sec:13-2}
+\begin{problem}
+平均倍增超过一时，单个种子仍可能灭绝吗？
+\end{problem}
+\begin{solution}[推导]
+一只理想化倍增装置具有多级完全相同的打拿极。某一级的一个电子产生 $j$ 个次级电子的概率为 $p_j$。各电子的增殖结果彼此独立。记第 $n$ 级数为 $Z_n$，由一个初级电子开始，条件于 $Z_n=k$ 时
+\[
+ Z_{n+1}=J_1+\cdots+J_k,\qquad
+ G_{n+1}(z)=G_n(g(z)),\quad g(z)=\sum_{j\ge0}p_j z^j .
+\]
+$G_0(z)=z$，故 $G_n$ 是 $g$ 自身复合 $n$ 次。给定一初级电子，从第一级分支出发考虑后 $n$ 级的独立复制，也能写 $G_{n+1}=g(G_n)$。两者在这里相等，来自每级相同的统计规律。
+
+设 $m=g'(1)$、$v=\operatorname{Var}J$。由随机和的两条公式，
+\[
+ EZ_n=m^n,\qquad V_{n+1}=v m^n+m^2V_n,\quad V_0=0 .
+\]
+当 $m\ne1$ 时，归纳或求几何和可得
+\[
+ \boxed{V_n=v\,m^{n-1}\frac{m^n-1}{m-1}}.
+\]
+当 $m=1$ 时 $V_n=nv$。对于 $m>1$，相对方差 $V_n/(EZ_n)^2$ 趋于 $v/[m(m-1)]$。放大级数很多时，早期随机分支的差异沿后续各级同步放大，单个初级电子的相对增益涨落仍能保留。
+
+令 $x_n=P(Z_n=0)$，则 $x_0=0$、$x_{n+1}=g(x_n)$。若某一级电子数已为零，后续各级也为零，所以 $x_n$ 单调增加且至多为一，极限 $x$ 满足 $g(x)=x$。任一非负固定点 $y$ 由 $x_0\le y$ 及 $g$ 递增给出 $x_n\le y$，故灭绝概率就是 $[0,1]$ 中最小的固定点。
+
+\begin{statementwithdiagram}
+\begin{example}[二叉倍增器的无输出概率]\hypertarget{edq-110}{}
+每个入射电子以概率 $p$ 产生两个次级电子，以概率 $1-p$ 完全损失。求由一个电子开始时第 $n$ 级输出的均值，以及无限级理想模型中最终灭绝概率。比较 $p=0.4$ 和 $p=0.7$ 两种工作点。取 $0<p<1$。
+\Diagram{fig:gain-tree-q}{一个电子可以在本级消失，也可以分出两个各自独立的新电子}{
+\fill(0,0)circle(2pt);\draw[->](0,0)--(1.6,.85);\draw[->](0,0)--(1.6,-.85);
+\fill(1.6,.85)circle(2pt);\fill(1.6,-.85)circle(2pt);
+\draw[->](1.6,.85)--(3.25,1.3);\draw[->](1.6,.85)--(3.25,.45);
+\draw[physMain](1.45,-1.08)--(1.75,-.62)(1.45,-.62)--(1.75,-1.08);\node[right]at(2,-.85){本支终止};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-110}{}
+图\ref{fig:gain-tree-q}中一次增殖的均值为 $m=2p$，故 $EZ_n=(2p)^n$。灭绝概率满足 $x=(1-p)+px^2$，因为完全损失时本支即灭绝，分成两支时须两支同时灭绝。方程有根 $1$ 及 $(1-p)/p$。按图\ref{fig:gain-tree-a}取 $[0,1]$ 内最小交点，
+\[
+ x=\begin{cases}1,&p\le1/2,\\(1-p)/p,&p>1/2.\end{cases}
+\]
+$p=0.4$ 时均值下降，最终灭绝概率为一；$p=0.7$ 时均值增长，仍有 $3/7$ 的初级电子会产生最终消失的支系。若初始有 $M$ 个独立电子，全部灭绝的概率降为 $x^M$。
+\Diagram{fig:gain-tree-a}{超临界时生成函数在单位方形内与对角线相交两次，迭代由零趋近小根}{
+\draw[axis](0,0)--(3.45,0)node[right]{$x$};\draw[axis](0,0)--(0,3.4)node[above]{$g(x)$};
+\draw[auxLine,dashed](0,0)--(3.1,3.1);\draw[physMain,thick,domain=0:1,samples=100]plot({3*\x},{3*(.3+.7*\x*\x)});
+\fill(1.286,1.286)circle(1.6pt);\fill(3,3)circle(1.6pt);\node[below]at(1.286,0){$3/7$};\node[below]at(3,0){$1$};}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+生成函数的自变量和各项系数均无量纲，代入一给出全部后代数的总概率。若每个电子必定产生两个后代，灭绝概率为零。若电子只可能留下零个或一个后代，且前者概率为正，经过足够多级，整条倍增链灭绝的概率趋于一。
+\end{limitcheck}
+\begin{olympiadext}
+倍增管中每个电子独立产生零个或两个次级电子，对应概率分别为四分之一和四分之三。由一个电子起步，求最终灭绝的概率。（提示：将两条子链均灭绝的概率写成单条子链灭绝概率的平方，再选取最小的非负根，见图~\ref{edition:variant:13-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$q$};\draw[axis](0,0)--(0,1.65)node[above]{$G(q)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(.25+.75*\x*\x)});\draw[thin](2.55,-.035)--(2.55,.035);\node[below] at(2.55,-.035){\scriptsize$1$};\draw[thin](-.035,0.34)--(.035,0.34);\node[left] at(-.035,0.34){\scriptsize$1/4$};\draw[thin](-.035,1.36)--(.035,1.36);\node[left] at(-.035,1.36){\scriptsize$1$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:13-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:13-3}
+\begin{problem}
+怎样把增益的平方涨落从电荷噪声中分离出来？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[入射光被随机分成若干组]\label{ex:gain-groups}\hypertarget{edq-111}{}
+一束脉冲由若干独立的小光团组成，团数 $M$ 服从均值为 $\nu$ 的泊松分布。每团的光子数 $J$ 在 $1,2,3$ 中等机会取值。每个光子独立地以效率 $\eta$ 被探测。求最终登记数 $K$ 的均值、方差与零登记概率。设 $0<\eta\le1$。
+\Diagram{fig:gain-groups-q}{随机光团、团内光子数及逐光子探测构成三层试验}{
+\node[draw](m)at(0,0){团数 $M$};\node[draw](j)at(2.8,0){团内 $J$};\node[draw](d)at(5.6,0){效率 $\eta$};\draw[->](m)--(j);\draw[->](j)--(d);}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+总电荷方差除以总电荷均值具有电荷量纲。单次增益固定时，这个商等于一个初级电子的输出电荷。把平均初级数降到很小，空脉冲占多数，均值和方差都趋于零，二者之商仍由同一种单电子响应决定。
+\end{limitcheck}
+\begin{olympiadext}
+同一批光脉冲用两个量程读出，第二量程给每个初级电子标出的电荷是第一量程的两倍。求总电荷均值、标准差以及方差与均值之商的倍率。（提示：先固定一发光脉冲，把该发全部电子的电荷按同一比例放大，见图~\ref{edition:variant:13-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$g$};\draw[axis](0,0)--(0,1.65)node[above]{$\sigma_Q$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:13-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:13-4}
+\begin{problem}
+若释放多个独立种子，至少一路持续倍增的概率如何求？
+\end{problem}
+\begin{solution}[]
+\noindent\textbf{练习\ref{ex:gain-groups}}
+\begin{solution}\hypertarget{eda-111}{}
+图\ref{fig:gain-groups-q}中先处理一个光团。给定 $J$，该团被登记的光子数 $Y$ 服从 $\mathrm{Bin}(J,\eta)$。因此 $EY=2\eta$，且
+\[
+ EY^2=\eta(1-\eta)EJ+\eta^2 EJ^2
+ =2\eta(1-\eta)+\tfrac{14}3\eta^2 .
+\]
+对泊松个光团求和，得 $EK=2\nu\eta$ 与
+$\operatorname{Var}K=\nu(2\eta+8\eta^2/3)$。即使所有光子都可靠地登记，随机分团仍会让整脉冲的方差大于均值。
+\Diagram{fig:gain-groups-a}{单团全漏记的概率先对团大小加权，随后对泊松团数平均}{
+\node[draw](a)at(0,0){$J=1,2,3$};\node[draw](b)at(3,0){$p_0=E(1-\eta)^J$};\node[draw](c)at(2,-1.1){$P(K=0)=E(p_0^M)$};\draw[->](a)--(b);\draw[->](b)--(c);}
+图\ref{fig:gain-groups-a}中的单团零计数概率为
+$p_0=[(1-\eta)+(1-\eta)^2+(1-\eta)^3]/3$。全部光团都漏记的概率为
+\[
+ P(K=0)=\sum_{m=0}^\infty\ee^{-\nu}\frac{\nu^m}{m!}p_0^m
+ =\ee^{-\nu(1-p_0)} .
+\]
+在 $\eta=1$ 时，零记录恰好等价于零光团，给出 $\ee^{-\nu}$。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+一路灭绝和全部灭绝的概率均无量纲。每个种子都有正的存活机会时，独立种子数趋于无穷，全部灭绝的概率趋于零。若单路必灭绝，增加有限多个种子后，最终仍然全部灭绝；若单路必存活，一个种子已经足够。
+\end{limitcheck}
+\begin{olympiadext}
+光电阴极同一时刻放出三个电子，各自引起的倍增互相独立。若一条由单电子建立的倍增链最终灭绝的概率为三分之一，求至少留下一条链的概率。（提示：先求三路同时灭绝的概率，再取它的余概率，见图~\ref{edition:variant:13-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$n$};\draw[axis](0,0)--(0,1.65)node[above]{$P_{\rm ext}$};\draw[auxLine](0.153,0)--(0.153,1.360);\fill[physMain](0.153,1.360)circle(1.55pt);\draw[auxLine](0.663,0)--(0.663,0.453);\fill[physMain](0.663,0.453)circle(1.55pt);\draw[auxLine](1.173,0)--(1.173,0.151);\fill[physMain](1.173,0.151)circle(1.55pt);\draw[auxLine](1.683,0)--(1.683,0.050);\fill[physMain](1.683,0.050)circle(1.55pt);\draw[auxLine](2.193,0)--(2.193,0.017);\fill[physMain](2.193,0.017)circle(1.55pt);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:13-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

@@ -1,0 +1,94 @@
+\section{平均读数的集中}
+\label{edition:sec:4-1}
+\begin{problem}
+重复次数能把平均读数的统计误差压低多少？
+\end{problem}
+\begin{solution}[推导]
+同一标定条件下取 $n$ 个独立读数 $X_i$，各自的均值为 $\mu$，方差为 $\sigma^2<\infty$。平均值 $M_n$ 的均值仍为 $\mu$，方差为 $\sigma^2/n$。对任意非负随机量 $Y$ 和阈值 $a>0$，有 $Y\ge a\boldsymbol1_{Y\ge a}$，所以 $P(Y\ge a)\le E(Y)/a$。取 $Y=(M_n-\mu)^2$ 得
+\[
+ \boxed{P(|M_n-\mu|\ge\varepsilon)\le\frac{\sigma^2}{n\varepsilon^2}}.
+\]
+右侧随 $n$ 增大而趋零，给出了有限方差情形的弱大数定律。上式只使用前两矩，因此常比真实尾概率大。若读数共用同一温度漂移，计算的第一步应先回到 $\operatorname{Var}M_n=n^{-2}\sum_{i,j}\operatorname{Cov}(X_i,X_j)$。
+
+\subsection{中心极限定理给出峰形}
+设 $X_i$ 独立同分布且 $0<\sigma^2<\infty$。标准化和为
+\[
+ Z_n=\frac{\sum_{i=1}^n(X_i-\mu)}{\sigma\sqrt n}.
+\]
+其分布函数在每一个有限 $z$ 趋于标准正态的累积分布 $\Phi(z)$。用特征函数可看出为何只剩二阶矩。令 $Y=(X-\mu)/\sigma$，$\phi(t)=E\exp(\mathrm itY)$。在 $t=0$ 有 $\phi(t)=1-t^2/2+o(t^2)$；一次项为零，二次项由 $EY^2=1$ 决定。利用独立性，标准化和的特征函数为
+\[
+ \biggl[\phi\!\left(\frac t{\sqrt n}\right)\biggr]^n
+ =\left[1-\frac{t^2}{2n}+o(n^{-1})\right]^n\longrightarrow\ee^{-t^2/2}.
+\]
+极限是标准高斯的特征函数。大数定律讨论原来的平均值集中在哪里，中心极限定理描述把这团越来越窄的分布横向放大 $\sqrt n$ 倍后得到怎样的形状。
+
+\subsection{整数事件与连续面积}
+离散计数 $K$ 用高斯密度近似时，可以把一个整数 $k$ 的质量看成 $[k-1/2,k+1/2]$ 上的面积。当 $K$ 为二项分布，且 $np$ 与 $n(1-p)$ 均较大时，
+\[
+ P(a\le K\le b)\simeq
+ \Phi\!\left(\frac{b+1/2-np}{\sqrt{np(1-p)}}\right)
+ -\Phi\!\left(\frac{a-1/2-np}{\sqrt{np(1-p)}}\right).
+\]
+这个半格修正把包含端点的约定反映进面积。若 $np$ 保持为小常数而 $n$ 很大，应先考察泊松极限；若所关心的区域远离平均，保留精确的二项尾和更可靠。对很小的尾概率，逐项用
+$P(k+1)/P(k)=[(n-k)/(k+1)]p/(1-p)$ 递推，可以少算几个阶乘。
+
+\begin{statementwithdiagram}
+\begin{example}[等强两路计数的差]\hypertarget{edq-17}{}
+分束器将每个独立光子等机会送向左右两路。一轮发送恰好 100 个光子，记两路计数差 $D=N_R-N_L$。求 $|D|\le10$ 的精确概率表达式和正态近似，并说明读数差只能隔两个单位变化如何进入计算。
+\Diagram{fig:limit-split-q}{一百个光子的去向分别累计，差读数由两端计数相减得到}{
+\draw[->](-1,.5)--(.6,.5);\draw[vecForce,->](.6,.5)--(2.2,1.6)node[right]{$N_R$};\draw[vecForce,->](.6,.5)--(2.2,-.6)node[right]{$N_L$};\node at(.55,2.05){$N_R+N_L=100$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-17}{}
+图\ref{fig:limit-split-q}中 $K=N_R$ 服从 $\mathrm{Bin}(100,1/2)$，且 $D=2K-100$。事件写成 $45\le K\le55$。于是
+\[
+ P=2^{-100}\sum_{k=45}^{55}\binom{100}k\simeq0.72875 .
+\]
+$K$ 的均值和标准差为 50 和 5。图\ref{fig:limit-split-a}将 $D$ 坐标下相邻柱的中点放在奇数上：保留的连续区间是 $[-11,11]$。因此正态近似给出 $\Phi(1.1)-\Phi(-1.1)\simeq0.72867$。若直接用 $D=\pm10$ 切开连续分布，就只取了两边端柱的一半。
+\Diagram{fig:limit-split-a}{最后入选的偶数读数为 $10$，连续面积的右端取在中点 $11$}{
+\draw[axis](0,0)--(5.65,0)node[right]{$D$};
+\foreach \x/\d/\h/\shade in {.65/6/1.62/gray!22,1.95/8/1.41/gray!22,3.25/10/1.17927/gray!22,4.55/12/.94763/white}{
+ \draw[fill=\shade](\x-.65,0)rectangle(\x+.65,\h);\node[below]at(\x,0){$\d$};}
+\draw[auxLine,dashed](3.9,-.16)--(3.9,1.88)node[above]{$11$};}
+\end{solution}
+
+\subsection{带共同零点的多次读数}
+设装夹偏差 $U$ 与读数噪声 $V_i$ 都均值为零。各次读数的 $V_i$ 彼此独立，并与同批公共的 $U$ 独立。把同一运行批次内的第 $i$ 次结果表示为 $X_i=\theta+U+V_i$，其中 $U$ 在该批次内固定，在重新装夹后的不同批次间独立变化。设 $\operatorname{Var}U=\sigma_c^2$、$\operatorname{Var}V_i=\sigma_r^2$。则同一批 $m$ 次均值的方差为 $\sigma_c^2+\sigma_r^2/m$。若做 $g$ 个独立批次，各批次数相同，总平均的方差为
+\[
+ \frac{\sigma_c^2}g+\frac{\sigma_r^2}{gm}.
+\]
+在总测量数 $gm$ 相同的情况下，多重新装夹能降低第一项。若每批次都有额外时间成本，则增加批次数量会减少可作的总读数；这时可把时间作为约束来分配。
+
+\begin{statementwithdiagram}
+\begin{example}[给定测量时间的重复装夹次数]\hypertarget{edq-18}{}
+每次重新装夹耗时 $t_c$，每次读数耗时 $t_r$。在总时间 $T$ 足够长时，选各批相同的读数个数 $m$，求总平均方差最小时的连续最优值。各时长及两种标准差均为正。
+\Diagram{fig:limit-group-q}{每一批有一次装夹，随后依次完成 $m$ 个读数}{
+\draw[fill=gray!20](0,0)rectangle(1.15,.8);\node at(.58,.4){装夹};
+\foreach \x in {1.15,2.15,3.15}{\draw[physMain](\x,0)rectangle++(1,.8);}
+\node at(2.65,.4){读数};\draw[<->](1.15,-.35)--(4.15,-.35)node[midway,below]{$mt_r$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-18}{}
+图\ref{fig:limit-group-q}中一批占用 $t_c+mt_r$，批次数近似 $g=T/(t_c+mt_r)$。故总方差乘 $T$ 为
+\[
+ (t_c+mt_r)(\sigma_c^2+\sigma_r^2/m)
+ =t_c\sigma_c^2+t_r\sigma_r^2+t_r\sigma_c^2m+t_c\sigma_r^2/m .
+\]
+图\ref{fig:limit-group-a}中随 $m$ 递增、递减的两项相等时达到最小值，由此得
+$m_*=(\sigma_r/\sigma_c)\sqrt{t_c/t_r}$。每批至少读一次且总时间至少容纳一批，连续可行区间是 $1\le m\le(T-t_c)/t_r$。若 $m_*$ 在此区间内，它就是最优值；若在区间外，取较近的端点。实际安排整批整次测量时，对可行整数 $m$ 取 $g=\lfloor T/(t_c+mt_r)\rfloor$，比较 $(\sigma_c^2+\sigma_r^2/m)/g$ 即可。
+\Diagram{fig:limit-group-a}{横坐标为 $m/m_*$，交点处两项的和达到最小值}{
+\draw[axis](0,0)--(4.5,0)node[right]{$m/m_*$};\draw[axis](0,0)--(0,2.9)node[above]{归一化代价};
+\draw[physMain,thick](0,0)--(4,2.4);\draw[auxLine,dashed,domain=.62:4,samples=100]plot(\x,{1.8/\x});\fill(1.732,1.039)circle(1.6pt);\draw[auxLine,dotted](1.732,0)--(1.732,1.039);\node[below]at(1.732,0){$1$};}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+标准误差与原读数量纲相同。独立同分布且方差有限时，方差随次数按 $1/N$ 降低。共同零点误差以读数本身的单位保留在每一次平均中；独立噪声的方差随重复测量次数趋于零，若公共项方差固定，总误差在长记录中仍有有限下限。
+\end{limitcheck}
+\begin{olympiadext}
+把仪器零位的慢漂移视为在每组重复中固定，在重新标定后的不同组间独立。一组读数总方差由同一个零点漂移和独立噪声组成，取平均后哪一项留下平台？（提示：把公共项写在求和号外，见图~\ref{edition:variant:4-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$N$};\draw[axis](0,0)--(0,1.65)node[above]{$\operatorname{Var}(\bar X)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(.24+.76/(1+6*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

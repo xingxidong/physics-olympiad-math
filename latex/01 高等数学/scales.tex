@@ -1,0 +1,63 @@
+\section{量纲分析与隐式求根}
+\label{edition:sec:1-5}
+\begin{problem}
+怎样认出上抛返回方程中的非零根？
+\end{problem}
+\begin{solution}[推导]
+\subsection{选定时间、长度和能量的尺度}
+斜抛运动从同一水平面出发时，初速 $v_0$ 与重力加速度 $g$ 给出时间 $v_0/g$、长度 $v_0^2/g$。若再考虑线性阻力 $-b\vct v$，则增加一个独立的时间 $m/b$。取
+\[
+ s=\frac{gt}{v_0},\quad \vct u=\frac{\vct v}{v_0},\quad
+ \vct X=\frac{g\vct r}{v_0^2},\quad \delta=\frac{bv_0}{mg}.
+\]
+运动方程变为 $\dd\vct u/\dd s=-\vct e_y-\delta\vct u$、$\dd\vct X/\dd s=\vct u$。于是给定发射角后，两次实验只要 $\delta$ 相同，无量纲轨迹就相同。弱阻力近似由 $\delta s\ll1$ 控制：发射后很长时间，指数中的积会改变近似的次序。
+
+幂函数形式也可由单位指数的线性方程求出。例如密度 $\rho$、表面张力 $\gamma$、长度 $L$ 所控制的自由液滴振荡，$[\rho]=ML^{-3}$、$[\gamma]=MT^{-2}$。设时间为 $C\rho^a\gamma^b L^c$，则 $a+b=0$、$-3a+c=0$、$-2b=1$，所以 $t=C\sqrt{\rho L^3/\gamma}$。当重力也起作用，另有无量纲量 $\rho gL^2/\gamma$；此时 $C$ 可成为这一比值的函数。比较长度尺度 $L$ 与毛细长度 $\sqrt{\gamma/(\rho g)}$ 即可判断何项先保留。
+
+\subsection{切线迭代与区间夹逼}
+隐式条件 $F(x)=0$ 常来自相交、落点或端口匹配。由 $F(x_n+\Delta)\simeq F(x_n)+F'(x_n)\Delta$，得到切线迭代
+\[
+ x_{n+1}=x_n-\frac{F(x_n)}{F'(x_n)} .
+\]
+若根 $x_*$ 为单根，且附近 $F''$ 有界、$|F'|\ge m>0$，在 $x_n$ 展开 $F(x_*)$ 有
+\[
+ |x_{n+1}-x_*|\le\frac{\sup |F''|}{2m}|x_n-x_*|^2 .
+\]
+故近根时误差平方下降。若 $F$ 在 $[a,b]$ 连续且 $F(a)F(b)<0$，中点若非零点，就保留端值异号的半区间，$n$ 次后宽度为 $(b-a)/2^n$。在实际求根中，可先二分至导数远离零的区间，再使用切线迭代。若有多个根，先用物理条件确定取哪一支。
+\begin{statementwithdiagram}
+\begin{example}[线性阻力下的返回时刻]\hypertarget{edq-11}{}
+小球竖直上抛，初速 $v_0$，运动阻力为 $-bv$。取 $bv_0/(mg)=1$，求首次回到出发高度的正时刻，结果保留四位有效数字。设阻力规律在整段时间内适用。
+\CalcFig{fig:scales-q}{小球上行、转向、下行，两次通过同一高度}{
+\draw[physMain,thick](-1.55,0)--(1.7,0);\draw[vecKin,->,thick](-.4,0)--(-.4,1.6)node[midway,left]{$v_0$};\draw[auxLine,dashed](-.4,1.6).. controls(-.4,2.3) and (.5,2.3)..(.5,1.6);
+\draw[->,thick](.5,1.6)--(.5,.1);\node[below]at(0,0){$y=0$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-11}{}
+图\ref{fig:scales-q}中取向上为正。令 $\tau=m/b$、$s=t/\tau$，从 $m\dot v=-mg-bv$ 得 $v=(v_0+g\tau)\ee^{-s}-g\tau$。积分并取 $y(0)=0$，故
+\[
+ \frac y{g\tau^2}=2(1-\ee^{-s})-s=F(s).
+\]
+$F(0)=0$ 对应出发。图\ref{fig:scales-a}中峰值位于 $s=\ln 2$，其后 $F'<0$。由 $F(1)>0$、$F(2)<0$，要求的正根在 $(1,2)$；函数在整个区间严格递减。由 $s_0=2$ 启动，使用 $F'=2\ee^{-s}-1$，
+\[
+ s_1\simeq1.6288775,\quad s_2\simeq1.5940302,\quad
+ s_3\simeq1.5936243.
+\]
+直接代入给出 $F(1.59362)>0$ 与 $F(1.59363)<0$；因此 $t=1.594\,m/b$（四位有效数字）。零点间曲线为正，表示小球一直在出发高度上方。
+\CalcFig{fig:scales-a}{第二个交点在曲线下降支上，虚线是由右端发出的第一条切线}{
+\draw[axis](0,0)--(5.2,0)node[right]{$s$};\draw[axis](0,-1)--(0,2)node[above]{$F$};
+\draw[physMain,thick,domain=0:2.2,samples=100]plot({2.2*\x},{3.2*(2*(1-exp(-\x))-\x)});
+\draw[auxLine,dashed,domain=1.45:2.1]plot({2.2*\x},{3.2*(-.27067-.72933*(\x-2))});
+\node[below left] at(3.5,-.03){$s_*$};\node[above]at(4.4,0){$2$};}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+用 $m/b$ 量时间，返回时刻只依赖 $bv_0/(mg)$。弱阻尼下有量纲的返回时间趋于 $2v_0/g$。在阻力系数趋近零的极限中，按阻力时间折算的飞行时长与阻力参数一起趋零，用重力时间折算则得到有限值；另一个零时刻的根对应起点处的经过。
+\end{limitcheck}
+\begin{olympiadext}
+实验只记录小球离开发射器之后再次通过同一高度的时刻，将发射速度按固定比例逐次调低。同一小球降低发射速度时，怎样选取无量纲初猜？（提示：将指数展开到二次，先约去起点对应的零根，见图~\ref{edition:variant:1-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$t$};\draw[axis](0,0)--(0,1.65)node[above]{$y$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(4*\x*(1-\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

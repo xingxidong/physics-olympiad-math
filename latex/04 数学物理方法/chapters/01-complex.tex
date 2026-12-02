@@ -1,0 +1,1399 @@
+\chapter{复数、相位与复变函数}
+复数沿用平面向量的加法，又用乘法表示伸缩和旋转。复函数的导数、积分与级数也由这些平面几何关系展开。本讲先说明复数运算、复可导与解析性，再由柯西公式建立局部展开和留数方法，最后将这些工具用于振动、交流电路与二维场。物理应用中沿用时间因子$\ee^{\ii\omega t}$，并明确取实部的时机。
+
+\section{从二维几何到复数运算}
+\label{edition:sec:1-1}
+\begin{problem}
+两个同频位移怎样在复平面相加？
+\end{problem}
+\begin{solution}[推导]
+\subsection{为什么需要一个新的数系}
+平面上的一个点可用两个实数坐标表示，从原点到这个点的向量也可用长度和方向表示。复数把两种表示联系起来，并用乘法描述平面的伸缩与旋转。振动相位随时间变化，正适合用这种转动图像来理解。
+
+定义 $\ii^2=-1$，写 $z=x+\ii y$，其中 $x,y$ 为实数。两个复数相等当且仅当实部、虚部分别相等。因此复数可视为有序数对 $(x,y)$，要求实数的运算规则保持成立，再用 $\ii^2=-1$ 化简，就得到
+\begin{align}
+(x+\ii y)+(a+\ii b)&=(x+a)+\ii(y+b),\\
+(x+\ii y)(a+\ii b)&=(xa-yb)+\ii(xb+ya).
+\end{align}
+图\ref{fig:m1-number-plane}中，复数$z=x+\ii y$对应平面点$P$，也对应从原点$O$指向$P$的向量。实部$x$和虚部$y$都是实数，分别是这支向量的水平、竖直分量。第一式于是具有向量加法的意义。第二式由四项乘积合并而来，例如
+\[
+(1+\ii)^2=1+\ii+\ii+\ii^2=2\ii.
+\]
+复数乘法产生的长度与方向变化，将在极形式中得到几何解释。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[bookaxis](-.4,0)--(4.3,0)node[right]{$\Rea z$};
+\draw[bookaxis](0,-2.2)--(0,2.8)node[above]{$\Ima z$};
+\coordinate(O)at(0,0);\coordinate(P)at(3.2,1.8);
+\draw[bookaxis,thick](O)--(P)node[midway,above left]{$z$};
+\draw[bookguide](P)--(3.2,0)node[below]{$x$};
+\draw[bookguide](P)--(0,1.8)node[left]{$y$};
+\draw[bookguide](3.2,0)--(3.2,-1.8)--(0,-1.8);
+\draw[bookaxis](O)--(3.2,-1.8)node[right]{$\bar z=x-\ii y$};
+\fill(P)circle(1.5pt)node[above right]{$P(x,y)$};
+\node[below left]at(O){$O$};
+\draw[physMain](0:.8)arc(0:29.358:.8);\node at(14.679:1.1){$\theta$};
+\node[left]at(0,-1.8){$-y$};
+\end{tikzpicture}
+\caption{复平面的坐标、模和辐角。$OP=|z|$，共轭点与$P$关于实轴对称。}\label{fig:m1-number-plane}
+\end{figure}
+
+复数 $\bar z=x-\ii y$ 称为 $z$ 的共轭。几何上，共轭是关于实轴的反射。它满足 $\overline{z+w}=\bar z+\bar w$ 和 $\overline{zw}=\bar z\bar w$。复数的模定义为
+\begin{equation}
+|z|=\sqrt{x^2+y^2},\qquad z\bar z=|z|^2.
+\end{equation}
+当 $w\ne0$ 时，乘以分母的共轭便得到除法：
+\begin{equation}
+\frac zw=\frac{z\bar w}{|w|^2}.
+\end{equation}
+这种写法既能完成代数计算，也能把倒数的几何意义留待极形式解释。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m1-001}\hypertarget{edq-1}{}
+计算 $(2+\ii)/(1-2\ii)$。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-001}{被除数与除数在同一复平面中的方向}{
+\draw[->](-.4,0)--(3.5,0)node[right]{$ \Rea z $};\draw[->](0,-2.7)--(0,2.3)node[above]{$ \Ima z $};\draw[->,thick](0,0)--(2,1)node[above right]{$ 2+\ii $};\draw[->,thick](0,0)--(1,-2)node[above right]{$ 1-2\ii $};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-1}{}
+题设图\ref{fig:audit-m-q-001}中两支箭头分别表示分子与分母。把分母化为实数求出商后，图\ref{fig:eg-1-1}将说明这次除法产生的转角。
+
+分母含虚部，先乘它的共轭，使分母成为实数：
+\[
+\frac{2+\ii}{1-2\ii}=
+\frac{(2+\ii)(1+2\ii)}{(1-2\ii)(1+2\ii)}.
+\]
+分母为 $1-(2\ii)^2=5$。分子逐项展开为
+\[
+2+4\ii+\ii+2\ii^2=2+5\ii-2=5\ii,
+\]
+所以原式等于$\ii$。分子展开后的两个实数项相消，只留下虚轴方向的分量。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+\draw[bookaxis](-.4,0)--(3,0)node[right]{$\Rea$};\draw[bookaxis](0,-2.5)--(0,1.9)node[above]{$\Ima$};
+\draw[bookaxis,thick](0,0)--(2,1)node[above right]{$2+\ii$};
+\draw[bookaxis,thick](0,0)--(1,-2)node[below right]{$1-2\ii$};
+\draw[bookaxis](0,0)--(0,1)node[left]{$\ii$};
+\draw[->](-63.435:1.1)arc(-63.435:26.565:1.1);\node[right]at(1.2,-.65){相差 $\pi/2$};
+\node[align=left,anchor=west]at(3.3,-1.15){两数的模均为 $\sqrt5$\\商的模为1，辐角为 $\pi/2$};
+\end{tikzpicture}
+\caption{例~\ref{src:ex:m1-001}：除法使模相除、辐角相减；分子比分母逆时针超前 $\pi/2$，所以商为 $\ii$。}\label{fig:eg-1-1}
+\end{figure}
+
+商的模为 $\sqrt5/\sqrt5=1$；分子的辐角减去分母的辐角为 $\pi/2$，与图中的 $\ii$ 方向一致。
+\end{solution}
+
+加法的几何意义可以用平行四边形看得更清楚。若 $z_1,z_2$ 分别沿两个方向，合数的模就是对角线的长度，它由两边的长度和夹角共同决定。同向时，模长相加；反向时，模差的绝对值给出合数的大小。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.85]
+\draw[bookaxis](-.2,0)--(4.5,0)node[right]{$\Rea$};\draw[bookaxis](0,-.2)--(0,3.1)node[above]{$\Ima$};
+\coordinate(A)at(2.6,.5);\coordinate(B)at(.9,1.7);\coordinate(C)at(3.5,2.2);
+\draw[bookaxis,thick](0,0)--(A)node[midway,below]{$z_1$};\draw[bookaxis,thick](0,0)--(B)node[midway,left]{$z_2$};
+\draw[bookguide](A)--(C)--(B);\draw[bookaxis,thick](0,0)--(C)node[above right]{$z_1+z_2$};
+\end{tikzpicture}
+\caption{复数加法的平行四边形。两个复数的水平、竖直分量分别相加，得到对角线表示的合数。}
+\label{fig:orig-011}
+\end{figure}
+
+\subsection{模长与三角不等式}
+乘法的模可以先平方计算。利用共轭与乘法的关系，
+\[
+|zw|^2=(zw)\overline{zw}=zw\bar z\bar w
+=(z\bar z)(w\bar w)=|z|^2|w|^2.
+\]
+模长取非负值，故开方得到$|zw|=|z||w|$。加法则满足
+\begin{equation}
+\boxed{\bigl||z|-|w|\bigr|\le |z+w|\le |z|+|w|}.
+\end{equation}
+右侧的不等式就是平面三角形的两边之和不小于第三边，也可用代数证明：
+\[
+|z+w|^2=|z|^2+|w|^2+2\Rea(z\bar w)
+\le(|z|+|w|)^2.
+\]
+这里使用了 $\Rea\xi\le|\xi|$。左侧由 $|z|=|(z+w)-w|\le|z+w|+|w|$ 及其交换式得到。它将在振动合成中给出合幅值的上、下界：两振动既不可能合成比幅值和更大的振动，也不可能合成比幅值差的绝对值更小的振动。
+\end{solution}
+\begin{limitcheck}
+位移相量的实部和虚部都有长度量纲。两相量反向且等长时，合振幅趋于零。若逐渐把夹角减到零，两路位移逐渐接近同相，合振幅趋近两支探头分别测到的振幅之和；若只减小其中一路，合振幅则逐渐回到另一路单独工作时的振幅。
+\end{limitcheck}
+\begin{olympiadext}
+两等振幅拾振器的相位差从零增到半周，求合振幅刚好等于单路振幅时的相位差。（提示：把两支箭头首尾相接，比较等腰三角形的腰和底，在同相和反相两种摆放之间选取连续增加的夹角，见图~\ref{edition:variant:1-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.45,0)--(3.25,0)node[right]{$\operatorname{Re}$};\draw[axis](0,-.3)--(0,1.85)node[above]{$\operatorname{Im}$};\draw[vecKin](0,0)--(2,0)node[below]{$A$};\draw[vecKin](0,0)--(104:2)node[above]{$A$};\draw[auxLine](0:.5)arc(0:104:.5);\node at(53:.81){$\phi$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{极形式、旋转与开方}
+\label{edition:sec:1-2}
+\begin{problem}
+等角相量为何能彼此抵消？
+\end{problem}
+\begin{solution}[推导]
+\subsection{辐角与象限}
+非零复数可写成 $z=r(\cos\theta+\ii\sin\theta)$，其中 $r=|z|>0$。$\theta$ 称为辐角，同一复数的辐角相差 $2k\pi$。为给出单个数值，常取主辐角 $\Arg z\in(-\pi,\pi]$。零的辐角未定义，因为原点没有方向。
+
+辐角由$x,y$的符号共同确定。$\tan\theta=y/x$给出斜率，同一直线的两个相反方向具有相同斜率。例如 $z=-1+\ii$ 的主辐角为 $3\pi/4$，而 $\arctan(-1)=-\pi/4$ 落在错误的象限。计算机的 $\atan(y,x)$ 依据两个坐标判断象限，适合相位计算；它仍需配合所采用的辐角范围理解跳变。
+
+将两复数的极形式相乘，并使用三角加法公式，得到
+\begin{equation}
+z_1z_2=r_1r_2[\cos(\theta_1+\theta_2)+\ii\sin(\theta_1+\theta_2)].
+\end{equation}
+模长相乘而方向角相加。因此乘以 $\ii$ 是逆时针旋转 $\pi/2$，乘以 $-1$ 是旋转 $\pi$，乘以模为1的复数是纯旋转。除法则将模长相除、辐角相减。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.85,>=Stealth]
+\draw[->] (-.2,0)--(4.2,0) node[right] {$\Rea z$};\draw[->] (0,-.2)--(0,3.7) node[above] {$\Ima z$};
+\draw[->,thick] (0,0)--(25:3) node[right] {$z$};
+\draw[->,thick] (0,0)--(70:3) node[above right] {$z\ee^{\ii\alpha}$};
+\draw[physMain](25:1.1) arc(25:70:1.1);\node at (48:1.4) {$\alpha$};
+\draw[auxLine,dashed] (0,0) circle(3);
+\end{tikzpicture}
+\caption{复数乘以单位复数所表示的旋转}\label{fig:complex-rotation}
+\end{figure}
+
+\subsection{整次幂与方根}
+反复应用乘法规则得到棣莫弗公式
+\begin{equation}
+(\cos\theta+\ii\sin\theta)^n=\cos n\theta+\ii\sin n\theta.
+\end{equation}
+当 $n$ 是正整数且 $z^n=r\ee^{\ii\theta}$、$r>0$ 时，根的模长为$r^{1/n}$，辐角乘以$n$后等于 $\theta$ 加上某个 $2\pi$ 的整数倍。因此全部根是
+\begin{equation}
+\boxed{z_k=r^{1/n}\ee^{\ii(\theta+2k\pi)/n}},\qquad k=0,\ldots,n-1.
+\end{equation}
+相邻两根的辐角相差$2\pi/n$，故这些根是圆周上正$n$边形的顶点。$k$增加$n$时，辐角增加$2\pi$，回到原来的根。指定主值时，是从这$n$个根中按所约定的辐角范围选取一个。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m1-002}\hypertarget{edq-2}{}
+求 $z^3=-8$ 的全部根。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-002}{用模与辐角描述三次方程的候选根}{
+\draw[->](-.4,0)--(3.2,0)node[right]{$ \Rea z $};\draw[->](0,-0.5)--(0,2.1)node[above]{$ \Ima z $};\draw[auxLine,dashed](0,0)circle(1.5);\draw[->,thick](0,0)--(40:1.5)node[above right]{$z=r\ee^{\ii\theta}$};\draw[->](.5,0)arc(0:40:.5);\node[right]at(.65,.27){$\theta$};\node[right]at(3.6,1){$z^3=-8$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-2}{}
+图\ref{fig:audit-m-q-002}中，未知根的模为$r$、辐角为$\theta$。先由三次乘幂分别求模和辐角，再在图\ref{fig:eg-1-2}中标出全部根。
+
+设 $z=r\ee^{\ii\theta}$，$r\ge0$。由模长得 $r^3=8$，故 $r=2$；由辐角得
+\[
+3\theta=\pi+2k\pi,\qquad
+\theta_k=\frac\pi3+\frac{2k\pi}3.
+\]
+取 $k=0,1,2$ 可得互不相同的三个根；再取其他整数只会重复这三点。因此
+\begin{align*}
+z_0&=2(\cos\tfrac\pi3+\ii\sin\tfrac\pi3)=1+\sqrt3\ii,\\
+z_1&=2(\cos\pi+\ii\sin\pi)=-2,\\
+z_2&=2(\cos\tfrac{5\pi}3+\ii\sin\tfrac{5\pi}3)=1-\sqrt3\ii.
+\end{align*}
+三点在模为2的圆上等角间隔。根的和为0，积为 $-8$，分别符合 $z^3+8$ 的二次项系数及常数项给出的韦达关系。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.15]
+\draw[bookaxis](-2.5,0)--(2.4,0)node[right]{$\Rea z$};\draw[bookaxis](0,-2.2)--(0,2.3)node[above]{$\Ima z$};
+\draw[bookguide](0,0)circle(2);\foreach\ang/\name in{60/z_0,180/z_1,300/z_2}{\draw[bookguide](0,0)--(\ang:2);\fill(\ang:2)circle(1.7pt)node[shift={(\ang:.33)}]{$\name$};}
+\draw[->](.65,0)arc(0:60:.65);\node at(30:1){$\pi/3$};\node[below right]at(2,0){$2$};
+\end{tikzpicture}
+\caption{例~\ref{src:ex:m1-002}：$z^3=-8$ 的三个根。起始辐角为 $\pi/3$，相邻根相差 $2\pi/3$，三个根的模均为2。}\label{fig:eg-1-2}
+\end{figure}
+
+图中相邻根相隔$2\pi/3$；三次相同的转动完成一整周，因此恰有这三个不同的根。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+相因子的模为一，乘以它保留振幅。角步长趋于零时，相邻矢量趋于平行。三路相量整体转过同一角度时，各相量之间的夹角保持原值，合相量的模也保持原值；若只有一路保留，合振幅便回到该路单独的振幅。
+\end{limitcheck}
+\begin{olympiadext}
+三个同频声源的初相依次相差 $2\pi/3$，其中一个振幅变成原来的两倍，求合场。（提示：先拿走该路多出的相量，再把三等长矢量首尾相接，把多出的那一路沿原来的相位画出再读方向，见图~\ref{edition:variant:1-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[vecKin](0,0)--(2,0)node[right]{$2A$};
+\draw[vecKin](0,0)--(120:1)node[above left]{$A$};
+\draw[vecKin](0,0)--(240:1)node[below left]{$A$};
+\draw[auxLine](0,0)circle(1);
+\draw[auxLine](0:.43)arc(0:120:.43);\node at(66:.72){$120^\circ$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{欧拉公式与复指数}
+\label{edition:sec:1-3}
+\begin{problem}
+相位的时间导数怎样表示角频率？
+\end{problem}
+\begin{solution}[推导]
+复指数把正弦振动求导产生的相位变化写成代数乘法。欧拉公式由级数建立，随后用于旋转和振动的计算。
+
+实指数的幂级数在所有有限实数处收敛，同一幂级数也可定义复指数：
+\begin{equation}
+\ee^z=\sum_{n=0}^{\infty}\frac{z^n}{n!}.
+\end{equation}
+级数绝对收敛，因此可以对 $z=\ii\theta$ 分开偶次与奇次项。利用
+$\ii^{2j}=(-1)^j$、$\ii^{2j+1}=\ii(-1)^j$，有
+\begin{align*}
+\ee^{\ii\theta}
+&=\sum_{j=0}^{\infty}\frac{(-1)^j\theta^{2j}}{(2j)!}
+\\&\quad+\ii\sum_{j=0}^{\infty}\frac{(-1)^j\theta^{2j+1}}{(2j+1)!}.
+\end{align*}
+两项分别是余弦和正弦的实幂级数，因而得到
+\begin{equation}
+\ee^{\ii\theta}=\cos\theta+\ii\sin\theta.
+\end{equation}
+平面旋转因而可以写成指数，连续转过两个角度对应两个复指数相乘。
+
+对一般 $z=x+\ii y$，有 $\ee^z=\ee^x(\cos y+\ii\sin y)$。于是 $\ee^{z+2\pi\ii}=\ee^z$，复指数关于虚部具有周期性。由欧拉公式还得到
+\begin{align}
+\cos\theta&=\frac{\ee^{\ii\theta}+\ee^{-\ii\theta}}2,\\
+\sin\theta&=\frac{\ee^{\ii\theta}-\ee^{-\ii\theta}}{2\ii}.
+\end{align}
+这些关系能统一处理三角函数的求导、积分与合成。对实参数$t$和固定角频率$\omega$，链式法则给出
+\[
+\boxed{\frac{\dd}{\dd t}\ee^{\ii\omega t}
+=\left.\frac{\dd\ee^u}{\dd u}\right|_{u=\ii\omega t}
+\frac{\dd(\ii\omega t)}{\dd t}
+=\ii\omega\ee^{\ii\omega t}}.
+\]
+再求一次导数，固定因子$\ii\omega$保留在前面，得到
+$\dd^2\ee^{\ii\omega t}/\dd t^2=-\omega^2\ee^{\ii\omega t}$。
+\end{solution}
+\begin{limitcheck}
+指数中的相位以弧度计，$\omega t$ 无量纲。取 $t=0$，复指数回到单位圆的起点。若角频率在短测量间隔内线性变化，两端相位差除以间隔等于中点角频率；把间隔逐次缩短，这个比值趋近起始时刻的瞬时角频率，以弧度每秒计。
+\end{limitcheck}
+\begin{olympiadext}
+振动的相位为 $\omega_0t+at^2/2$，在两个相隔 $\tau$ 的时刻测得相位差，求这段时间的平均角频率。（提示：写出圆上两箭头的连续转角，再除以时间间隔，比较起点和终点的相位，并说明间隔缩小时读数趋向哪个频率，见图~\ref{edition:variant:1-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[auxLine](0,0)circle(1.03);
+\draw[vecKin](0,0)--(18:1.03)node[right]{$t$};\draw[vecKin](0,0)--(105:1.03)node[above]{$t+\tau$};
+\draw[physMain,->](18:.6)arc(18:105:.6);
+\node[right]at(1.65,0){$\Delta\varphi=\varphi(t+\tau)-\varphi(t)$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{复变函数、区域与连续性}
+\label{edition:sec:1-4}
+\begin{problem}
+允许的小复频率扰动能有多大？
+\end{problem}
+\begin{solution}[推导]
+\subsection{函数的定义区域}
+给定复数$z=x+\ii y$，若按一定规则确定$w=u+\ii v$，就得到复变函数$w=f(z)$。实部和虚部分别是两个实变量的函数：
+\[
+ u=u(x,y),\qquad v=v(x,y).
+\]
+例如$f(z)=z^2$给出$u=x^2-y^2,v=2xy$；$f(z)=\bar z$给出$u=x,v=-y$。前一个函数的局部性质与后一个不同，差别将由复导数说明。
+
+以$z_0$为中心、半径为$\delta$的邻域为$|z-z_0|<\delta$。区域是连通的开集：其中每点周围都含有一个仍在集合内的小圆盘，任意两点又能用集合内的连续曲线连接。圆盘$|z|<R$、环域$r<|z|<R$都属于区域；它们的形状将在积分与展开中分别出现。图\ref{src:m1:domains}中的环域挖去了中心圆盘，绕孔的闭曲线保持在环域中，后面讨论积分时需计入这一几何条件。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.75]
+\begin{scope}
+ \fill[gray!12](0,0)circle(1.6);\draw[auxLine,dashed](0,0)circle(1.6);
+ \fill(0,0)circle(1.5pt)node[below]{$z_0$};\draw[vecKin,->](0,0)--(35:1.6)node[midway,above]{$\delta$};
+ \node at(0,-2.05){邻域};
+\end{scope}
+\begin{scope}[xshift=5.1cm]
+ \fill[gray!12,even odd rule](0,0)circle(1.8)(0,0)circle(.7);
+ \draw[auxLine,dashed](0,0)circle(1.8);\draw[auxLine,dashed](0,0)circle(.7);
+ \draw[physMain,thick](0,0)circle(1.2);\draw[->,thick](275:1.2)arc(275:310:1.2);
+ \node at(0,0){孔};\node at(0,-2.3){环域 $r<|z|<R$};
+\end{scope}
+\end{tikzpicture}
+\caption{邻域与环域。虚线圆周不属于所画的开集。}\label{src:m1:domains}
+\end{figure}
+
+\subsection{由实部和虚部理解极限}
+$f(z)\to L=A+\ii B$的含义是：当$z$在定义区域内从任意方向趋于$z_0$时，$|f(z)-L|\to0$。由
+\[
+ \boxed{|f-L|^2=(u-A)^2+(v-B)^2}
+\]
+可知，这等价于$u\to A$与$v\to B$同时成立。若极限等于$f(z_0)$，函数就在该点连续。这样，复函数的连续性可以按两个实函数讨论，差商中的分母$\Delta z$却仍保留趋近方向，这正是复可导性进一步限制函数的原因。
+
+复平面还可加上一个无限远点。以$\zeta=1/z$为局部坐标，$|z|\to\infty$等价于$\zeta\to0$，在无穷远处研究$f$便转为在原点研究$f(1/\zeta)$。例如$f(z)=1/z$在这一坐标中为$\zeta$，而$f(z)=z^n$为$\zeta^{-n}$。这一代换也用于判断无穷远处的展开与奇点。
+\end{solution}
+\begin{limitcheck}
+复频率平面中的距离有频率量纲。围绕展开中心放大圆盘时，圆周会先碰到最近的极点。把所有衰减率同时放大而保持它们的比值固定，复频率图上的各段距离随之同比放大；展开中心靠近简单极点时，能采用的解析邻域半径趋于零。
+\end{limitcheck}
+\begin{olympiadext}
+响应 $H(s)=1/[(s+a)(s+3a)]$，$a>0$。求以 $s=ia$ 为心且内部无极点的最大开圆盘半径。（提示：分别算圆心到两个极点的距离，在以实部和虚部为两条轴的图上标出两极点，并指出决定半径的是哪一个，见图~\ref{edition:variant:1-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-2.7,0)--(1.3,0)node[right]{$\operatorname{Re}s$};\draw[axis](0,-.6)--(0,1.7)node[above]{$\operatorname{Im}s$};
+\fill(-.77,0)circle(2pt)node[below]{$-a$};\fill(-2.31,0)circle(2pt)node[below]{$-3a$};\fill(0,.77)circle(2pt)node[right]{$ia$};
+\draw[auxLine](0,.77)--(-.77,0) (0,.77)--(-2.31,0);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{复指数与实物理量}
+\label{edition:sec:1-5}
+\begin{problem}
+两列近频波的包络最低能降到多少？
+\end{problem}
+\begin{solution}[推导]
+复指数的指数中，实部决定包络，虚部决定转动。把三角函数延伸到复变量后，这两个作用可以放在同一个式子中，也为衰减振动提供了自然的表示。
+
+\subsection{复三角函数与双曲函数}
+将指数形式作为定义，可以把三角函数延伸到复变量。先计算复余弦：
+\begin{align*}
+\cos(x+\ii y)
+&=\frac{\ee^{-y}(\cos x+\ii\sin x)
++\ee^y(\cos x-\ii\sin x)}2\\
+&=\cos x\frac{\ee^y+\ee^{-y}}2
+-\ii\sin x\frac{\ee^y-\ee^{-y}}2.
+\end{align*}
+复正弦把分子中的两指数相减，再除以$2\ii$：
+\begin{align*}
+\sin(x+\ii y)
+&=\frac{\ee^{-y}(\cos x+\ii\sin x)-\ee^y(\cos x-\ii\sin x)}{2\ii}\\
+&=\sin x\frac{\ee^y+\ee^{-y}}2
++\ii\cos x\frac{\ee^y-\ee^{-y}}2.
+\end{align*}
+分别合并实部和虚部，得到
+\begin{align}
+\cos(x+\ii y)&=\cos x\cosh y-\ii\sin x\sinh y,\\
+\sin(x+\ii y)&=\sin x\cosh y+\ii\cos x\sinh y.
+\end{align}
+其中$\cosh y=(\ee^y+\ee^{-y})/2$，$\sinh y=(\ee^y-\ee^{-y})/2$。例如$\boxed{\sin(\ii y)=\ii\sinh y}$，其模随$|y|$增大而指数增长。后面求实积分时，会根据复指数在上、下半平面的增减选择闭合路径。
+
+复指数也能统一阻尼与振荡。$\ee^{(-\gamma+\ii\omega)t}$ 的实部是 $\ee^{-\gamma t}\cos\omega t$。指数系数 $-\gamma+\ii\omega$ 的实部 $-\gamma$ 控制包络的增减，虚部 $\omega$ 给出相位转动的角速度。特征根的实部、虚部分别对应哪种物理行为，在矩阵微分方程中仍然成立。
+
+\subsection{相位参考与近频包络}
+将电流或驱动力相位设为零，就选定了各相量共同的相位参考。对 $3\cos\omega t+4\sin\omega t$，正弦对应向下的虚轴分量。相量和位于第四象限，相位为负。
+
+对$\omega_1=4.2,\omega_2=3.8\,\mathrm{rad/s}$的等幅信号，合成式为$2A\cos(0.2t)\cos(4t)$。图\ref{fig:orig-004}中，快速振动夹在两条缓慢变化的包络线之间。相邻振幅极大值间隔为$\pi/0.2\,\mathrm s$，对应拍频$0.4/(2\pi)\,\mathrm{Hz}$。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.29cm,y=.72cm]
+\draw[bookaxis](0,0)--(20.7,0)node[right]{$t/\mathrm s$};\draw[bookaxis](0,-2.4)--(0,2.6)node[above]{$x/A$};
+\draw[physMain,domain=0:20,samples=600]plot(\x,{2*cos(deg(.2*\x))*cos(deg(4*\x))});
+\draw[auxLine,dashed,domain=0:20,samples=130]plot(\x,{2*cos(deg(.2*\x))});\draw[auxLine,dashed,domain=0:20,samples=130]plot(\x,{-2*cos(deg(.2*\x))});
+\node[left]at(0,2){$2$};\node[left]at(0,-2){$-2$};\draw[physMain](10,.08)--(10,-.08)node[below]{$10$};\draw[physMain](20,.08)--(20,-.08)node[below]{$20$};
+\end{tikzpicture}
+\caption{两个近频信号的拍。虚线是两条有符号包络，物理振幅大小取其绝对值。}
+\label{fig:orig-004}
+\end{figure}
+\end{solution}
+\begin{limitcheck}
+拍周期由角频率差的倒数决定。两振幅趋于相等时，包络谷值趋于零。频率差逐渐缩小时，振幅包络的起伏越来越慢；若先令第二路的振幅趋于零，最高与最低包络则同时趋向第一路单独驱动时的振幅。
+\end{limitcheck}
+\begin{olympiadext}
+一支频率为 $f$ 的音叉振幅为 $2A$，另一支频率为 $f+\Delta f$、振幅为 $A$，求包络极值及相邻谷值的间隔。（提示：让一支相量静止，观察另一支相对它转过一周，读出相对箭头同向和反向时的两种长度，见图~\ref{edition:variant:1-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[vecKin](0,0)--(2,0)node[below]{$2A$};
+\draw[auxLine](2,0)circle(1);
+\draw[vecKin](2,0)--++(58:1)node[above]{$A$};
+\draw[physMain,->](0,0)--({2+cos(58)},{sin(58)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{复可导、解析性与调和函数}
+\label{edition:sec:1-6}
+\begin{problem}
+已知二维电势还能恢复哪组场线？
+\end{problem}
+\begin{solution}[推导]
+把二维场的两个分量合成复函数后，还可以研究它的局部变化。复导数要求从任意方向趋近时，函数增量与自变量增量之比趋于同一值。沿两个坐标方向计算这个比值，便会得到实部与虚部之间的联系。
+
+\subsection{复导数为何比实导数严格}
+写 $f(z)=u(x,y)+\ii v(x,y)$。复导数定义为
+\begin{equation}
+f'(z_0)=\lim_{\Delta z\to0}\frac{f(z_0+\Delta z)-f(z_0)}{\Delta z}.
+\end{equation}
+实导数只从实轴两侧靠近，复导数却要求沿任意平面路径靠近都得到同一极限。取实增量$\Delta z=h$，其中$h$为趋于零的实数，差商的极限为
+\[
+\lim_{h\to0}\left[\frac{u(x+h,y)-u(x,y)}h
++\ii\frac{v(x+h,y)-v(x,y)}h\right]=u_x+\ii v_x.
+\]
+再取纯虚增量$\Delta z=\ii h$，分别把实、虚部除以$\ii h$，得到
+\[
+\lim_{h\to0}\left[-\ii\frac{u(x,y+h)-u(x,y)}h
++\frac{v(x,y+h)-v(x,y)}h\right]=v_y-\ii u_y.
+\]
+同一导数在这两个方向上取值相同，比较实部与虚部，便得到柯西--黎曼条件
+\begin{equation}
+\boxed{u_x=v_y,\qquad u_y=-v_x}.
+\end{equation}
+为说明柯西--黎曼条件怎样保证任意方向的差商一致，再设$u,v$的一阶偏导在邻域连续。实可微给出
+\[
+\Delta f=(u_x+\ii v_x)\Delta x+(u_y+\ii v_y)\Delta y+o(|\Delta z|).
+\]
+代入柯西--黎曼条件，右侧变为 $(u_x+\ii v_x)(\Delta x+\ii\Delta y)+o(|\Delta z|)$，再除以 $\Delta z$ 就证明复导数存在。连续偏导保证上述一阶展开成立，余项除以$\Delta z$后趋于零。
+
+\begin{definition}
+函数在某开集的每一点复可导，称其在该开集解析。
+\end{definition}
+解析是一个区域性概念。一个函数可能只在孤立的一点复可导，而不在任何邻域解析。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m1-014}\hypertarget{edq-3}{}
+比较 $z^2,\bar z,|z|^2$ 的复可导性。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-014}{同一点的实方向与虚方向增量}{
+\draw[->](-.4,0)--(3,0)node[right]{$ x $};\draw[->](0,-0.3)--(0,2.5)node[above]{$ y $};\fill(.8,.7)circle(2pt)node[below right]{$z_0$};\draw[->,thick](.8,.7)--(2,.7)node[right]{$h\in\mathbb R$};\draw[->,thick](.8,.7)--(.8,1.9)node[above]{$\ii h$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-3}{}
+三个函数的实部、虚部均有连续偏导，可先用柯西--黎曼条件逐点判断。图\ref{fig:audit-m-q-014}给出沿实、虚两个方向的差商比较；对共轭函数，解答图\ref{fig:eg-1-10}将这两条趋近路径单独画出。孤立的候选可导点还可直接代入差商确认。
+
+对 $z^2=(x^2-y^2)+2xy\ii$，有 $u_x=2x=v_y$、$u_y=-2y=-v_x$，处处满足条件。由 $u_x+\ii v_x$ 得导数 $2x+2y\ii=2z$，故它在整个复平面解析。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.25]
+\draw[bookaxis](-.4,0)--(3,0)node[right]{$\Rea h$};\draw[bookaxis](0,-.3)--(0,2.1)node[above]{$\Ima h$};
+\draw[bookaxis,thick](2.4,0)--(.5,0);\draw[bookaxis,thick](0,1.8)--(0,.45);
+\node[above]at(1.65,.15){$h=\xi\to0$};\node[left]at(-.05,1.2){$h=\ii\eta\to0$};
+\node[align=left,right]at(3.7,.8){沿实轴：$\bar h/h=1$\\沿虚轴：$\bar h/h=-1$};
+\end{tikzpicture}
+\caption{例~\ref{src:ex:m1-014}：共轭函数的差商随趋近方向而变。沿两条路径得到的差商极限分别为$1$和$-1$。}\label{fig:eg-1-10}
+\end{figure}
+
+对 $\bar z=x-\ii y$，$u_x=1$ 而 $v_y=-1$，两者处处不相等。也可从差商 $\overline h/h$ 看出：沿实轴趋近为1，沿虚轴趋近为 $-1$，极限不存在，任何点都不复可导。
+
+对 $|z|^2=x^2+y^2$，$v=0$，条件要求 $2x=2y=0$，只有原点可能可导。原点差商为
+\[
+\frac{|h|^2-0}{h}=\bar h\longrightarrow0,
+\]
+故 $f'(0)=0$。它在任何非空开区域内都不解析，因为开区域还含有非原点，而这些点不可导。
+
+\end{solution}
+
+\subsection{一点的偏导与任意方向的差商}
+复导数要求所有方向的差商一致。取$f(0)=0$，并定义
+\[
+ f(x+\ii y)=\begin{cases}\sqrt{xy},&xy\ge0,\\
+ \ii\sqrt{-xy},&xy<0.\end{cases}
+\]
+两条坐标轴上函数都为零，所以原点处$u_x,u_y,v_x,v_y$均为零，满足柯西--黎曼等式。图\ref{src:m1:cr-paths}把坐标方向与对角方向放在一起比较：沿$x=y=h>0$趋近，$f= h$，于是
+\[
+ \frac{f(h+\ii h)-f(0)}{h+\ii h}=\frac1{1+\ii};
+\]
+沿实轴趋近的差商为0。两条路径给出不同极限，故原点没有复导数。前述充分性证明所用的一阶偏导连续，保证了$\Delta f$的实可微展开；单有原点处的四个偏导值，尚未给出这一展开。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.8]
+ \draw[->](-1,0)--(3.4,0)node[right]{$x$};\draw[->](0,-.7)--(0,2.8)node[above]{$y$};
+ \draw[thick,->](2.9,0)--(.4,0);\draw[thick,->](0,2.4)--(0,.4);
+ \draw[auxLine,dashed,->](2.3,2.3)--(.35,.35);
+ \node[right]at(2.1,1.6){$x=y=h>0$};\node[below]at(1.8,0){差商 $0$};
+ \node[below left]at(0,0){$O$};
+\end{tikzpicture}
+\caption{同一点的三条趋近路径。对角路径的差商为$1/(1+\ii)$。}\label{src:m1:cr-paths}
+\end{figure}
+
+\subsection{解析函数与二维无源场}
+若 $u,v$ 有连续二阶偏导并满足柯西--黎曼条件，则
+\[
+u_{xx}+u_{yy}=v_{yx}-v_{xy}=0,
+\]
+虚部也有$v_{xx}+v_{yy}=-u_{yx}+u_{xy}=0$。两式中混合偏导的抵消使用了二阶偏导连续。满足拉普拉斯方程的函数称为调和函数，二维无电荷区域的静电势$\Phi$正满足这一方程，因此解析函数的实部可用来构造电势。
+
+以$f(z)=z^2$为例，实部$u=x^2-y^2$、虚部$v=2xy$。令$\Phi=Cu$，其中$C$为固定常数，对两个坐标分别求导得
+\[
+E_x=-\frac{\partial\Phi}{\partial x}=-2Cx,\qquad
+E_y=-\frac{\partial\Phi}{\partial y}=2Cy.
+\]
+在图\ref{fig:m1-harmonic-field}的第一象限，$C>0$时电场指向左上方。沿曲线$xy=\text{常量}$，
+$\dd y/\dd x=-y/x=E_y/E_x$，所以这组曲线就是电场线；另一组曲线$x^2-y^2=\text{常量}$是等势线。两组曲线的切线相互垂直。这个电势描述二维无电荷区的一种场形，具体导体的形状和给定电势再确定所需的解析函数。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[bookaxis](0,0)--(3.3,0)node[right]{$x$};\draw[bookaxis](0,0)--(0,3.2)node[above]{$y$};
+\foreach\c in{.6,1.2,1.8}{\draw[bookcurve,domain=.65:2.9,samples=100]plot(\x,{\c/\x});}
+\foreach\c in{.8,1.61,2.5}{\draw[bookguide,domain=0:2,samples=100]plot({sqrt(\x*\x+\c)},\x);}
+\coordinate(P)at(1.5,.8);\fill(P)circle(1.5pt)node[above right]{$P$};
+\draw[bookaxis,thick](P)--(.8,1.173333)node[above left]{$\vct E$};
+\node[align=left,anchor=west]at(3.9,2.25){实线：$xy=\text{常量}$\\虚线：$x^2-y^2=\text{常量}$};
+\end{tikzpicture}
+\caption{解析函数$z^2$给出的等势线与电场线。$P$处电场沿实线切向，并垂直于经过$P$的等势线。}\label{fig:m1-harmonic-field}
+\end{figure}
+
+\subsection{极坐标形式与调和共轭的求法}
+写$z=r\ee^{\ii\theta}$。沿半径改变时$\Delta z=\ee^{\ii\theta}\Delta r$，沿圆周改变时$\Delta z=\ii r\ee^{\ii\theta}\Delta\theta+o(\Delta\theta)$。两种差商分别趋于
+\[
+ \ee^{-\ii\theta}(u_r+\ii v_r),\qquad
+ \frac{\ee^{-\ii\theta}}r(v_\theta-\ii u_\theta).
+\]
+比较实虚部得到$u_r=v_\theta/r$和$v_r=-u_\theta/r$。根式和对数的等值曲线具有径向或角向对称性时，这一形式便于计算。
+
+若已知调和函数$u$，可由$v_x=-u_y,v_y=u_x$恢复共轭函数。在单连通区域内选起点后，
+\[
+ v(x,y)-v(x_0,y_0)=\int(-u_y\dd x+u_x\dd y).
+\]
+积分形式闭合的条件为$\partial_xu_x=\partial_y(-u_y)$，正好是$u_{xx}+u_{yy}=0$。例如$u=x^2-y^2$时，先对$v_y=2x$积分，得到$v=2xy+C(x)$；再对$x$求导，$v_x=2y+C'(x)$。代入$v_x=-u_y=2y$，有$C'(x)=0$，所以$f(z)=z^2+\ii C$。这里由一次积分产生的是另一坐标的函数，随后那条偏导关系确定它。
+\end{solution}
+\begin{limitcheck}
+若 $\Phi$ 以伏特计，$-\nabla\Phi$ 的单位为伏特每米。在无电荷区，两正交方向二阶导数相抵。二次势系数的单位为伏特每平方米，在给定的匀强场下它决定零场点偏移的长度；把叠加的匀强场逐渐撤去，零点将回到原来的四极中心。
+\end{limitcheck}
+\begin{olympiadext}
+原四极电势 $A(x^2-y^2)$ 上加均匀场的势 $-E_0x$，求零场点和经过该点的等势线。（提示：配成平移后的平方差，再从零场点画两条直线，取两条正交方向上的电势偏导数同时为零，见图~\ref{edition:variant:1-6}，原图~\ref{fig:m1-harmonic-field}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[scale=1.05]
+\draw[bookaxis](0,0)--(3.3,0)node[right]{$x$};\draw[bookaxis](0,0)--(0,3.2)node[above]{$y$};
+\foreach\c in{.6,1.2,1.8}{\draw[bookcurve,domain=.65:2.9,samples=100]plot(\x,{\c/\x});}
+\foreach\c in{.8,1.61,2.5}{\draw[bookguide,domain=0:2,samples=100]plot({sqrt(\x*\x+\c)},\x);}
+\coordinate(P)at(1.5,.8);\fill(P)circle(1.5pt)node[above right]{$P$};
+\draw[bookaxis,thick](P)--(.8,1.173333)node[above left]{$\vct E$};
+\node[align=left,anchor=west]at(3.9,2.25){实线：$xy=\text{常量}$\\虚线：$x^2-y^2=\text{常量}$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-6}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{复平面上的轨迹与映射}
+\label{edition:sec:1-7}
+\begin{problem}
+用两个探头的距离比怎样确定轨迹？
+\end{problem}
+\begin{solution}[推导]
+\subsection{用模和辐角描述几何约束}
+把复数当作平面上的点，许多几何条件会变得紧凑。$|z-z_0|=R$ 表示圆心为 $z_0$ 的圆；$|z-z_1|=|z-z_2|$ 表示线段 $z_1z_2$ 的垂直平分线。由模平方展开，后一条件成为
+\[
+2\Rea[z(\bar z_2-\bar z_1)]=|z_2|^2-|z_1|^2,
+\]
+这是一个关于$x,y$的一次方程。右侧记录两个定点到原点的距离平方之差，左侧则记录动点在连线方向上的投影；两者共同确定垂直平分线的位置。
+
+
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m1-015}\hypertarget{edq-4}{}
+求满足 $|z-1|=2|z+1|$ 的点集。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-015}{两定点到动点的距离比}{
+\draw[->](-3.2,0)--(3.2,0)node[right]{$x$};\fill(-1,0)circle(2pt)node[below]{$-1$};\fill(1,0)circle(2pt)node[below]{$ 1 $};\fill(-1.66667,1.33333)circle(2pt)node[above]{$P(z)$};\draw[physMain](-1,0)--(-1.66667,1.33333)node[midway,left]{$|z+1|$};\draw[physMain](1,0)--(-1.66667,1.33333)node[midway,right]{$|z-1|$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-4}{}
+图\ref{fig:audit-m-q-015}中两条线段分别表示$|z-1|$与$|z+1|$。将距离关系平方，转为直角坐标方程，配方得到图\ref{fig:eg-1-11}中的圆。
+
+两边都是距离，可以平方而不改变解集。令 $z=x+\ii y$，有
+\[
+(x-1)^2+y^2=4[(x+1)^2+y^2].
+\]
+展开并把同类项移到右侧，再除以3，得
+\[
+3x^2+10x+3y^2+3=0,
+\qquad x^2+\frac{10}3x+y^2+1=0.
+\]
+对 $x$ 配方：
+\[
+\boxed{\left(x+\frac53\right)^2+y^2=\frac{25}9-1=\frac{16}9}.
+\]
+所以点集为圆心 $(-5/3,0)$、半径 $4/3$ 的圆。它与实轴的交点为 $-3$、$-1/3$；分别代入距离比，可得 $4/2=2$、$(4/3)/(2/3)=2$，两点均符合原条件。固定点 $z=-1$ 不在这个圆上，原式中距离为零的情形也没有被遗漏。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.12]
+\draw[bookaxis](-3.4,0)--(1.65,0)node[right]{$x$};\draw[bookaxis](0,-1.65)--(0,2)node[above]{$y$};
+\draw[bookcurve](-1.666667,0)circle(1.333333);\fill(-1.666667,0)circle(1.2pt)node[below left]{$C$};
+\coordinate(P)at(-1.666667,1.333333);\fill(P)circle(1.5pt)node[above left]{$P$};
+\fill(-1,0)circle(1.5pt)node[below right]{$-1$};\fill(1,0)circle(1.5pt)node[below]{$1$};
+\draw[physMain](P)--(-1,0)node[midway,right]{$d$};\draw[physMain](P)--(1,0)node[midway,above right]{$2d$};
+\draw[bookguide](-1.666667,0)--(P)node[midway,left]{$4/3$};
+\end{tikzpicture}
+\caption{例~\ref{src:ex:m1-015}：圆上的点到 $1,-1$ 的距离分别为 $2d,d$。圆心在负实轴上，半径为$4/3$。}\label{fig:eg-1-11}
+\end{figure}
+
+图中圆心位于两个定点左侧。本题中动点到 $-1$ 的距离较小，所得圆也位于负实轴一侧。
+\end{solution}
+
+\subsection{解析映射怎样改变局部几何}
+在 $z_0$ 附近，解析函数满足 $f(z_0+\Delta z)=f(z_0)+f'(z_0)\Delta z+o(|\Delta z|)$。若 $f'(z_0)\ne0$，主要作用是乘以一个非零复数，所以局部长度放大 $|f'(z_0)|$ 倍，方向旋转 $\arg f'(z_0)$，两条曲线的夹角保持不变。这就是保角性的局部来源。
+
+以$w=z^2$为例，$u=x^2-y^2,v=2xy$。对非零常数$x=c$，消去$y$得到$u=c^2-v^2/(4c^2)$；对非零常数$y=c$，消去$x$得到$u=v^2/(4c^2)-c^2$，故网格映成两组抛物线。两条坐标轴则分别退化为实轴上的半直线。在非零点，映射后的网格仍正交；原点$f'(0)=0$，局部保角结论不适用。从原点出发的两射线经平方后辐角差加倍，也不违反非零点的局部结论。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.95]
+\begin{scope}
+\draw[bookaxis](0,0)--(1.45,0)node[right]{$x$};\draw[bookaxis](0,0)--(0,1.45)node[above]{$y$};
+\foreach\c in{.25,.5,.75,1}{\draw[physMain](\c,0)--(\c,1);\draw[auxLine,dashed](0,\c)--(1,\c);}
+\node at(.6,-.45){$z$ 平面};\end{scope}
+\draw[bookaxis](2,.55)--(3,.55)node[midway,above]{$w=z^2$};
+\begin{scope}[shift={(4.5,0)},x=.95cm,y=.95cm]
+\draw[bookaxis](-1.2,0)--(1.4,0)node[right]{$u$};\draw[bookaxis](0,0)--(0,2.35)node[above]{$v$};
+\foreach\c in{.25,.5,.75,1}{\draw[physMain,domain=0:1,samples=100]plot({\c*\c-\x*\x},{2*\c*\x});\draw[auxLine,dashed,domain=0:1,samples=100]plot({\x*\x-\c*\c},{2*\c*\x});}
+\node at(0,-.45){$w$ 平面};\end{scope}
+\end{tikzpicture}
+\caption{平方映射下的坐标网格。实线对应 $x$ 为常量，虚线对应 $y$ 为常量。}
+\label{fig:orig-013}
+\end{figure}
+\end{solution}
+\begin{limitcheck}
+距离比没有量纲。比值趋于一时，有限视野内的轨迹趋于两探头的中垂线。若把探头间隔与所有观测距离同时放大，距离比整幅保持原样，轨迹中心的位置和半径都按同一倍数放大；探头重合时处处等距。
+\end{limitcheck}
+\begin{olympiadext}
+探头在 $x=\pm a$，观测点到右探头的距离是到左探头距离的三倍，求轨迹中心和半径。（提示：把两段距离平方，配方后读出圆心，作图时把右端和左端分别作为距离分子与分母所对应的焦点，见图~\ref{edition:variant:1-7}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-2.3,0)--(2.2,0)node[right]{$x$};\draw[axis](0,-.3)--(0,1.6)node[above]{$y$};
+\fill(-1,0)circle(2pt)node[below]{$-a$};\fill(1,0)circle(2pt)node[below]{$a$};
+\fill(-1,.7071)circle(2pt)node[above]{$P$};\draw[physMain](-1,0)--(-1,.7071)node[midway,left]{$d$}--(1,0)node[midway,above]{$3d$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-7}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{多值函数、分支与连续相位}
+\label{edition:sec:1-8}
+\begin{problem}
+开方后的相量沿闭路一周会转多少？
+\end{problem}
+\begin{solution}[推导]
+\subsection{复对数的分支}
+求 $\ee^w=z\ne0$ 时，设 $z=r\ee^{\ii\theta}$，则 $w=\ln r+\ii(\theta+2k\pi)$。因而复对数具有无穷多个值。局部选定连续的辐角，才能得到单值对数。
+
+沿环绕原点一周的闭合路径连续增加辐角，终点的辐角比起点多$2\pi$，对数也随之增加$2\pi\ii$。为了把对数写成连续的单值函数，可去掉一条从原点出发的射线。例如去掉负实轴并取$-\pi<\theta<\pi$，就得到一个单值分支。分支的几何图像见图\ref{fig:orig-012}。计算乘积的对数时，先将两辐角相加，再加减$2k\pi$使它落入规定区间；这一步相应使对数增加或减少$2k\pi\ii$。
+
+\subsection{分支、连续相位与相位展开}
+主辐角方便输出单个数值，却不一定连续。例如一个点从负实轴上方绕到下方，主辐角会从接近 $\pi$ 跳到接近 $-\pi$。点的运动很平滑，这个跳变来自角度代表元的选择。研究连续相位时，可以每次补上或减去 $2\pi$，使相邻角度连续，这称为相位展开。
+
+图\ref{fig:orig-012}取负实轴为割线，定义$\log z=\ln|z|+\ii\theta$，其中$-\pi<\theta<\pi$。从上方趋近负实轴，虚部趋于$\pi$；从下方趋近，虚部趋于$-\pi$，故对数的两个侧极限相差 $2\pi\ii$，两侧的辐角相差 $2\pi$。相位展开则沿点的实际运动连续选择角度，绕原点一周后累计增加$2\pi$。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1]
+\draw[bookaxis](-2.3,0)--(1.5,0)node[right]{$\Rea$};\draw[bookaxis](0,-1)--(0,1)node[above]{$\Ima$};
+\draw[auxLine,thick,dashed](-2,0)--(0,0);\fill(-1.4,.18)circle(1.5pt);\fill(-1.4,-.18)circle(1.5pt);
+\node[above]at(-1.4,.32){$\theta\to\pi$};\node[below]at(-1.4,-.32){$\theta\to-\pi$};\node[below right]at(0,0){$0$};
+\end{tikzpicture}
+\caption{负实轴割线的两侧。主值跳变是分支选择的结果。}
+\label{fig:orig-012}
+\end{figure}
+
+\subsection{根式的连续延拓}
+在割去负实轴的平面取$z=r\ee^{\ii\theta}$、$-\pi<\theta<\pi$，平方根的一个分支为
+\[
+ \boxed{w_+(z)=\sqrt r\,\ee^{\ii\theta/2},\qquad w_-(z)=-w_+(z)}.
+\]
+现在让$z$沿圆周连续转动，用累计角$\Theta$记录方向。图\ref{src:m1:root-sheets}中，$z$转一周时$\Theta$增加$2\pi$，根的辐角只增加$\pi$；从正根连续走到负根。第二周结束后，根才回到起点。原点因此是平方根的支点，割线则给出选定单值分支的区域。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.85]
+\begin{scope}
+ \draw[->](-1.6,0)--(1.85,0)node[right]{$\Rea z$};\draw[->](0,-1.45)--(0,1.65)node[above]{$\Ima z$};
+ \draw[physMain,thick](0,0)circle(1);\draw[thick,->](300:1)arc(300:330:1);\fill(1,0)circle(1.5pt)node[below right]{$z_0$};
+ \node at(0,-1.95){$\Delta\Theta=2\pi$};
+\end{scope}
+\begin{scope}[xshift=5.3cm]
+ \draw[->](-1.8,0)--(1.85,0)node[right]{$\Rea w$};\draw[->](0,-1.45)--(0,1.65)node[above]{$\Ima w$};
+ \draw[thick,->](1,0)arc(0:180:1);\draw[auxLine,dashed](-1,0)arc(180:360:1);\draw[auxLine,dashed,->](255:1)arc(255:285:1);
+ \fill(1,0)circle(1.5pt)node[below right]{$w_+$};\fill(-1,0)circle(1.5pt)node[below left]{$w_-$};
+ \node at(0,-1.95){每一周对应半圆};
+\end{scope}
+\end{tikzpicture}
+\caption{平方根沿连续路径的变化。实线对应$z$的第一周，虚线对应第二周。}\label{src:m1:root-sheets}
+\end{figure}
+
+对$n$次根，同样有$w_k=r^{1/n}\ee^{\ii(\Theta+2k\pi)/n}$。绕原点一周使分支指标增加一，经过$n$周回到原值。复对数每周增加$2\pi\ii$，各周的函数值由同一个连续角联系起来。选定定义区域和单值分支后，便可在该区域内求导、积分；沿连续路径的相位由累计角记录。
+\end{solution}
+\begin{limitcheck}
+辐角和绕数无量纲。原相量的辐角每连续增加 $2\pi$，其平方根的连续辐角增加 $\pi$。原参数转过两整周时，平方根转满一周并返回出发点；圆的半径提高四倍，根平面上的半径增为两倍，而每圈积累的转角保持不变。
+\end{limitcheck}
+\begin{olympiadext}
+让外部驱动参数沿单位圆顺时针转三周，连续跟随从 $+1$ 出发的平方根，求终相量。（提示：按走过的整周数记录总转角，让连续的辐角一直取负向累计值，再判断根落在哪一条实半轴，见图~\ref{edition:variant:1-8}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)circle(.95);\draw[vecKin](.95,0)arc(0:-60:.95);\fill(.95,0)circle(2pt)node[right]{$z_0=1$};\node[right]at(1.5,.45){顺时针三周};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-8}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{复积分与柯西公式（选读）}
+\label{edition:sec:1-9}
+\begin{problem}
+怎样用一周的复平面数据恢复中心响应？
+\end{problem}
+\begin{solution}[推导]
+围道积分把路径、方向和函数的奇点联系起来。用于实积分之前，先确定物理或几何允许的路径，再判断哪些奇点被包围及无穷远弧段能否略去。
+
+\subsection{曲线积分从参数化开始}
+对有向分段光滑曲线 $C:z=z(t)$，$a\le t\le b$，定义
+\begin{equation}
+\int_C f(z)\dd z=\int_a^b f(z(t))z'(t)\dd t.
+\end{equation}
+例如单位圆逆时针参数化为$z=\ee^{\ii t}$、$0\le t\le2\pi$，则$\dd z=\ii\ee^{\ii t}\dd t$，因此
+\[\oint_C\frac{\dd z}{z}
+=\int_0^{2\pi}\frac{\ii\ee^{\ii t}}{\ee^{\ii t}}\dd t
+=\ii[t]_0^{2\pi}=2\pi\ii.\]
+$1/z$在原点有奇点，绕原点一周积累的复积分为$2\pi\ii$。
+
+若 $f=u+\ii v$ 且 $\dd z=\dd x+\ii\dd y$，则
+\[
+f\dd z=(u\dd x-v\dd y)+\ii(v\dd x+u\dd y).
+\]
+设$C$逆时针围成区域$D$，函数在曲线及其内部解析，且有关一阶偏导连续。对实部、虚部各用一次格林公式，
+\begin{align*}
+\oint_C(u\dd x-v\dd y)&=\iint_D(-v_x-u_y)\dd x\dd y=0,\\
+\oint_C(v\dd x+u\dd y)&=\iint_D(u_x-v_y)\dd x\dd y=0.
+\end{align*}
+两式最后都用了柯西--黎曼条件，合起来给出$\oint_Cf(z)\dd z=0$。把区域分成许多小块看，相邻小块的公共边走向相反，积分逐对相消，最后只留下外轮廓。这也说明了解析区域内连续变形路径时，积分保持不变的几何原因。柯西积分定理还可以在更一般的解析条件下建立。
+
+\subsection{柯西公式与简单极点}
+若 $f$ 在包含简单闭曲线及其内部的开集解析，$a$ 在内部，曲线逆时针，则
+\begin{equation}
+\boxed{f(a)=\frac1{2\pi\ii}\oint_C\frac{f(z)}{z-a}\dd z}.
+\end{equation}
+取内部小圆$C_\rho:z=a+\rho\ee^{\ii t}$，两条边界均约定逆时针。对外路径与小圆之间的无奇点区域用积分定理，得到外路径积分等于小圆积分；小圆若按该区域内边界定向，本应顺时针，移到等式右侧后方向反转。因此
+\[\oint_C\frac{f(z)}{z-a}\dd z
+=\oint_{C_\rho}\frac{f(z)}{z-a}\dd z
+=\ii\int_0^{2\pi}f(a+\rho\ee^{\ii t})\dd t.\]
+将$f(a)$分出，常数项积分为$2\pi\ii f(a)$，余项模不超过
+$2\pi\max_{|z-a|=\rho}|f(z)-f(a)|$，由连续性在$\rho\to0$时趋零，即得公式。
+\end{solution}
+\begin{limitcheck}
+复变量和积分圆半径有相同单位，圆周上的复微元除以它到圆心的复位移后无量纲。圆越小，圆周上各点的响应越接近中心响应；按方位角作平均时，常量项保留。若加上提取一阶导数的角向权重并除以半径，所得量的单位为响应除以复变量单位。
+\end{limitcheck}
+\begin{olympiadext}
+某响应在半径 $R$ 的闭圆盘内解析，边缘值已测出。构造只提取中心一阶复导数的加权平均。（提示：用圆周参数展开，找出与一阶角谐波相消的权重，把圆半径从角积分中提出并保留其幂次，见图~\ref{edition:variant:1-9}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)circle(1);\draw[vecKin](20:1)arc(20:65:1);\fill(0,0)circle(2pt)node[below]{$z_0$};\draw[auxLine](0,0)--(20:1)node[midway,above]{$R$};\node[right]at(1.3,0){$H(z_0+Re^{\mathrm{i}\theta})$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-9}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{幂级数、泰勒与洛朗展开（选读）}
+\label{edition:sec:1-10}
+\begin{problem}
+同一响应在极点的内外为何有不同级数？
+\end{problem}
+\begin{solution}[推导]
+\subsection{收敛圆与逐项运算}
+设$\sum_{n=0}^\infty a_n(z-z_0)^n$为幂级数。它有收敛半径$R$，在$|z-z_0|<R$绝对收敛，在$|z-z_0|>R$发散；圆周各点分别讨论。相邻非零系数的比值有极限时，
+\[
+ \boxed{R=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|}.
+\]
+一般情形可用$R^{-1}=\limsup_{n\to\infty}|a_n|^{1/n}$。在任一较小闭圆盘$|z-z_0|\le\rho<R$上，各项的模以收敛正项级数$\sum|a_n|\rho^n$控制，因此级数一致收敛。由此得到逐项积分；解析函数的积分公式进一步给出逐项求导，所得级数的收敛半径仍为$R$。
+
+最基本的展开来自有限几何级数：
+\[
+ (1-q)\sum_{n=0}^Nq^n=1-q^{N+1}.
+\]
+在$|q|<1$时，$q^{N+1}\to0$，所以$(1-q)^{-1}=\sum_{n=0}^\infty q^n$。展开分式时，选择哪个比值作$q$，同时就选择了展开成立的区域。
+
+\subsection{泰勒系数从柯西公式得到}
+设$f$在$|z-z_0|<R$解析，固定$|z-z_0|<\rho<R$，沿$|\zeta-z_0|=\rho$积分。由于$|(z-z_0)/(\zeta-z_0)|<1$，积分核可写成
+\[
+ \frac1{\zeta-z}=\frac1{\zeta-z_0}
+ \frac1{1-(z-z_0)/(\zeta-z_0)}
+ =\sum_{n=0}^\infty\frac{(z-z_0)^n}{(\zeta-z_0)^{n+1}}.
+\]
+把它代入柯西公式，并在圆周上逐项积分：
+\[
+ f(z)=\sum_{n=0}^\infty a_n(z-z_0)^n,\qquad
+ a_n=\frac1{2\pi\ii}\oint\frac{f(\zeta)}{(\zeta-z_0)^{n+1}}\dd\zeta.
+\]
+对积分核连续求导，第一次为$(\zeta-z)^{-2}$，第二次为$2(\zeta-z)^{-3}$，第$n$次为$n!(\zeta-z)^{-n-1}$。取$z=z_0$，便有$a_n=f^{(n)}(z_0)/n!$。这给出泰勒展开，也说明展开的系数由函数唯一确定。
+
+展开半径取决于复平面内的解析区域。例如$1/(1+z^2)$在$z=\pm\ii$出现极点，以原点为中心的展开为
+\[
+ \frac1{1+z^2}=\sum_{n=0}^\infty(-1)^nz^{2n},\qquad |z|<1.
+\]
+这里公比为$-z^2$，故收敛条件为$|z|^2<1$。沿实轴看函数平滑，复平面的两个极点仍使这个展开的半径等于1。
+
+\subsection{环域中正幂与负幂共同出现}
+设$f$在环域$r<|z-z_0|<R$解析。取内外两个逆时针圆周$C_i,C_o$，使$z$位于二者之间。柯西公式写成
+\[
+ f(z)=\frac1{2\pi\ii}\oint_{C_o}\frac{f(\zeta)}{\zeta-z}\dd\zeta
+ -\frac1{2\pi\ii}\oint_{C_i}\frac{f(\zeta)}{\zeta-z}\dd\zeta.
+\]
+外圆上沿用泰勒推导中的展开；内圆上则用$|(\zeta-z_0)/(z-z_0)|<1$，得到
+\[
+ \frac1{\zeta-z}=-\frac1{z-z_0}
+ \sum_{k=0}^\infty\left(\frac{\zeta-z_0}{z-z_0}\right)^k.
+\]
+外圆积分产生非负幂，内圆积分产生负幂，合起来为
+\[
+ f(z)=\sum_{n=-\infty}^\infty a_n(z-z_0)^n,\qquad
+ a_n=\frac1{2\pi\ii}\oint_C\frac{f(\zeta)}{(\zeta-z_0)^{n+1}}\dd\zeta,
+\]
+其中$C$在环域内逆时针绕孔一周。这就是洛朗展开。图\ref{src:m1:laurent}中的$z$介于两圆之间，正是选取两种几何级数公比的依据。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.9]
+ \fill[gray!10,even odd rule](0,0)circle(2)(0,0)circle(.65);
+ \draw[auxLine,dashed](0,0)circle(2);\draw[auxLine,dashed](0,0)circle(.65);
+ \draw[physMain,thick](0,0)circle(1.8);\draw[->,thick](290:1.8)arc(290:325:1.8);\draw[physMain,thick](0,0)circle(.85);\draw[->,thick](280:.85)arc(280:315:.85);
+ \fill(0,0)circle(1.2pt)node[below]{$z_0$};
+ \fill(35:1.3)circle(1.5pt)node[right]{$z$};
+ \draw[thin](130:1.8)--(-1.6,1.85)node[left]{$C_o$};\node at(0,.27){$C_i$};\draw[thin](0,.5)--(0,.85);
+ \node[right]at(2.35,.6){$|\zeta-z_0|>|z-z_0|$};
+ \node[right]at(2.35,-.6){$|\zeta-z_0|<|z-z_0|$};
+\end{tikzpicture}
+\caption{洛朗展开所用的内、外积分圆周；两圆均按逆时针定向。}\label{src:m1:laurent}
+\end{figure}
+
+同一个分式在不同环域具有不同展开。以$1/(z^2-1)$为例，在$1<|z|$上，
+\[
+ \frac1{z^2-1}=\frac{z^{-2}}{1-z^{-2}}
+ =\sum_{k=0}^\infty z^{-2k-2}.
+\]
+以$z=1$为中心，在$0<|z-1|<2$上先拆分为
+\[
+ \frac1{z^2-1}=\frac1{2(z-1)}-\frac1{2(z+1)}.
+\]
+第二项写成$-\tfrac14[1+(z-1)/2]^{-1}$，公比$-(z-1)/2$的模小于1，故
+\[
+ \frac1{z^2-1}=\frac1{2(z-1)}-\frac14
+ \sum_{k=0}^\infty\left(-\frac{z-1}{2}\right)^k.
+\]
+前一展开的圆心为0，后一展开的圆心为1，系数与幂次随所研究的环域一起改变。
+
+\subsection{孤立奇点的分类}
+在去心邻域$0<|z-a|<R$中解析的函数，可按洛朗展开的负幂部分分类。没有负幂项时，定义$f(a)=a_0$便延续为解析函数，$a$为可去奇点；若最低幂为$-m$且$a_{-m}\ne0$，$a$为$m$阶极点；若有无限多个负幂项，$a$为本性奇点。
+
+$\sin z/z=1-z^2/3!+\cdots$在原点补上值1后解析；上面的$1/(z^2-1)$在$z=1$为一阶极点；$\ee^{1/z}=1+z^{-1}+z^{-2}/2!+\cdots$在原点为本性奇点。最后一个函数沿正实轴趋近原点时趋于无穷，沿负实轴趋近时趋于零，展开中的无限负幂与这种方向依赖相对应。无穷远点则先作$\zeta=1/z$，再按$\zeta=0$处的展开分类。
+\end{solution}
+\begin{limitcheck}
+几何级数以距离比为展开参数。该比值越小，截断后的余项下降越快。展开中心到单个极点的距离与频率同单位。两种展开均在小参数趋零时首项占优，靠近两区域交界的圆周时，固定项数的近似误差增大。
+\end{limitcheck}
+\begin{olympiadext}
+响应 $H(s)=1/(s+a)$，$a>0$。分别在 $s=a/2$ 和 $s=2a$ 估计取前三项的相对误差。（提示：内区按 $s/a$ 展，外区先提出 $1/s$ 再按 $a/s$ 展，比较有限等比和与确切值之差，并将两处的误差都除以各自的确切值，并交代两种展开各自适用的区域，见图~\ref{edition:variant:1-10}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-1.8,0)--(2.8,0)node[right]{$\operatorname{Re}s$};\draw[auxLine](0,0)circle(1);\foreach \sx/\s in {-1/{-a},.5/{a/2},2/{2a}}{\fill(\sx,0)circle(2pt)node[below]{$\s$};}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-10}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{留数与实积分（选读）}
+\label{edition:sec:1-11}
+\begin{problem}
+谱线在时间域中的衰减从哪个极点读出？
+\end{problem}
+\begin{solution}[推导]
+若某孤立奇点附近有洛朗展开 $f(z)=\sum_{n=-\infty}^{\infty}c_n(z-a)^n$，其中 $c_{-1}$ 称为留数。这一系数的特殊作用可由小圆上的积分看出。令$z-a=\rho\ee^{\ii t}$，$0\le t\le2\pi$，则$\dd z=\ii\rho\ee^{\ii t}\dd t$，逐项代入有
+\[
+\oint_{|z-a|=\rho}(z-a)^n\dd z
+=\ii\rho^{n+1}\int_0^{2\pi}\ee^{\ii(n+1)t}\dd t.
+\]
+对$n\ne-1$，原函数为$\ee^{\ii(n+1)t}/[\ii(n+1)]$，在两端取值相同，积分为零；对$n=-1$，积分成为$\ii\int_0^{2\pi}\dd t=2\pi\ii$。因此洛朗级数在收敛环域内沿圆周积分，留下的正是$2\pi\ii c_{-1}$。对于简单极点，留数可直接算为
+\begin{equation}
+\Res(f,a)=\lim_{z\to a}(z-a)f(z).
+\end{equation}
+若逆时针简单闭路$C$内部有有限个孤立奇点，路径上没有奇点，函数在其余部分解析，可在各奇点周围挖去小圆。图\ref{fig:m1-residue-holes}中，剩余区域的外轮廓逆时针、内轮廓顺时针，积分定理给出
+\[
+\oint_Cf(z)\dd z-\sum_j\oint_{C_j^+}f(z)\dd z=0.
+\]
+这里$C_j^+$特意约定为小圆的逆时针方向，故前面带负号。把小圆积分移到右侧，再使用负一次幂项的积分，得到留数定理
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.95]
+\draw[bookcurve](0,0)ellipse(3 and 1.9);
+\draw[bookaxis](3,0)arc[start angle=0,end angle=42,x radius=3,y radius=1.9];
+\node[above]at(0,1.95){$C$：逆时针};
+\foreach\x/\y/\name in{-1/.35/a_1,1/-.25/a_2}{
+\fill(\x,\y)circle(1.6pt)node[below left]{$\name$};
+\draw[bookguide](\x,\y)circle(.55);
+\draw[bookaxis]({\x+.55},\y)arc(0:-75:.55);}
+\node[align=left,anchor=west]at(3.7,.2){挖孔后的内轮廓：顺时针\\$C_j^+$：反向取为逆时针};
+\end{tikzpicture}
+\caption{由挖孔区域的积分定理得到留数定理。每个小圆包围一个奇点。外轮廓逆时针、孔的内轮廓顺时针，由此确定积分等式中的符号。}\label{fig:m1-residue-holes}
+\end{figure}
+\begin{equation}
+\oint_C f(z)\dd z=2\pi\ii\sum_j\Res(f,a_j).
+\end{equation}
+曲线反向会改变符号，外部奇点不计入求和。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m1-016}\hypertarget{edq-5}{}
+求 $I=\int_{-\infty}^{\infty}\dd x/(x^2+a^2)$，其中 $a>0$。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-016}{上半平面的极点与闭合积分路径}{
+\draw[->](-.4,0)--(3.2,0)node[right]{$ \Rea z $};\draw[->](0,-1.6)--(0,2.7)node[above]{$ \Ima z $};\draw[very thick,->](-2.5,0)--(2.5,0);\draw[->,thick](2.5,0)arc(0:175:2.5);\draw[physMain](175:2.5)arc(175:180:2.5);\fill(0,1)circle(2pt)node[right]{$\ii a$};\fill(0,-1)circle(2pt)node[right]{$-\ii a$};\node[below]at(2.5,0){$R$};\node[below]at(-2.5,0){$-R$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-5}{}
+图\ref{fig:audit-m-q-016}与图\ref{fig:orig-014}采用同一逆时针上半圆闭路。实线段对应目标积分，内部极点为$\ii a$；补入的圆弧需另行估计。
+
+被积函数在实轴上无奇点，且在无穷远按 $x^{-2}$ 衰减。取从 $-R$ 到 $R$ 的实线段和上半圆弧组成逆时针闭路，$R>a$。复函数
+\[
+f(z)=\frac1{(z-\ii a)(z+\ii a)}
+\]
+在闭路内只有 $z=\ii a$ 一个极点，留数为
+\[
+\lim_{z\to\ii a}(z-\ii a)f(z)=\frac1{2\ii a}.
+\]
+留数定理给出实线段积分与弧积分之和等于 $2\pi\ii/(2\ii a)=\pi/a$。还需证明补入的弧不贡献极限。在 $|z|=R$ 上，
+\[
+|z^2+a^2|\ge R^2-a^2,
+\qquad\left|\int_{\rm arc}f(z)\dd z\right|
+\le\frac{\pi R}{R^2-a^2}\longrightarrow0.
+\]
+因此$I=\pi/a$。实变量方法令$x=au$、$\dd x=a\dd u$，全轴边界不变，也可得到
+\[I=\frac1a\int_{-\infty}^{\infty}\frac{\dd u}{1+u^2}
+=\frac1a[\arctan u]_{-\infty}^{\infty}
+=\frac1a\left(\frac\pi2+\frac\pi2\right)=\frac\pi a.\]
+因子$1/a$同时给出积分随$a$变化的尺度。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1,>=Stealth]
+\draw[bookaxis](-2.5,0)--(2.7,0)node[right]{$\Rea z$};\draw[bookaxis](0,-1)--(0,2.5)node[above]{$\Ima z$};
+\draw[physMain,thick](2,0)arc(0:180:2);\draw[bookaxis](.35,0)--(.95,0);\draw[bookaxis](60:2)arc(60:80:2);
+\fill(0,.9)circle(1.7pt)node[right]{$\ii a$};\fill(0,-.9)circle(1.7pt)node[right]{$-\ii a$};
+\node[below]at(-2,0){$-R$};\node[below]at(2,0){$R$};
+\end{tikzpicture}
+\caption{实轴积分的上半圆闭合路径。实线段从$-R$走向$R$，圆弧逆时针返回，内部极点为$\ii a$。}
+\label{fig:orig-014}
+\end{figure}
+
+图上 $\ii a$ 在内部、$-\ii a$ 在外部，因此留数和只取上方极点；弧长因子 $\pi R$ 则来自同一条圆弧。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m1-017}\hypertarget{edq-6}{}
+求 $J(b)=\int_{-\infty}^{\infty}\cos(bx)\dd x/(x^2+a^2)$，$a>0,b\in\mathbb R$。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-017}{上半平面的极点与闭合积分路径}{
+\draw[->](-.4,0)--(3.2,0)node[right]{$ \Rea z $};\draw[->](0,-1.6)--(0,2.7)node[above]{$ \Ima z $};\draw[very thick,->](-2.5,0)--(2.5,0);\draw[->,thick](2.5,0)arc(0:175:2.5);\draw[physMain](175:2.5)arc(175:180:2.5);\fill(0,1)circle(2pt)node[right]{$\ii a$};\fill(0,-1)circle(2pt)node[right]{$-\ii a$};\node[below]at(2.5,0){$R$};\node[below]at(-2.5,0){$-R$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-6}{}
+图\ref{fig:audit-m-q-017}标出两个极点。为使补入的圆弧积分趋于零，先按$b$的符号选择指数衰减的半平面；$b\ge0$时采用图\ref{fig:eg-1-13}的上半圆路径。
+
+先取 $b\ge0$，将余弦换成复指数的实部，考虑
+\[
+f(z)=\frac{\ee^{\ii bz}}{z^2+a^2}.
+\]
+在上半圆中，$|\ee^{\ii bz}|=\ee^{-b\Ima z}\le1$，因此图\ref{fig:orig-014}所用的弧积分上界仍可使用。唯一内部极点 $\ii a$ 处的留数为
+\[
+\Res(f,\ii a)=\frac{\ee^{\ii b(\ii a)}}{2\ii a}
+=\frac{\ee^{-ab}}{2\ii a}.
+\]
+令半径趋于无穷，得到复实轴积分 $\pi\ee^{-ab}/a$。其虚部来自 $\sin(bx)/(x^2+a^2)$，是奇函数的全轴积分，确实为零。取实部便得 $b\ge0$ 时的 $J(b)=\pi\ee^{-ab}/a$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1,>=Stealth]
+\draw[bookaxis](-2.5,0)--(2.7,0)node[right]{$\Rea z$};\draw[bookaxis](0,-1)--(0,2.5)node[above]{$\Ima z$};
+\draw[physMain,thick](2,0)arc(0:180:2);\draw[bookaxis](.35,0)--(.95,0);\draw[bookaxis](60:2)arc(60:80:2);
+\fill(0,.9)circle(1.7pt)node[right]{$\ii a$};\fill(0,-.9)circle(1.7pt)node[right]{$-\ii a$};
+\node[below]at(-2,0){$-R$};\node[below]at(2,0){$R$};
+\end{tikzpicture}
+\caption{例~\ref{src:ex:m1-017}：$b\ge0$ 时在上半平面闭合，指数模为 $\ee^{-b\Ima z}\le1$；只取 $\ii a$ 处的留数。}
+\label{fig:eg-1-13}
+\end{figure}
+
+原积分关于 $b$ 为偶函数，故全部实数 $b$ 的结果为
+\[
+\boxed{J(b)=\frac\pi a\ee^{-a|b|}}.
+\]
+在$b=0$时，指数因子为$1$，结果为$\pi/a$。复余弦含有两个方向相反的指数项；这里取$\ee^{\ii bz}$，让它在所选半平面内衰减，实部再恢复原积分。
+
+在所选上半圆上 $\Ima z\ge0$，这使 $b\ge0$ 时的指数模不超过1；图中的几何位置正是闭路选择的依据。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+角频率平面里的极点距实轴为逆时间。该距离趋于零时，相应衰减时间变长。把谱线整体平移只改变振动角频率，固定谱宽时衰减包络保持原状；谱宽增大一倍，时域包络衰减到初值同一比例所需的时间减半。
+\end{limitcheck}
+\begin{olympiadext}
+对谱线 $1/[(\omega-\Omega)^2+a^2]$ 作含 $e^{i\omega t}$ 的逆变换，求衰减中振荡的角频率与时间常数。（提示：平移频率变量，再对正时间选上半平面，将变换的相因子还原到时域，区分其模和相角，及衰减时间单位，见图~\ref{edition:variant:1-11}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-1,0)--(3,0)node[right]{$\operatorname{Re}\omega$};\draw[axis](0,-1.15)--(0,1.25)node[above]{$\operatorname{Im}\omega$};
+\draw[auxLine](1.35,-.86)--(1.35,.86);
+\fill(1.35,.86)circle(2pt)node[right]{$\Omega+ia$};\fill(1.35,-.86)circle(2pt)node[right]{$\Omega-ia$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-11}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{复积分的路径选择与估计（选读）}
+\label{edition:sec:1-12}
+\begin{problem}
+围道半径增大时圆弧积分何时消失？
+\end{problem}
+\begin{solution}[推导]
+\subsection{方向、奇点与大圆弧}
+使用留数法前应先画路径。对 $1/(z^2+a^2)$，上半平面只有 $\ii a$，下半平面只有 $-\ii a$。从 $-R$ 沿实轴走向 $R$，再走上半圆回去是逆时针；若走下半圆回去则是顺时针，留数定理的符号也随之改变。
+
+对包含 $\ee^{\ii bz}$ 的积分，$b>0$ 选上半平面，因为模为 $\ee^{-b\Ima z}$；$b<0$ 则选下半平面。选择路径是为了同时包含容易计算的奇点，并使补加路径的贡献趋于零。当半径趋于无穷且圆弧积分趋于零时，闭路积分就给出所求的实轴积分。
+
+\subsection{高阶极点与留数提取}
+若 $f(z)=g(z)/(z-a)^m$，其中 $g$ 在 $a$ 解析且 $g(a)\ne0$，则将 $g$ 在 $a$ 泰勒展开，只有 $m-1$ 次项与分母结合成 $(z-a)^{-1}$，因此
+\[
+\boxed{\Res(f,a)=\frac{g^{(m-1)}(a)}{(m-1)!}}.
+\]
+这一公式取出了展开中负一次幂的系数，与留数的定义一致。
+
+\begin{statementwithdiagram}
+\begin{example}\label{src:ex:m1-018}\hypertarget{edq-7}{}
+求 $\int_{-\infty}^{\infty}\dd x/(x^2+a^2)^2$，$a>0$。
+\end{example}
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-018}{上半平面的极点与闭合积分路径}{
+\draw[->](-.4,0)--(3.2,0)node[right]{$ \Rea z $};\draw[->](0,-1.6)--(0,2.7)node[above]{$ \Ima z $};\draw[very thick,->](-2.5,0)--(2.5,0);\draw[->,thick](2.5,0)arc(0:175:2.5);\draw[physMain](175:2.5)arc(175:180:2.5);\fill(0,1)circle(2pt)node[right]{$\ii a$};\fill(0,-1)circle(2pt)node[right]{$-\ii a$};\node[below]at(2.5,0){$R$};\node[below]at(-2.5,0){$-R$};
+}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-7}{}
+图\ref{fig:audit-m-q-018}与图\ref{fig:eg-1-14}采用上半圆闭路，内部极点仍为$\ii a$。分母平方使它成为二阶极点，留数由解析因子的一阶项给出。
+
+仍用上半圆闭路。分解为
+\[
+f(z)=\frac1{(z-\ii a)^2}\,g(z),\qquad g(z)=(z+\ii a)^{-2}.
+\]
+内部极点 $\ii a$ 的阶数为2。把解析因子展开为 $g(\ii a)+g'(\ii a)(z-\ii a)+\cdots$，可见乘上二阶主因子后，负一次幂的系数正是 $g'(\ii a)$。计算得
+\[
+g'(z)=-2(z+\ii a)^{-3},\qquad
+\Res(f,\ii a)=g'(\ii a)
+=-\frac2{(2\ii a)^3}=\frac1{4\ii a^3}.
+\]
+圆弧上 $|f(z)|\le(R^2-a^2)^{-2}$，故弧积分模不超过 $\pi R/(R^2-a^2)^2$，趋于零。于是
+\[
+\int_{-\infty}^{\infty}\frac{\dd x}{(x^2+a^2)^2}
+=2\pi\ii\frac1{4\ii a^3}=\frac\pi{2a^3}.
+\]
+另对例~\ref{src:ex:m1-016}的$I(a)=\pi/a$求参数导数。链式法则给出
+\[\frac{\partial}{\partial a}(x^2+a^2)^{-1}
+=-(x^2+a^2)^{-2}(2a),\qquad
+I'(a)=\pi(-a^{-2})=-\frac\pi{a^2}.\]
+所以
+\[-2a\int_{-\infty}^{\infty}\frac{\dd x}{(x^2+a^2)^2}
+=-\frac\pi{a^2},\]
+除以$-2a$再次得到$\pi/(2a^3)$。对固定$a_0>0$，让$a$在$[a_0/2,3a_0/2]$内变化，导数的模受$3a_0/[x^2+(a_0/2)^2]^2$控制，后者在实轴可积，因此可以交换这一次参数求导与积分。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1,>=Stealth]
+\draw[bookaxis](-2.5,0)--(2.7,0)node[right]{$\Rea z$};\draw[bookaxis](0,-1)--(0,2.5)node[above]{$\Ima z$};
+\draw[physMain,thick](2,0)arc(0:180:2);\draw[bookaxis](.35,0)--(.95,0);\draw[bookaxis](60:2)arc(60:80:2);
+\fill(0,.9)circle(1.7pt)node[right]{$\ii a$};\fill(0,-.9)circle(1.7pt)node[right]{$-\ii a$};
+\node[below]at(-2,0){$-R$};\node[below]at(2,0){$R$};
+\end{tikzpicture}
+\caption{例~\ref{src:ex:m1-018}：相同上半圆只包住 $\ii a$，此处已是二阶极点；圆弧上被积函数按 $R^{-4}$ 衰减。}
+\label{fig:eg-1-14}
+\end{figure}
+
+在图\ref{fig:eg-1-14}确定的闭路内，负一次幂项由$g(z)$的一阶展开产生，这就是二阶极点处对$g$求一次导数的原因。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+在上半圆上，复坐标、圆弧半径和参数有相同量纲。分母是二次式的平方，被积函数在大圆上按半径负四次方衰减；半圆弧长再贡献一次长度，积分上界按半径负三次方趋零，其单位也是复坐标单位的负三次方。
+\end{limitcheck}
+\begin{olympiadext}
+将实轴积分的被积函数改成 $1/(z^2+a^2)^2$，求上半圆弧积分上界随 $R$ 的幂次。（提示：在圆上用反三角不等式估计分母，把路径每处共同满足的模上界乘以半圆的总弧长，见图~\ref{edition:variant:1-12}，原图~\ref{fig:eg-1-14}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[scale=1,>=Stealth]
+\draw[bookaxis](-2.5,0)--(2.7,0)node[right]{$\Rea z$};\draw[bookaxis](0,-1)--(0,2.5)node[above]{$\Ima z$};
+\draw[physMain,thick](2,0)arc(0:180:2);\draw[bookaxis](.35,0)--(.95,0);\draw[bookaxis](60:2)arc(60:80:2);
+\fill(0,.9)circle(1.7pt)node[right]{$\ii a$};\fill(0,-.9)circle(1.7pt)node[right]{$-\ii a$};
+\node[below]at(-2,0){$-R$};\node[below]at(2,0){$R$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-12}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+
+
+\section{本讲小结}
+\label{edition:sec:1-13}
+\begin{problem}
+从一幅相量图可读出哪些可测量的量？
+\end{problem}
+\begin{solution}[]
+复平面中乘法把伸缩和旋转合成一步，除法则给出两点对应的模之比与辐角之差。解析函数在一点附近对不同方向的微小增量施以同一复比例；它的实部和虚部因此分别满足拉普拉斯方程。闭路积分的局部贡献由极点处负一次幂的系数给出，选择积分路径时结合奇点位置和远处衰减。
+\end{solution}
+\begin{limitcheck}
+相量模有信号本身的量纲，相位差以弧度计。把时间原点平移，两路同频信号一同转过相同角度。若两支探头的灵敏度都乘同一无量纲增益，两路振幅以及合振幅一同放大，相位关系仍保持原值；两路同相时，合位移达到代数和。
+\end{limitcheck}
+\begin{olympiadext}
+两路信号相量为 $A$ 和 $iA$，延后四分之一周期重新设零时刻，求合相量及其振幅。（提示：先计算两相量之和，再给合相量乘共同的转动因子，用新原点的瞬时投影判断所取转角的正负，见图~\ref{edition:variant:1-13}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.45,0)--(3.25,0)node[right]{$\operatorname{Re}$};\draw[axis](0,-.3)--(0,1.85)node[above]{$\operatorname{Im}$};\draw[vecKin](0,0)--(1.35,0)node[below]{$A$};\draw[vecKin](0,0)--(0,1.35)node[left]{$iA$};\draw[auxLine](1.35,0)--(1.35,1.35)--(0,1.35);\draw[physMain,->](0,0)--(1.35,1.35);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-13}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:1-14}
+\begin{problem}
+等间隔的相位怎样筛掉谐波？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}\label{mp:complex:hw:1}\hypertarget{edq-8}{}
+求 $z^4=-16$ 的全部根，并求四根的和与积。
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-019}{四次方程中未知根的模与辐角}{
+\draw[->](-.4,0)--(3.2,0)node[right]{$ \Rea z $};\draw[->](0,-0.5)--(0,2.1)node[above]{$ \Ima z $};\draw[auxLine,dashed](0,0)circle(1.5);\draw[->,thick](0,0)--(40:1.5)node[above right]{$z=r\ee^{\ii\theta}$};\draw[->](.5,0)arc(0:40:.5);\node[right]at(.65,.27){$\theta$};\node[right]at(3.6,1){$z^4=-16$};
+}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{mp:complex:hw:7}\hypertarget{edq-9}{}
+【选做】对 $f(z)=x^2+\ii y^2$，判断在哪些点复可导，在哪些开区域解析，并求存在时的导数。
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-025}{沿实方向与虚方向求差商}{
+\draw[->](-.4,0)--(3,0)node[right]{$ x $};\draw[->](0,-0.3)--(0,2.5)node[above]{$ y $};\fill(.8,.7)circle(2pt)node[below right]{$z_0$};\draw[->,thick](.8,.7)--(2,.7)node[right]{$h\in\mathbb R$};\draw[->,thick](.8,.7)--(.8,1.9)node[above]{$\ii h$};
+}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{mp:complex:hw:8}\hypertarget{edq-10}{}
+【选做】逆时针沿 $|z|=2$，求 $\oint z\dd z/(z^2+1)$；另求 $\int_{-\infty}^{\infty}\dd x/(x^2+a^2)^2$，$a>0$。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-026}{圆周围道同时包围正、负虚轴上的两个极点}{
+\draw[->](-.4,0)--(3.5,0)node[right]{$ \Rea z $};\draw[->](0,-0.7)--(0,2.3)node[above]{$ \Ima z $};\draw[thick,->](2,0)arc(0:330:2);\draw[physMain](330:2)arc(330:360:2);\fill(0,1)circle(2pt)node[left]{$\ii$};\fill(0,-1)circle(2pt)node[left]{$-\ii$};\node[above right]at(1.3,1.5){$|z|=2$};
+}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{mp:complex:hw:9}\hypertarget{edq-11}{}
+设 $d>0,\kappa>0$。求满足 $|z-d|=\kappa|z+d|$ 的轨迹，分别讨论 $\kappa=1$ 和 $\kappa\ne1$，给出圆心与半径。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-027}{距离比模型的两个固定点与候选动点}{
+\draw[->](-3.2,0)--(3.2,0)node[right]{$x$};\fill(-1,0)circle(2pt)node[below]{$-d$};\fill(1,0)circle(2pt)node[below]{$ d $};\fill(0.5,1.7)circle(2pt)node[above]{$P(z)$};\draw[physMain](-1,0)--(0.5,1.7)node[midway,left]{$|z+d|$};\draw[physMain](1,0)--(0.5,1.7)node[midway,right]{$|z-d|$};
+}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{mp:complex:hw:10}\hypertarget{edq-12}{}
+变换 $w=1/z$，$z\ne0$，把圆 $|z-1|=1$ 变成什么轨迹？用代数方程求解，并解释为何圆上的 $z=0$ 要先排除。
+
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-028}{倒数映射定义在去掉原点的圆上}{
+\draw[->](-.4,0)--(3,0)node[right]{$ x $};\draw[->](0,-1.8)--(0,2.6)node[above]{$ y $};\draw[physMain,thick](1,0)circle(1);\draw[physMain](0,0)circle(2.5pt);\node[below left]at(0,0){删去};\fill(1,0)circle(1.5pt)node[below]{$1$};\draw[->](3.7,.4)--(5,.4)node[midway,above]{$w=1/z$};
+}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{mp:complex:hw:14}\hypertarget{edq-13}{}
+【选做】求 $\int_{-\infty}^{\infty}\dd x/[(x^2+a^2)(x^2+b^2)]$，$a,b>0$。分别处理 $a\ne b$ 与 $a=b$，求$b	o a$时的极限，说明两个结果怎样衔接。
+
+% 题设配图；与紧随其后的解答分别编号。
+\ExpansionDiagram{fig:audit-m-q-032}{两对虚轴极点及参数合并的可能性}{
+\draw[->](-.4,0)--(2.8,0)node[right]{$ \Rea z $};\draw[->](0,-2.8)--(0,3)node[above]{$ \Ima z $};\foreach \y/\lab in {1/\ii a,2/\ii b,-1/-\ii a,-2/-\ii b}{\fill(0,\y)circle(2pt)node[right]{$\lab$};}\node[right]at(1.4,.4){示意$a<b$};
+}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+各路信号的相位差无量纲。零频分量在所有通道中同向相加。延迟是时间量，一个谐波的角频率与延迟的乘积才是相位；当相邻通道的延迟恰为该谐波的整周期时，四个振幅相加到其中任意一路振幅的四倍。
+\end{limitcheck}
+\begin{olympiadext}
+四个相同探头依次延迟周期的四分之一，求合信号保留哪些整数次谐波。（提示：在每个谐波上分别构造四个单位相量，看该谐波每跨过一个探头所多出的相位与整周之比，见图~\ref{edition:variant:1-14}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[auxLine](0,0)circle(1);\foreach \a/\s/\p in {0/{0}/right,-90/{T/4}/below,180/{T/2}/left,90/{3T/4}/above}{\draw[vecKin](0,0)--(\a:1)node[\p]{$\s$};}\node[right]at(1.8,.2){基波的延迟};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-14}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:1-15}
+\begin{problem}
+极点在积分圆内移动会怎样改变积分？
+\end{problem}
+\begin{solution}[]
+\par\medskip\noindent\textbf{练习~\ref{mp:complex:hw:1}}\par\nobreak
+\begin{solution}\hypertarget{eda-8}{}
+图\ref{fig:audit-m-q-019}中未知根为$r\ee^{\ii\theta}$。模与辐角的方程分别确定半径和角间隔，图\ref{fig:hw-1-1}据此画出四个根。
+
+设 $z=r\ee^{\ii\theta}$。模长方程为 $r^4=16$，故 $r=2$；相位方程为 $4\theta=\pi+2k\pi$。取 $k=0,1,2,3$，得到
+\[
+z_k=2\ee^{\ii(\pi/4+k\pi/2)}.
+\]
+换成直角形式即 $\sqrt2(1+\ii)$、$\sqrt2(-1+\ii)$、$\sqrt2(-1-\ii)$、$\sqrt2(1-\ii)$。两两相对，故根的和为0。四个辐角之和为 $4\pi$，所以乘积为 $2^4\ee^{4\pi\ii}=16$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.1]
+\draw[bookaxis](-2.2,0)--(2.5,0)node[right]{$\Rea z$};\draw[bookaxis](0,-2.2)--(0,2.5)node[above]{$\Ima z$};
+\draw[bookguide](0,0)circle(2);\foreach\a/\lab in{45/z_0,135/z_1,225/z_2,315/z_3}{\draw[bookguide](0,0)--(\a:2);\fill(\a:2)circle(1.7pt)node[shift={(\a:.3)}]{$\lab$};}
+\draw[->](.55,0)arc(0:45:.55);\node at(22.5:.9){$\pi/4$};\node[below right]at(2,0){$2$};
+\end{tikzpicture}
+\caption{练习~\ref{mp:complex:hw:1}：四根在半径2的圆上每隔 $\pi/2$ 排列；相对的根相消，解释了根和为零。}\label{fig:hw-1-1}
+\end{figure}
+
+
+
+
+\end{solution}
+\par\medskip\noindent\textbf{练习~\ref{mp:complex:hw:7}}\par\nobreak
+\begin{solution}\hypertarget{eda-9}{}
+图\ref{fig:audit-m-q-025}中增量可沿实轴或虚轴趋零；本题的实部、虚部都具有连续偏导。
+图\ref{fig:hw-1-7}用于区分“在某点可导”和“在某开区域解析”。先求全部可导点。
+
+令 $u=x^2,v=y^2$。四个偏导为 $u_x=2x,u_y=0,v_x=0,v_y=2y$，柯西--黎曼条件是
+\[
+u_x=v_y,\quad u_y=-v_x
+\quad\Longleftrightarrow\quad x=y.
+\]
+偏导处处连续，故这条直线上的每一点都复可导，且 $f'=u_x+\ii v_x=2x$；直线外不复可导。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.15]
+\draw[bookaxis](-1.8,0)--(2.1,0)node[right]{$x$};\draw[bookaxis](0,-1.8)--(0,2.1)node[above]{$y$};
+\draw[bookcurve](-1.5,-1.5)--(1.65,1.65)node[above]{$x=y$};\fill(.8,.8)circle(1.7pt)node[below right]{$z_0$};
+\draw[bookguide](.8,.8)circle(.45);\node[right,align=left]at(2.3,.4){直线上：复可导\\任意小圆盘仍含不可导点};
+\end{tikzpicture}
+\caption{练习~\ref{mp:complex:hw:7}：可导点位于直线$x=y$上；直线上任一点的开圆盘都含有直线外的不可导点。}\label{fig:hw-1-7}
+\end{figure}
+
+还可在 $z_0=x_0+\ii x_0$ 处直接展开。增量 $h=\xi+\ii\eta$ 满足
+\[
+f(z_0+h)-f(z_0)=2x_0h+\xi^2+\ii\eta^2.
+\]
+最后一项的模不超过 $|h|^2$，除以 $h$ 后趋零，因此导数确为 $2x_0$。可导点集是一条线，没有非空开内部，所以不存在解析的非空开区域。
+
+图中以任意直线点为圆心画小圆，总有圆内点不在直线上；因此找不到全部可导的开邻域。
+\end{solution}
+\par\medskip\noindent\textbf{练习~\ref{mp:complex:hw:8}}\par\nobreak
+\begin{solution}\hypertarget{eda-10}{}
+图\ref{fig:audit-m-q-026}与图\ref{fig:ex-1-8}的圆周均取逆时针方向，$\pm\ii$都在内部，闭路积分为两个留数之和乘以$2\pi\ii$。
+
+第一积分的两个简单极点 $\ii,-\ii$ 都位于 $|z|=2$ 内，且
+\[
+\Res\left(\frac z{z^2+1},\pm\ii\right)
+=\left.\frac z{2z}\right|_{z=\pm\ii}=\frac12.
+\]
+闭路逆时针，故积分为 $2\pi\ii(1/2+1/2)=2\pi\ii$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.75]
+\draw[bookaxis](-2.6,0)--(2.8,0)node[right]{$\Rea z$};\draw[bookaxis](0,-2.5)--(0,2.6)node[above]{$\Ima z$};
+\draw[bookcurve](0,0)circle(2);\draw[bookaxis](25:2)arc(25:65:2);
+\fill(0,1)circle(2pt)node[right]{$\ii$};\fill(0,-1)circle(2pt)node[right]{$-\ii$};
+\node[below left]at(0,0){$O$};\node[below right]at(2,0){$2$};\node[above left]at(-1.4,1.5){$C$};
+\end{tikzpicture}
+\caption{题~\ref{mp:complex:hw:8}：闭曲线 $C:|z|=2$ 的方向及被积函数的奇点位置。}\label{fig:ex-1-8}
+\end{figure}
+
+第二积分取上半圆闭路，内部只有 $\ii a$ 这一二阶极点。写 $f=(z-\ii a)^{-2}g(z)$、$g=(z+\ii a)^{-2}$，得
+\[
+g'(z)=-2(z+\ii a)^{-3},\qquad
+\Res(f,\ii a)=g'(\ii a)=-\frac2{(2\ii a)^3}=\frac1{4\ii a^3}.
+\]
+半径 $R>a$ 的圆弧上，积分模不超过 $\pi R/(R^2-a^2)^2$，随 $R\to\infty$ 趋零。于是实积分等于 $2\pi\ii/(4\ii a^3)=\pi/(2a^3)$。作$x=au$的尺度变换，$\dd x=a\dd u$而分母带出$a^4$，故积分随参数按$a^{-3}$缩放。
+
+第一问沿圆闭合，需计入两个简单极点；第二问沿图\ref{fig:orig-014}的上半圆闭合，只计入 $\ii a$ 处的二阶极点。
+\end{solution}
+\par\medskip\noindent\textbf{练习~\ref{mp:complex:hw:9}}\par\nobreak
+\begin{solution}\hypertarget{eda-11}{}
+图\ref{fig:audit-m-q-027}中的$d$固定而$\kappa$可变；化为二次方程后还要单独处理二次项消失的情形。
+图\ref{fig:ex-1-9}中的两线段分别对应 $|z-d|$ 与 $|z+d|$，先平方消去距离根号。
+
+两边平方并展开，得
+\[
+(1-\kappa^2)(x^2+y^2+d^2)-2d(1+\kappa^2)x=0.
+\]
+当 $\kappa=1$，方程化为 $-4dx=0$，故轨迹为 $x=0$，即两定点的垂直平分线。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.94]
+\begin{scope}
+\draw[bookaxis](-1.6,0)--(1.7,0)node[right]{$x/d$};\draw[bookaxis](0,-1.5)--(0,1.8)node[above]{$y/d$};
+\draw[bookcurve](0,-1.3)--(0,1.4);\fill(-1,0)circle(1.5pt)node[below]{$-1$};\fill(1,0)circle(1.5pt)node[below]{$1$};
+\fill(0,1)circle(1.5pt)node[above right]{$P$};\draw[physMain](-1,0)--(0,1)--(1,0);\node at(0,-2){$\kappa=1$：$x=0$};
+\end{scope}
+\begin{scope}[shift={(6,0)}]
+\draw[bookaxis](-3.3,0)--(1.4,0)node[right]{$x/d$};\draw[bookaxis](0,-1.5)--(0,1.8)node[above]{$y/d$};
+\draw[bookcurve](-1.666667,0)circle(1.333333);\fill(-1.666667,0)circle(1.2pt)node[below left]{$C$};
+\fill(-1,0)circle(1.5pt)node[below]{$-1$};\fill(1,0)circle(1.5pt)node[below]{$1$};
+\fill(-1.666667,1.333333)circle(1.5pt)node[above]{$P$};\draw[physMain](-1,0)--(-1.666667,1.333333)--(1,0);
+\node at(-1,-2){示取 $\kappa=2$：圆};
+\end{scope}
+\end{tikzpicture}
+\caption{练习~\ref{mp:complex:hw:9}：两距离相等时为垂直平分线；右图取 $\kappa=2$，得到 $C=(-5d/3,0)$、半径 $4d/3$。两图按同一 $d$ 归一化。}\label{fig:ex-1-9}
+\end{figure}
+
+当 $\kappa\ne1$，除以 $1-\kappa^2$，记
+\[
+x_0=\frac{d(1+\kappa^2)}{1-\kappa^2},
+\]
+配方得到 $(x-x_0)^2+y^2=x_0^2-d^2$。右侧整理为 $4d^2\kappa^2/(1-\kappa^2)^2$，所以圆心为 $(x_0,0)$，半径为 $2d\kappa/|1-\kappa^2|$。圆心坐标随距离比改变而取正或负，半径由其正的长度给出。
+
+因原式两侧非负，平方没有引入伪解。$\kappa\to1$时圆心和半径都趋于无穷，有限区域内的圆弧越来越平直，并趋近$\kappa=1$时的轨迹$x=0$。
+
+当两距离相等时，图中动点在两定点的垂直平分线上；距离比改变后，圆心沿两定点所在实轴移动。
+\end{solution}
+\par\medskip\noindent\textbf{练习~\ref{mp:complex:hw:10}}\par\nobreak
+\begin{solution}\hypertarget{eda-12}{}
+图\ref{fig:audit-m-q-028}在$z=0$处标出空心点，倒数映射定义在圆的其余点上。图\ref{fig:ex-1-10}将原平面和像平面并列，便于对照点的对应关系。
+
+由 $w=1/z$ 得 $z=1/w$，有限像点必有 $w\ne0$。代入给定圆，
+\[
+\left|\frac1w-1\right|=1
+\quad\Longleftrightarrow\quad |1-w|=|w|.
+\]
+令 $w=u+\ii v$，平方得 $(1-u)^2+v^2=u^2+v^2$，故 $u=1/2$。这条直线不含 $w=0$，其任一点的逆像 $z=1/w$ 都满足原圆方程，因而没有漏掉有限像点。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.9]
+\draw[bookaxis](-.6,0)--(2.8,0)node[right]{$\Rea z$};\draw[bookaxis](0,-1.6)--(0,1.8)node[above]{$\Ima z$};
+\draw[bookcurve](1.2,0)circle(1.2);\fill[white](0,0)circle(2.5pt);\draw[physMain](0,0)circle(2.5pt);
+\fill(2.4,0)circle(1.5pt)node[below]{$2$};\fill(1.2,1.2)circle(1.5pt)node[above]{$1+\ii$};
+\node[below left]at(0,-.1){$0$（排除）};\draw[bookaxis](3.1,.45)--(4.3,.45)node[midway,above]{$1/z$};
+\begin{scope}[shift={(5.6,0)}]
+\draw[bookaxis](-.5,0)--(2.1,0)node[right]{$u$};\draw[bookaxis](0,-1.6)--(0,1.8)node[above]{$v$};
+\draw[bookcurve](.65,-1.45)--(.65,1.45)node[above]{$u=1/2$};\fill(.65,0)circle(1.5pt)node[below right]{$1/2$};
+\fill(.65,-.65)circle(1.5pt)node[right]{$(1-\ii)/2$};
+\end{scope}
+\end{tikzpicture}
+\caption{练习~\ref{mp:complex:hw:10}：圆过变换的奇点，有限像为直线 $u=1/2$。标出的两对点满足同一个倒数关系。}\label{fig:ex-1-10}
+\end{figure}
+
+原圆上的 $z=0$ 不在变换定义域中；沿圆趋近该点时 $|w|=1/|z|\to\infty$。所以像为整条直线 $\Rea w=1/2$。
+
+图中 $2\mapsto1/2$、$1+\ii\mapsto(1-\ii)/2$，两像的实部都为$1/2$，落在所得直线上。
+\end{solution}
+\par\medskip\noindent\textbf{练习~\ref{mp:complex:hw:14}}\par\nobreak
+\begin{solution}\hypertarget{eda-13}{}
+图\ref{fig:audit-m-q-032}中四个极点在$a=b$时两两合并，部分分式公式应先在$a\ne b$下使用。
+图\ref{fig:hw-1-14}把两个上半平面极点及其合并过程画出。分式拆开后，每项还可以分别使用图\ref{fig:orig-014}的路径，将参数换成相应的 $a$ 或 $b$。
+
+先设 $a\ne b$，令部分分式系数满足
+\[
+\frac1{(x^2+a^2)(x^2+b^2)}
+=\frac A{x^2+a^2}+\frac B{x^2+b^2}.
+\]
+比较分子得 $A+B=0$、$Ab^2+Ba^2=1$，故 $A=1/(b^2-a^2)$、$B=-A$。使用 $\int_{-\infty}^{\infty}\dd x/(x^2+a^2)=\pi/a$，积分为
+\[
+\frac{\pi/a-\pi/b}{b^2-a^2}=\frac\pi{ab(a+b)}.
+\]
+当$a=b$时，分母成为$(x^2+a^2)^2$。上半圆内部的$\ii a$是二阶极点，令$g(z)=(z+\ii a)^{-2}$，则
+\[
+g'(z)=-2(z+\ii a)^{-3},\qquad
+g'(\ii a)=-\frac2{(2\ii a)^3}=\frac1{4\ii a^3}.
+\]
+圆弧上的积分模受$\pi R/(R^2-a^2)^2$控制，随$R\to\infty$趋于零，故实积分为
+\[
+2\pi\ii\,g'(\ii a)=\frac\pi{2a^3}.
+\]
+另一方面，已经合并的式子$\pi/[ab(a+b)]$在$b\to a$时也趋于$\pi/(2a^3)$。固定正参数附近，被积函数受一个实轴可积函数控制，积分随参数连续；图中的两简单极点合并与这个有限极限相对应。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[bookaxis](-3,0)--(3.2,0)node[right]{$\Rea z$};\draw[bookaxis](0,-1)--(0,3)node[above]{$\Ima z$};
+\draw[bookcurve](-2.6,0)--(2.6,0);\draw[bookcurve](2.6,0)arc(0:180:2.6);
+\draw[->](-.9,0)--(-.3,0);\draw[->](55:2.6)arc(55:75:2.6);
+\fill(0,.9)circle(1.7pt)node[right]{$\ii a$};\fill(0,1.8)circle(1.7pt)node[right]{$\ii b$};
+\node[left]at(0,1.35){$a\ne b$};\node[right,align=left]at(3.8,1.1){$b\to a$：\\两个简单极点\\合并为二阶极点};
+\end{tikzpicture}
+\caption{练习~\ref{mp:complex:hw:14}：示意取 $a<b$；反序时两标记交换，闭路结论不变。分式拆分与参数合并极限对应两种局部极点结构。}\label{fig:hw-1-14}
+\end{figure}
+
+当 $b\to a$，两简单分式的系数发散而积分组合仍有有限极限；原函数的极点合并成二阶极点，与例~\ref{src:ex:m1-018}对应。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+简单极点的留数带有被积函数乘积分变量的量纲。极点留在圆内连续移动时，单位留数的积分保持不变。当圆收缩到只包住一个极点时，另一个极点仅通过该点处的解析因子进入留数；当两极点都在圆内，两个相反的简单留数之和为零。
+\end{limitcheck}
+\begin{olympiadext}
+沿半径 $R$ 的逆时针圆积分 $1/[(z-a)(z-2a)]$，$a>0$，分别求 $a<R<2a$ 与 $R>2a$ 的值。（提示：先拆为两个简单极点，再数圆内保留哪几个，分别列两个极点处的留数，并将两种半径下保留下的项目写开，见图~\ref{edition:variant:1-15}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[auxLine](0,0)circle(.95);\draw[physMain](0,0)circle(1.55);\draw[vecKin](22:1.55)arc(22:52:1.55);\foreach \sx/\s in {.65/a,1.3/{2a}}{\fill(\sx,0)circle(2pt)node[below]{$\s$};}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-15}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

@@ -1,0 +1,260 @@
+\chapter{运动区域中的物质与能量}
+\section{跟着流体走与站在原地看}
+\label{edition:sec:7-1}
+\begin{problem}
+移动探头何时能看见静止的温度波形？
+\end{problem}
+\begin{solution}[推导]
+水槽中染料摩尔浓度为 $c(x,y,z,t)$。若在固定位置采样，两次样品的浓度变化率是 $\partial_tc$。若把采样器固定在一只随水漂流的小浮标上，其轨道为 $\vct r(t)$，链式法则给出
+\[
+ \boxed{\frac{\dd}{\dd t}c(\vct r(t),t)=\partial_t c+
+ \dot x\partial_xc+\dot y\partial_yc+\dot z\partial_zc }.
+\]
+浮标的速度等于局部流速，此式左端称为物质导数，写成 $\mathrm Dc/\mathrm Dt=\partial_t c+(\vct v\cdot\nabla)c$。它把局部浓度随时钟的改变与浮标进入不同浓度区域引起的改变分开。对随水移动且保持浓度的色带，虽然色带通过固定探头时信号会变化，物质导数仍为零。
+
+\begin{statementwithdiagram}
+\begin{example}[迁移的温度波]\label{fld:q:travel}\hypertarget{edq-134}{}
+长直水渠中速度为 $u\vct e_x$，小温度扰动为 $T(x,t)-T_0=A\cos(kx-\omega t)$。求固定探头和随水漂动的探头分别测到的角频率。
+\lessonfig{fld:travel:q}{定点探头 $P$ 与沿渠运动的探头 $Q$。}{\draw[axis](0,0)--(6.1,0)node[right]{$x$};\draw[curve,domain=0:5.8,samples=100]plot(\x,{1.2+.45*cos(125*\x)});\draw[guide](1,0)--(1,1.7);\fill(1,0)circle(1.4pt)node[below]{$P$};\fill(3.2,0)circle(1.4pt)node[below]{$Q$};\draw[vecKin,->,thick](3.2,.35)--(4.45,.35)node[midway,above]{$u$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-134}{}
+图\ref{fld:travel:q}中 $P$ 的横坐标固定，故记录信号的角频率是 $|\omega|$。取 $Q$ 的初始坐标为 $x_0$，其后 $x=x_0+ut$。沿 $Q$ 的记录为
+\[
+ T_Q(t)=T_0+A\cos\{kx_0-(\omega-ku)t\}.
+\]
+\lessonfig{fld:travel:a}{时空图上的测量轨道与等相位线，取 $k,\omega,u>0$。}{\draw[axis](0,0)--(5.4,0)node[right]{$t$};\draw[axis](0,0)--(0,2.8)node[above]{$x$};\draw[physMain,thick](0,.25)--(4.8,1.35)node[right]{$Q$};\draw[auxLine,dashed](0,.3)--(3.4,2.45);\draw[auxLine,dashed](.6,0)--(4.4,2.4);\draw[auxLine,dashed](2.05,0)--(5.3,2.05);\node[above]at(2.75,2.25){等相位线};}
+图\ref{fld:travel:a}里，$Q$ 与等相位线的相对斜率决定相邻波峰被记录的时间差。故移动探头的角频率为 $|\omega-ku|$；当 $u=\omega/k$ 时，探头始终停留在同一相位。对 $T$ 作物质导数，也得到相同的相位变化率。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+探头速度乘波数与角频率同为逆时间。探头以相速度平移时，测得的温度不随时间改变。若探头静止，其连续读数仍按实验室的波动频率变化；让探头向反方向不断加速，它遇到相邻波峰所需的时间会比原周期更短。
+\end{limitcheck}
+\begin{olympiadext}
+温度波向右以 $c$ 传播，两探头分别以 $c/3$ 向右与向左移动。求两次记录的角频率之比。（提示：在同一个行波相位中代入两支探头的轨迹，在两个探头各自的轨迹上比较相邻峰到达时间，见图~\ref{edition:variant:7-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.05,0)--(3.65,0)node[right]{$t$};\draw[axis](0,-1.25)--(0,1.45)node[above]{$x$};\draw[vecKin](0,0)--(2.5,.68)node[right]{$c/3$};\draw[vecKin](0,0)--(2.5,-.68)node[right]{$-c/3$};\draw[auxLine](0,0)--(1.4,1.143)node[above]{$c$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{移动控制面的输运公式}
+\label{edition:sec:7-2}
+\begin{problem}
+伸缩控制体中质量的增量应使用哪一个速度？
+\end{problem}
+\begin{solution}[推导]
+考察体积 $V(t)$ 中某种广延量 $Q=\int_{V(t)}q\dd V$。其中 $q$ 是单位体积含量，表面每一点的运动速度为 $\vct w$。经过 $\Delta t$，界面一小片扫过的有向体积是 $(\vct w\cdot\vct n)\Delta t\dd S$，因此
+\[
+ \frac{\dd Q}{\dd t}
+ =\int_{V(t)}\partial_t q\,\dd V+\oint_{\partial V(t)}q\vct w\cdot\vct n\,\dd S.
+\]
+第一项在这一时刻的区域内逐点计算，第二项把新纳入和移出区域的内容计入。图\ref{fld:trans:sweep}中法向朝右，面向右移时，阴影薄层对积分贡献取正。
+\lessonfig{fld:trans:sweep}{移动面片在短时间扫过的体积由法向位移决定。}{\fill[highlightFill](1.9,0)--(2.55,.2)--(2.95,1.85)--(2.3,1.65)--cycle;\draw[physMain,thick](1.9,0)--(2.3,1.65);\draw[auxLine,dashed](2.55,.2)--(2.95,1.85);\draw[vecKin,->](2.13,.85)--(3.65,.48)node[right]{$\vct n$};\draw[vecKin,->,thick](2.22,1.35)--(3.4,1.72)node[right]{$\vct w\,\Delta t$};\node[left]at(1.95,.4){$t$};\node[right]at(2.6,.15){$t+\Delta t$};}
+若 $q$ 在流体中仅由随体运动输运，每单位时间单位体积的产额为 $s$，局部守恒律为 $\partial_t q+\nabla\cdot(q\vct v)=s$。代入上式并用散度定理，得到
+\[
+ \boxed{\frac{\dd Q}{\dd t}=\int_{V(t)}s\dd V
+ -\oint_{\partial V(t)}q(\vct v-\vct w)\cdot\vct n\,\dd S }.
+\]
+在流体中还存在扩散时，在 $q\vct v$ 上加扩散通量 $\vct j_{\rm d}$，最后一个面积分的被积矢量相应变成 $q(\vct v-\vct w)+\vct j_{\rm d}$。对于物质体积，流体与边界法向速度一致，剩下的跨界交换由扩散承担。
+\end{solution}
+\begin{limitcheck}
+扫过体积为面积乘控面法向位移，单位为立方米。控面随流体法向速度移动时，穿面的相对通量为零。若两控制截面以相同速度向下游移动，它们所围的体积维持不变；若两端的相对间距在增大，体积增长率等于截面积乘两个端面速度之差。
+\end{limitcheck}
+\begin{olympiadext}
+匀速不可压流经过等截面管，两控制截面分别以 $w_1,w_2$ 同向移动。求控制体质量增加率及它与 $u$ 的关系。（提示：用两端相对于截面的速度分别写入流与出流，分别对两端取向外为正的法线，见图~\ref{edition:variant:7-2}，原图~\ref{fld:pipe:q}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)--(6,0);\draw[physMain](0,1.35)--(6,1.35);\draw[physMain,thick](1,0)--(1,1.35)node[above]{$P$};\draw[physMain,thick](4.1,0)--(4.1,1.35)node[above]{$Q$};\draw[->](1,.42)--(1.7,.42)node[midway,below]{$w_P$};\draw[->](4.1,.42)--(5.75,.42)node[midway,below]{$w_Q$};\draw[vecKin,->,thick](2.05,.95)--(3.25,.95)node[midway,above]{$u$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-2}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{物质微团怎样改变体积}
+\label{edition:sec:7-3}
+\begin{problem}
+可压缩流体微团的密度怎样随膨胀改变？
+\end{problem}
+\begin{solution}[推导]
+在流体中跟踪由三条微小有向边 $\vct a,\vct b,\vct c$ 张成的体元。邻点相对速度满足 $\dot{\vct a}=(\nabla\vct v)\vct a$，其中 $(\nabla\vct v)_{ij}=\partial_jv_i$。短时间后，三条边同时受线性映射 $I+(\nabla\vct v)\dd t$ 作用，体积乘以这个映射的行列式。利用行列式对列的多线性，展开到一阶，
+\[
+ \det(I+A\dd t)=1+(A_{11}+A_{22}+A_{33})\dd t+O(\dd t^2).
+\]
+只有在原位置替换同向分量的项留在一阶。于是 $\mathrm D(\delta V)/\mathrm Dt=(\nabla\cdot\vct v)\delta V$。若微团的质量 $\rho\delta V$ 恒定，
+\[
+ \boxed{\frac{\mathrm D\rho}{\mathrm Dt}=-\rho\nabla\cdot\vct v }.
+\]
+从速度场算出的散度说明微团自身的压缩，$\partial_t\rho$ 则描述某一地点密度的时间记录。定点密度稳定的管流中，若各截面密度逐渐变化，二者可以有不同的数值。
+\end{solution}
+\begin{limitcheck}
+速度散度有逆时间量纲。散度为零时随体微团体积与密度均保持不变。当三个方向的相对伸长率之和趋零，体积变化的首阶贡献便相消；若各方向都以相同的正速率伸长，微团体积增加而密度按相反的指数衰减。
+\end{limitcheck}
+\begin{olympiadext}
+在速度场 $(ax,by,cz)$ 中放入密度 $\rho_0$ 的微小物质团，求一段时间后其体积与密度。（提示：沿三个方向追踪微团边长的伸长率，再用质量守恒，先让一个边长跟随相邻两粒子的间距变化，见图~\ref{edition:variant:7-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)rectangle(1.45,.7);\draw[auxLine](0,0)rectangle(2.02,1.12);
+\draw[vecKin](1.45,.35)--(2,.35)node[right]{$u_x=ax$};
+\draw[vecKin](.75,.7)--(.75,1.2)node[above]{$u_y=by$};
+\node[below]at(.95,-.05){第三方向 $u_z=cz$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{热传导的能量收支}
+\label{edition:sec:7-4}
+\begin{problem}
+两面散热不对称时最高温点在哪里？
+\end{problem}
+\begin{solution}[推导]
+对于静止的均匀固体，密度为 $\rho$，比热为 $c_p$，设温度变化范围内物性取常量。取任意固定小体积，单位体积发热功率为 $s_Q$，热流密度为 $\vct j_Q=-k\nabla T$，守恒律给出
+\[
+ \boxed{\rho c_p\partial_tT=-\nabla\cdot\vct j_Q+s_Q
+ =\nabla\cdot(k\nabla T)+s_Q}.
+\]
+在单一均匀材料中，$k$ 可提出散度，式子化为 $\partial_tT=\alpha\nabla^2T+s_Q/(\rho c_p)$，其中 $\alpha=k/(\rho c_p)$。现在考虑两种介质接合。若界面无储热且两侧紧密接触，夹在界面两边的极薄小柱两端热流相等，故 $k_1\partial_nT_1=k_2\partial_nT_2$，两侧均取从介质 1 指向介质 2 的法向 $\vct n$；理想接触又给出 $T_1=T_2$。若接触热阻为单位面积 $R_c$，法向流量 $j_n$ 连续，温差为 $T_1-T_2=R_cj_n$。在这个方程中，热阻的量纲是 $\mathrm{m^2K/W}$。
+
+\subsection{先找热量从哪里流出}
+把稳态方程在两截面之间的薄层积分，一条通道沿传热方向的总热功率 $P$ 满足 $P_{\mathrm{out}}-P_{\mathrm{in}}=\int s_Q\dd V$，其中两项分别取出口和入口截面上的热功率。例如电流密度为 $j_e$、电导率为 $\sigma$ 的均匀电阻材料，在直流下每单位体积的焦耳热功率为 $s_Q=j_e^2/\sigma$。材料内部沿路有热量加入，故不同截面上的热功率一般不同。到了无源的包覆层，各截面传递的 $P$ 才相同。
+
+对面积为 $A(n)$、与热流垂直的一族等温面，令 $n$ 是沿热流方向的距离。在温度只随 $n$ 改变的无源层中，$P=-kA(n)\,\dd T/\dd n$。因此
+\[
+ T_{\mathrm{in}}-T_{\mathrm{out}}
+ =P\int_{n_1}^{n_2}\frac{\dd n}{kA(n)} .
+\]
+积分给出以 $\mathrm{K/W}$ 计的热阻。平板内 $A$ 不随位置变，加厚一倍，阻值也加倍；圆筒内每单位长度的等温面面积为 $2\pi r$，同样厚的一层放在外侧，增加的热阻较小。若某处的法向热流密度为零，那是热流分向两侧的位置，应从这个面分别跟踪两路热功率。
+
+\begin{statementwithdiagram}
+\begin{example}[有源平板的最高温度在哪里]\label{fld:q:hotplate}\hypertarget{edq-135}{}
+均匀电阻板宽阔、厚 $L$，稳恒电流沿板面通过，在板内产生给定的均匀体热源 $s>0$。取厚度坐标 $0<x<L$，导热系数为 $k$。两侧恒温座都保持 $T_0$，但每单位面积从左右板面通向各自恒温座的热阻分别为 $R_L,R_R$。略去边缘散热，求左右散热功率密度、最高温度及其位置。左侧理想接触、右侧热阻 $R_R=L/k$ 时，哪一侧分走的热量更多？
+\lessonfig{fld:hotplate:q}{两面都可向恒温座放热，图中 $j_L,j_R$ 各自以流出板面为正。}{
+\fill[highlightFill](0,0)rectangle(2.7,1.2);\draw[physMain,thick](0,0)rectangle(2.7,1.2);
+\draw[physMain,very thick](-1.6,-.05)--(-1.6,1.25) (4.3,-.05)--(4.3,1.25);
+\draw[vecForce,->](-.05,.55)--(-1.4,.55)node[midway,above]{$j_L$};
+\draw[vecForce,->](2.75,.55)--(4.1,.55)node[midway,above]{$j_R$};
+\node at(1.35,.6){$s,k$};\node[above]at(-1.6,1.25){$T_0$};\node[above]at(4.3,1.25){$T_0$};
+\node[below]at(-.78,0){$R_L$};\node[below]at(3.48,0){$R_R$};
+\draw[axis](0,-.76)--(3.05,-.76)node[right]{$x$};\node[below]at(0,-.76){$0$};\node[below]at(2.7,-.76){$L$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-135}{}
+按图\ref{fld:hotplate:q}沿 $+x$ 统一给板内热流 $j(x)$ 取正。厚 $\dd x$ 的薄层每单位面积产生 $s\dd x$ 热功率，故 $\dd j/\dd x=s$。设 $j(x_*)=0$，则
+\[
+ j(x)=s(x-x_*),\quad j_L=-j(0)=sx_*,\quad j_R=j(L)=s(L-x_*).
+\]
+两路散热相加正好等于整板产生的 $sL$。由 $-kT'=j$，温度为 $T(x)=T_*-s(x-x_*)^2/(2k)$，顶点 $x_*$ 对应最高温度。从图中的温度为 $T_0$ 的两座分别走到顶点，途中先跨过外热阻，再穿过一段有源材料，得
+\begin{align*}
+ T_*-T_0&=R_Lsx_*+\frac{s x_*^2}{2k},\\
+ T_*-T_0&=R_Rs(L-x_*)+\frac{s(L-x_*)^2}{2k}.
+\end{align*}
+两式相减，$x_*^2$ 项消去，整理得
+\[
+ \frac{x_*}{L}=\frac{R_R+L/(2k)}{R_L+R_R+L/k}.
+\]
+代回上式即给出 $T_*$ 和两侧各自散走的热功率。对有限非负热阻，$x_*$ 处于板内；两侧热阻相同时，分流面恰在中心。
+\lessonfig{fld:hotplate:a}{左侧理想接触、右侧有热阻时的温度曲线与热流分向。竖直虚线通过最高温处。}{
+\draw[axis](0,0)--(4.9,0)node[right]{$x$};\draw[axis](0,0)--(0,2.65)node[above]{$T-T_0$};
+\draw[physMain,very thick,domain=0:4,samples=100]plot(\x,{2.12*(1-(\x-3)^2/9)});
+\draw[guide](3,0)--(3,2.12);\draw[guide](4,0)--(4,1.884);
+\node[below]at(3,0){$3L/4$};\node[below]at(4,0){$L$};\node[below]at(0,0){$0$};
+\draw[->](2.55,.63)--(1.35,.63);\draw[->](3.24,.63)--(3.83,.63);}
+在图\ref{fld:hotplate:a}指定的情形，$x_*=3L/4$，左座收走 $3sL/4$，右座收走 $sL/4$，温升为 $9sL^2/(32k)$。右侧接触较差，高温点向右移动，更多热量改走左路。让右热阻继续增大到绝热极限，$x_*\to L$，最高温恰在右表面，该处温度曲线的切线水平。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+厚板均匀发热的温升尺度为体热源密度乘厚度平方除以导热系数。两面冷却条件相同时，最高温点位于中面。在只有一侧能够向恒温座散热的极限，全部热功率由同一表面流出；绝热端的热流密度为零，最高温点落到这一表面，温度在该处有水平切线。
+\end{limitcheck}
+\begin{olympiadext}
+板厚 $L$，两恒温座温度相同，但左热阻为零，右端绝热。求每单位面积两侧散热功率与板内最大温升。（提示：从绝热端热流为零出发，先积分热流，再积分温度，取一端作为沿板厚积分的起点，见图~\ref{edition:variant:7-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,-.35)rectangle(3.3,.35);\draw[physMain](3.3,-.54)--(3.3,.54);\foreach \y in {-.48,-.25,0,.25}{\draw[auxLine](3.3,\y)--(3.5,{\y+.2});}\node[above]at(0,.4){$T_0$};\node[above]at(3.3,.6){$j=0$};\node at(1.65,0){均匀发热};\draw[<->](0,-.62)--(3.3,-.62)node[midway,below]{$L$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:7-5}
+\begin{problem}
+同一流体的局部变化与随体变化怎样区别？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[运动截面的质量读数]\label{fld:q:pipe}\hypertarget{edq-136}{}
+一段水平直管横截面 $A$，密度 $\rho$ 的水向右以速度 $u$ 流动。一对截面 $P,Q$ 在管内同时向右移动，速度分别为 $w_P,w_Q$，其中 $w_P<u<w_Q$。求两截面之间水的质量增长率，并分别求左右两端相对于区域的流入率。
+\lessonfig{fld:pipe:q}{两个端面分别运动，正方向统一向右。}{\draw[physMain](0,0)--(6,0);\draw[physMain](0,1.35)--(6,1.35);\draw[physMain,thick](1,0)--(1,1.35)node[above]{$P$};\draw[physMain,thick](4.1,0)--(4.1,1.35)node[above]{$Q$};\draw[->](1,.42)--(1.7,.42)node[midway,below]{$w_P$};\draw[->](4.1,.42)--(5.75,.42)node[midway,below]{$w_Q$};\draw[vecKin,->,thick](2.05,.95)--(3.25,.95)node[midway,above]{$u$};}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[圆筒保温层]\label{fld:q:lag}\hypertarget{edq-137}{}
+长直圆筒半径 $a$，外覆一层半径达 $b$、导热系数为 $k$ 的保温层。内外表面恒温分别为 $T_a>T_b$。保温层中没有热源，传热已达稳态。忽略端面散热，求单位长度的散热功率和径向温度。随后保留恒温内壁，把外壁改为向温度 $T_\infty<T_a$ 的静止环境散热，单位面积放热功率为 $h[T(b)-T_\infty]$，其中 $h>0$ 视为常量。随着 $b$ 从 $a$ 起增加，总散热怎样变化？取 $a=2.5\,\mathrm{mm}$、$k=0.050\,\mathrm{W/(m\,K)}$、$h=10\,\mathrm{W/(m^2K)}$，求散热最大时的外半径，并求此时相对于裸筒的散热功率比。
+\lessonfig{fld:lag:q}{同轴圆筒截面及材料层。}{\fill[gray!13](0,0)circle(1.6);\fill[white](0,0)circle(.75);\draw[physMain](0,0)circle(1.6);\draw[physMain](0,0)circle(.75);\draw[vecKin,->](0,0)--(.75,0)node[midway,above]{$a$};\draw[->](0,0)--(-1.13,1.13)node[midway,left]{$b$};\node[below]at(0,-.75){$T_a$};\draw[->](1.62,0)--(2.62,0);\node[right,align=left]at(2.68,0){恒温壁 $T_b$\\或环境 $T_\infty,h$};}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+探头沿轨迹的温变率以开尔文每秒计。均匀温度场中空间对流项为零。线性温度剖面的斜率有温差每长度的单位，探头沿轴移动的速度乘此斜率便有温变率的单位；若定点温变率趋零，保持读数恒定的探头速度也趋零。
+\end{limitcheck}
+\begin{olympiadext}
+管内温度为 $T_0+Ax+Bt$，流速为 $u$，温度斜率 $A\ne0$，探头可沿轴向匀速移动。求使温度记录恒定的速度，并判定探头何时随流体运动。（提示：把探头运动写成 $x=x_0+wt$，再与材料速度比较，同时给探头和液体取同一个轴向正方向，见图~\ref{edition:variant:7-5}，原图~\ref{fld:travel:a}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(5.4,0)node[right]{$t$};\draw[axis](0,0)--(0,2.8)node[above]{$x$};\draw[physMain,thick](0,.25)--(4.8,1.35)node[right]{$Q$};\draw[auxLine,dashed](0,.3)--(3.4,2.45);\draw[auxLine,dashed](.6,0)--(4.4,2.4);\draw[auxLine,dashed](2.05,0)--(5.3,2.05);\node[above]at(2.75,2.25){等相位线};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-5}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:7-6}
+\begin{problem}
+怎样从体积的变化反推穿越移动端面的物质？
+\end{problem}
+\begin{solution}[]
+\noindent\textbf{练习\ref{fld:q:pipe}}
+\begin{solution}\hypertarget{eda-136}{}
+图\ref{fld:pipe:q}中两端间距的时间导数是 $w_Q-w_P$，所以 $\dot M=\rho A(w_Q-w_P)$。分别考虑端面，左边相对流速 $u-w_P>0$，水从左边进入；右边相对流速 $u-w_Q<0$，水从右边进入。
+\lessonfig{fld:pipe:a}{两端相对通量都指向控制体内。}{\draw[physMain](1,0)rectangle(4,1.4);\draw[->,thick](-.3,.7)--(1.45,.7);\node[above]at(.45,1){$u-w_P$};\draw[->,thick](5.3,.7)--(3.55,.7);\node[above]at(4.75,1){$w_Q-u$};\node at(2.5,.7){控制体};}
+图\ref{fld:pipe:a}的两支箭头分别给出大小 $\rho A(u-w_P)$ 和 $\rho A(w_Q-u)$ 的流入率。相加后 $u$ 消去，余下与端面间距增大相同的质量增长率。
+\end{solution}
+\noindent\textbf{练习\ref{fld:q:lag}}
+\begin{solution}\hypertarget{eda-137}{}
+在图\ref{fld:lag:q}中取任意同轴圆柱面。单位长度上的稳态热功率 $P'$ 处处相同，故 $j_r=P'/(2\pi r)$。由傅里叶定律，
+\[
+ T_a-T(r)=\frac{P'}{2\pi k}\int_a^r\frac{\dd s}{s}
+ =\frac{P'}{2\pi k}\ln\frac ra,qquad
+ P'=\frac{2\pi k(T_a-T_b)}{\ln(b/a)}.
+\]
+\lessonfig{fld:lag:a}{以 $\ln(r/a)$ 作横轴，稳态温度沿直线下降。}{\draw[axis](0,0)--(4.8,0)node[right]{$\ln(r/a)$};\draw[axis](0,0)--(0,2.6)node[above]{$T$};\draw[physMain,thick](0,2)--(3.8,.65);\draw[guide](0,.65)node[left]{$T_b$}--(3.8,.65)--(3.8,0)node[below]{$\ln(b/a)$};\node[left]at(0,2){$T_a$};}
+温度为 $T(r)=T_a-(T_a-T_b)\ln(r/a)/\ln(b/a)$。图\ref{fld:lag:a}两端的温差除以横轴跨度给出直线斜率的大小；在普通 $r$ 坐标中，靠近内壁的斜率绝对值更大，恰与较小的过流面积相配。
+
+改为表面换热时，外壁温度 $T_s=T(b)$ 随厚度改变。先从内壁走到外壁，再从外壁走到环境，两个温降分别是
+\[
+ T_a-T_s=P'\frac{\ln(b/a)}{2\pi k},\qquad
+ T_s-T_\infty=P'\frac{1}{2\pi bh}.
+\]
+相加消去 $T_s$，得 $P'=(T_a-T_\infty)/R'(b)$，其中
+\[
+ R'(b)=\frac{\ln(b/a)}{2\pi k}+\frac1{2\pi bh},\qquad
+ \frac{\dd R'}{\dd b}=\frac{hb-k}{2\pi kh b^2}.
+\]
+第一项因包覆层加厚而上升，第二项因外表面积增加而下降。若 $a\ge k/h$，增厚总会降低散热功率；若 $a<k/h$，从裸筒起加一薄层反会增大散热，直至 $b_c=k/h$，此后散热才开始下降。
+\lessonfig{fld:lag:crit}{取 $k/(ha)=2$。外半径为裸筒的两倍时，两种热阻的变化率相消。}{
+\draw[axis](.55,0)--(5.2,0)node[right]{$b/a$};\draw[axis](.60,0)--(.60,2.45)node[above]{$P'(b)/P'(a)$};
+\draw[guide](.60,1.55)--(4.95,1.55);
+\draw[physMain,thick,domain=1:6.2,samples=100]plot({.8*\x},{3.1/(ln(\x)+2/\x)});
+\draw[guide](1.6,0)--(1.6,1.831);\fill(1.6,1.831)circle(1.3pt);
+\node[below]at(.8,0){$1$};\node[below]at(1.6,0){$2$};\node[below]at(4,0){$5$};\node[left]at(.60,1.55){$1$};}
+代题给数据，$b_c=5.0\,\mathrm{mm}=2a$。裸筒的单位长度热阻是 $1/(2\pi ah)$，而临界时是 $(1+\ln 2)/(2\pi k)$。以同一温差比较，图\ref{fld:lag:crit}的功率峰为 $P'(b_c)/P'(a)=2/(1+\ln2)\simeq1.181$。这个增幅来自新增的外表面积。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+相对体积流率为面积乘相对法向速度。两端同速平移且截面固定时，控制体长度恒定。把两个控制端的速度都调到与水流一样时，每端的相对通量各自趋零；当右截面相对左截面逐渐跑快时，所包围的体积和其中质量相应增长。
+\end{limitcheck}
+\begin{olympiadext}
+等截面水平管中流速为 $u>0$，左控制面以 $u/2$、右控制面以 $2u$ 向右移动。求两端各自的相对入流率与控制体体积变化率。（提示：在左右端分别给控制面指定向外法线，见图~\ref{edition:variant:7-6}，原图~\ref{fld:pipe:a}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](1,0)rectangle(4,1.4);\draw[->,thick](-.3,.7)--(1.45,.7);\node[above]at(.45,1){$u-w_P$};\draw[->,thick](5.3,.7)--(3.55,.7);\node[above]at(4.75,1){$w_Q-u$};\node at(2.5,.7){控制体};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-6}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}

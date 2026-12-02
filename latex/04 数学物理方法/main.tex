@@ -1,0 +1,39 @@
+% !TEX program = xelatex
+\documentclass[11pt,openany,fontset=fandol]{ctexbook}
+\input{preamble}
+% Keep the statement and its diagram together when the pair fits on one printed page.
+\newsavebox{\statementdiagram}
+\newenvironment{statementwithdiagram}{%
+  \par\addvspace{.55\baselineskip}\setbox\statementdiagram=\vbox\bgroup
+  \hsize=\linewidth\relax
+}{%
+  \par\egroup
+  \ifdim\dimexpr\ht\statementdiagram+\dp\statementdiagram\relax>\dimexpr\textheight-\topskip\relax
+    \unvbox\statementdiagram
+  \else
+    \box\statementdiagram
+  \fi\par
+}
+\input{edition-style}
+\AtBeginDocument{\hypersetup{pdftitle={物理竞赛数学讲义·数学物理方法},pdfsubject={竞赛工程修订版},pdfdisplaydoctitle=true}}
+\begin{document}
+\frontmatter
+\begin{titlepage}\centering\vspace*{27mm}
+{\Large 物理竞赛数学讲义\par}\vspace{12mm}
+{\Huge\bfseries 数学物理方法\par}\vspace{9mm}
+{\large 复相位、频谱、传播与扩散\par}
+\vfill{\large 二〇二六年\par}\end{titlepage}
+\input{preface}
+\par\noindent\textbf{角度与方向}\quad 平面直角坐标中，极角 $\theta$ 从 $+x$ 轴逆时针量起。球坐标的天顶角从 $+z$ 轴量起，方位角由 $+x$ 朝 $+y$ 增大。光线与界面法线的夹角、摆角和装置的转角由各题图规定。\par
+\tableofcontents\mainmatter
+\input{chapters/01-complex}
+\input{chapters/01-response}
+\input{chapters/02-transform}
+\input{chapters/03-spectral}
+\input{chapters/04-wave}
+\input{chapters/05-characteristics}
+\input{chapters/05-green}
+\input{chapters/06-optics}
+\input{chapters/07-wkb}
+\InputIfFileExists{series-case.tex}{}{}
+\end{document}

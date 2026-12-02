@@ -1,0 +1,68 @@
+\subsection{重力场中的两条曲线}
+在两点之间比较下滑时间，曲线改变时重力决定各点的速度；把一根链的两端钉住，曲线改变时链的总长固定，重心高度决定势能。两种问题都先取弧元 $ds=\sqrt{1+y'^2}\,dx$，再由各自的物理过程给这个弧元配上不同的权。
+
+\begin{statementwithdiagram}
+\begin{example}[最速降线由哪一个圆生成]\label{ex:varfast}\hypertarget{edq-129}{}
+质点从 $A$ 静止沿固定光滑轨道滑到右下方的 $B$，重力均匀。以 $A$ 为原点，取竖直向下为 $y$ 正向，$B=(D,H)$。设 $0<D/H<\pi/2$，求下滑时间取驻值的单调下降轨道及其用时。
+\CalcFig{fig:varfastq}{两端给定，两条备选轨迹在相同高度有相同速率}{
+\draw[axis](0,0)--(4,0)node[right]{$x$};\draw[axis](0,0)--(0,-2.3)node[below]{$y$};
+\draw[auxLine](0,0)--(2.620,-1.923);\draw[physMain,domain=0:167,samples=100]plot({.974*(rad(\x)-sin(\x))},{-.974*(1-cos(\x))});
+\node[above left]at(0,0){$A$};\node[right]at(2.62,-1.92){$B$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-129}{}
+图\ref{fig:varfastq}中小珠降至 $y$ 时速度为 $\sqrt{2gy}$，故 $T=\int_A^Bds/\sqrt{2gy}$。在 $y>0$ 上以 $x$ 为自变量，$F=\sqrt{(1+y'^2)/(2gy)}$。由 $F-y'F_{y'}=\text{常数}$，令 $y(1+y'^2)=2a$，其中 $a>0$ 是待定长度。于是
+\[
+ \frac{\dd x}{\dd y}=\sqrt{\frac{y}{2a-y}},\qquad y=a(1-\cos u).
+\]
+取 $0<u<\pi$，由于 $dy=a\sin u\,du$，得 $dx=a(1-\cos u)\,du$。从 $A$ 起积分给出 $x=a(u-\sin u)$。终点决定 $D/H=(u_B-\sin u_B)/(1-\cos u_B)$ 和 $a=H/(1-\cos u_B)$。前一比值在 $(0,\pi)$ 内从零增到 $\pi/2$，可用二分法求 $u_B$。其单调性也可由 $2(1-\cos u)>u\sin u$ 看出，后者即 $2\tan(u/2)>u$。
+\CalcFig{fig:varfasta}{圆沿起点水平线滚动，圆周上的标记描出下滑轨迹}{
+\draw[auxLine](-.4,0)--(4.3,0);
+\draw[physMain,domain=0:160,samples=100]plot({rad(\x)-sin(\x)},{-(1-cos(\x))});
+\coordinate(C)at(2.0944,-1);\coordinate(P)at(1.2284,-1.5);\draw[auxLine](C)circle(1);\draw[vecKin](C)--(P)node[midway,below]{$a$};\node[right]at(C){$C$};\fill(P)circle(1.4pt)node[below left]{$P$};\node[above]at(0,0){$A$};}
+图\ref{fig:varfasta}中圆心沿 $x=au$ 移动，圆上标记给出上述参数方程。沿此弧 $ds=2a\sin(u/2)\,du$，而 $v=2\sqrt{ga}\sin(u/2)$，故 $T=\sqrt{a/g}\,u_B$。用 $y$ 作自变量时，时间被积函数为 $(2gy)^{-1/2}\sqrt{1+x_y^2}$，对 $x_y$ 严格凸；与驻值支相切的一次函数给出任意同端单调轨道的时间下界，等号对应本题的摆线。第~\ref{sec:abel-tauto}~节从不同释放点到同一槽底的计时回推轨形，到时条件与这里的变分条件各自导出一个摆线弧。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}[定长悬链的弯曲与拉力]\label{ex:varchain}\hypertarget{edq-130}{}
+均匀软链长 $\ell$，两端等高，相距 $2d<\ell$。以链最低点为原点，$y$ 向上，线密度为 $\mu$。求形状及最低点张力。
+\CalcFig{fig:varchainq}{两个悬点之间保留同一长度的链}{\draw[auxLine](-2,{1.7*(cosh(2/1.7)-1)})--(2,{1.7*(cosh(2/1.7)-1)});\draw[physMain,domain=-2:2,samples=100]plot(\x,{1.7*(cosh(\x/1.7)-1)});\foreach \x in {-2,2}{\fill(\x,{1.7*(cosh(2/1.7)-1)})circle(1.7pt);}\draw[<->](-2,1.8)--node[above]{$2d$}(2,1.8);\node[below]at(0,0){$O$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-130}{}
+图\ref{fig:varchainq}的链形使 $U=\mu g\int y\,ds$ 取驻值，并且 $\int ds=\ell$。用一个常数乘上长度约束，除以 $\mu g$ 后，合并的被积函数可写成 $(y+a)\sqrt{1+y'^2}$。它无显含的 $x$，故 $(y+a)/\sqrt{1+y'^2}$ 为常数。在最低点 $y=y'=0$，这个常数为 $a$。向右取上升支，分离变量再积分，得
+\[
+ x=a\operatorname{arcosh}(1+y/a),\qquad y=a[\cosh(x/a)-1],\qquad \ell=2a\sinh(d/a).
+\]
+令 $z=d/a$，则 $\ell/(2d)=\sinh z/z$ 由 1 单调升到无穷，可唯一求出 $a$。取图\ref{fig:varchaina}中从最低点到 $x$ 的一段，水平张力 $H_0$ 沿链恒定，竖直张力为 $\mu g s$。由 $s=a\sinh(x/a)$ 和 $y'=\sinh(x/a)$，得 $H_0=\mu g s/y'=\mu g a$。
+\CalcFig{fig:varchaina}{链段的两端张力与该段的重力}{\draw[physMain,domain=0:2,samples=100]plot(\x,{1.6*(cosh(\x/1.6)-1)});\draw[vecForce](0,0)--(-1.05,0)node[left]{$H_0$};\draw[vecForce](2,1.421)--(2.65,2.46)node[right]{$T$};\draw[vecForce](1.08,.42)--(1.08,-.53)node[below]{$\mu g s$};}
+链只比 $2d$ 稍长时，$\ell-2d\simeq d^3/(3a^2)$，而中央垂度约为 $d^2/(2a)$。长度越接近水平跨度，所需水平张力越大。
+\end{solution}
+
+\subsection{两个圆环之间的肥皂膜}
+\begin{statementwithdiagram}
+\begin{example}[旋转薄膜的细腰]\label{ex:varsoap}\hypertarget{edq-131}{}
+两个同轴圆环半径均为 $R$，沿轴相距 $2d$。忽略膜重和内外压差，膜的两面具有相同而恒定的表面张力。求连通、光滑且关于中面对称的旋转膜的面积驻值形状，求有解的环距范围。
+\CalcFig{fig:varsoapq}{两环共轴，中面的膜半径等待确定}{\draw[auxLine](-2.6,0)--(2.9,0)node[right]{$x$};\foreach \x in {-1.8,1.8}{\draw[physMain](\x,0)ellipse(.28 and 1.15);}\draw[<->](-1.8,-1.5)--node[below]{$2d$}(1.8,-1.5);\draw[vecKin](1.8,0)--(1.8,1.14)node[right]{$R$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-131}{}
+图\ref{fig:varsoapq}中取 $r(x)$ 为到轴的半径，薄环带面积 $2\pi r\sqrt{1+r'^2}\,dx$。两面表面能为 $2\gamma A$，驻值形状可直接由面积 $A$ 求得。横坐标不显含，故 $r/\sqrt{1+r'^2}=a$，其中 $a=r(0)$ 是腰半径。于是
+\[
+ r=a\cosh(x/a),\qquad R=a\cosh(d/a),\qquad \frac dR=\frac{u}{\cosh u},\quad u=d/a .
+\]
+图\ref{fig:varsoapa}的峰点满足 $u\tanh u=1$，数值为 $u_*=1.19968$，$d/R=0.66274$。小于该值时有粗、细两种驻值腰；等于该值时两支重合；更大的间距无法维持这种光滑连通的驻值膜。当两环十分靠近时，粗腰支趋近半径 $R$ 的短圆筒。若另允许薄膜断开成为两个圆盘，还需比较面积 $2\pi R^2$ 与连通膜面积 $2\pi a^2(u+\tfrac12\sinh 2u)$，才能比较这两种拓扑形态的表面能。
+\CalcFig{fig:varsoapa}{给定环距的横线与曲线交点决定可能的腰半径}{\draw[axis](0,0)--(5,0)node[right]{$u$};\draw[axis](0,0)--(0,2.45)node[above]{$d/R$};\draw[physMain,domain=0:4.5,samples=100]plot(\x,{3*\x/cosh(\x)});\draw[auxLine](0,1.48)--(4.2,1.48);\draw[auxLine](1.2,0)--(1.2,1.988);\node[below]at(1.2,0){$u_*$};}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+最速降线的半径尺度由端点的长度决定。将整个装置按 $\lambda$ 放大，重力下滑时间按 $\sqrt\lambda$ 增长。对于肥皂膜，轴向间距与圆环半径的比值控制两支能否存在；等比例放大后曲线的无量纲形状不变，每一环带的面积和表面能都按比例尺的平方改变。
+\end{limitcheck}
+\begin{olympiadext}
+两组同轴圆环采用同一种液体，忽略膜重与压差，放大前后均跟踪同一条粗腰或细腰驻值支。两个同半径的环以固定跨径比放大，连通肥皂膜面积怎样变化？（提示：端点方程只含 $d/R$ 及 $d/a$，见图~\ref{edition:variant:6-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$R$};\draw[axis](0,0)--(0,1.65)node[above]{$A_{\rm film}$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x*\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

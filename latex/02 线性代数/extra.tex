@@ -1,0 +1,276 @@
+\chapter{从接线图读出矩阵的秩与互易性}
+一张电阻网络图里，支路电流彼此受节点约束，节点电势又可同时加上常数。把这两件事分开，线性方程的秩、零空间和二次型都有了可以测量的含义。本讲取普通正电阻网络，导线的电阻归入相应支路，电源通过指定节点送入或抽走电流。
+
+\section{关联矩阵与功率}
+\label{edition:sec:10-1}
+\begin{problem}
+为何支路箭头可自行取向，而测得的总发热相同？
+\end{problem}
+\begin{solution}[推导]
+给每条边任选方向。若第 $e$ 条边从 $a$ 指向 $b$，便把关联矩阵 $B$ 的第 $e$ 列写成 $\boldsymbol e_a-\boldsymbol e_b$。图\ref{lin-edge}把这个约定同电流、电压接在一起。记节点电势列为 $u$，支路电导所成对角阵为 $G$，支路电流列为 $j$，外界注入节点的电流列为 $i$。欧姆定律和节点电流定律依次成为
+\[
+ j=GB^{\mathsf{T}}u,\qquad Bj=i,\qquad Lu=i,\qquad L=BGB^{\mathsf{T}}.
+\]
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](0,0)--(1,0) (2.7,0)--(3.8,0);\draw[physMain](1,-.22)rectangle(2.7,.22);
+\fill(0,0)circle(2pt)node[below]{$a$};\fill(3.8,0)circle(2pt)node[below]{$b$};
+\draw[vecForce,->](.8,.65)--node[above]{$j_e$}(2.9,.65);
+\node[below]at(1.85,-.26){$g_e$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{lin-edge}{\small 图\thefigure\quad 边方向规定了压降和正电流的方向}\end{minipage}
+\end{center}
+
+反向选边时，$B$ 的一列和相应 $j_e$ 同时变号，$L$ 保持原值。把 $u^{\mathsf{T}}$ 乘在方程左边，得到
+\[
+ u^{\mathsf{T}}Lu=\sum_e g_e(u_a-u_b)^2=\sum_e R_e j_e^2 .
+\]
+右边正是焦耳功率。零功率要求每条边的两端等势；连通网络中只剩一种自由度，即所有电势同步升高。由此 $\ker L$ 由全一列向量张成，$n$ 个节点的 $L$ 秩为 $n-1$。$L$ 为实对称阵，其像空间是全一列向量的正交补，恰好对应 $\sum i_a=0$。选择一处地线，就用一个测量约定消去了零空间。
+\end{solution}
+\begin{limitcheck}
+支路功率 $g(\Delta V)^2$ 以瓦计。反转参考方向同时改变压降和电流的符号，乘积保持原值。电阻两端电势逐渐接近时，支路电流按电压差的一次幂减小，功耗则按二次幂减小；在相同压差下把电导扩大两倍，电流和发热功率会同时加倍。
+\end{limitcheck}
+\begin{olympiadext}
+电阻 $R$ 两端电压依次是 $3U,U$。把正支路方向从左向右改为从右向左，分别写出两种约定下的电流与焦耳功率。（提示：支路方向反转即关联矩阵相应列乘 $-1$，两种约定均以同一电阻作为被动元件，见图~\ref{edition:variant:10-1}，原图~\ref{lin-edge}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](0,0)--(1,0) (2.7,0)--(3.8,0);\draw[physMain](1,-.22)rectangle(2.7,.22);
+\fill(0,0)circle(2pt)node[below]{$a$};\fill(3.8,0)circle(2pt)node[below]{$b$};
+\draw[vecForce,->](.8,.65)--node[above]{$j_e$}(2.9,.65);
+\node[below]at(1.85,-.26){$g_e$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:10-1}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{例题一\quad 交换送流端与测压端}\hypertarget{edq-120}{}
+\label{edition:sec:10-2}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+四个节点 $A,B,C,D$ 围成方形，各边的电阻均为 $R$。在图\ref{lin-sq}中，从 $A$ 注入 $I$，从 $B$ 抽走 $I$，另两点接理想电压表。求 $V_D-V_C$。随后电流源改接 $D,C$，求原来两电极的开路电势差 $V_A-V_B$，并说明对一般连通正电阻网的结论。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain](0,0)rectangle(3.1,1.75);
+\foreach \x/\y/\ang in {1.55/0/0,1.55/1.75/0,0/.875/90,3.1/.875/90}{
+ \begin{scope}[shift={(\x,\y)},rotate=\ang]\draw[fill=white](-.29,-.11)rectangle(.29,.11);\end{scope}}
+\node at(1.55,1.40){$R$};\node at(1.55,.35){$R$};
+\node at(.36,.875){$R$};\node at(2.74,.875){$R$};
+\foreach \x/\y/\s/\pos in {0/1.75/A/above,3.1/1.75/B/above,3.1/0/C/below,0/0/D/below}{\fill(\x,\y)circle(2pt)node[\pos]{$\s$};}
+\draw[->](-1,1.75)--(-.12,1.75);\draw[->](3.22,1.75)--(4.1,1.75);
+\node[left]at(-1,1.75){$I$};\node[right]at(4.1,1.75){$I$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{lin-sq}{\small 图\thefigure\quad 方形网络上的送流端与测压端}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\end{problem}
+\begin{solution}
+图\ref{lin-paths}中 $AB$ 的直接通路与 $A$ 经 $D,C$ 到 $B$ 的绕行通路并联。两路电阻比为 $1:3$，绕行支路电流沿 $D\to C$，大小为 $I/4$，故 $V_D-V_C=IR/4$。\hypertarget{eda-120}{}
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain](0,0)--(1,0)--(1,1)--(4,1)--(4,0)--(5,0);
+\draw[physMain](1,0)--(1,-.8)--(4,-.8)--(4,0);
+\node[left]at(0,0){$A$};\node[right]at(5,0){$B$};
+\draw[vecForce,->](1.25,1.28)--node[above]{$3I/4$}(3.75,1.28);
+\draw[vecForce,->](1.25,-1.12)--node[below]{$I/4$}(3.75,-1.12);
+\fill(2,-.8)circle(2pt)node[above]{$D$};\fill(3,-.8)circle(2pt)node[above]{$C$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{lin-paths}{\small 图\thefigure\quad 把并联的两条电流路径展开}\end{minipage}
+\end{center}
+
+为解释第二次读数，记两次注流列为 $i_1=I(\boldsymbol e_A-\boldsymbol e_B)$ 与 $i_2=I(\boldsymbol e_D-\boldsymbol e_C)$，相应电势列为 $u_1,u_2$。利用 $L^{\mathsf{T}}=L$，
+\[
+ i_2^{\mathsf{T}}u_1=(Lu_2)^{\mathsf{T}}u_1
+ =u_2^{\mathsf{T}}Lu_1=i_1^{\mathsf{T}}u_2.
+\]
+左边是 $I$ 乘第一次的 $V_D-V_C$，右边是 $I$ 乘第二次的 $V_A-V_B$，两个读数均为 $IR/4$。证明中只用到节点方程与电导矩阵的对称性，所以可以把四边形换成任意连通正电阻网。同样的送流方向和测压方向由 $i_1,i_2$ 的符号保留下来。
+\end{solution}
+\begin{limitcheck}
+互阻的单位为欧姆。送流和测压两端口各反向一次，最终互阻与原来同号。若把两表笔接到一对严格等势的节点，无论选择哪一只作正端，所读互阻都为零；只有一个端口反向时，读到的开路电压与原来大小相等、符号相反。
+\end{limitcheck}
+\begin{olympiadext}
+沿例题方形的 $A\to B$ 注流测 $V_C-V_D$；再沿 $C\to D$ 注流测 $V_A-V_B$。两次源电流同为 $I$，求读数。（提示：先认清 $C,D$ 的顺序，把它同绕行支路的电流方向比较，按表笔先后次序书写两个有向电压，使反号来源清楚可读，见图~\ref{edition:variant:10-2}，原图~\ref{lin-sq}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain](0,0)rectangle(3.1,1.75);
+\foreach \x/\y/\ang in {1.55/0/0,1.55/1.75/0,0/.875/90,3.1/.875/90}{
+ \begin{scope}[shift={(\x,\y)},rotate=\ang]\draw[fill=white](-.29,-.11)rectangle(.29,.11);\end{scope}}
+\node at(1.55,1.40){$R$};\node at(1.55,.35){$R$};
+\node at(.36,.875){$R$};\node at(2.74,.875){$R$};
+\foreach \x/\y/\s/\pos in {0/1.75/A/above,3.1/1.75/B/above,3.1/0/C/below,0/0/D/below}{\fill(\x,\y)circle(2pt)node[\pos]{$\s$};}
+\draw[->](-1,1.75)--(-.12,1.75);\draw[->](3.22,1.75)--(4.1,1.75);
+\node[left]at(-1,1.75){$I$};\node[right]at(4.1,1.75){$I$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:10-2}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{例题二\quad 一条跨接线改变多少电阻}\hypertarget{edq-121}{}
+\label{edition:sec:10-3}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+在刚才的方形网络上，仍用 $A,B$ 两端测等效电阻。在 $D,B$ 之间额外接上电阻 $r>0$，如图\ref{lin-bridge}。求等效电阻随 $r$ 的变化，并从矩阵方程看出这次改线只增加了一个秩一矩阵。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain](0,0)rectangle(3.1,1.9);\draw[auxLine,dashed,thick](0,0)--(3.1,1.9)node[midway,above left]{$r$};
+\foreach \x/\y/\s/\pos in {0/1.9/A/above,3.1/1.9/B/above,3.1/0/C/below,0/0/D/below}{\fill(\x,\y)circle(2pt)node[\pos]{$\s$};}
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{lin-bridge}{\small 图\thefigure\quad 方形四边均为 $R$，斜支路为 $r$}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\end{problem}
+\begin{solution}
+以 $B$ 为零电势点，原来删去地线行列的矩阵记作 $\boldsymbol{L}_0$。记 $\boldsymbol{d}$ 为向 $D$ 注入单位电流、从地线抽走的向量。跨接线上 $D\to B$ 的电流为 $J=\boldsymbol{d}^{\mathsf{T}}\boldsymbol{u}/r$。图\ref{lin-inject}把新支路对原网络的作用写成向 $D$ 抽去 $J$，得到\hypertarget{eda-121}{}
+\[
+ \boldsymbol{u}=\boldsymbol{L}_0^{-1}(\boldsymbol{i}-J\boldsymbol{d}),\qquad (\boldsymbol{L}_0+r^{-1}\boldsymbol{d}\boldsymbol{d}^{\mathsf{T}})\boldsymbol{u}=\boldsymbol{i} .
+\]
+$\boldsymbol{d}\boldsymbol{d}^{\mathsf{T}}$ 的所有列均为 $\boldsymbol{d}$ 的数倍，矩阵秩为一。从第一式两端取 $\boldsymbol{d}^{\mathsf{T}}$，可先解出电流
+\[
+ J=\frac{\boldsymbol{d}^{\mathsf{T}}\boldsymbol{L}_0^{-1}\boldsymbol{i}}{r+\boldsymbol{d}^{\mathsf{T}}\boldsymbol{L}_0^{-1}\boldsymbol{d}}.
+\]
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain](0,-.75)rectangle(3.25,.85);\node at(1.6,.06){原四边形};
+\fill(0,.42)circle(1.8pt)node[above left]{$D$};\fill(3.25,.42)circle(1.8pt)node[above right]{$B$};
+\draw[->](-.04,.42)--(-1.0,.42);\draw[->](4.25,.42)--(3.3,.42);
+\node[above]at(-.72,.42){$J$};\node[above]at(3.95,.42){$J$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{lin-inject}{\small 图\thefigure\quad 先在原网络上叠加一对等量反向的节点电流}\end{minipage}
+\end{center}
+
+原网络在 $A,B$ 通以 $I$ 时，$V_D-V_B=IR/2$；在 $D,B$ 通以单位电流时，两条 $2R$ 路径并联，所以 $\boldsymbol{d}^{\mathsf{T}}\boldsymbol{L}_0^{-1}\boldsymbol{d}=R$。再用上题互易性，从 $D,B$ 送入 $J$ 对 $A,B$ 产生的电势差为 $JR/2$。原 $A,B$ 两端电势差 $3IR/4$ 在改线后下降 $JR/2$，遂有
+\[
+ \boxed{R_{AB}(r)=\frac{3R}{4}-\frac{R^2}{4(r+R)}} .
+\]
+拆去跨接线时取 $r\to\infty$，回到 $3R/4$。当 $r\to0$，$D$ 与 $B$ 等势，从 $A$ 出发的两条 $R$ 支路直接并联，给出 $R/2$。
+
+\subsection*{一项电导改变怎样改写整张响应矩阵}
+取接地节点以后的电势列。设原网络连通，各边有正电导，$\boldsymbol{G}=\boldsymbol{L}_0^{-1}$，新支路的端点差列为 $\boldsymbol{d}$，令 $R_d=\boldsymbol{d}^{\mathsf{T}}\boldsymbol{G}\boldsymbol{d}$。在 $\boldsymbol{u}=\boldsymbol{G}\boldsymbol{i}-\boldsymbol{G}\boldsymbol{d}J$ 中消去 $J$，即给出 Sherman--Morrison 秩一更新公式
+\[
+ \boxed{(\boldsymbol{L}_0+g\boldsymbol{d}\boldsymbol{d}^{\mathsf{T}})^{-1}
+ =\boldsymbol{G}-\frac{g\boldsymbol{G}\boldsymbol{d}\,\boldsymbol{d}^{\mathsf{T}}\boldsymbol{G}}{1+gR_d}},
+ \qquad 1+gR_d\ne0 .
+\]
+以 $\boldsymbol{b}$ 表示另一对端点的测压方向。电导矩阵对称，其逆矩阵 $\boldsymbol{G}$ 也对称，故转移电阻满足互易性 $\boldsymbol{b}^{\mathsf{T}}\boldsymbol{G}\boldsymbol{d}=\boldsymbol{d}^{\mathsf{T}}\boldsymbol{G}\boldsymbol{b}$。分母无量纲，$\boldsymbol{G}\boldsymbol{d}$ 的分量是由一安培试探电流产生的各节点电势除以该电流。用 $\boldsymbol{b}$ 读数，端口电阻由 $\boldsymbol{b}^{\mathsf{T}}\boldsymbol{G}\boldsymbol{b}$ 变为
+\[
+ \boxed{R_b'=R_b-\frac{g(\boldsymbol{b}^{\mathsf{T}}\boldsymbol{G}\boldsymbol{d})^2}{1+gR_d}}.
+\]
+在两个端口之间传递的电压越大，新支路对测量端的影响越大；平衡桥上 $\boldsymbol{b}^{\mathsf{T}}\boldsymbol{G}\boldsymbol{d}=0$，改线后测量结果保持原值。
+
+\textbf{有源支路与断开一条原边。}
+本题对角线 $DB$ 原来没有电阻，其余四边给 $R_d=R$。把理想有源负电阻接在 $DB$ 上，令 $r=-R$，则 $g=-1/R$，且 $(\boldsymbol{L}_0+g\boldsymbol{d}\boldsymbol{d}^{\mathsf{T}})\boldsymbol{G}\boldsymbol{d}=0$。若在 $A,B$ 间给定非零电流 $I$，有 $\boldsymbol{d}^{\mathsf{T}}\boldsymbol{G}\boldsymbol{i}=IR/2$，注流不与这个零模正交，稳恒线性方程无解。若注流恰与零模正交，则稳态电势有一个任意倍数的 $\boldsymbol{G}\boldsymbol{d}$。这两个结论都是此有源元件的理想稳恒模型给出的。
+
+要物理地删除原网络的一条边 $e$，取它的电导 $g_e>0$ 与端点差列 $\boldsymbol{d}_e$，在矩阵里减去 $g_e \boldsymbol{d}_e \boldsymbol{d}_e^{\mathsf{T}}$；在同一对端点并联电导 $-g_e$ 也有这个代数效果。若原边是桥，删除它使网络分成两块，此时原端口电阻为 $1/g_e$，更新分母 $1-g_e R_{d_e}=0$。若还有另一条全由正电阻组成的绕行通路，其与原边并联给出 $R_{d_e}<1/g_e$，删边后的接地矩阵仍正定。例如删除方形网络的 $AB$ 边，其余三条边串联，测得 $3R$。
+\end{solution}
+\begin{limitcheck}
+$gR_d$ 无量纲。在原正网络中删去某边时，只有该边两端原来缺少其他通路，删边才会使网络断开。正电阻跨线越接近短路，两个端点的压差越小；若在另一端口注入固定电流而系统恰有零模，只要这对端点在零模中的电势相同，其表读数仍确定。
+\end{limitcheck}
+\begin{olympiadext}
+在例题方框的 $D,B$ 间并联有源负阻 $-R$，改为从 $A$ 注流、从 $C$ 抽流。说明是否有静态解，以及电源端口压差是否唯一。（提示：沿 $AC$ 的无源送流使 $D,B$ 等势；再考查零模在 $A,C$ 两端的电势差，见图~\ref{edition:variant:10-3}，原图~\ref{lin-bridge}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain](0,0)rectangle(3.1,1.9);\draw[auxLine,dashed,thick](0,0)--(3.1,1.9)node[midway,above left]{$r$};
+\foreach \x/\y/\s/\pos in {0/1.9/A/above,3.1/1.9/B/above,3.1/0/C/below,0/0/D/below}{\fill(\x,\y)circle(2pt)node[\pos]{$\s$};}
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:10-3}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:10-4}
+\begin{problem}
+在原本平衡的网络中逐渐改变横支路电阻，功率如何变化？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\subsection*{1\quad 平衡桥上的改线}\hypertarget{edq-122}{}
+四边均为 $R$ 的方形改在 $A,C$ 间送入和抽走 $I$，如图\ref{lin-ex1}。在 $B,D$ 间并联一个电导 $g$，求电源读到的等效电阻，并从电势列说明所加的矩阵为何对本次读数没有影响。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain](0,1)--(1.8,2)--(3.6,1)--(1.8,0)--cycle;\draw[auxLine,dashed](1.8,0)--(1.8,2);
+\node[left]at(0,1){$A$};\node[right]at(3.6,1){$C$};\node[above]at(1.8,2){$B$};\node[below]at(1.8,0){$D$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{lin-ex1}{\small 图\thefigure\quad 跨接支路连接平衡桥的两个中点}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\subsection*{2\quad 含有两个连通部分的电路}\hypertarget{edq-123}{}
+拔掉图\ref{lin-ex2}中的联络插头后，五个节点分成一组三个和一组两个；组内电阻都为正。求五阶 $L$ 的秩。若电源只向左组注入 $I$ 且只从右组抽走 $I$，问稳恒节点方程的可解条件如何体现回路是否接通。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain](0,0)--(1.05,.8)--(1.7,0)--cycle;\draw[physMain](3.5,0)--(5,0);
+\foreach \x/\y in {0/0,1.05/.8,1.7/0,3.5/0,5/0}{\fill(\x,\y)circle(2pt);}
+\draw[auxLine,dashed](1.85,0)--(2.35,0) (2.85,0)--(3.35,0);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{lin-ex2}{\small 图\thefigure\quad 拔开插头的两组导体}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+保持端口送入的电流不变，横支路的电流是两中点压差除以横阻，以安培计；电流平方乘横阻是以瓦计的耗散功率。平衡方桥的两个中点等势，横阻无论增大到开路还是逐渐减小到短路，主端口所见的等效电阻都保持原值。
+\end{limitcheck}
+\begin{olympiadext}
+四边相等的正方形用对角 $A,C$ 送流，另两角 $D,B$ 之间先接 $R$ 再接 $2R$。求两次的支路功率及等效电阻之差。（提示：反射对称令 $D,B$ 等势，再看新增支路，先据等势写横线两端电压，再求功率之差，见图~\ref{edition:variant:10-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,1.05)--(1.65,0)--(3.3,1.05)--(1.65,2.1)--cycle;\draw[auxLine](1.65,0)--(1.65,2.1);\node[left]at(0,1.05){$A$};\node[right]at(3.3,1.05){$C$};\node[below]at(1.65,0){$D$};\node[above]at(1.65,2.1){$B$};\node[right]at(1.65,.9){$r$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:10-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习解答}
+\label{edition:sec:10-5}
+\begin{problem}
+怎样由一个节点电势解同时算出多项端口读数？
+\end{problem}
+\begin{solution}[]
+\subsection*{1\quad 平衡桥上的改线}\hypertarget{eda-122}{}
+图\ref{lin-eqs}中的上下两条通路各有 $2R$，均分电流，各中点的电势均为 $(V_A+V_C)/2$。令 $d=\boldsymbol e_B-\boldsymbol e_D$，即有 $d^{\mathsf{T}}u=0$，所以 $(gdd^{\mathsf{T}})u=0$。原电势列也满足改线后的节点方程，测得的等效电阻为 $R$。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(0,2.6)node[above]{$V$};\draw[physMain](.2,.25)--(4,.25) (.2,1.2)--(4,1.2) (.2,2.15)--(4,2.15);
+\node[right]at(4,.25){$C$};\node[right]at(4,1.2){$B,D$};\node[right]at(4,2.15){$A$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{lin-eqs}{\small 图\thefigure\quad 等势水平标记使桥线电流为零}\end{minipage}
+\end{center}
+
+\subsection*{2\quad 含有两个连通部分的电路}\hypertarget{eda-123}{}
+图\ref{lin-block}把五个节点按两组分别排列，矩阵成为 $3$ 阶与 $2$ 阶两个对角块。每块各有一个任意的常电势，零空间维数为二，秩为 $5-2=3$。稳恒外部注流列应同时垂直于两组各自的常向量，即每一组内部的外来电流代数和都等于零。题中两组分别为 $I,-I$，断开的回路无法维持给定稳恒电流。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain](0,0)rectangle(2.25,2.25);\fill[highlightFill](0,.9)rectangle(1.35,2.25);\fill[highlightFill](1.35,0)rectangle(2.25,.9);
+\node at(.68,1.56){$L_1$};\node at(1.8,.45){$L_2$};\node at(1.8,1.65){$0$};\node at(.63,.45){$0$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{lin-block}{\small 图\thefigure\quad 两个连通部分对应两个互不耦合的矩阵块}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+端口功率可用注入电流乘两端电势差计算，单位为瓦，与各支路的电流平方乘电阻相加所得单位相同。固定电阻值，把注流反向后，各支路的有向压降反号而总耗散不变；把注流趋于零，压降随电流一次方消失，功率随二次方消失。
+\end{limitcheck}
+\begin{olympiadext}
+方框四边为 $R$、$B$ 接地，从 $A$ 注入 $I$、$B$ 流出。由三个非地节点电势求 $V_D-V_C$ 与总耗散，并与各支路功率之和比较。（提示：直接支路电流为绕行支路的三倍，总功率也等于电源电流乘两个供电端点的压差，见图~\ref{edition:variant:10-5}，原图~\ref{lin-sq}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain](0,0)rectangle(3.1,1.75);
+\foreach \x/\y/\ang in {1.55/0/0,1.55/1.75/0,0/.875/90,3.1/.875/90}{
+ \begin{scope}[shift={(\x,\y)},rotate=\ang]\draw[fill=white](-.29,-.11)rectangle(.29,.11);\end{scope}}
+\node at(1.55,1.40){$R$};\node at(1.55,.35){$R$};
+\node at(.36,.875){$R$};\node at(2.74,.875){$R$};
+\foreach \x/\y/\s/\pos in {0/1.75/A/above,3.1/1.75/B/above,3.1/0/C/below,0/0/D/below}{\fill(\x,\y)circle(2pt)node[\pos]{$\s$};}
+\draw[->](-1,1.75)--(-.12,1.75);\draw[->](3.22,1.75)--(4.1,1.75);
+\node[left]at(-1,1.75){$I$};\node[right]at(4.1,1.75){$I$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:10-5}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}

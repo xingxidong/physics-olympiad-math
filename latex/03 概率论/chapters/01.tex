@@ -1,0 +1,176 @@
+\chapter{一次试验记录什么}
+\section{概率、条件概率与独立性}
+\label{edition:sec:1-1}
+\begin{problem}
+两个探测器同时有记录时，要以哪一组事件定义条件概率？
+\end{problem}
+\begin{solution}[推导]
+\subsection{把一次试验的结果列完整}
+同样的宏观准备条件下，测量结果仍可能变化。用样本空间 $\Omega$ 表示所有可能的结果，一个确定结果记为 $\omega\in\Omega$。元素要对应不同结果，彼此排斥，并把可能结果列全。事件 $A$ 是其中一组结果，即 $A\subset\Omega$。掷骰子时，$\Omega=\{1,2,3,4,5,6\}$，偶数事件是 $A=\{2,4,6\}$，三个点事件互斥。把不同实验的结果放在一起时，联合结果是有序组 $(\omega_1,\omega_2,\ldots)$，其空间是各样本空间的直积；空间能写成直积，尚不能说明概率一定独立。
+
+概率满足
+\[
+ P(A)\geq0,\qquad P(\Omega)=1,\qquad
+ A\cap B=\varnothing\ \Longrightarrow\ P(A\cup B)=P(A)+P(B).
+\]
+对可数个互斥事件也要求可数可加。在有限空间中，可指定每个点的概率 $p_i$，事件概率为 $P(A)=\sum_{\omega_i\in A}p_i$。只有在各点确实等可能时，才能用“有利结果数除以总结果数”。几何概率则先规定取样方式：在一段区间均匀取点，概率按长度计；在球面均匀取方向，概率按面积计。“随机取一个点”本身没有给出测度，不能由这句话判断答案。
+
+若 $X$ 的分布具有概率密度 $f_X$（称为绝对连续分布），则
+\[
+ P(a<X\le b)=\int_a^b f_X(x)\dd x,\qquad
+ f_X(x)\geq0,\qquad \int_{-\infty}^{\infty}f_X(x)\dd x=1.
+\]
+在密度连续的点 $x$，宽为 $h>0$ 的小区间对应的概率为 $f_X(x)h+o(h)$。单点概率为零。密度的单位是 $X$ 单位的倒数，其数值可以大于一，区间下的面积才是无量纲的概率。
+
+球面方向的面元为 $\dd\Omega=\sin\theta\dd\theta\dd\varphi$。各向同性时
+\[
+ \dd P=\frac{\dd\Omega}{4\pi},\qquad
+ f_\theta(\theta)=\frac12\sin\theta\quad(0\leq\theta\leq\pi).
+\]
+因此角度 $\theta$ 并不均匀；$\mu=\cos\theta$ 才在 $[-1,1]$ 上均匀。漏掉 $\sin\theta$，会把极轴附近的小面积错误地赋予过多概率。
+\chThirteenDirections
+
+一般事件并集应使用 $P(A\cup B)=P(A)+P(B)-P(A\cap B)$；减去交集是因为它被加了两次。补事件满足 $P(\bar A)=1-P(A)$。这些式子可以先用集合关系拆成互斥部分再证明，不依赖等概率假设。每格权重取决于它合并了哪些基本结果。抛两枚公平硬币的四个有序结果等可能，但只记录正面个数后，0、1、2的概率是 $1/4,1/2,1/4$，中间取值合并了两个原结果。定义随机变量时发生了分组，概率应随之合并。
+
+累积分布 $F_X(b)=P(X\leq b)$ 是无量纲、单调不减的函数。若分布有密度，$F_X'(x)=f_X(x)$ 在几乎处处成立。一般地，$F_X(b)-F_X(a)=P(a<X\le b)$。离散变量的累积分布则有台阶，每一级的跳幅给出相应点的概率。实验把测量值划入有限宽区间时，直方图的柱面积表示概率，柱高若表示密度，应除以区间宽度；改变分箱宽度会改变柱高，却不应改变同一大区间内的总概率。这一区别在速度分布图、能谱图和粒子数计数中都需要保留。
+
+\subsection{知道一个结果后，另一个概率如何变化}
+若 $P(A)>0$，条件概率为
+\[
+ \boxed{P(B\mid A)=\frac{P(A\cap B)}{P(A)}},\qquad
+ P(A\cap B)=P(A)P(B\mid A).
+\]
+分母表示已知发生 $A$ 后，样本空间被限制到 $A$。两事件独立的定义是
+\begin{equation}\label{r2ch13:eq:independent}
+ P(A\cap B)=P(A)P(B).
+\end{equation}
+这个形式还适用于 $P(A)=0$ 的情形；条件概率比值此时不能直接使用。独立性是对称的，且 $A$ 与 $B$、$A$ 与 $\bar B$、$\bar A$ 与 $B$、$\bar A$ 与 $\bar B$ 四种组合都满足乘法关系。例如
+\[
+ P(A\cap\bar B)=P(A)-P(A\cap B)=P(A)[1-P(B)].
+\]
+互斥与独立是两件事。若 $A,B$ 互斥且概率都不为零，则交集概率为零，概率乘积却为正，所以两者不独立。只知道没有直接因果联系，也不足以证明独立；共同准备条件、守恒约束和不放回抽样都可能带来相关。
+
+随机变量是定义在样本空间上的数值函数 $X(\omega)$。变量 $X,Y$ 独立，要求所有取值范围对应的联合概率都分解为边缘概率的乘积。离散时写成 $p_{ij}=p_iq_j$，有联合密度时，在几乎处处有
+\[
+ f_{X,Y}(x,y)=f_X(x)f_Y(y).
+\]
+多个变量的独立要求联合分布整体分解，只有两两独立仍可能不够。联合分布的边缘分布和条件密度为
+\[
+ f_X(x)=\int f_{X,Y}(x,y)\dd y,\qquad
+ f_{Y\mid X}(y\mid x)=\frac{f_{X,Y}(x,y)}{f_X(x)}\quad(f_X(x)>0).
+\]
+条件密度对 $y$ 积分为1。后面把三个速度分量写成三个高斯密度的乘积，依据的是平衡理想气体的分布结构，不能对任意气流或任意非平衡状态照搬。
+
+若 $A_i$ 构成互斥且完备的分组，略去概率为零的组，把事件 $B$ 分别落入各组的概率相加，有全概率公式 $P(B)=\sum_iP(A_i)P(B\mid A_i)$。当 $P(B)>0$ 时，已知 $B$ 后判断来自哪组，得到 $P(A_i\mid B)=P(A_i)P(B\mid A_i)/P(B)$。分母是全部可能路径之和，不能只留下自己关心的一条路径。取球、探测器分类和不同粒子组分的混合，都可按这两步处理。独立重复试验也应写明重新准备或放回的条件；一次过程中的状态受总能量或粒子总数约束时，不同部分可能仍有相关。
+\end{solution}
+\begin{limitcheck}
+效率和条件概率均无量纲。在两管独立响应时，同时计数的比例是两效率之积。固定输入粒子数时，单管计数与双管计数都随入射数线性增长，二者取比后观测时长消去；当任一管效率趋零，同时计数的比例也随之趋零。
+\end{limitcheck}
+\begin{olympiadext}
+同一粒子依次穿过两个计数管，两管各以效率 $e$ 独立响应。逻辑触发器仅保存至少一管发出脉冲的记录，求这些已保留的记录中两管同时响应的比例。（提示：将 $e^2$ 除以 $1-(1-e)^2$，见图~\ref{edition:variant:1-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$e$};\draw[axis](0,0)--(0,1.65)node[above]{$P(2\mid\ge1)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x/(2-\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\input{original/count}
+\begin{statementwithdiagram}
+\begin{example}[不放回抽样的条件概率]\hypertarget{edq-3}{}
+\FullThirteenBindNextFigure{full:c13:q:ex:01}
+\label{r2ch13:ex:01}
+袋中有4个红球、2个蓝球。各球被取出的机会相同，连续取两个球且不放回。求第二个是红球的概率、已知第一个为红时第二个为红的概率，判断两次颜色是否独立。
+
+\FullThirteenExOneQ
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-3}{}
+\FullThirteenBindNextFigure{full:c13:s:ex:01}
+结合题设图~\ref{full:c13:q:ex:01}与解答图~\ref{full:c13:s:ex:01}，题图按取出顺序区分两次事件，解答树中第二层的分母已变为五；到达同一末颜色的互斥分支先相乘再相加，条件概率则只保留已知的第一层分支。
+
+
+先区分无条件概率与已知第一次结果后的条件概率。取出一个红球后，剩3红2蓝；取出一个蓝球后，剩4红1蓝。分支概率见图。
+\chThirteenDrawTree
+记 $R_1,R_2$ 为两次取红球的事件，则
+\[
+ P(R_2\mid R_1)=\frac35=0.6,\quad
+ P(R_2\mid\bar R_1)=\frac45=0.8.
+\]
+两条互斥路径覆盖第二次为红的所有可能性，故
+\[
+ P(R_2)=\frac46\frac35+\frac26\frac45=\frac23.
+\]
+联合概率 $P(R_1R_2)=(4/6)(3/5)=2/5$，而 $P(R_1)P(R_2)=(2/3)^2=4/9$，两者不同，所以不独立。第一次为红会降低第二次为红的概率，虽然两次的边缘概率均为 $2/3$。若每次取球后放回并充分混合，剩余组成不变，才有本题模型下的独立抽样。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+概率质量为无量纲数，其和为一。把一个计数箱与相邻箱合并时，两箱概率相加。对等概率微观记录计数时，单个微观格所占份额随总格数增加而下降；一个宏观箱所含记录越多，它的概率就越大，合并全体记录得到的总概率恰为一。
+\end{limitcheck}
+\begin{olympiadext}
+关上两室之间的隔板后拍照，照片只给出每间室中现有的小珠数。三粒相互独立的标记珠各有一半机会在左室，若只记左室粒数，哪两个读数最常见？（提示：按每个粒数可由几种有序记录产生来计数，见图~\ref{edition:variant:1-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$N_L$};\draw[axis](0,0)--(0,1.65)node[above]{$P(N_L)$};\draw[auxLine](0.191,0)--(0.191,0.340);\fill[physMain](0.191,0.340)circle(1.55pt);\draw[auxLine](0.829,0)--(0.829,1.020);\fill[physMain](0.829,1.020)circle(1.55pt);\draw[auxLine](1.466,0)--(1.466,1.020);\fill[physMain](1.466,1.020)circle(1.55pt);\draw[auxLine](2.104,0)--(2.104,0.340);\fill[physMain](2.104,0.340)circle(1.55pt);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{练习}
+\label{edition:sec:1-3}
+\begin{problem}
+相同的硬件在“至少一管亮”和“指定一管亮”下给出相同的样本吗？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[边缘概率相同是否意味着独立]\hypertarget{edq-4}{}
+\FullThirteenBindNextFigure{full:c13:q:pr:01}
+\label{r2ch13:pr:01}
+有3个红球、2个蓝球，连续取两球且不放回。求四种有序颜色组合的联合概率、两次各自取红的概率，以及已知第二次为红时第一次为红的概率。判断独立性。
+
+\FullThirteenPrOneQ
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+命中概率无量纲。当一管效率接近一，要求该管亮几乎不筛去任何入射粒子。当两管都很灵敏时，指定一管与至少一管这两个条件几乎都接纳全部入射；在效率很低的极限中，同时亮的比例比至少一管亮还多含一个效率因子。
+\end{limitcheck}
+\begin{olympiadext}
+一台外部计数器保持输入样本固定，分别用两套触发条件筛选原始事件。两管各有一半独立效率，已知第一管亮，第二管也亮的概率与只知至少一管亮时相差多少？（提示：先列四种等可能记录，再分别数分母，见图~\ref{edition:variant:1-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$e$};\draw[axis](0,0)--(0,1.65)node[above]{$P(B\mid A)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:1-4}
+\begin{problem}
+如何从正、反两种记录合成一次效率标定？
+\end{problem}
+\begin{solution}[]
+\noindent\textbf{练习\ref{r2ch13:pr:01}}\begin{solution}\hypertarget{eda-4}{}
+\FullThirteenBindNextFigure{full:c13:s:pr:01}
+\FullThirteenPrOneS
+结合题设图~\ref{full:c13:q:pr:01}与解答图~\ref{full:c13:s:pr:01}，题图固定不放回的取样条件，解答图把四条颜色路径放入联合表；行和与列和给边缘概率，而已知第二次为红时只在对应一列内重新归一化。
+
+
+首次红、蓝的概率分别为 $3/5,2/5$。首次红后剩2红2蓝，首次蓝后剩3红1蓝。因此按行表示第一次、按列表示第二次，红在前、蓝在后，联合矩阵为
+\[
+ \begin{pmatrix}(3/5)(2/4)&(3/5)(2/4)\\(2/5)(3/4)&(2/5)(1/4)\end{pmatrix}
+ =\begin{pmatrix}0.3&0.3\\0.3&0.1\end{pmatrix}.
+\]
+矩阵元素和为1。红的两次边缘概率都是 $0.3+0.3=0.6$。已知第二次为红，第一次为红的概率为 $0.3/0.6=0.5$，与边缘概率0.6不同；联合概率0.3也不同于乘积0.36，所以不独立。条件取样把结果集合限制在已知的那一列。
+
+
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+漏检率与效率之和为一。重复独立试验的误差量级随次数平方根的倒数下降。将次数和漏检数同时按比例放大而保持同样的漏检率，效率的点估计保持原值；若效率逼近一，固定数量入射粒子的漏检方差也随漏检概率趋零。
+\end{limitcheck}
+\begin{olympiadext}
+用效率为一的外部装置标记每个入射粒子，并记录探测器是否漏检，各次入射的结果相互独立。若保持真效率并将试验次数增至四倍，效率估计的标准误差如何变化？（提示：把漏检看成指示量，将效率写为 $1-k/N$，见图~\ref{edition:variant:1-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$(N-N_0)/N_0$};\draw[axis](0,0)--(0,1.65)node[above]{$u_e/u_{e,0}$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1/sqrt(1+3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

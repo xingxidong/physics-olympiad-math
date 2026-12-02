@@ -1,0 +1,26 @@
+\paragraph{生成圆与端点的位置}
+记 $a=b/4$。让半径 $a$ 的圆沿水平直线 $y=2a$ 的下方无滑滚动，圆心为 $C=(au,a)$。当 $u=0$，圆周标记在圆的最低点 $O$；当圆心右移 $au$，圆相对中心逆时针转过 $u$。图\ref{fig:abel-gener}中标记 $P$ 相对 $C$ 的位置为 $(a\sin u,-a\cos u)$，于是正好得到本题的两条参数方程。$u=\pi$ 时标记与滚动直线接触，给出有限位置 $(\pi a,2a)$，高度上限由这个尖点直接达到。轨道在此处的单侧切线竖直，继续滚动将进入另一支。沿当前支从最低点到尖点的弧长为 $4a$。
+\CalcFig{fig:abel-gener}{圆在上方直线下滚动，标记从槽底走向尖点}{
+\draw[auxLine](-.2,2)--(3.9,2)node[right]{$y=2a$};\draw[physMain,domain=0:180,samples=100]plot({rad(\x)+sin(\x)},{1-cos(\x)});
+\def\rollangle{80}\coordinate(C)at({rad(\rollangle)},1);\coordinate(P)at({rad(\rollangle)+sin(\rollangle)},{1-cos(\rollangle)});\draw[auxLine](C)circle(1);\draw[vecKin](C)--(P)node[midway,below]{$a$};\node[left]at(C){$C$};\node[right]at(P){$P$};\node[below]at(0,0){$O$};\fill({pi},2)circle(1.5pt)node[above]{$u=\pi$};}
+
+\paragraph{轨道怎样提供向心加速度}
+取右支单位切向 $\boldsymbol t=(\cos\theta,\sin\theta)$ 指向弧长增大的一侧，取指向曲率中心的法向 $\boldsymbol n=(-\sin\theta,\cos\theta)$。小珠下滑时速度沿 $-\boldsymbol t$，法向加速度仍沿 $+\boldsymbol n$。由 $s=b\sin\theta$ 得曲率半径 $\rho=\dd s/\dd \theta=b\cos\theta$。设从高度 $H$ 静止释放，在 $0\le y\le H$、$\theta<\pi/2$ 的规则弧段上，重力法向分量为 $-mg\cos\theta$，故
+\[
+ N-mg\cos\theta=\frac{mv^2}{b\cos\theta},\qquad
+ N=mg\cos\theta+\frac{2mg(H-y)}{b\cos\theta}.
+\]
+图\ref{fig:abel-normal}中 $N$ 始终指向槽内，右式非负，单侧槽壁可保持接触。槽底 $\theta=0$ 处 $N=mg(1+2H/b)$；从接近尖点释放，底部支持力趋于 $2mg$。若取极限 $H=b/2$，由 $y=(b/2)\sin^2\theta$ 得 $N=2mg\cos\theta$，在尖点一侧趋零。尖点处用分别趋近的切线描述两支，参数本身仍在有限的 $u=\pi$ 处到达。
+\CalcFig{fig:abel-normal}{下滑的速度沿负切向，支持力沿正法向}{\coordinate(P)at(0,0);\draw[physMain,domain=-1.6:1.4]plot(\x,{.65*\x+.18*\x*\x});\draw[auxLine](-1,-.65)--(1.55,1.0075)node[right]{$+\boldsymbol t$};\draw[vecKin](P)--(-.88,-.572)node[left]{$\boldsymbol v$};\draw[vecForce](P)--(-.86,1.32)node[above]{$N\boldsymbol n$};\draw[vecForce](P)--(0,-1.32)node[below]{$m\boldsymbol g$};\fill(P)circle(1.6pt);}
+\end{solution}
+\begin{limitcheck}
+生成圆半径 $a=g\tau^2/\pi^2$ 有长度量纲。释放高度趋于零时槽底支持力趋于 $mg$；从尖点一侧释放的极限给 $2mg$。最高点位于有限的水平位置。接近尖点的光滑弧上，曲率半径和该处支持力都趋零；在槽底，向心加速度与释放高度成正比，故底部压力随高度线性增加。
+\end{limitcheck}
+\begin{olympiadext}
+小珠由静止出发，接触槽壁的一侧朝向曲率中心，重力方向竖直向下，只比较经过最低点的一瞬。把释放高度设为尖点高度的一半，经过槽底时轨道给多大支持力？（提示：在 $N=mg(1+2H/b)$ 中取 $H=b/4$，见图~\ref{edition:variant:7-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$H/(2a)$};\draw[axis](0,0)--(0,1.65)node[above]{$N_{\rm bottom}/(mg)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(.5+.5*\x)});\draw[thin](2.55,-.035)--(2.55,.035);\node[below] at(2.55,-.035){\scriptsize$1$};\draw[thin](-.035,0.68)--(.035,0.68);\node[left] at(-.035,0.68){\scriptsize$1$};\draw[thin](-.035,1.36)--(.035,1.36);\node[left] at(-.035,1.36){\scriptsize$2$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

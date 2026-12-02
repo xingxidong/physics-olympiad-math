@@ -1,0 +1,284 @@
+\chapter{从下滑计时反求轨道}
+一条竖直平面内的光滑槽藏在挡板后面，只露出槽底和一列可调高度的释放孔。实验者能从静止释放小珠，测出它第一次滑到槽底的时间。若知道每个释放高度对应的时间，能从这些数据画出轨道吗？本讲用一次换元和一次交换积分次序完成这项反演。
+
+\section{先把轨道几何放到积分里}
+\label{edition:sec:7-1}
+\begin{problem}
+轨道薄层怎样把释放能量转成计时权重？
+\end{problem}
+\begin{solution}[推导]
+取槽底为 $O$，竖直向上为 $y$，只研究由 $O$ 向右一直升高的一支轨道。弧长 $s$ 从 $O$ 起沿槽量取，记 $s=s(y)$。从高度 $H$ 静止释放，珠到达高度 $y$ 时，由机械能守恒有 $v=\sqrt{2g(H-y)}$。图\ref{abel-strip}中高 $dy$ 的薄层对应弧长 $s'(y)dy$，因而从 $H$ 到 $0$ 的时间为
+\[
+ T(H)=\frac{1}{\sqrt{2g}}\int_0^H\frac{s'(y)}{\sqrt{H-y}}\,\dd y .
+\]
+接近释放点时速度趋零，式中出现 $(H-y)^{-1/2}$。对有限的 $s'(H)$，释放点附近厚度 $\epsilon$ 内的积分正比于 $\sqrt\epsilon$，因而端点贡献是有限的。槽底若有水平切线，$s'(y)$ 还可能在 $y=0$ 附近增长；以下取连续、逐段光滑的轨道，每段向外不折返，$s(y)$ 在任一有限高度区间绝对连续，计时积分有限。反求轮廓时再用 $\dd s^2=\dd x^2+\dd y^2$，这要求 $s'(y)\ge1$ 几乎处处成立。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(4.65,0)node[right]{$x$};\draw[->](0,0)--(0,2.75)node[above]{$y$};
+\draw[physMain,thick,domain=0:4.05,samples=100]plot(\x,{.145*\x^2});
+\draw[auxLine,dashed](0,.87)--(2.45,.87) (0,1.22)--(2.90,1.22);\draw[physMain,very thick,domain=2.45:2.90]plot(\x,{.145*\x^2});
+\draw[<->](1.45,.87)--(1.45,1.22);\node[left]at(1.4,1.045){$dy$};
+\fill(4,2.32)circle(2pt)node[right]{$H$};\node[below left]at(0,0){$O$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{abel-strip}{\small 图\thefigure\quad 同一高度薄层在轨道上切出一段斜弧}\end{minipage}
+\end{center}
+
+给定轨道时，以上积分逐层加出时间。反过来，$T(H)$ 的一次测量混合了所有低于 $H$ 的高度层。若能给不同 $H$ 的测量再配一个恰当权重，使各层最后被计一次，便能从混合的时间还原弧长。
+\end{solution}
+\begin{limitcheck}
+$\dd s/\sqrt{2g(H-y)}$ 的量纲是时间。在直斜面上弧长随高度成正比，首达时间随 $\sqrt H$ 增长。倾角越小时，同一高度层内的实际弧长越大，而同一高度处的速率由重力势能差确定；在保持释放高度的近水平极限，斜面越来越长，首达用时因此趋于无穷。
+\end{limitcheck}
+\begin{olympiadext}
+设两条直斜轨都能从指定高度一直通到同一水平的槽底，小珠由静止释放且滚动能量可以忽略。同一释放高度下，倾角由 $30^\circ$ 增至 $60^\circ$，首达时间比例如何？（提示：在积分中代入 $ds=\dd y/\sin\theta$，见图~\ref{edition:variant:7-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$H$};\draw[axis](0,0)--(0,1.65)node[above]{$T$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(sqrt(\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{两个平方根为什么会消去}
+\label{edition:sec:7-2}
+\begin{problem}
+如何让一次还原积分把每个高度层计同样的权？
+\end{problem}
+\begin{solution}[推导]
+固定目标高度 $Y$，将原计时式乘 $1/\sqrt{Y-H}$，再按 $0<H<Y$ 积分。图\ref{abel-triangle}的积分域是 $0\le y\le H\le Y$。先沿水平方向加 $H$，使同一个物理高度 $y$ 的贡献集中起来。正的弧长微元和正的时间权重允许交换积分次序，得到
+\[
+ \sqrt{2g}\int_0^Y\frac{T(H)}{\sqrt{Y-H}}\,\dd H
+ =\int_0^Y s'(y)\left[\int_y^Y\frac{\dd H}{\sqrt{(H-y)(Y-H)}}\right]\dd y .
+\]
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\fill[highlightFill](0,0)--(3.35,0)--(3.35,3.35)--cycle;
+\draw[->](0,0)--(4.25,0)node[right]{$H$};\draw[->](0,0)--(0,3.7)node[above]{$y$};
+\draw[physMain](0,0)--(3.35,3.35)--(3.35,0);\draw[very thick,->](1.3,1.3)--(3.32,1.3);
+\draw[auxLine,dashed](2.05,0)--(2.05,2.05);\node[right]at(3.35,2.4){$H=Y$};\node[left]at(1.65,1.8){$y=H$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{abel-triangle}{\small 图\thefigure\quad 换序前固定释放高度，换序后固定轨道薄层}\end{minipage}
+\end{center}
+
+令 $H=y+(Y-y)\sin^2 u$，$u$ 从 $0$ 变到 $\pi/2$。分子为 $2(Y-y)\sin u\cos u\,du$，分母为 $(Y-y)\sin u\cos u$，内层积分恒等于 $\pi$。所以各个薄层最后的权重都相同。用 $s(0)=0$，写出所求的反演公式
+\[
+ \boxed{\ s(Y)=\frac{\sqrt{2g}}{\pi}\int_0^Y\frac{T(H)}{\sqrt{Y-H}}\,dH\ } .
+\]
+时间乘高度平方根再乘 $\sqrt g$，所得量纲正是长度。为求 $s(Y)$，积分使用从槽底到 $Y$ 的全部计时。若只有 $H_0\le H\le Y$ 一段数据，还缺少 $\int_0^{H_0}T(H)(Y-H)^{-1/2}\,dH$；即使这部分位于低处，它的权重也随目标高度 $Y$ 变化。
+\end{solution}
+\begin{limitcheck}
+两种根式权的乘积经 $dH$ 积分无量纲。定 $y$ 后，内层积分恒为 $\pi$，即使区间缩窄也如此。把目标高度改作长度单位，两个根式权各提供半次负幂，内积分的微元提供一次正幂，留下纯数；当给定时间随高度平方根变化，外面积分还原出线性的弧长尺度。
+\end{limitcheck}
+\begin{olympiadext}
+同一侧轨道在全部低于目标的释放高度都取得计时，时间与高度平方根之比固定为同一实验常数。若实测 $T(H)=c\sqrt H$，所得弧长是高度的几次函数？（提示：在反演式中先令 $H=Yz$，见图~\ref{edition:variant:7-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$Y$};\draw[axis](0,0)--(0,1.65)node[above]{$s(Y)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{例题一\quad 从每个高度下滑都用同样长的时间}\label{sec:abel-tauto}\hypertarget{edq-133}{}
+\label{edition:sec:7-3}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+从槽底起直到测量高度 $H_m$，对每个 $0<H\le H_m$ 都测得 $T(H)=\tau$，装置如图\ref{abel-tautoq}。求高度与弧长的关系，进而求轨道在直角坐标系中的一组参数方程，并求把等时规律继续保持下去时单调上升支的理论最大高度。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(4.5,0)node[right]{$x$};\draw[->](0,0)--(0,2.95)node[above]{$y$};
+\draw[physMain,thick,domain=0:148,samples=100]plot({1.2*(rad(\x)+sin(\x))},{1.2*(1-cos(\x))});
+\foreach \ang/\s in {54/1,110/2}{\fill({1.2*(rad(\ang)+sin(\ang))},{1.2*(1-cos(\ang))})circle(2pt)node[right]{$H_{\s}$};}
+\node[below left]at(0,0){$O$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{abel-tautoq}{\small 图\thefigure\quad 两次从静止释放，各自的首达时刻相同}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\end{problem}
+\begin{solution}
+以 $y$ 表示轨道上所取点的高度，令反演式中的上限 $Y=y$。将 $T(H)=\tau$ 代入，利用 $\int_0^y (y-H)^{-1/2}\,\dd H=2\sqrt y$，得到\hypertarget{eda-133}{}
+\[
+ s=\frac{2\tau\sqrt{2gy}}{\pi},\qquad
+ y=\frac{\omega^2s^2}{2g},\qquad \omega=\frac{\pi}{2\tau}.
+\]
+于是沿弧长的重力分量为 $-mg\,\dd y/ds=-m\omega^2s$，弧坐标恰作简谐振动。从任一静止转折点到槽底都是四分之一周期。
+
+设 $b=g/\omega^2$。由图\ref{abel-tangent}，$\dd y/ds$ 是切线同水平夹角的正弦，故 $\dd y/ds=s/b\le1$。\textbf{记切线与正水平轴的夹角为 $\theta$，则 $s=b\sin\theta$，$0\le\theta\le\pi/2$}。沿切线投影得
+\[
+ \frac{\dd x}{\dd s}=\cos\theta,\qquad
+ \frac{\dd x}{\dd \theta}=b\cos^2\theta,\qquad y=\frac b2\sin^2\theta .
+\]
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[thick,->](0,0)--(2.65,1.45)node[midway,above]{$ds$};
+\draw[auxLine,dashed](0,0)--(2.65,0)--(2.65,1.45);\node[below]at(1.32,0){$dx$};\node[right]at(2.65,.73){$dy$};
+\draw[physMain](.73,0)arc(0:28.7:.73);\node at(.99,.22){$\theta$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{abel-tangent}{\small 图\thefigure\quad 弧长微元的两条投影进入形状的重建}\end{minipage}
+\end{center}
+
+从 $x(0)=0$ 积分，再令 $u=2\theta$，有
+\[
+ x=\frac b4(u+\sin u),\qquad
+ y=\frac b4(1-\cos u),\qquad 0\le u\le\pi .
+\]
+在所测高度内，这是从光滑最低点起算的摆线的一支。继续沿同一等时规律向上延伸，$u=\pi$ 时切线竖直，高度为 $b/2=2g\tau^2/\pi^2$。这个上限来自弧长在竖直方向的投影最多等于弧长本身。
+
+\input{cycloid-contact}
+
+\section{例题二\quad 若整周振动都能计时，能画出几支轨道}\hypertarget{edq-134}{}
+\label{edition:sec:7-4}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+现将槽底两侧都做成单调升高的支轨，在同一高度 $y$ 处，从槽底量到左右两点的弧长分别为 $s_-(y),s_+(y)$。珠从一侧转折点释放，沿两支往返。从接近槽底到最高观测高度 $H_m$，记录每个转折高度 $0<H\le H_m$ 对应的完整周期 $P(H)$，见图\ref{abel-wellq}。问由这些记录可以确定哪一个弧长函数？如果另知槽关于竖直轴对称，怎样求每支的轮廓？
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](-2.9,0)--(3.3,0)node[right]{$x$};\draw[auxLine,dashed](-2.55,1.55)--(2.75,1.55);
+\draw[physMain,thick,domain=-2.25:0,samples=100]plot(\x,{.40*\x^2});
+\draw[physMain,thick,domain=0:2.95,samples=100]plot(\x,{.23*\x^2});
+\fill(-1.97,1.55)circle(2pt)node[above left]{$-$};\fill(2.596,1.55)circle(2pt)node[above right]{$+$};\node[right]at(2.78,1.55){$H$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{abel-wellq}{\small 图\thefigure\quad 每个半周期都经过左右两支}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\end{problem}
+\begin{solution}
+图\ref{abel-halves}把一次往返展开成四段。从左到槽底和由槽底回左的时间相等，右支也一样。因此\hypertarget{eda-134}{}
+\[
+ \frac{P(H)}2=\frac1{\sqrt{2g}}\int_0^H
+ \frac{s_-'(y)+s_+'(y)}{\sqrt{H-y}}\,\dd y .
+\]
+在反演公式里把 $T$ 置为 $P/2$，对 $0<Y\le H_m$ 得到
+\[
+ s_{\rm sum}(Y)=s_-(Y)+s_+(Y)
+ =\frac{\sqrt{2g}}{2\pi}\int_0^Y \frac{P(H)}{\sqrt{Y-H}}\,dH.
+\]
+例如原来两侧都是直斜面，$s'_-=a_-,s'_+=a_+$ 且二者都大于一。令 $a_-$ 增加而 $a_+$ 减少同一个足够小的常数，总和与所有周期读数均保持相同，而两面倾角已经改变。这个构造说明单独两支的弧长信息在往返相加时合并了。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\foreach \a/\b/\s in {0/1.8/{T_-},1.8/2.9/{T_+},2.9/4.0/{T_+},4.0/5.8/{T_-}}{\draw[physMain](\a,0)rectangle(\b,.57);\node at({(\a+\b)/2},.285){$\s$};}
+\draw[<->](0,-.32)--node[below]{一个周期 $P$}(5.8,-.32);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{abel-halves}{\small 图\thefigure\quad 四段计时按所在支轨成对出现}\end{minipage}
+\end{center}
+
+若槽左右对称，便有 $s_+(Y)=s_-(Y)=s_{\rm sum}(Y)/2$。用直角三角形 $\dd s^2=\dd x^2+\dd y^2$，右支的轮廓为
+\[
+ x(Y)=\int_0^Y\sqrt{[s_+'(y)]^2-1}\,\dd y .
+\]
+左支是它的镜像。实验若还记录槽底经过的时刻，就可以分别测得两侧的单程时间，返回到前面的单支反演。
+\end{solution}
+\begin{limitcheck}
+$s_++s_-$ 是长度。两支对称时，各支到槽底的时间恰为整周期的四分之一。在一个完整周期内，左、右支各经过两次，正的计时微元相加；当一支斜面趋近水平且保持最高释放位置的高度时，该支路程与时间都会增大，另一支仍可很陡。
+\end{limitcheck}
+\begin{olympiadext}
+在同一重力场内装设两片理想直轨，记录始终从一个转折点到下次返回该点的完整周期。左右支均为直斜面，保持 $1/\sin\alpha+1/\sin\beta$ 不变，改变两角是否影响 $P(H)$？（提示：分支积分中 $\dd s_\pm/dy$ 各为常数，见图~\ref{edition:variant:7-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$H$};\draw[axis](0,0)--(0,1.65)node[above]{$P$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(sqrt(\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:7-5}
+\begin{problem}
+如果释放高度存在系统偏差，哪一部分计时最敏感？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\subsection*{1\quad 由平方根计时识别直斜槽}\hypertarget{edq-135}{}
+在 $0<H\le H_m$ 的全部释放高度测得 $T(H)=C\sqrt H$，$C>0$，小珠从高度 $H$ 静止释放，沿单调轨道抵达最低点。图\ref{abel-ex1}把时间对 $\sqrt H$ 作图。求轨道倾角及这种记录可实现的条件。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(4.6,0)node[right]{$\sqrt H$};\draw[->](0,0)--(0,2.45)node[above]{$T$};
+\draw[physMain,thick](0,0)--(3.9,1.95);\node[above left]at(2.7,1.35){斜率 $C$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{abel-ex1}{\small 图\thefigure\quad 单程下滑的计时图}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\subsection*{2\quad 有限张数据表怎样带入反演式}\hypertarget{edq-136}{}
+只在 $H_j=jY/n$ 上测得 $T_j$，其中最低点读数用 $H\downarrow0$ 的极限定义。有人准备用等高分片的梯形公式直接近似含 $(Y-H)^{-1/2}$ 的积分，最后一个端点正落在奇点。按图\ref{abel-ex2}先在每个高度片内将 $T$ 看作常数，选用 $\bar T_j=(T_{j-1}+T_j)/2$，求出每片的精确权重。说明若所有 $T_j$ 相同，这一离散式给出什么。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(5.8,0)node[right]{$H$};\foreach \x in {0,1,2,3,4,5}{\draw[physMain](\x,-.09)--(\x,.12);}
+\fill[highlightFill](3,.18)rectangle(4,.64);\node at(3.5,.4){$j$};
+\node[below]at(3,0){$H_{j-1}$};\node[below]at(4,0){$H_j$};\node[below]at(5,0){$Y$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{abel-ex2}{\small 图\thefigure\quad 在高度轴上划分相等的测量区间}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+直斜面 $T\propto\sqrt H$，所以计时的相对偏差为高度相对偏差的一半。固定绝对高度偏差在低处影响最大。同样的高度刻度误差若缩小到释放高度的一小部分，时间变化可用局部斜率表示；当固定的零点偏差与释放高度相比已很大时，应回到平方根计时关系。
+\end{limitcheck}
+\begin{olympiadext}
+让两个释放点位于同一条倾角固定的直轨上，小珠均从静止沿轨到达同一计时门。直斜面上把两次高度读数取成 $H$ 和 $4H$，两次首达时间应满足什么比值？（提示：将两次计时都除以 $\sqrt H$ 作比较，见图~\ref{edition:variant:7-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$H$};\draw[axis](0,0)--(0,1.65)node[above]{$T$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(sqrt(\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习解答}
+\label{edition:sec:7-6}
+\begin{problem}
+怎样从实测时间的功率律判断轨道在原点的平坦程度？
+\end{problem}
+\begin{solution}[]
+\subsection*{1\quad 由平方根计时识别直斜槽}\hypertarget{eda-135}{}
+在反演式内令 $H=Y\sin^2u$，则 $\int_0^Y\sqrt{H/(Y-H)}\,dH=2Y\int_0^{\pi/2}\sin^2u\,du=\pi Y/2$。所以 $s(Y)=C\sqrt{g/2}\,Y$。图\ref{abel-linesol}中每段弧长与其竖直投影之比都是常数，轨道是一条直线，其倾角满足
+\[
+ \sin\theta=\frac{\dd y}{\dd s}=\frac{\sqrt{2/g}}{C},\qquad C\ge\sqrt{2/g}.
+\]
+等号对应竖直下落；这个极限也可直接用 $H=gT^2/2$ 求得。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](0,0)--(3,1.75);\draw[auxLine,dashed](0,0)--(3,0)--(3,1.75);
+\node[above left]at(1.5,.87){$s$};\node[right]at(3,.87){$Y$};\draw[physMain](.67,0)arc(0:30.3:.67);\node at(.97,.22){$\theta$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{abel-linesol}{\small 图\thefigure\quad 恒定的高度与弧长之比固定了斜面倾角}\end{minipage}
+\end{center}
+
+\subsection*{2\quad 有限张数据表怎样带入反演式}\hypertarget{eda-136}{}
+图\ref{abel-weights}中的每个区间都能直接对核函数积分，所得权重为
+\[
+ w_j=2\bigl(\sqrt{Y-H_{j-1}}-\sqrt{Y-H_j}\bigr),\qquad
+ s(Y)\simeq\frac{\sqrt{2g}}{\pi}\sum_{j=1}^n w_j\bar T_j .
+\]
+最后一片虽然右端函数发散，权重仍只有 $2\sqrt{Y/n}$。若各个表列读数相等，离散式求和时相邻根号相消，给出常数插值的结果 $2\sqrt Y$ 乘上公共计时及系数 $\sqrt{2g}/\pi$。当实际计时函数在整段上均为常数时，这也等于准确弧长。实际数据的误差由每片内时间的变化和计时误差共同决定。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[vecForce,->](0,0)--(5.9,0)node[right]{$j$};\draw[vecForce,->](0,0)--(0,2.55)node[above]{$w_j$};
+\foreach \x/\y in {1/.47,2/.54,3/.64,4/.83,5/2.0}{\draw[fill=black!15](\x-.22,0)rectangle(\x+.22,\y);}
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{abel-weights}{\small 图\thefigure\quad 高度片等宽，靠近目标高度的积分权重更大}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+若 $T(H)\propto H^\nu$，反演得 $s(Y)\propto Y^{\nu+1/2}$；系数承担剩余量纲。等时极限 $\nu=0$ 对应平方根弧长。近槽底的水平切线允许弧长比竖直高度增长得更快；在幂律系数保持正值时，提高目标高度会同时改变积分的范围和端点权，两者结合才给出正确的长度幂。
+\end{limitcheck}
+\begin{olympiadext}
+在同一单调支上连续改变释放高度，取重力加速度恒定，并把计时原点固定在每次由静止释放的瞬间。若测得 $T\propto H^{1/4}$，近底 $s$ 对高度的幂次是多少？（提示：把积分变成 $0< H/Y<1$ 上的无量纲积分，见图~\ref{edition:variant:7-6}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$Y$};\draw[axis](0,0)--(0,1.65)node[above]{$s$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x^.75)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-6}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

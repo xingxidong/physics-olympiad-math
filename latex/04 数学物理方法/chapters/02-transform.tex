@@ -1,0 +1,708 @@
+\chapter{从脉冲到积分变换}
+\section{傅里叶与拉普拉斯变换}\label{sec:c4-transforms}
+\label{edition:sec:3-1}
+\begin{problem}
+由一次有限时长驱动怎样获得连续频谱？
+\end{problem}
+\begin{solution}[推导]
+频率分解适合研究各频率的线性响应，单边拉普拉斯变换则把初态直接带入方程。使用前先确定变换约定、定义域以及待求的是初值过程还是稳态频谱。
+
+\subsection{周期信号：傅里叶级数}
+周期为$T$的函数，令$\omega_0=2\pi/T$，复形式为
+\[f(t)=\sum_{n\in\mathbb Z}c_n\ee^{\mathrm in\omega_0t},\quad
+c_n=\frac1T\int_{t_0}^{t_0+T}f(t)\ee^{-\mathrm in\omega_0t}\dd t.
+\]
+归一化来自一个周期内的正交关系$T^{-1}\int\ee^{\mathrm{i}(n-m)\omega_0t}\dd t=\delta_{nm}$。实函数满足$c_{-n}=c_n^*$。对分段光滑函数，在连续点级数收敛到函数值，在跳跃点收敛到左右极限的平均。实三角形式采用$f=a_0/2+\sum_{n\ge1}(a_n\cos n\omega_0t+b_n\sin n\omega_0t)$，其中$c_0=a_0/2,c_n=(a_n-\mathrm ib_n)/2$。
+
+傅里叶系数由正交投影确定。令整数$\ell=n-m\ne0$，则
+\[\int_{t_0}^{t_0+T}\ee^{\ii\ell\omega_0t}\dd t
+=\left[\frac{\ee^{\ii\ell\omega_0t}}{\ii\ell\omega_0}\right]_{t_0}^{t_0+T}=0,\]
+因为$\ell\omega_0T=2\pi\ell$使两端指数相同；$\ell=0$时，积分为$[t]_{t_0}^{t_0+T}=T$。将有限级数乘$\ee^{-im\omega_0t}$并在一周期积分，只有$n=m$留下$Tc_m$，所以系数前的归一化因子为$1/T$；对平方可积函数可在均方极限下得到相同投影。实三角形式中，正弦余弦平方在一周期的平均为$1/2$，这固定了正整数$n$所对应的$c_n=(a_n-\ii b_n)/2$。
+
+有限部分和是光滑周期函数，对跳跃函数的收敛为非一致收敛。满足相应分段光滑条件时，它在连续点逐点收敛，在跳跃点收敛到左右平均。均方收敛考察的是误差平方的积分，允许误差集中在越来越窄的区域。因此方波的局部过冲与Parseval关系中的均方误差趋零可以同时存在。
+
+若目标是解线性周期驱动问题，可把每个谐波分别代入频率响应，再按系数叠加；线性保证不同频率不在方程中互相相乘。非线性模型中各频率可能耦合并产生新频率，需要在原方程中共同求解。傅里叶展开的用途取决于随后所用动力学的结构。
+
+\subsection{非周期连续信号：傅里叶变换}
+本讲约定
+\[F(\omega)=\int_{-\infty}^\infty f(t)\ee^{-\mathrm{i}\omega t}\dd t,\quad
+f(t)=\frac1{2\pi}\int_{-\infty}^\infty F(\omega)\ee^{\mathrm{i}\omega t}\dd\omega.
+\]
+时间平移$f(t-t_0)$对应频域乘$\ee^{-\mathrm{i}\omega t_0}$；在边界衰减充分时，时间微分对应乘$\mathrm{i}\omega$。采用角频率$\omega$时，正、逆变换中的$2\pi$按上述约定配套使用。
+
+连续傅里叶变换的频率变量可取角频率$\omega$或普通频率$\nu$，二者满足$\omega=2\pi\nu$。本讲使用角频率，逆式前的$1/(2\pi)$与$\dd\omega$配对；换成$\ee^{-2\pi i\nu t}$约定时，逆式的微元也变成$\dd\nu$。归一化差别来自变量替换，而非两种物理频谱。
+
+普通绝对收敛积分定义下，若$f\in L^1$，变换$F$存在且连续；要直接使用绝对收敛的逆积分，可再要求$F\in L^1$。更一般的平方可积函数在均方意义下也能定义变换，跳跃或不绝对可积情形则需说明所用的极限意义。本讲的矩形脉冲与高斯函数具有明确的积分计算，可在各自条件下讨论。
+
+平移性质可从$t=u+t_0$直接推出，微分及全轴边界保持不变，指数分出$\ee^{-\ii\omega t_0}$，即得前面的相位因子。时间伸缩则令$t=au$，$a>0$时$\dd t=a\dd u$，所以
+\[\int_{-\infty}^{\infty}f(t/a)\ee^{-\ii\omega t}\dd t
+=a\int_{-\infty}^{\infty}f(u)\ee^{-\ii(a\omega)u}\dd u=aF(a\omega).\]
+时间微分的性质来自分部积分：
+\[\int_{-\infty}^{\infty}f'(t)\ee^{-\ii\omega t}\dd t
+=[f(t)\ee^{-\ii\omega t}]_{-\infty}^{\infty}
++\ii\omega F(\omega)=\ii\omega F(\omega),\]
+其中端点项消失需有相应衰减，积分也需存在。练习~\ref{ex:c4-h8} 中的两段推力互为平移且符号相反。它们的时域面积相消，故零频分量为零；要找振子实际记住的推力分量，取其固有角频率处的变换值。
+
+\subsection{由离散谐波过渡到连续频率}
+周期增大时，相邻谐波的角频率间隔$\Delta\omega=2\pi/T$变小。先取在有限时间区间外为零的分段光滑信号$f$，用足够大的周期$T$把它延拓为$f_T$。在一个周期内，系数可写为
+\[c_n(T)=\frac1T\int_{-T/2}^{T/2}f(t)\ee^{-\ii\omega_nt}\dd t
+=\frac{\Delta\omega}{2\pi}F(\omega_n),\qquad \omega_n=n\Delta\omega.\]
+于是级数的每一项是一个频率小区间的贡献：
+\[f_T(t)=\frac1{2\pi}\sum_{n\in\mathbb Z}
+F(\omega_n)\ee^{\ii\omega_nt}\Delta\omega.\]
+先把频率限制在$|\omega|\le M$，再令$T\to\infty$，这个有限频段的Riemann和趋于相应积分。若$F$绝对可积，频段外的积分尾项随$M\to\infty$趋零，便得到
+\[f(t)=\frac1{2\pi}\int_{-\infty}^{\infty}F(\omega)\ee^{\ii\omega t}\dd\omega\]
+在连续点的反演式。矩形脉冲的$F$按$1/|\omega|$衰减，适合用对称截断的反常积分理解；跳点处仍取左右平均。这里的$1/(2\pi)$来自$c_n=F(\omega_n)\Delta\omega/(2\pi)$，正好把周期信号的离散谱权重接到非周期信号的连续谱密度上。
+
+图~\ref{fig:c4-spectrum-limit}以同一个光滑包络表示频率网格加密的过程。竖线高度画的是$F(\omega_n)$，每条线在反演和式中的权重还含$\Delta\omega/(2\pi)$；网格加密后由这些小区间的贡献形成积分。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=.72cm,y=.72cm,>=Stealth]
+\foreach \s/\h/\cap in {0/1/{较大$\Delta\omega$},7/.5/{较小$\Delta\omega$}}{
+\begin{scope}[xshift=\s cm]
+\draw[axis](-2.7,0)--(2.9,0)node[right]{$\omega$};
+\draw[curve,domain=-2.4:2.4,samples=100]plot(\x,{2*exp(-\x*\x/2)});
+\foreach \j in {-2,-1,0,1,2}{\draw[physMain,thick]({\j*\h},0)--({\j*\h},{2*exp(-(\j*\h)^2/2)});}
+\ifdim\h pt<1pt\foreach \j in {-4,-3,3,4}{\draw[physMain,thick]({\j*\h},0)--({\j*\h},{2*exp(-(\j*\h)^2/2)});}\fi
+\node[below] at(0,-.45){\cap};
+\end{scope}}
+\end{tikzpicture}
+\caption{离散频率格点加密；反演时每一格都带有相应的频率宽度。}\label{fig:c4-spectrum-limit}
+\end{figure}
+
+\subsection{单边拉普拉斯变换与初值}
+对$t\ge0$的分段连续函数，定义$F(s)=\mathcal L[f]=\int_0^\infty f(t)\ee^{-st}\dd t$。若$f$的绝对值不快于$\ee^{\sigma_0t}$增长，取$\Re s>\sigma_0$可保证无穷端收敛。在函数及所需导数具备相应正则性和增长条件时，分部积分得到
+\[\mathcal L[f']=sF-f(0^+),\quad
+\mathcal L[f'']=s^2F-sf(0^+)-f'(0^+).
+\]
+因此微分方程化为代数方程时，初值以明确的附加项出现。常用对为$1\leftrightarrow1/s$、$\ee^{at}\leftrightarrow1/(s-a)$、$\sin\omega t\leftrightarrow\omega/(s^2+\omega^2)$、$\cos\omega t\leftrightarrow s/(s^2+\omega^2)$。卷积$(f*g)(t)=\int_0^tf(\tau)g(t-\tau)\dd\tau$对应乘积$F(s)G(s)$，这与上一讲因果响应的叠加积分相接。
+
+\Needspace{8\baselineskip}
+单边Laplace变换把初值纳入代数式，其导数性质来自带边界项的分部积分：
+\[\int_0^\infty f'(t)\ee^{-st}\dd t
+=[f(t)\ee^{-st}]_0^\infty+sF(s)=sF(s)-f(0^+).\]
+无穷端项消失需要$s$位于相应收敛半平面；零端项则正是初值。再对$f'$应用同一公式，
+\[\mathcal L[f'']=s\mathcal L[f']-f'(0^+)
+=s(sF-f(0^+))-f'(0^+),\]
+即得前面的二阶导数式，初位移和初速度分别留下不同的$s$幂次项。
+
+常用变换对可由指数积分建立。在$\Re(s-a)>0$时，
+\[\mathcal L[\ee^{at}]=\int_0^\infty\ee^{-(s-a)t}\dd t
+=\left[-\frac{\ee^{-(s-a)t}}{s-a}\right]_0^\infty=\frac1{s-a}.\]
+取$a=0$得到常数的变换；取$a=\pm\ii\omega$再用Euler公式，
+\[\mathcal L[\sin\omega t]=\frac1{2\ii}
+\left(\frac1{s-\ii\omega}-\frac1{s+\ii\omega}\right)
+=\frac\omega{s^2+\omega^2},\]
+\[\mathcal L[\cos\omega t]=\frac12
+\left(\frac1{s-\ii\omega}+\frac1{s+\ii\omega}\right)
+=\frac s{s^2+\omega^2}.\]
+
+斜坡输入的变换也由分部积分求出。在$\Re s>0$时，
+\[
+ \mathcal L[t]=\left[-\frac{t\ee^{-st}}s\right]_0^\infty
+ +\frac1s\int_0^\infty\ee^{-st}\dd t
+ =\frac1{s^2}.
+\]
+再令$\tau>0$，延迟后的因果函数为$H(t-\tau)f(t-\tau)$。取$u=t-\tau$，积分下限由$\tau$移到零，得到
+\[
+\begin{aligned}
+ \mathcal L[H(t-\tau)f(t-\tau)]
+ &=\int_\tau^\infty f(t-\tau)\ee^{-st}\dd t\\
+ &=\ee^{-s\tau}\int_0^\infty f(u)\ee^{-su}\dd u
+ =\ee^{-s\tau}F(s).
+\end{aligned}
+\]
+阶跃因子将$t<\tau$的函数截为零，$t\ge\tau$的部分再按$t-\tau$平移，构成因果时移。
+
+这里的$0^+$约定适用于先给定正侧初态、再求$t>0$的普通方程。若$t=0$另有冲量，应先由跨零积分确定初态跳变，再将得到的正侧初值代入；也可将冲量放入分布变换，并以负侧初态作边界数据。这与先求跳变、再用正侧初值是两种等价的处理。
+
+变换的代数表达式还附有收敛域。$1/(s-a)$来自$\ee^{at}$时，原积分要求$\Re s>\Re a$，该分式与这一收敛域共同确定因果性和增长条件。解方程得到$X(s)$后，部分分式、已知变换对与卷积可用于反演；每一项的初值与长时行为还应回到原方程解释。
+
+\begin{statementwithdiagram}
+\begin{example}[由断续光照的两个谐波测热时间常数]\label{ex:c4-e11}\hypertarget{edq-36}{}
+一片薄金属箔被斩光盘间歇照亮。图~\ref{fig:c4-e11-q} 中每周期前半段吸收功率为 $P_0$，后半段为零。箔内温度均匀，热容为 $C$，到恒温底座的热导为 $K$，二者均为常量。测温计记录周期稳态下的温升 $\theta(t)$。已知光照周期 $T$，温升的三次谐波和基波的振幅比为 $1/(3\sqrt5)$。求平均温升及热时间常数。
+\end{example}
+\lessonfig{fig:c4-e11-q}{左图为金属箔的进热与散热路径。右图从光束刚打开时开始计时。}{
+\node[draw,minimum width=1.4cm,minimum height=.6cm](m)at(0,0){箔，$C$};
+\node[draw](b)at(0,-1.38){恒温底座};
+\draw[axis](-1.8,.9)--(m.north west) node[pos=0,above]{$P(t)$};
+\draw[axis](m)--(b)node[midway,right]{$K\theta$};
+\begin{scope}[shift={(3.2,-.8)}]
+\draw[axis](-.24,0)--(4.55,0)node[right]{$t$};\draw[axis](0,-.16)--(0,1.7)node[above]{$P$};
+\draw[curve](0,1.05)--(1,1.05)--(1,0)--(2,0)--(2,1.05)--(3,1.05)--(3,0)--(4,0);
+\node[left]at(0,1.05){$P_0$};\node[below]at(1,0){$T/2$};\node[below]at(2,0){$T$};
+\end{scope}}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-36}{}
+图~\ref{fig:c4-e11-q} 两支箭头的功率差改变箔的内能，因而 $C\dot\theta=P(t)-K\theta$。稳态每周期末回到同一温度。将这个方程积一个周期，左边为零，故 $K\bar\theta=P_0/2$。平均值给出 $\bar\theta=P_0/(2K)$，热容影响的是周期内的起伏。
+令 $\omega=2\pi/T$。输入减去平均值后，前半周期为 $P_0/2$，后半周期为 $-P_0/2$。以图中开光时刻为零点，交流部分为奇函数。它的正弦系数为
+\[
+b_n=\frac{2P_0}{T}\int_0^{T/2}\sin(n\omega t)\dd t
+=\frac{P_0}{\pi n}\,[1-(-1)^n].
+\]
+各频率分别驱动同一个热方程。用 $\theta_n=\operatorname{Im}(\Theta_n\ee^{\ii n\omega t})$ 表示温升的第 $n$ 个谐波，$\Theta_n$ 为复振幅。逐谐波比较系数得到
+\[
+(K+\ii n\omega C) \Theta_n= b_n,\qquad
+|\Theta_n|=\frac{|b_n|}{K\sqrt{1+(n\omega\tau)^2}},
+\quad \tau=C/K.
+\]
+图~\ref{fig:c4-e11-s} 的每条曲线取各自的低频值为单位。相同的箔对三次谐波振幅有更强的衰减，取两个实测振幅之比即可消去光强和温标的公共系数。
+\lessonfig{fig:c4-e11-s}{横轴用基波角频率。两条曲线分别画基波和三次谐波的响应，圆点标出题给比值对应的读数。}{
+\draw[axis](-.12,0)--(5.2,0)node[right]{$\omega\tau$};
+\draw[axis](0,-.08)--(0,2.6)node[above]{相对响应};
+\draw[curve,domain=0:3.6,samples=100]plot(\x,{2/sqrt(1+\x*\x)});
+\draw[curve,dashed,domain=0:3.6,samples=100]plot(\x,{2/sqrt(1+9*\x*\x)});
+\draw[auxLine,dotted](1,0)--(1,1.415);\fill(1,1.414)circle(1.5pt);\fill(1,.6325)circle(1.5pt);
+\node[below]at(1,0){$1$};\node[left]at(0,2){$1$};
+\draw[thin](2.3,.80)--(3.85,1.48)node[right]{基波};
+\draw[thin](2.25,.29)--(3.92,.67)node[right]{三次};
+}
+写 $x=\omega\tau$，实测比 $r$ 满足
+\[
+9r^2=\frac{1+x^2}{1+9x^2},\qquad
+x^2=\frac{1-9r^2}{81r^2-1}.
+\]
+代入 $9r^2=1/5$，得 $x=1$，即 $\tau=T/(2\pi)$。改变斩光频率时，$r$ 从低频的 $1/3$ 单调趋向高频的 $1/9$。两端比值随频率变化都很慢，在过渡段读比值更容易辨别不同的热时间常数。
+\end{solution}
+
+\Needspace{8\baselineskip}
+\begin{statementwithdiagram}
+\begin{example}[惯性测振仪怎样读出底座的速度变化]\label{ex:c4-e12}\hypertarget{edq-37}{}
+图~\ref{fig:c4-e12-q} 中，质量 $m$ 的物块由弹簧 $k$ 和黏性阻尼器 $b$ 系在水平底座上。内部标尺读物块相对底座的位移 $z$，初始系统静止且弹簧处于原长。底座经短时加速后以速度 $V$ 匀速运动。先把加速时间视为零，求欠阻尼时的记录曲线；再把加速换成任意一段持续时间有限的正向加速，研究怎样从一整段位移记录读出 $V$。
+\end{example}
+\lessonfig{fig:c4-e12-q}{箭头为实验室中的正方向。底座原点的坐标为 $y$，物块相对初态的实验室位移为 $x$。}{
+\draw[physMain,thick](0,.15)--(0,1.95) (0,.15)--(5,.15);
+\draw[exspring](0,1.45)--(2.45,1.45);\node[above]at(1.15,1.52){$k$};
+\draw[physMain](0,.72)--(.73,.72) (.73,.51)--(.73,.93)--(1.58,.93) (.73,.51)--(1.58,.51) (1.35,.55)--(1.35,.89) (1.35,.72)--(2.45,.72);\node at(1.13,1.075){$b$};
+\draw[fill=gray!12](2.45,.36)rectangle(3.55,1.72);\node at(3,1.05){$m$};\draw[axis](3.8,1.05)--(5.1,1.05)node[right]{正向};
+\draw[axis](0,-.4)--(1.1,-.4)node[right]{底座运动};}
+\end{statementwithdiagram}
+
+\begin{solution}\hypertarget{eda-37}{}
+把初始构形的长度从坐标中扣除，图~\ref{fig:c4-e12-q} 中弹簧的伸长就是 $z=x-y$。弹簧与阻尼器的力由相对位移和相对速度决定。在实验室写 $m\ddot x=-kz-b\dot z$，代入 $x=z+y$ 得
+\[
+\ddot z+2\gamma\dot z+\omega_0^2 z=-\ddot y,\qquad
+2\gamma=b/m,\quad \omega_0^2=k/m .
+\]
+底座速度跃增 $V$ 时，有限的弹力与阻尼力给物块的冲量趋于零；实验室系的物块速度在这一步连续。于是 $z(0^+)=0$，$\dot z(0^+)=-V$。此后底座匀速，右端为零。取单边拉普拉斯变换，二阶导数给 $s^2Z+V$，一阶导数给 $sZ$，故
+\[
+Z(s)=\frac{-V}{(s+\gamma)^2+\omega_d^2},\qquad
+z(t)=-\frac{V}{\omega_d}\ee^{-\gamma t}\sin\omega_d t,\quad
+\omega_d=\sqrt{\omega_0^2-\gamma^2}.
+\]
+图~\ref{fig:c4-e12-s} 的第一瓣为负，正是底座先向右运动而物块暂时落在标尺零点左方的结果。
+\lessonfig{fig:c4-e12-s}{底座加速时间趋于零时的相对位移。取 $\gamma/\omega_d=0.22$；沿时间轴把各瓣面积带符号相加。}{
+\draw[axis](-.16,0)--(6.55,0)node[right]{$\omega_d t$};
+\draw[axis](0,-1.7)--(0,1.28)node[above]{$\omega_d z/V$};
+\fill[gray!18,domain=0:2.094,samples=100] (0,0)--plot(\x,{-1.65*exp(-.33*\x)*sin(1.5*\x r)})--cycle;
+\draw[curve,domain=0:6.4,samples=110]plot(\x,{-1.65*exp(-.33*\x)*sin(1.5*\x r)});
+\node[below]at(2.09,0){$\pi$};\node[above]at(4.19,0){$2\pi$};}
+若底座在有限时间内加速，令 $a(t)=\ddot y$，在启动前开始计时。卷积形式为
+\[
+z(t)=-\int_0^t \ee^{-\gamma(t-u)}\frac{\sin[\omega_d(t-u)]}{\omega_d}\,a(u)\dd u .
+\]
+每一小段速度增量 $a(u)\dd u$ 激起一条平移到 $u$ 时刻的衰减曲线。只求最终的速度增量时，可把相对运动方程从启动前积到振动消失。两端 $z,\dot z$ 均为零，只有弹簧项保留，从而
+\[
+V=\int a(t)\dd t=-\omega_0^2\int z(t)\dd t .
+\]
+带符号的位移面积量纲为长度乘时间，乘固有频率平方正好得到速度。这种读法同时适用于缓慢启动，条件是记录包含启动全过程和启动后的衰减尾部。
+\end{solution}
+
+
+
+\subsection{同一有限输入的分段、卷积与变换}
+质量为 $m$ 的无阻尼振子从平衡位置静止出发，固有角频率为 $\omega$，在 $0<t<\tau$ 受到从零线性增长至 $F_0$ 的力。令$H(t)$为单位阶跃，则在$t=\tau$撤去的斜坡为
+\[F(t)=\frac{F_0}{\tau}\{tH(t)-(t-\tau)H(t-\tau)-\tau H(t-\tau)\}.
+\]
+最后的延迟常值项把$\tau$之后的$F_0$也减去；若只作前两个斜坡之差，输入会停在$F_0$。图~\ref{fig:c4-ramp-decomposition}把开启斜坡与两个延迟修正画在同一时间轴上。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\draw[axis](-.2,0)--(5.7,0)node[right]{$t/\tau$};\draw[axis](0,-.25)--(0,2.9)node[above]{$F/F_0$};
+\draw[curve](0,0)--(1.5,1.3)--(1.5,0)--(4.5,0);
+\draw[auxLine,dashed](0,0)--(1.5,1.3)--(3,2.6);
+\node[below]at(1.5,0){$1$};\node[left]at(0,1.3){$1$};\draw[guide](0,1.3)--(1.5,1.3);\node[right,align=left]at(3.3,1.1){虚线：未截断斜坡\\[5pt]实线：有限斜坡};
+
+\end{tikzpicture}
+\caption{有限斜坡须同时减去延迟斜坡与延迟常值，才会在撤力后归零。}\label{fig:c4-ramp-decomposition}
+\end{figure}
+
+使用$\mathcal L[t]=1/s^2$以及延迟性质，有
+\[\widehat F(s)=\frac{F_0}{\tau}
+\left(\frac{1-\ee^{-s\tau}}{s^2}-\frac{\tau\ee^{-s\tau}}s\right),
+\qquad X(s)=\frac{\widehat F(s)}{m(s^2+\omega^2)}.\]
+对无阻尼核$G_{\rm free}(t)=\sin\omega t/\omega$，先后累积一次和两次，得到
+\[S(t)=\int_0^tG_{\rm free}(u)\dd u
+=\left[-\frac{\cos\omega u}{\omega^2}\right]_0^t
+=\frac{1-\cos\omega t}{\omega^2},\]
+\[R(t)=\int_0^tS(u)\dd u
+=\frac1{\omega^2}\left[u-\frac{\sin\omega u}{\omega}\right]_0^t
+=\frac{t-\sin\omega t/\omega}{\omega^2}.\]
+把这两个响应在负时间定义为零。它们分别是$1/[s(s^2+\omega^2)]$与$1/[s^2(s^2+\omega^2)]$的反变换，且$R'=S$。故
+\[\boxed{x(t)=\frac{F_0}{m\tau}
+[R(t)-R(t-\tau)-\tau S(t-\tau)]}.\]
+$0<t<\tau$时只剩第一项，给出外力仍在作用时的响应；$t>\tau$时展开三角函数，恢复以$x_\tau,v_\tau$为初值的自由运动。分段法直接使用连接状态，卷积法把输入限制在$0<s<\min(t,\tau)$，变换法把同一边界写成$\ee^{-s\tau}$；三者处理的是同一个因果过程。
+
+由$R(0)=R'(0)=S(0)=S'(0)=0$，统一表达式在$\tau$处的位置与速度连续。$S''(0^+)=1$，因而加速度跳变为$-F_0/m$，与原方程一致。这里$S$始终表示阶跃响应，$H$只表示阶跃输入函数，二者的物理量纲和用途不同。
+\end{solution}
+\begin{limitcheck}
+力的傅里叶幅度有冲量量纲。固定总冲量且逐渐缩短脉冲时，低频谱趋于常数。把脉冲整体向后移，频谱的模和零点位置保持不变；把脉冲持续时间拉长而维持总冲量，首个零点向低频移动，频谱的零频值仍等于总冲量。
+\end{limitcheck}
+\begin{olympiadext}
+矩形力持续 $\tau$、冲量为 $J$，将整段推迟 $t_0$，求第一谱零点和相位增加量。（提示：先以脉冲中点为原点积分，再恢复时间平移因子，在计算谱峰与零点之前先保留起始时刻的相位，见图~\ref{edition:variant:3-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.15,0)--(4.2,0)node[right]{$t$};\draw[physMain](0,0)--(.9,0)--(.9,1)--(2.8,1)--(2.8,0)--(3.6,0);\node[below]at(.9,0){$t_0$};\node[below]at(2.8,0){$t_0+\tau$};\node[above]at(1.85,1){$J/\tau$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+
+\section{变换中的守恒关系与收敛条件}
+\label{edition:sec:3-2}
+\begin{problem}
+时域信号的能量如何由频谱取回？
+\end{problem}
+\begin{solution}[推导]
+变换后的代数表达还须对应一个实际存在的时域或空间域函数。以下用能量关系、收敛区域和极点位置解释变换结果，避免只完成形式运算。
+
+\subsection{正交投影与Parseval关系}
+在周期$T$上，复指数是正交基。若先考虑有限和$f_N=\sum_{|n|\le N}c_n\ee^{\mathrm in\omega_0t}$，把$|f_N|^2$展开，交叉项的周期积分全部消失，因此
+\[\begin{aligned}
+\frac1T\int_{t_0}^{t_0+T}|f_N|^2\dd t
+&=\sum_{|n|,|m|\le N}c_nc_m^*
+\frac1T\int_{t_0}^{t_0+T}\ee^{\ii(n-m)\omega_0t}\dd t\\
+&=\sum_{|n|,|m|\le N}c_nc_m^*\delta_{nm}
+=\sum_{|n|\le N}|c_n|^2.
+\end{aligned}\]
+对平方可积函数，以均方极限过渡得到Parseval关系。实三角系数的形式为
+\[\boxed{\frac1T\int|f|^2\dd t=\frac{a_0^2}{4}+\frac12\sum_{n\ge1}(a_n^2+b_n^2)}.
+\]
+它把时域均方量与频域各谐波贡献相连。部分和未包含的平方系数之和，就是截断后的均方误差；这种误差描述与跳跃点附近的最大点态误差不同。
+
+连续傅里叶变换中的归一化可从逆式推得。先取函数及所需导数均快速衰减的情形，使下面的积分可绝对换序。将$f$的逆变换代入$f\overline f$，有
+\[
+\begin{aligned}
+ \int_{-\infty}^{\infty}|f(t)|^2\dd t
+ &=\frac1{2\pi}\int_{-\infty}^{\infty}F(\omega)
+ \left[\int_{-\infty}^{\infty}\overline{f(t)}\ee^{\ii\omega t}\dd t\right]\dd\omega\\
+ &=\frac1{2\pi}\int_{-\infty}^{\infty}|F(\omega)|^2\dd\omega.
+\end{aligned}
+\]
+方括号是$\overline{F(\omega)}$。对一般平方可积函数，可由快速衰减函数的均方逼近延拓这个等式。
+
+有限DFT则利用习题~\ref{ex:c4-h10}中由几何级数证明的正交和
+\[
+ \sum_{k=0}^{N-1}\ee^{2\pi\ii k(n-m)/N}=N\delta_{nm},
+ \qquad 0\le n,m<N.
+\]
+将$X_k$与其共轭的有限和相乘，再对$k$求和：
+\[
+\begin{aligned}
+ \sum_{k=0}^{N-1}|X_k|^2
+ &=\sum_{n,m=0}^{N-1}x_n\overline{x_m}
+ \sum_{k=0}^{N-1}\ee^{-2\pi\ii k(n-m)/N}\\
+ &=N\sum_{n=0}^{N-1}|x_n|^2.
+\end{aligned}
+\]
+因此时域平方和等于频域平方和的$1/N$。连续式的$1/(2\pi)$与离散式的$1/N$各由所用变换的正交关系确定。
+
+\subsection{卷积定理的积分域}
+因果卷积$h(t)=\int_0^tf(\tau)g(t-\tau)\dd\tau$的拉普拉斯变换，对区域$0\le\tau\le t<\infty$换元$u=t-\tau$，成为第一象限$\tau,u\ge0$上的积分：
+原坐标为$(t,\tau)$，反变换$t=u+\tau$，Jacobian为
+\[\left|\frac{\partial(t,\tau)}{\partial(u,\tau)}\right|
+=\left|\det\begin{pmatrix}1&1\\0&1\end{pmatrix}\right|=1.\]
+积分区域由$0\le\tau\le t$变成$u\ge0,\tau\ge0$，故
+\[\begin{aligned}
+H(s)&=\int_0^\infty\!\int_0^\infty f(\tau)g(u)\ee^{-s(\tau+u)}\dd u\dd\tau\\
+&=\left[\int_0^\infty f(\tau)\ee^{-s\tau}\dd\tau\right]
+\left[\int_0^\infty g(u)\ee^{-su}\dd u\right]=F(s)G(s).
+\end{aligned}\]
+交换积分的步骤需要绝对收敛或其他可适用的定理条件。若两个变换的收敛域分别为$\Re s>\sigma_f,\Re s>\sigma_g$，通常至少在其公共右半平面里推导成立。代数式的解析延拓可能更大，但延拓后的每一点未必仍由原积分收敛定义。
+
+\subsection{稳定性与变换域的极点}
+线性系统若响应中含$\ee^{pt}$，则极点$\Re p<0$对应衰减，$\Re p>0$对应增长；虚轴上的非零单极点对应不衰减振荡，原点单极点对应常量。重极点可能带时间多项式并导致增长。对实系数系统，复极点成共轭对，保证实响应。
+
+由拉普拉斯代数式反演时，要保留初值项和因果性。终值关系
+\[\lim_{t\to\infty}f(t)=\lim_{s\to0}sF(s)\]
+需要相应的收敛条件。若响应有持续振荡、增长模态或不收敛项，右侧代数极限可能存在而时域终值不存在。应先由极点或直接时间解确认收敛，再用其求长时值。
+
+对普通因果函数的真有理Laplace变换$F(s)$，一个常用的充分条件是：约去可约因子后，$sF(s)$的全部极点严格位于左半平面。此时$F(s)$在原点至多有一个单极点。记$L=\lim_{s\to0}sF(s)$，作部分分式分解可写成
+\[
+ F(s)=\frac Ls+F_d(s),
+\]
+其中$F_d$的极点均在严格左半平面。第一项反演为常量$L$，其余项只产生衰减指数乘有限次时间多项式，所以$f(t)\to L$。若有非零虚轴极点或右半平面极点，上述衰减论证的条件便不成立；习题~\ref{ex:c4-h15}给出代数极限存在而时间终值不存在的例子。终值极限由满足上述极点条件的变换确定。
+
+练习~\ref{ex:c4-h13}把这个均方关系用于线圈的发热。各频率先经过电感和电阻的筛选，再把各次电流的均方相加。
+\end{solution}
+\begin{limitcheck}
+取角频率变换时，时域平方积分与频域平方积分除以 $2\pi$ 的单位相同。固定振幅、增大脉宽时，总能量正比于脉宽。若保持脉冲总面积而把宽度缩短，峰高反比于宽度，频谱在零频处的值维持不变；谱宽此时随时间宽度的倒数而增大。
+\end{limitcheck}
+\begin{olympiadext}
+把方脉冲 $f(t)$ 换成 $f(3t)$，求频谱宽度、频谱峰高与时间平方积分的变化倍数。（提示：在定义积分中换元，再比较两边的平方积分，将频率轴的伸缩和每个频谱值的高度变化分别记录，见图~\ref{edition:variant:3-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-2.35,0)--(2.6,0)node[right]{$t$};
+\draw[physMain](-2.08,0)--(-1.75,0)--(-1.75,.85)--(1.75,.85)--(1.75,0)--(2.08,0);
+\draw[auxLine](-.583,0)--(-.583,.85)--(.583,.85)--(.583,0);
+\node[below]at(-1.75,0){$-\tau/2$};\node[below]at(.75,0){$\tau/6$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{延伸讨论：离散采样与频谱}
+\label{edition:sec:3-3}
+\begin{problem}
+有限曝光如何改变离散观测中的混叠？
+\end{problem}
+\begin{solution}[推导]
+连续模型变成离散数据后，不同频率可能产生相同样本。先规定采样间隔和观测长度，再区分混叠、频率分辨率与数值误差。
+
+对绝对可和序列$x_n$，定义$X(\omega)=\sum_{n\in\mathbb Z}x_n\ee^{-\mathrm in\omega}$。它是$2\pi$周期函数，逆变换只能在任意一个完整周期上积分：
+\[\boxed{x_n=\frac1{2\pi}\int_{-\pi}^\pi X(\omega)\ee^{\mathrm in\omega}\dd\omega}.
+\]
+将周期频谱在整个实轴积分，通常会重复无穷次而不收敛。代入级数并交换求和积分后，利用$\int_{-\pi}^\pi\ee^{\mathrm{i}(n-m)\omega}\dd\omega=2\pi\delta_{nm}$即可证明逆式。
+
+长度$N$的有限序列DFT则是$X_k=\sum_{n=0}^{N-1}x_n\ee^{-2\pi\mathrm ikn/N}$，逆式$x_n=N^{-1}\sum_{k=0}^{N-1}X_k\ee^{2\pi\mathrm ikn/N}$。它把有限数据视为周期延拓，频率只取$N$个离散点。DTFT有连续频率变量，DFT有有限频率样点；采样与截断分别联系混叠与谱泄漏，两种变换的频率变量也各有定义。
+
+DTFT的周期性来自整数样点：$\ee^{-in(\omega+2\pi)}=\ee^{-in\omega}$。这里$\omega$是每个样点的无量纲角频率；若采样间隔为$\Delta t$，连续物理角频率为$\omega/\Delta t$。周期频谱在全实轴重复，逆变换选择一段长度$2\pi$的区间恰好使整数指数正交。
+
+DFT则先截取$N$个样点，再只在$\omega_k=2\pi k/N$上求频谱值。它隐含对这$N$个样点作周期延拓，因此频率格点间隔对应物理值$2\pi/(N\Delta t)$。增加真实观测时长能细化频率分辨；仅在末尾补零虽然增加绘图样点，却不增加原记录的观测信息。
+
+混叠与泄漏的原因不同。相差$2\pi/\Delta t$的连续复指数在所有采样点上完全相同，属于采样造成的混叠；不在DFT格点上的频率被有限窗口截断后，会分布到多个格点，属于泄漏。习题~\ref{ex:c4-h10}跟踪转盘上光点的两条坐标，利用相邻谱线的高度读取落在两格之间的转速。
+\end{solution}
+\begin{limitcheck}
+曝光时间乘角频率无量纲。曝光时间趋零时，相机读出瞬时位置。帧间隔的倒数是采样频率。两次真实振动若每帧相差整数个周期，它们在相同时刻的相位能够相同，而持续有限的曝光仍按各自频率消减振幅。
+\end{limitcheck}
+\begin{olympiadext}
+正弦位移频率分别为 $f_s/4$ 和 $5f_s/4$，在同一采样时刻读数，比较曝光 $1/(2f_s)$ 后两路振幅衰减。（提示：对以帧中心为对称点的曝光窗口取平均，先比较两条信号在每帧中心的相位，再计算整帧的平均，见图~\ref{edition:variant:3-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.2,0)--(3.75,0)node[right]{$t$};\foreach \sx in {.55,1.85,3.15}{\draw[physMain]({\sx-.325},0)--({\sx-.325},.6)--({\sx+.325},.6)--({\sx+.325},0);\fill(\sx,0)circle(1.5pt);}\draw[<->](.55,-.4)--(1.85,-.4)node[midway,below]{$1/f_s$};\node[above]at(1.85,.63){曝光 $1/(2f_s)$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+
+
+
+
+\section{练习}
+\label{edition:sec:3-4}
+\begin{problem}
+相反的两次冲量为何能消去某些振动？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[相反的两次推力怎样激发余振]\label{ex:c4-h8}\hypertarget{edq-38}{}
+水平弹簧振子质量为 $m$、固有角频率为 $\Omega$，初始静止，无阻尼。图~\ref{fig:c4-h8-q} 中两段矩形力宽度同为 $w$，中心分别在 $0$ 与 $d$，$d>w$，冲量为 $+J,-J$。求两次推力结束后的自由振幅，找出使余振消失的两组条件。
+\end{exercise}
+\lessonfig{fig:c4-h8-q}{每个矩形的带符号面积等于相应的冲量。}{
+\draw[axis](-1.35,0)--(5.0,0)node[right]{$t$};\draw[axis](-1.15,-1.14)--(-1.15,1.36)node[above]{$F$};
+\draw[curve](-.45,0)--(-.45,.94)--(.45,.94)--(.45,0) (2.75,0)--(2.75,-.94)--(3.65,-.94)--(3.65,0);
+\node[above]at(0,.94){$+J$};\node[below]at(3.2,-.94){$-J$};
+\node[below]at(0,0){$0$};\node[above]at(3.2,0){$d$};\draw[<->](-.45,-.55)--(.45,-.55)node[midway,below]{$w$};}
+\end{statementwithdiagram}
+
+
+\begin{statementwithdiagram}
+\begin{exercise}[从两次曝光辨认机械振动频率]\label{ex:c4-h9}\hypertarget{edq-39}{}
+一只发光小珠沿直线作简谐振动，光强恒定。相机以每秒 $40$ 帧记录光斑，各帧以曝光中点定时，用光斑亮度重心读位置。连续位移的频率已知为 $6\,\mathrm{Hz}$ 或 $34\,\mathrm{Hz}$。连续拍摄两段，每段保持相同帧率，曝光宽度分别为 $w_1=1/40\,\mathrm s$ 和 $w_2=1/80\,\mathrm s$，如图~\ref{fig:c4-h9-q}。分别拟合位移样本，长曝光与短曝光的拟合振幅之比为 $0.23\pm0.01$。判定频率，并解释两段记录为什么具有相同的表观频率。
+\end{exercise}
+\lessonfig{fig:c4-h9-q}{空心点标出帧中心。两行矩形的宽度代表各帧曝光时间。}{
+\foreach \yy/\ww/\tag in {1.12/.75/{$w_1$},0/.375/{$w_2$}}{
+\draw[axis](-.95,\yy)--(4.4,\yy)node[right]{$t$};
+\node[left]at(-1.0,\yy+.2){\tag};
+\foreach \j in {0,1.5,3}{\draw[fill=gray!12]({\j-\ww},\yy)rectangle({\j+\ww},\yy+.35);
+\draw[fill=white](\j,\yy)circle(1.45pt);}}
+\draw[<->](0,-.4)--(1.5,-.4)node[midway,below]{$1/40\ \mathrm s$};}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\begin{exercise}[光点转过非整数圈时频率落在哪里]\label{ex:c4-h10}\hypertarget{edq-40}{}
+在匀速转盘边缘做一光点标记。相机沿转轴拍摄，同时取两条正交坐标，记 $z_j=(x_j+\ii y_j)/a$，$a$ 是轨道半径。相邻帧间隔为 $\Delta t$。转动方向已知为正，频率位于采样主频带。$N=16$ 帧对应的 $N\Delta t$ 时间内转过 $m+\epsilon$ 圈，$m$ 是正整数且 $0<\epsilon<1/2$，如图~\ref{fig:c4-h10-q}。从两条相邻谱线的幅值比 $r=|Z_{m+1}|/|Z_m|$ 求 $\epsilon$；取 $m=3$、$r=0.3344$ 求转速。
+\end{exercise}
+\lessonfig{fig:c4-h10-q}{两坐标相对于盘心读取，灰色弧表示正转方向。}{
+\draw[axis](-1.45,0)--(1.9,0)node[right]{$x$};\draw[axis](0,-1.35)--(0,1.6)node[above]{$y$};
+\draw[physMain](0,0)circle(1.06);\draw[curve](0,0)--(40:1.06)node[midway,above]{$a$};
+\fill(40:1.06)circle(2pt)node[right]{$j$};\fill(113:1.06)circle(2pt)node[left]{$j+1$};
+\draw[->,gray,thick](44:1.23)arc(44:108:1.23);}
+\end{statementwithdiagram}
+
+
+\begin{statementwithdiagram}
+\begin{exercise}[漏电积分器的读数何时等于注入电荷]\label{ex:c4-h11}\hypertarget{edq-41}{}
+一个光电传感器向并联的 $R,C$ 注入一段有限时长的电流 $i(t)$。装置从零电压开始计时，在全部入射电流结束后，记录于 $t_b$ 截止。图~\ref{fig:c4-h11-q} 给出电容上的正电压 $v$。怎样从曲线面积和末端读数恢复总电荷 $Q$？若注入的是宽 $w$、高 $I$ 的矩形电流，仪器仅用 $Cv(w)$ 作为电荷读数，求 $w=RC$ 时的读数比。
+\end{exercise}
+\lessonfig{fig:c4-h11-q}{两条支路共用一个正端，电流分别流入电容和漏电电阻。}{
+\draw[axis](-1.35,1.25)--(0,1.25)node[midway,above]{$i$};\draw[physMain](0,1.25)--(2.5,1.25) (0,-.15)--(2.5,-.15);
+\draw[physMain](.5,1.25)--(.5,.68) (.18,.68)--(.82,.68) (.18,.5)--(.82,.5) (.5,.5)--(.5,-.15);\node[right]at(.82,.55){$C$};
+\draw[physMain](1.9,1.25)--(1.9,.92) (1.9,.23)--(1.9,-.15);\draw[physMain](1.72,.23)rectangle(2.08,.92);\node[right]at(2.11,.65){$R$};\node[right]at(2.55,1.25){$+v$};}
+\end{statementwithdiagram}
+
+
+\begin{statementwithdiagram}
+\begin{exercise}[闪烁体发光以后探测器何时达到峰值]\label{ex:c4-h12}\hypertarget{edq-42}{}
+一次激发在 $t=0$ 向闪烁体存入能量 $E$，其后光功率按单指数衰减，发出的总光能为 $E$，衰减时间为 $\tau_s$。图~\ref{fig:c4-h12-q} 中的探测器另有时间常数 $\tau_d$。探测器初始指示为零，指示的变化率正比于当前输入功率与当前指示之差。在恒定输入功率 $P$ 下，稳态指示为 $P$。求输出 $p(t)$ 的峰时。两种时间常数接近时，怎样从记录的面积和时间重心获取额外信息？
+\end{exercise}
+\lessonfig{fig:c4-h12-q}{闪烁体把一次激发转成指数衰减的光功率，探测器记录它的时间响应。输出按功率标定。}{
+\node[draw,align=center](S)at(0,0){闪烁体\\$\tau_s$};\node[draw,align=center](D)at(3.7,0){探测器\\$\tau_d$};
+\draw[axis](-1.85,0)--(S)node[midway,above]{$E$};\draw[axis](S)--(D)node[midway,above]{$P(t)$};\draw[axis](D)--(5.7,0)node[right]{$p(t)$};}
+\end{statementwithdiagram}
+
+
+\begin{statementwithdiagram}
+\begin{exercise}[方波驱动的线圈实际发热多少]\label{ex:c4-h13}\hypertarget{edq-43}{}
+如图~\ref{fig:c4-h13-q}，理想电感 $L$ 与电阻 $R$ 串联，电源电压每半周期在 $+U$ 与 $-U$ 之间切换，角频率为 $\omega$。到达周期稳态后，求基波与三次谐波各自产生的平均热功率，再由完整的分段电流求总热功率。取 $U=4\,\mathrm V$、$R=8\,\Omega$、$\omega L=R$，估计只保留这两个谐波时漏计的功率。
+\end{exercise}
+\lessonfig{fig:c4-h13-q}{图中电源正半周期驱动电流沿箭头的参考方向。右图标出电压换向时刻。}{
+\draw[physMain](0,0)--(0,1.2)--(.65,1.2);\draw[physMain](.65,1.0)rectangle(1.45,1.4);\node[above]at(1.05,1.4){$R$};
+\draw[physMain](1.45,1.2)--(1.8,1.2);\draw[exspring](1.8,1.2)--(2.75,1.2);\node[above]at(2.27,1.4){$L$};\draw[physMain](2.75,1.2)--(3,1.2)--(3,0)--(1.8,0);
+\draw[physMain](.95,0)circle(.28);\node at(.95,0){$u$};\draw[physMain](0,0)--(.67,0) (1.23,0)--(1.8,0);\node[left]at(.58,-.24){$+$};
+\draw[axis](.06,.42)--(.06,.9)node[midway,right]{$i$};
+\begin{scope}[shift={(4.15,.43)}]\draw[axis](-.18,0)--(3.8,0)node[right]{$t$};
+\draw[curve](0,.62)--(1.45,.62)--(1.45,-.62)--(2.9,-.62)--(2.9,.62)--(3.5,.62);
+\node[left]at(0,.62){$U$};\node[left]at(0,-.62){$-U$};\node[below]at(1.45,-.69){$T/2$};\node[below]at(2.9,-.69){$T$};\end{scope}}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\begin{exercise}[从条纹对比度量出光谱宽度]\label{ex:c4-h14}\hypertarget{edq-44}{}
+双光束干涉仪的两臂等强，两臂光程差为 $\Delta$，另可在两臂间施加一个近似不随波数变化的相移 $\phi$。图~\ref{fig:c4-h14-q} 中窄带光以 $k_0$ 为中心，令失谐 $q=k-k_0$，能谱密度按 $S(q)\propto\exp[-q^2/(2\sigma_k^2)]$ 分布，$\sigma_k\ll k_0$。探测器把各波数的强度相加。在固定 $\Delta$ 扫描 $\phi$ 一周，测得条纹对比度 $\mathcal V=(I_{\max}-I_{\min})/(I_{\max}+I_{\min})$。求 $\mathcal V(\Delta)$；何种光程差使它降至一半？
+\end{exercise}
+\lessonfig{fig:c4-h14-q}{光谱中不同波数经两条光路到达同一测点。横轴的零点代表中心波数。}{
+\draw[axis](-2.1,0)--(2.65,0)node[right]{$q$};\draw[axis](0,-.12)--(0,1.9)node[above]{$S$};
+\draw[curve,domain=-2.15:2.15,samples=100]plot(\x,{1.42*exp(-\x*\x/1.02)});
+\draw[guide](.714,0)node[below]{$\sigma_k$}--(.714,.862);
+\node[draw](D)at(5.4,.65){测点};\draw[axis](3.6,1.45)--(D);\draw[axis](3.6,-.15)--(D);\node at(3.7,.66){$\Delta$};}
+\end{statementwithdiagram}
+
+
+\begin{statementwithdiagram}
+\begin{exercise}[两只电容接通后的电压会不会停在同一个值]\label{ex:c4-h15}\hypertarget{edq-45}{}
+两只相同电容 $C$ 的下极板相连，上极板在 $t=0$ 通过串联的 $R,L$ 接通，$L>0$。两只电容的初始电压为 $U,0$，初始电流为零，如图~\ref{fig:c4-h15-q}。先求 $R>0$ 时的长时电压和总焦耳热，再令 $R=0$，判断两种电压能否达到同一长时极限。
+\end{exercise}
+\lessonfig{fig:c4-h15-q}{上支路电流从左电容流向右电容；两只电压都以上极板为正端。}{
+\draw[physMain](0,0)--(4.3,0) (0,0)--(0,.47) (4.3,0)--(4.3,.47);
+\foreach \x in {0,4.3}{\draw[physMain]({\x-.33},.47)--({\x+.33},.47) ({\x-.33},.66)--({\x+.33},.66) (\x,.66)--(\x,1.55);}
+\draw[physMain](0,1.55)--(.82,1.55) (1.54,1.55)--(2,1.55);\draw[physMain](.82,1.37)rectangle(1.54,1.73);\node[above]at(1.18,1.75){$R$};
+\draw[exspring](2,1.55)--(3.1,1.55);\draw[physMain](3.1,1.55)--(4.3,1.55);\node[above]at(2.55,1.74){$L$};
+\draw[axis](1.7,2.28)--(2.5,2.28)node[right]{$i$};\node[left]at(-.4,.54){$v_1$};\node[right]at(4.68,.54){$v_2$};}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+总冲量有动量量纲。若等大反向冲量在同一时刻施加，两者抵消。冲量除以质点质量给出速度改变量，同一模态的速度振幅再除以角频率才是位移振幅；让两冲量间隔等于整周期，残余振幅又回到零。
+\end{limitcheck}
+\begin{olympiadext}
+无阻尼单模系统先受冲量 $J$，时隔 $\tau$ 后受 $-J$，求残余振幅最大时最小的正间隔。（提示：比较两次冲量在最终时刻的相量夹角，在第二次冲击结束的一刻选取统一的相位参考，见图~\ref{edition:variant:3-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.2,0)--(3.5,0)node[right]{$t$};\draw[vecForce](.55,0)--(.55,.9)node[above]{$J$};\draw[vecForce](2.6,0)--(2.6,-.9)node[below]{$-J$};\node[below]at(.55,0){$0$};\node[above]at(2.6,0){$\tau$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{练习解答}
+\label{edition:sec:3-5}
+\begin{problem}
+两个等时间常数如何塑造探测器脉冲？
+\end{problem}
+\begin{solution}[]
+\par\medskip\noindent\textbf{练习\ref{ex:c4-h8}}\par\nobreak
+\begin{solution}\hypertarget{eda-38}{}
+设任意驱动力 $F$ 在有限时间内结束。由振子的单位冲量响应，在撤力以后，
+\[
+x(t)=\frac1{m\Omega}\int F(u)\sin[\Omega(t-u)]\dd u
+=\frac1{m\Omega}\operatorname{Im}
+\left\{\ee^{\ii\Omega t}\int F(u)\ee^{-\ii\Omega u}\dd u\right\}.
+\]
+实振动的振幅等于花括号内常复系数的模除以 $m\Omega$。图~\ref{fig:c4-h8-q} 第一个脉冲高为 $J/w$，其系数为
+\[
+\frac Jw\int_{-w/2}^{w/2}\ee^{-\ii\Omega u}\dd u
+=J\frac{\sin(\Omega w/2)}{\Omega w/2}=J S .
+\]
+第二脉冲变号并向右平移 $d$，其系数为 $-JS\ee^{-\ii\Omega d}$。图~\ref{fig:c4-h8-s} 在 $S>0$ 时将两个等长矢量作差。
+\lessonfig{fig:c4-h8-s}{从同一原点画两个相位。箭头从延迟后的端点指向初始端点，表示两个冲量的合成。}{
+\draw[->](0,0)--(2.45,0)node[right]{$JS$};
+\draw[vecKin,->](0,0)--(-55:2.45)node[below]{$JS\ee^{-\ii\Omega d}$};
+\draw[->,thick](-55:2.45)--(2.45,0);\draw[->](.7,0)arc(0:-55:.7);
+\node[right]at(.75,-.53){$\Omega d$};}
+两个端点的弦长给出
+\[
+A=\frac{2|J|}{m\Omega}\left|\frac{\sin(\Omega w/2)}{\Omega w/2}\right|
+\left|\sin\frac{\Omega d}{2}\right|.
+\]
+若 $w$ 为振动周期的正整数倍，单次推力持续期间各相位已自行抵消。若 $d$ 为周期的整数倍，两次作用在相同振动相位发生，符号相反，合成振幅也为零。对窄脉冲 $\Omega w\ll1$，脉宽因子 $\sin(\Omega w/2)/(\Omega w/2)$ 趋于一，调节两次推力的间隔即可选取余振振幅。
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c4-h9}}\par\nobreak
+\begin{solution}\hypertarget{eda-39}{}
+图~\ref{fig:c4-h9-q} 中一帧所收光量正比于 $w$。令真实位移为 $x(t)=A\cos(2\pi ft+\phi)$。曝光过程中各时刻贡献相同的光量，故第 $j$ 帧的亮度重心等于区间 $[t_j-w/2,t_j+w/2]$ 的时间平均。写 $u=t-t_j$，展开余弦，含 $\sin(2\pi fu)$ 的项为奇函数，积分为零。保留下来的项为
+\[
+\bar x_j=A\cos(2\pi ft_j+\phi)\,
+\frac1w\int_{-w/2}^{w/2}\cos(2\pi fu)\dd u
+=A\cos(2\pi ft_j+\phi)\frac{\sin(\pi fw)}{\pi fw}.
+\]
+图~\ref{fig:c4-h9-s} 将相同振幅、相同初相位取零的两种真实运动画在相邻的帧中心之间。对 $t_j=j/40$，有 $2\pi(34)t_j=2\pi j-2\pi(6)t_j$；一般初相位只需在拟合中反号。因此两种频率都可呈现每秒 $6$ 个周期的离散记录。
+\lessonfig{fig:c4-h9-s}{小圆点位于相机的帧中心。两条连续位移曲线以同一振幅归一化，圆点表示瞬时位置。}{
+\draw[axis](-.15,0)--(5.65,0)node[right]{$40t$};
+\draw[axis](0,-1.23)--(0,1.5)node[above]{$x/A$};
+\draw[curve,domain=0:5,samples=100]plot(\x,{cos(54*\x)});
+\draw[curve,dashed,domain=0:5,samples=155]plot(\x,{cos(306*\x)});
+\foreach \j in {0,...,5}{\draw[fill=white](\j,{cos(54*\j)})circle(1.55pt);}
+\node[below]at(2.2,-1.18){实线 $6\,\mathrm{Hz}$，虚线 $34\,\mathrm{Hz}$};}
+两种曝光宽度均处在这两个候选频率的首个零点以内，振幅因子为正。因 $w_1=2w_2$，令 $z=\pi f/80$，拟合振幅之比化为
+\[
+\frac{A_1}{A_2}=\frac{\sin(2z)/(2z)}{\sin z/z}=\cos z .
+\]
+代入 $6\,\mathrm{Hz}$ 得 $0.9724$，代入 $34\,\mathrm{Hz}$ 得 $0.2334$。读数区间 $[0.22,0.24]$ 选出 $34\,\mathrm{Hz}$。这里实验给出的新信息来自同一振动在两种曝光长度下被平均掉的份额。
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c4-h10}}\par\nobreak
+\begin{solution}\hypertarget{eda-40}{}
+由图~\ref{fig:c4-h10-q} 的圆周参数，$z_j=\ee^{\ii\phi_0}\ee^{2\pi\ii(m+\epsilon)j/N}$。在第 $k$ 格作 DFT，令 $u=m+\epsilon-k$。各项等比，于是
+\[
+Z_k=\ee^{\ii\phi_0}\sum_{j=0}^{N-1}\ee^{2\pi\ii uj/N}
+=\ee^{\ii\phi_0+\pi\ii u(N-1)/N}\frac{\sin(\pi u)}{\sin(\pi u/N)} .
+\]
+$u=0$ 时按极限取 $N$；非零整数 $u$ 且 $|u|<N$ 时和为零。这也给出整圈入窗时的格点正交性。图~\ref{fig:c4-h10-s} 中相邻两格的分子绝对值都为 $\sin(\pi\epsilon)$，两个高度之比只取决于分母。
+\lessonfig{fig:c4-h10-s}{图取 $m=3,\epsilon=1/4$，高度按同一纵轴绘出。第 3、4 格的比值给出峰在两格之间的位置。}{
+\draw[axis](-.35,0)--(6.7,0)node[right]{$k$};\draw[axis](0,0)--(0,1.98)node[above]{$|Z_k|$};
+\foreach \k in {0,...,6}{\pgfmathsetmacro{\val}{.115*abs(sin(180*(3.25-\k))/sin(180*(3.25-\k)/16))}\draw[curve](\k,0)--(\k,\val);\fill(\k,\val)circle(1.5pt);}
+\node[below]at(3,0){$m$};\node[below]at(4,0){$m+1$};}
+令 $b=\pi/N$、$u_0=b\epsilon$，有 $r=\sin u_0/\sin(b-u_0)$。展开分母并移项得
+\[
+\tan u_0=\frac{r\sin b}{1+r\cos b},\qquad
+\epsilon=\frac N\pi\arctan\frac{r\sin b}{1+r\cos b}.
+\]
+题给 $r$ 对应 $\epsilon\simeq0.250$，所以转速为 $3.250/(16\Delta t)$ 圈每秒（$\Delta t$ 以秒计）。这次估计利用了匀速单频和正交双坐标两项实物条件；若同一记录叠有第二个光点的独立频率，两个谱格会同时收到它的贡献。
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c4-h11}}\par\nobreak
+\begin{solution}\hypertarget{eda-41}{}
+按图~\ref{fig:c4-h11-q} 分流，$i=C\dot v+v/R$。在记录时间内积分得到
+\[
+Q=Cv(t_b)+\frac1R\int_0^{t_b}v(t)\dd t .
+\]
+第一项是截止时仍留在电容上的电荷，第二项是在这段时间已沿电阻流走的电荷。取 $t_b\to\infty$ 时，稳定的电路完全放电，于是只用电压的总面积也能求 $Q$。把方程作单边变换可见同一关系：$V(s)=I(s)/(Cs+1/R)$，并有 $I(0)=Q$，这里 $I(s)$ 指输入电流的变换。
+\lessonfig{fig:c4-h11-s}{灰区是截至 $w$ 的电压面积。截断后的放电曲线来自电容在时刻 $w$ 储存的电荷。}{
+\draw[axis](-.15,0)--(5.65,0)node[right]{$t$};\draw[axis](0,-.1)--(0,2.03)node[above]{$v$};
+\fill[highlightFill] (0,0)--plot[domain=0:1.8,samples=100](\x,{2*(1-exp(-\x/1.8))})--(1.8,0)--cycle;
+\draw[curve,domain=0:1.8,samples=100]plot(\x,{2*(1-exp(-\x/1.8))});\draw[curve,domain=1.8:5.2,samples=100]plot(\x,{1.26424*exp(-((\x-1.8)/1.8))});
+\draw[guide](1.8,0)node[below]{$w$}--(1.8,1.265);}
+图~\ref{fig:c4-h11-s} 的上升段满足 $RC\dot v+v=IR$，即 $\dd(v-IR)/\dd t=-(v-IR)/(RC)$。从 $v(0)=0$ 积得 $v(w)=IR[1-\ee^{-w/(RC)}]$。把末端电荷同真正注入的 $Iw$ 相除，
+\[
+\frac{Cv(w)}Q=\frac{RC}{w}[1-\ee^{-w/(RC)}].
+\]
+当 $w=RC$ 时只读到 $1-\ee^{-1}\simeq0.6321$；当脉冲远短于 $RC$ 时，展开指数便得到接近一的读数比。
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c4-h12}}\par\nobreak
+\begin{solution}\hypertarget{eda-42}{}
+由图~\ref{fig:c4-h12-q} 的能量归一化，$P(t)=(E/\tau_s)\ee^{-t/\tau_s}$（$t\ge0$）。探测器方程 $\tau_d\dot p+p=P$ 给出单位冲量响应 $g_d(t)=\ee^{-t/\tau_d}/\tau_d$。用 $u$ 表示一小份光能到达探测器的时刻，$t-u$ 是这份输入在仪器内演化的时间。于是
+\[
+p(t)=\frac{E}{\tau_s\tau_d}\int_0^t\ee^{-u/\tau_s}\ee^{-(t-u)/\tau_d}\dd u
+=\frac{E}{\tau_s-\tau_d}\big(\ee^{-t/\tau_s}-\ee^{-t/\tau_d}\big).
+\]
+当 $\tau_s\ne\tau_d$，令导数为零得 $\ee^{-t/\tau_s}/\tau_s=\ee^{-t/\tau_d}/\tau_d$，故
+\[
+t_p=\frac{\tau_s\tau_d}{\tau_s-\tau_d}\ln\frac{\tau_s}{\tau_d}.
+\]
+初值和长时值均为零，期间的输出为正，这个驻点便是峰。
+\lessonfig{fig:c4-h12-s}{两阶段时间常数相同时的功率记录。峰值时刻与面积的时间重心分置于两条竖线。}{
+\draw[axis](-.16,0)--(5.72,0)node[right]{$t/\tau$};\draw[axis](0,-.1)--(0,1.9)node[above]{$p\tau/E$};
+\draw[curve,domain=0:5.3,samples=100]plot(\x,{3.7*\x*exp(-\x)});
+\draw[guide](1,0)node[below]{$1$}--(1,1.361);\draw[auxLine,dotted](2,0)node[below]{$2$}--(2,1.55);
+\node[above right]at(1,1.36){峰};\node[right]at(2.04,1.54){重心};}
+若两者都等于 $\tau$，卷积的被积函数与 $u$ 无关，直接得 $p=Et\ee^{-t/\tau}/\tau^2$，峰在 $t=\tau$。为求时间重心，令 $A=\int_0^\infty p\dd t$。积探测器方程，得 $A=\int P\dd t=E$。再乘 $t$ 后积分，分部积分给 $\int_0^\infty t\dot p\dd t=-A$，于是
+\[
+\bar t=\frac{\int_0^\infty t p(t)\dd t}{A}
+=\frac{\int_0^\infty tP(t)\dd t}{E}+\tau_d=\tau_s+\tau_d .
+\]
+图~\ref{fig:c4-h12-s} 中相同时间常数产生的峰时为 $\tau$，重心则是 $2\tau$。有单独标定的 $\tau_d$ 时读出 $\bar t$ 即得 $\tau_s$；整条响应对两者的交换对称，只有这一条记录时，两种延迟各属哪一部件还需另一次标定。
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c4-h13}}\par\nobreak
+\begin{solution}\hypertarget{eda-43}{}
+取图~\ref{fig:c4-h13-q} 的正向电流，回路方程为 $L\dot i+Ri=u$。正负方波的第 $n$ 个奇次正弦分量峰值为 $4U/(\pi n)$，由半周期积分即可得到。对单个分量，电阻、电感的电压相差 $\pi/2$，总阻抗模为 $\sqrt{R^2+(n\omega L)^2}$。把峰值电流平方、取一个周期的均值再乘 $R$，得
+\[
+P_n=\frac{8U^2}{\pi^2 R}\frac{1}{n^2[1+(n\omega L/R)^2]},\qquad n=1,3,5,\ldots .
+\]
+不同整数谐波的乘积在一个周期内平均为零，电阻的总发热可以按谐波相加。求所有谐波的贡献还可直接利用半周期的电流。设 $\tau=L/R$，$h=T/2$，$I_0=U/R$。图~\ref{fig:c4-h13-s} 中，正半周开始时电流为 $-I_*$，结束时为 $+I_*$。半周期反号来自线性方程和周期稳态的唯一性，换向处电感电流连续。
+\lessonfig{fig:c4-h13-s}{归一化电流的实线按 $\omega\tau=1$ 绘制。电压换向时电流连续，斜率随之改变。}{
+\draw[axis](-.15,0)--(5.25,0)node[right]{$t/T$};
+\draw[axis](0,-1.3)--(0,1.42)node[above]{$i/I_0$};
+\draw[curve,domain=0:2.35,samples=100]plot(\x,{1-(1+.91715)*exp(-pi*\x/2.35)});
+\draw[curve,domain=2.35:4.7,samples=100]plot(\x,{-1+(1+.91715)*exp(-pi*(\x-2.35)/2.35)});
+\draw[guide](0,.91715)--(2.35,.91715)--(2.35,0);
+\node[left]at(0,.917){$I_*/I_0$};\node[below]at(2.35,0){$1/2$};\node[above]at(4.7,0){$1$};
+}
+正半周的方程为 $\tau\dot i+i=I_0$，从 $i(0)=-I_*$ 得
+\[
+i(t)=I_0-(I_0+I_*)\ee^{-t/\tau},\quad
+\frac{I_*}{I_0}=\frac{1-\ee^{-h/\tau}}{1+\ee^{-h/\tau}}=\tanh\frac{h}{2\tau}.
+\]
+将回路方程乘 $i$，电感项成为 $\dd(Li^2/2)/\dd t$，一周期平均为零。两半周的 $ui$ 相同，因而
+\[
+\begin{aligned}
+P&=\frac{U}{h}\int_0^h i(t)\dd t
+=U I_0-\frac{U\tau}{h}(I_0+I_*)(1-\ee^{-h/\tau})\\
+&=\frac{U^2}{R}\left[1-\frac{4\tau}{T}\tanh\frac{T}{4\tau}\right].
+\end{aligned}
+\]
+第三步用了 $(I_0+I_*)(1-\ee^{-h/\tau})=2I_*$。代入题给数值并用 $T=2\pi\tau$，得 $P_1=0.81057\,\mathrm W$、$P_3=0.01801\,\mathrm W$，与完整功率 $P=0.83225\,\mathrm W$ 相比，较高次谐波共贡献约 $3.66\,\mathrm{mW}$。电感使高频电流继续减小，所以电压的陡峭换向在发热读数中只占很小的份额。
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c4-h14}}\par\nobreak
+\begin{solution}\hypertarget{eda-44}{}
+同一波数的两路等强，探测强度中干涉项与 $\cos[(k_0+q)\Delta+\phi]$ 成正比。对图~\ref{fig:c4-h14-q} 中的整个谱带求和，归一化复包络为
+\[
+H(\Delta)=\frac{\int S(q)\ee^{\ii q\Delta}\dd q}{\int S(q)\dd q}.
+\]
+分子分母都用全实轴积分，这是窄带高斯对失谐变量的近似。总强度可写成 $I_{\rm av}\{1+\operatorname{Re}[\ee^{\ii(k_0\Delta+\phi)}H]\}$。扫描 $\phi$ 得两个极值 $I_{\rm av}(1\pm|H|)$，所以 $\mathcal V=|H|$。
+由 $qS=-\sigma_k^2 S'$，对 $\Delta$ 求导再分部积分，
+\[
+H'=\frac{-\ii\sigma_k^2}{\int S\dd q}\int S'(q)\ee^{\ii q\Delta}\dd q
+=-\sigma_k^2\Delta H.
+\]
+谱密度在两端衰减使端点项消失，且 $H(0)=1$。积分便得到图~\ref{fig:c4-h14-s} 中的曲线。
+\lessonfig{fig:c4-h14-s}{归一化光程差增大时，不同波数的条纹彼此错开。横虚线取半高。}{
+\draw[axis](-.13,0)--(3.65,0)node[right]{$\sigma_k|\Delta|$};\draw[axis](0,-.08)--(0,2.15)node[above]{$\mathcal V$};
+\draw[curve,domain=0:3.3,samples=100]plot(\x,{1.65*exp(-\x*\x/2)});
+\draw[guide](0,.825)--(1.1774,.825)--(1.1774,0);\node[left]at(0,.825){$1/2$};\node[left]at(0,1.65){$1$};}
+具体为 $\mathcal V=\exp[-\sigma_k^2\Delta^2/2]$，半高处满足 $|\Delta|=\sqrt{2\ln2}/\sigma_k$。谱带越宽，条纹在越短的光程差上失去对比度。若实验记录的是反射镜平移量，光在可动臂来回一次，正入射时需要把镜面位移乘二才得到这里的光程差。
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c4-h15}}\par\nobreak
+\begin{solution}\hypertarget{eda-45}{}
+沿图~\ref{fig:c4-h15-q} 中的箭头转移电荷，$C\dot v_1=-i$、$C\dot v_2=i$，所以 $v_1+v_2=U$。驱动支路的是电压差 $d=v_1-v_2$，于是 $\dot d=-2i/C$。将其代入 $L\dot i+Ri=d$，得到
+\[
+\ddot d+\frac RL\dot d+\frac2{LC}d=0,\quad d(0)=U,\quad\dot d(0)=0.
+\]
+记 $a=R/L$、$\omega_c^2=2/(LC)$。变换为 $D(s)=U(s+a)/(s^2+as+\omega_c^2)$。当 $a>0$ 时两根实部均为负，故 $d\to0$，两个电压都趋于 $U/2$，电流也衰减到零。初、末电场能之差为 $CU^2/2-2(C/2)(U/2)^2=CU^2/4$，在导线的电阻上转化为热。
+\lessonfig{fig:c4-h15-s}{差模特征根的位置决定电压差能否衰减。叉号示意轻阻尼，空心圆代表零电阻时的根。}{
+\draw[axis](-2.2,0)--(.95,0)node[right]{$\Re s$};\draw[axis](0,-1.75)--(0,1.85)node[above]{$\Im s$};
+\foreach \h in {-1.03,1.03}{\node at(-.76,\h){$\times$};}
+\foreach \h in {-1.28,1.28}{\draw[fill=white](0,\h)circle(2pt);}
+\node[above left]at(-.72,1.03){$R>0$};\node[right]at(.09,1.28){$R=0$};}
+图~\ref{fig:c4-h15-s} 中根移到虚轴时，$d=U\cos(\omega_ct)$，从而 $v_{1,2}=U[1\pm\cos(\omega_ct)]/2$。两个电压每半个振动周期交换高低，某些时刻虽相等，此后还会分开。此时 $sD(s)=Us^2/(s^2+\omega_c^2)$ 在 $s\to0^+$ 时趋零，而时域里的电压差持续振荡。先让任一正电阻的电路充分衰减，再讨论电阻趋零，与接入理想无损导线观察到的记录不同。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+指数自变量为 $t/\tau$。两个串联系统一起响应瞬时输入时，输出从零起步再回到零。两个归一化核卷积后仍为逆时间，总面积保持为一；将两个时间常数同时加倍，脉冲曲线在时间轴上拉宽为两倍，峰值高度降为一半。
+\end{limitcheck}
+\begin{olympiadext}
+两个归一化指数响应 $\mathrm{e}^{-t/\tau}/\tau$ 串联，只取 $t\ge0$，求输出峰值时刻和峰前的积分份额。（提示：先写因果卷积，将相同的指数因子移到积分号外，将时间改用时间常数作单位，再对峰前区间积分，见图~\ref{edition:variant:3-5}，原图~\ref{fig:c4-h12-s}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+
+\draw[axis](-.16,0)--(5.72,0)node[right]{$t/\tau$};\draw[axis](0,-.1)--(0,1.9)node[above]{$p\tau/E$};
+\draw[curve,domain=0:5.3,samples=100]plot(\x,{3.7*\x*exp(-\x)});
+\draw[guide](1,0)node[below]{$1$}--(1,1.361);\draw[auxLine,dotted](2,0)node[below]{$2$}--(2,1.55);
+\node[above right]at(1,1.36){峰};\node[right]at(2.04,1.54){重心};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-5}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}

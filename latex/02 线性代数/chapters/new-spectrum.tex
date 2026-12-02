@@ -1,0 +1,242 @@
+\chapter{瑞利商、弹性约束与频谱}
+\section{从能量估计最低频率}
+\label{edition:sec:7-1}
+\begin{problem}
+一次自选振型能为最低频率提供哪一侧的估计？
+\end{problem}
+\begin{solution}[推导]
+一条直链有许多振动自由度，逐个解出本征矢需要较多计算。若只想估计最慢的振动，可以从一个容易实现的试探位形出发。例如把一根两端固定的轻弦分成若干段，在节点上装小珠；将全串小珠拉成单峰形状，观察其势能和参加运动的质量。这能给出最低固有频率的上界。
+
+设小振动的独立坐标列为 $\vct q$，质量矩阵 $M$ 正定，刚度矩阵 $K$ 对称半正定。给定非零位移形状 $\vct z$，令所有坐标都按同一个标量 $a(t)$ 运动，$\vct q=a\vct z$。这个一自由度试探模型的能量为
+\[
+ T=\tfrac12\dot a^2\vct z^{\mathsf{T}}M\vct z,\qquad
+ U=\tfrac12a^2\vct z^{\mathsf{T}}K\vct z,
+\]
+所以其频率平方叫作瑞利商，
+\[
+ \boxed{R(\vct z)=\frac{\vct z^{\mathsf{T}}K\vct z}{\vct z^{\mathsf{T}}M\vct z}}.
+\]
+对非零常数 $c$ 有 $R(c\vct z)=R(\vct z)$，频率估计只取决于形状。设真实模态满足 $K\vct u_i=\lambda_iM\vct u_i$，并以质量归一化使 $\vct u_i^{\mathsf{T}}M\vct u_j=\delta_{ij}$。将试探位形写成 $\sum_i c_i\vct u_i$，立刻得到
+\[
+ R(\vct z)=\frac{\sum_i\lambda_i c_i^2}{\sum_i c_i^2},\qquad
+ \lambda_1\le R(\vct z)\le\lambda_n,
+ \quad \lambda_1\le\cdots\le\lambda_n .
+\]
+它是各模态频率平方的加权平均。单独保留最低模时恰好取到左端，所以 $\lambda_1=\min_{\vct z\ne0}R(\vct z)$。对于半正定的 $K$，整体平移或无恢复力的内部运动都可能给出零模。存在零模时，最小值为零。求最低正频率，应把试探形状限制在 $\ker K$ 的 $M$ 正交补上，剔除全部零模。
+
+\begin{statementwithdiagram}
+\begin{example}[用一个折线位形估计珠链最低频率]\hypertarget{edq-97}{}
+两端固定的轻弦由四段等长小段组成。三颗相同的小珠位于内节点，每颗质量 $m$。弦的平衡张力为 $T_0$，每段平衡长度 $a$，只计垂直于弦的小振动。取试探位形 $(1,2,1)$ 估计最低频率，再利用反射对称求出精确值。
+\ExpansionDiagram{lv:l:rayleigh-q}{节点 $0,4$ 固定，三颗小珠的位移分别是 $q_1,q_2,q_3$，相邻平衡节点相距 $a$}{
+ \draw[guide](0,0)--(6,0);\draw[physMain,thick](0,-.32)--(0,.38) (6,-.32)--(6,.38);
+ \foreach \i in {1,...,3}{\fill(1.5*\i,0)circle(2pt);\draw[axis](1.5*\i,.1)--(1.5*\i,.8)node[above]{$q_{\i}$};}
+ \draw[<->](0,-.55)--(1.5,-.55)node[midway,below]{$a$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-97}{}
+沿图\ref{lv:l:rayleigh-q}从节点 $0$ 走到 $4$，第 $j$ 段长度增量为 $(q_{j+1}-q_j)^2/(2a)$。这已是横位移的二阶小量。外力克服平衡张力所做的功给出二阶势能，故
+\[
+ 2U=k\sum_{j=0}^{3}(q_{j+1}-q_j)^2,\qquad k=T_0/a,qquad q_0=q_4=0.
+\]
+图\ref{lv:l:rayleigh-s}的试探折线，四段斜率所对应的位移差依次为 $1,1,-1,-1$，平方和为4。三颗小珠位移平方和为6，故
+\[
+ \omega_1^2\le R(1,2,1)=\frac{4k}{6m}=\frac{2k}{3m}.
+\]
+\ExpansionDiagram{lv:l:rayleigh-s}{实线为试探形状，虚线为对称最低模。两种形状均将端点固定，并按边上珠子的位移归一}{
+ \draw[guide](0,0)--(6,0);\draw[physMain,thick](0,0)--(1.5,.9)--(3,1.8)--(4.5,.9)--(6,0);
+ \draw[auxLine,dashed,thick](0,0)--(1.5,.9)--(3,1.2728)--(4.5,.9)--(6,0);
+ \foreach \x/\y in {1.5/.9,3/1.8,4.5/.9}{\fill(\x,\y)circle(1.6pt);}
+ \node[above]at(3,1.8){$2$};\node[below]at(3,1.27){$\sqrt2$};}
+对称子空间中的形状为 $(1,b,1)$。边珠方程给 $m\omega^2=k(2-b)$，中珠方程给 $m\omega^2b=k(2b-2)$。消去频率得 $b^2=2$。$b=\sqrt2$ 给较低对称频率 $\omega^2=(2-\sqrt2)k/m$，反对称形状 $(1,0,-1)$ 则给 $2k/m$。三者中最低的正是真实的 $\omega_1$。折线试探给出的频率比真实值高约 $\sqrt{(2/3)/(2-\sqrt2)}-1\simeq6.7\%$；偏差主要来自中央珠子位移偏大。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+瑞利商是势能二次型与质量二次型之比，单位为 $\mathrm{s}^{-2}$。试探方向接近基模时该商趋于基模平方频率。把整条试探曲线同时放大两倍，动能与势能的二次系数均增为四倍而商不变；若只保留一个本征模，则测得的商正好等于该模的平方频率。
+\end{limitcheck}
+\begin{olympiadext}
+两个等质量振子有 $K=k\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$，选试探向量 $(1,1/2)$，求最低频率平方的上界。（提示：分别把试探列向量代入 $u^{\mathsf{T}}Ku$ 和 $m u^{\mathsf{T}}u$，取原向量和它的两倍分别代入可说明归一化尺度不影响这个上界，见图~\ref{edition:variant:7-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$u_2/u_1$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$m\mathcal R/k$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*(((2-2*(0+(2-(0))*\x/4.4)+2*(0+(2-(0))*\x/4.4)*(0+(2-(0))*\x/4.4))/(1+(0+(2-(0))*\x/4.4)*(0+(2-(0))*\x/4.4)))-(0))/((2.3)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$2$};\node[left] at (0,2) {$2.3$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{本征值为什么对试探误差不敏感}
+\label{edition:sec:7-2}
+\begin{problem}
+试探模掺入少量高频分量时，频率估计会偏离多少？
+\end{problem}
+\begin{solution}[推导]
+把试探位形记成 $\vct z=\vct u_1+\vct w$，其中 $\vct u_1$ 质量归一化，$\vct w$ 与其质量正交。展开分子，交叉项 $\vct u_1^{\mathsf{T}}K\vct w=\lambda_1\vct u_1^{\mathsf{T}}M\vct w=0$。于是
+\[
+ R(\vct z)-\lambda_1=
+ \frac{\vct w^{\mathsf{T}}(K-\lambda_1 M)\vct w}
+ {1+\vct w^{\mathsf{T}}M\vct w}.
+\]
+形状误差为一阶小量时，频率平方的误差为二阶。这里利用了真正模态的驻值性质。对任意 $\vct z$ 直接求变分也能看出原因，
+\[
+ \delta R=\frac{2\,\delta\vct z^{\mathsf{T}}(K-RM)\vct z}{\vct z^{\mathsf{T}}M\vct z}.
+\]
+所有变分都给零的条件是 $K\vct z=R M\vct z$，即一个广义本征对。若只允许试探位形位于由列矩阵 $S$ 张成的低维子空间，令 $\vct z=S\vct c$，可变分的方向也只在该子空间中，所得降阶问题为
+\[
+ S^{\mathsf{T}}KS\vct c=R\,S^{\mathsf{T}}MS\vct c .
+\]
+列独立且 $M$ 正定时，降阶质量阵正定。增加新的独立试探形状后，允许的极小化范围扩大，最低估计值可以下降。这是为较长珠链逐步改进试探形状的直接办法。
+\end{solution}
+\begin{limitcheck}
+质量归一化坐标的混合比例无量纲。在基模附近，瑞利商误差从方向误差的二次项起算。掺入的高频模幅度换符号，试探频率在两个方向上产生相同的偏移；当试探向量几乎完全沿高频模时，商穷尽低模与高模之间的上限。
+\end{limitcheck}
+\begin{olympiadext}
+两质量正交归一模对应平方频率 $\lambda$ 与 $4\lambda$。取试探模 $u_1+\epsilon u_2$，求瑞利商比 $\lambda$ 偏大的相对量。（提示：分子、分母均无异模交叉项，除以基模平方频率后给出纯数，并指出最低次幂，见图~\ref{edition:variant:7-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$\epsilon$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$(\mathcal R-\lambda)/\lambda$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((3*(0+(1-(0))*\x/4.4)*(0+(1-(0))*\x/4.4)/(1+(0+(1-(0))*\x/4.4)*(0+(1-(0))*\x/4.4)))-(0))/((1.8)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$1$};\node[left] at (0,2) {$1.8$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{固定一个坐标后各频率怎样移动}
+\label{edition:sec:7-3}
+\begin{problem}
+把一个可动坐标夹紧时，哪一个原有振型还能保留？
+\end{problem}
+\begin{solution}[推导]
+给一个保守振动系统加上一根理想拉杆，使位形满足一个齐次线性约束 $\vct l^{\mathsf{T}}\vct q=0$。允许的位形构成余维为 1 的平面 $H$。记原系统频率平方为 $\lambda_1\le\cdots\le\lambda_n$，受约束系统频率平方为 $\mu_1\le\cdots\le\mu_{n-1}$。从最低值的极小化已经可以推出 $\mu_1\ge\lambda_1$。还可求上界：前两个原模态的线性组合形成一个二维平面，该平面内总有非零向量满足一条齐次约束。取交线上的任一矢量，它的瑞利商至多为 $\lambda_2$，故有
+\[
+ \lambda_1\le\mu_1\le\lambda_2 .
+\]
+
+一般的第 $j$ 个本征值可写成
+\[
+ \lambda_j=\min_{\dim S=j}\ \max_{\vct z\in S,\ \vct z\ne0}R(\vct z).
+\]
+从前 $j$ 个本征矢张成的子空间出发，最大的瑞利商就是 $\lambda_j$；另一方面，任何 $j$ 维子空间与前 $j-1$ 个本征矢的质量正交补一定有非零交矢量，它的瑞利商至少是 $\lambda_j$。上下两点一起证明该式。约束后极小化只在 $H$ 内的 $j$ 维子空间中进行，故下界仍是 $\lambda_j$。将原系统前 $j+1$ 个本征矢张成的空间与 $H$ 相交，交空间维数至少为 $j$，其上 $R\le\lambda_{j+1}$，从而
+\[
+ \lambda_j\le\mu_j\le\lambda_{j+1}\qquad(1\le j\le n-1).
+\]
+这称为频谱交错。某一旧模态恰好已满足新约束时，加约束可以保留这一频率。珠链若把正中小珠夹住，原有反对称模在中心有节点，因此它属于受约束空间。
+
+\begin{statementwithdiagram}
+\begin{example}[在振动板上加一根轻弹簧]\hypertarget{edq-98}{}
+一个平面小振动装置有两个独立位移 $q_1,q_2$，等效质量均为 $m$；两方向原来分别由刚度 $k,4k$ 的弹簧提供回复力。在两个位移读出点之间另装轻弹簧，伸长量为 $(q_1-q_2)/\sqrt2$，刚度为 $\gamma k$。求两频率随 $\gamma\ge0$ 的关系，并讨论很硬的连接怎样逐渐施加约束。
+\ExpansionDiagram{lv:l:stiff-q}{原来两个独立位移分别伸长两根对地弹簧，附加弹簧只感受两位移的差，图中 $u$ 为其伸长}{
+ \node[draw,minimum width=1.1cm,minimum height=.55cm](q1)at(0,.8){$q_1$};\node[draw,minimum width=1.1cm,minimum height=.55cm](q2)at(0,-.8){$q_2$};
+ \draw[axis](q1)--(1.6,.35);\draw[axis](q2)--(1.6,-.35);
+ \node[anchor=west,draw,rounded corners=2pt]at(1.65,0){$u=(q_1-q_2)/\sqrt2$};
+ \node[left]at(-.65,.8){$k$};\node[left]at(-.65,-.8){$4k$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-98}{}
+图\ref{lv:l:stiff-q}给出附加势能 $\gamma k(q_1-q_2)^2/4$，对位移求两次偏导形成刚度修正。用 $k/m$ 作为频率平方单位，写 $s=m\omega^2/k$，得到
+\[
+ \frac Kk=\begin{pmatrix}1+\gamma/2&-\gamma/2\\-\gamma/2&4+\gamma/2\end{pmatrix},\qquad
+ s^2-(5+\gamma)s+4+5\gamma/2=0 .
+\]
+两根为
+\[
+ s_\pm=\frac{5+\gamma\pm\sqrt{9+\gamma^2}}2 .
+\]
+在 $\gamma=0$ 处返回 $1,4$。由于 $\dd s_\pm/\dd\gamma=(1\pm\gamma/\sqrt{9+\gamma^2})/2$，两根都随刚度增加而上升，但下支斜率逐渐趋零。
+\ExpansionDiagram{lv:l:stiff-s}{横轴为附加刚度比 $\gamma$，纵轴为无量纲频率平方。虚线是完全锁定 $q_1=q_2$ 时的有限频率平方}{
+ \begin{scope}[x=.64cm,y=.47cm]
+ \draw[axis](0,0)--(6.6,0)node[right]{$\gamma$};\draw[axis](0,0)--(0,9.8)node[above]{$s$};
+ \draw[guide](0,2.5)--(6,2.5);\node[left]at(0,2.5){$5/2$};
+ \draw[curve,domain=0:6,samples=100]plot(\x,{(5+\x+sqrt(9+\x*\x))/2});
+ \draw[curve,domain=0:6,samples=100]plot(\x,{(5+\x-sqrt(9+\x*\x))/2});
+ \node[right]at(6,8.85){$s_+$};\node[right]at(6,1.98){$s_-$};\end{scope}}
+在图\ref{lv:l:stiff-s}右侧，$s_+\simeq\gamma+5/2$，对应伸长附加弹簧的快速模式。下支 $s_-\to5/2$，此时两坐标几乎相等，原来的两根弹簧共同储能，等效刚度为 $5k$，等效质量为 $2m$，所得有限频率平方恰为 $5k/(2m)$。它位于原来两个频率平方之间。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+对保留下来的位移坐标，弹簧劲度除以相应质量后以每秒平方计，开方才能与原系统的角频率比较。若支承的劲度趋于无穷，受约束点的低频位移趋零；原振型在这个位置本来就有节点时，施加约束仍可保留该振型及其频率。
+\end{limitcheck}
+\begin{olympiadext}
+三个等质量块用四根相同弹簧串成固定端链。固定中间块后求两个剩余频率，并指出原链的一个共同振型。（提示：夹紧后左右各是一块质量由两根弹簧拉住，见图~\ref{edition:variant:7-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[auxLine](-.5,0)--(4.6,0);\foreach \a/\b in {0/1,2/0,4/-1}{\draw[physMain](\a-.19,-.17)rectangle(\a+.19,.17);\draw[auxLine](\a,0)--(\a,\b);\fill[physMain](\a,\b)circle(2pt);}\draw[vecKin](-.25,.48)--(.58,.48);\draw[vecKin](4.25,.48)--(3.42,.48);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section*{练习}\addcontentsline{toc}{section}{练习}
+\label{edition:sec:7-s52515}
+\begin{problem}
+在振型的不同位置添一小块质量，频移能否相差很大？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[改变质量后的低频响应]\label{lv:l:pmass}\hypertarget{edq-99}{}
+两个相同的小车质量均为 $m$。左右各有一根刚度 $k$ 的弹簧将小车连到固定壁，两车间另有一根同样的弹簧。只在第一车上轻轻放上小配重 $\delta m\ll m$，求两个频率的相对一阶改变量。
+\ExpansionDiagram{lv:l:pmassq}{两车的端部和中间各连一根相同弹簧，小配重只随第一车移动}{
+ \draw[physMain,thick](0,-.35)--(0,.9) (6,-.35)--(6,.9);
+ \draw[spring](0,.2)--(1.55,.2) (2.35,.2)--(3.7,.2) (4.5,.2)--(6,.2);
+ \draw[fill=black!8](1.55,-.15)rectangle(2.35,.55);\draw[fill=black!8](3.7,-.15)rectangle(4.5,.55);
+ \draw[fill=black!18](1.72,.55)rectangle(2.18,.85);\node[above]at(1.95,.87){$\delta m$};
+ \node at(1.95,.2){$1$};\node at(4.1,.2){$2$};}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+取无量纲振型时，所加质量乘该点振型分量的平方是以千克计的模态质量增量，再乘广义速度平方才得到动能尺度。所加质量很小时，相对频移与它成正比；相同微珠移到原振型的节点，频率的一阶变化趋于零。
+\end{limitcheck}
+\begin{olympiadext}
+三块等质量的固定端链有模 $(1,0,-1)$；比较在中间块与左端块各添同一小质量 $\delta m$ 时，原模频率的一阶相对变化。（提示：先把振型按质量内积归一，再对平方频率求一阶变化，见图~\ref{edition:variant:7-s52515}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[auxLine](-.5,0)--(4.6,0);\foreach \a/\b in {0/1,2/0,4/-1}{\draw[physMain](\a-.19,-.17)rectangle(\a+.19,.17);\draw[auxLine](\a,0)--(\a,\b);\fill[physMain](\a,\b)circle(2pt);}\draw[vecKin](-.25,.48)--(.58,.48);\draw[vecKin](4.25,.48)--(3.42,.48);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-s52515}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section*{练习解答}\addcontentsline{toc}{section}{练习解答}
+\label{edition:sec:7-s119386}
+\begin{problem}
+已知两处不同载荷下的频移，能反推振型强度比吗？
+\end{problem}
+\begin{solution}[]
+\subsection*{练习\ref{lv:l:pmass}}
+\begin{solution}\hypertarget{eda-99}{}
+图\ref{lv:l:pmassq}的对称结构给出同相 $(1,1)$ 和反相 $(1,-1)$ 两种未加配重的模态。令某一支的原模态为 $\vct u$，频率平方为 $\lambda$。加入小配重后，
+\[
+ K(\vct u+\delta\vct u)=(\lambda+\delta\lambda)(M+\delta M)(\vct u+\delta\vct u).
+\]
+保留一阶量，左乘 $\vct u^{\mathsf{T}}$。由 $K,M$ 对称，$\vct u^{\mathsf{T}}K=\lambda\vct u^{\mathsf{T}}M$，故含 $\delta\vct u$ 的项相抵。得到
+\[
+ \frac{\delta\lambda}{\lambda}=-\frac{\vct u^{\mathsf{T}}\delta M\vct u}{\vct u^{\mathsf{T}}M\vct u}
+ =-\frac{\delta m\,u_1^2}{m(u_1^2+u_2^2)} .
+\]
+\ExpansionDiagram{lv:l:pmasss}{同相和反相各行中两向量绝对值相等。新增动能只取决于第一分量的平方}{
+ \foreach \y/\sg/\name in {.7/1/同相,-.7/-1/反相}{
+ \node[left]at(-.6,\y){\name};\draw[guide](0,\y)--(3.35,\y);
+ \draw[axis,thick](.25,\y)--(1.05,\y);\draw[axis,thick](2.45,\y)--({2.45+.8*\sg},\y);}
+ \node[above]at(.55,1){车 1};\node[above]at(2.5,1){车 2};}
+图\ref{lv:l:pmasss}两行都满足 $u_1^2=u_2^2$，因此两支的 $\delta\lambda/\lambda=-\delta m/(2m)$，频率则有 $\delta\omega/\omega=-\delta m/(4m)$。该式要求所跟踪的原频率非简并。若原频率简并，需要先在简并模态所张成的子空间中求出由配重挑选的振型。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+同一小质量在不同位置造成的相对频移之比无量纲。载荷趋零时，高阶模形修正趋于零。把两个新测得的频率差都换成赫兹或角频率之差，两个相对变化的比值相同；若微珠移到一个严格的节点，频移趋零，相应位置的位移也趋零。
+\end{limitcheck}
+\begin{olympiadext}
+同一微珠贴在弦的两点，基频分别降低 $0.10\%$ 和 $0.40\%$。求两位置原基模位移幅值的比，并说明符号能否由此测出。（提示：小质量读出的是局部振幅平方，从两个相对降幅的比值取平方根，见图~\ref{edition:variant:7-s119386}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$|u_B/u_A|$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$|\delta f_B/\delta f_A|$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*(((0+(2.5-(0))*\x/4.4)*(0+(2.5-(0))*\x/4.4))-(0))/((6.5)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$2.5$};\node[left] at (0,2) {$6.5$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:7-s119386}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

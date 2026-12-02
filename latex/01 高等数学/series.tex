@@ -1,0 +1,72 @@
+\section{无穷级数的求和与截断误差}
+\label{edition:sec:5-4}
+\begin{problem}
+如何用级数尾项给未观测的回波定量？
+\end{problem}
+\begin{solution}[推导]
+设一次近似的第 $j$ 项贡献是 $a_j$。部分和 $S_N=\sum_{j=0}^N a_j$ 满足 $S_{N+1}-S_N=a_{N+1}$。要让它有有限极限，尾部的所有贡献须合在一起仍然小。$a_n\to0$ 是必要条件，例如 $\sum 1/n$ 的项也趋零，却可将项按 $2^k\le n<2^{k+1}$ 分组，每组和都至少为 $1/2$，故总和无界。对于正项级数，常将尾和与面积比较：若 $f(x)$ 正且递减，则
+\[
+ \int_{N+1}^\infty f(x)\dd x\le
+ \sum_{n=N+1}^\infty f(n)\le\int_N^\infty f(x)\dd x .
+\]
+所以 $\sum_{n=1}^\infty n^{-p}$ 在 $p>1$ 时收敛，且尾部误差不超过 $N^{1-p}/(p-1)$。用谐波叠加合成信号时，振幅若按 $1/n$ 衰减，均方能量中的尾项却按 $1/n^2$ 衰减。对哪种量提出精度要求，会改变所需保留的谐波数。
+
+\subsection{从几何级数得到幂级数}
+$|x|<1$ 时，$1+x+\cdots+x^N=(1-x^{N+1})/(1-x)$，余项为 $x^{N+1}/(1-x)$。在 $|x|\le r<1$ 上，余项绝对值统一不超过 $r^{N+1}/(1-r)$，因而可对 $[0,x]$ 的积分逐项取极限：
+\[
+ -\ln(1-x)=\int_0^x\frac{\dd t}{1-t}=\sum_{n=1}^\infty\frac{x^n}{n}.
+\]
+积分和极限可以交换，是因为积分误差的绝对值至多为区间长度乘统一误差上界。对一般幂级数 $\sum a_nx^n$，若 $\lim|a_{n+1}/a_n|=1/R$ 且 $0<R<\infty$，则 $|x|<R$ 时项的绝对值之比最终小于某个 $q<1$，由几何尾和知绝对收敛；$|x|>R$ 时项不趋零。端点 $x=\pm R$ 各自由原级数决定。例如 $\sum x^n/n$ 在 $x=1$ 发散，在 $x=-1$ 交错收敛。若交错项的绝对值单调趋零，则按截断位置的奇偶分组，偶数下标和奇数下标的两列部分和从两侧靠向同一极限，截断误差至多为下一项的绝对值。
+
+\begin{statementwithdiagram}
+\begin{example}[轴上圆环电势远场展开能用到多近]\hypertarget{edq-124}{}
+半径 $R$ 的绝缘圆环均匀带总电荷 $Q>0$。在轴上距中心 $z>R$ 处，求电势的前四个非零远场项。只留前两项时，给出相对于 $kQ/z$ 的误差上界；若 $z=2R$，这个上界是多少？令 $k=1/(4\pi\varepsilon_0)$。
+\CalcFig{fig:series-ring-q}{轴上一点到各电荷元的距离相同，图中画出一条源点至场点的线段}{
+\draw[axis](-.55,0)--(4.8,0)node[right]{$z$};\draw[physMain,thick](0,0)ellipse(.38 and 1.25);
+\fill(0,1.25)circle(1.6pt)node[above]{$A$};\fill(3.5,0)circle(1.6pt)node[above right]{$P$};
+\draw[auxLine,dashed](0,1.25)--(3.5,0);\draw[<->](-.65,0)--(-.65,1.25)node[midway,left]{$R$};\node[below]at(0,0){$O$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-124}{}
+图\ref{fig:series-ring-q}中 $AP=\sqrt{R^2+z^2}$，每个微元贡献 $k\dd Q/AP$，故
+\[
+ \Phi(z)=\frac{kQ}{z}(1+x)^{-1/2},\qquad x=R^2/z^2<1 .
+\]
+从 $f(0)=1$ 及 $(1+x)f'=-f/2$ 求幂级数系数。如果 $f=\sum a_n x^n$，比较同次幂可得
+$(n+1)a_{n+1}=-(n+1/2)a_n$。所以
+\[
+ \Phi(z)=\frac{kQ}{z}\left[1-\tfrac12x+\tfrac38x^2-\tfrac5{16}x^3+\cdots\right].
+\]
+图\ref{fig:series-ring-a}中，两项的部分和在精确曲线下方，加入第三项后回到上方。相邻项绝对值之比是 $x(n+1/2)/(n+1)<1$。因此只留 $1-x/2$ 后的绝对误差除以 $kQ/z$ 不超过 $3x^2/8$；$z=2R$ 给出 $3/128\simeq2.34\%$。若要求相对于真实电势的误差，应再除以 $(1+x)^{-1/2}$。
+\CalcFig{fig:series-ring-a}{曲线夹在二项式级数相邻两个截断式之间，纵轴从 $0.4$ 起，以显示截断误差}{
+\draw[axis](0,0)--(4,0)node[right]{$x$};\draw[axis](0,0)--(0,2.5)node[above]{$\Phi z/(kQ)$};
+\draw[physMain,thick,domain=0:.95,samples=100]plot({3.5*\x},{3*(1/sqrt(1+\x)-.4)});
+\draw[auxLine,dashed,domain=0:.95]plot({3.5*\x},{3*(1-.5*\x-.4)});
+\draw[auxLine,dotted,domain=0:.95]plot({3.5*\x},{3*(1-.5*\x+.375*\x*\x-.4)});
+\node[left]at(0,1.8){$1$};\node[left]at(0,0){$.4$};}
+\end{solution}
+    
+\subsection{先求和再取极限的条件}
+若 $a_n\ge0$，逐项积分的部分和单调增加；若 $|a_n(x)|\le M_n$ 且 $\sum M_n<\infty$，尾和 $|\sum_{n>N}a_n(x)|\le\sum_{n>N}M_n$ 对整个区间成立。前一种情形可由单调收敛定理交换求和与积分，积分值也可能为无穷；后一种情形在有限积分区间上由一致收敛得到交换。若区间无限，可改用可积函数控制部分和的绝对值。在温度固定的热辐射积分中，$x>0$ 时
+\[
+ \frac{1}{\ee^x-1}=\sum_{n=1}^{\infty}\ee^{-nx} .
+\]
+各项非负，于是可把单项积分相加。若 $s>1$，用 $u=nx$ 换元，有
+\[
+ \int_0^\infty\frac{x^{s-1}}{\ee^x-1}\dd x
+ = \sum_{n=1}^\infty n^{-s}\int_0^\infty u^{s-1}\ee^{-u}\dd u
+ =\Gamma(s)\sum_{n=1}^\infty n^{-s}.
+\]
+左侧在零附近按 $x^{s-2}$ 变化，在无穷远指数衰减；$s>1$ 恰是低频端可积的条件。取 $s=4$，截断至第 $N$ 项后的积分误差至多为 $\Gamma(4)/(3N^3)=2/N^3$，可以直接据此选择精度。此处逐项积分把一个非初等积分化为带明确尾项控制的数值级数。
+\end{solution}
+\begin{limitcheck}
+尾能量与首遗漏项有相同量纲。公比远小于一时，第一项主导整条尾巴。对固定的储能装置，无量纲保留因子在零和一之间时，遗漏的全部能量等于第一遗漏次的泄出量再除以泄出比例；随着记录次数增加，剩余能量几何趋零。
+\end{limitcheck}
+\begin{olympiadext}
+装置起初存能 $E_0$，每次回波释放剩余能量的一半，每个脉冲在探测器上均可分辨并完整记录。至少记录几次回波，尚未释放的余能才不超过 $0.01E_0$？（提示：找使 $2^{-n}\le0.01$ 的最小整数，见图~\ref{edition:variant:5-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$n$};\draw[axis](0,0)--(0,1.65)node[above]{$E_{\rm rem}/E_0$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(exp(-5*ln(2)*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:5-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

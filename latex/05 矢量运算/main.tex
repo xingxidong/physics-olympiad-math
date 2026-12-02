@@ -1,0 +1,90 @@
+% !TeX program = xelatex
+\def\BookName{矢量运算}
+% !TEX program = xelatex
+\documentclass[11pt,openany,fontset=fandol]{ctexbook}
+\usepackage[paperwidth=176mm,paperheight=250mm,inner=21mm,outer=18mm,top=20mm,bottom=20mm,headheight=16pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,bm,mathtools,booktabs,tabularx,array,enumitem}
+\usepackage{tikz,fancyhdr,listings,etoolbox,float}
+\usepackage{adjustbox}
+\usepackage{hyperref}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.markings,patterns,angles,quotes,positioning}
+\setmonofont{lmmono10-regular.otf}[Scale=0.85]
+\hypersetup{hidelinks,pdftitle={\BookName},pdfauthor={}}
+\setlength{\parindent}{2em}\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}\linespread{1.18}\raggedbottom
+\setcounter{tocdepth}{1}
+\setlist[enumerate]{leftmargin=2em,itemsep=5pt,topsep=5pt}
+\setlist[itemize]{leftmargin=2em,itemsep=3pt,topsep=4pt}
+\ctexset{chapter={name={第,讲},number=\chinese{chapter},format=\LARGE\bfseries\centering,beforeskip=16pt,afterskip=22pt},section={format=\Large\bfseries},subsection={format=\large\bfseries}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[LO]{\small 物理竞赛数学讲义}\fancyhead[RE]{\small\leftmark}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\theoremstyle{plain}\newtheorem{theorem}{定理}[chapter]\newtheorem{proposition}[theorem]{命题}
+\theoremstyle{definition}\newtheorem{definition}{定义}[chapter]\newtheorem{example}{例}[chapter]
+\theoremstyle{remark}\newtheorem*{remark}{说明}
+\newcommand{\SolutionStart}{\par\nobreak\medskip\nobreak\noindent\textbf{解}\quad\ignorespaces}
+\newenvironment{solution}{\SolutionStart}{\par\medskip}
+\newcommand{\dd}{\mathop{}\!\mathrm d}\newcommand{\ii}{\mathrm i}\newcommand{\ee}{\mathrm e}
+\newcommand{\vct}[1]{\bm{#1}}\newcommand{\Rea}{\operatorname{Re}}\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Arg}{\operatorname{Arg}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\atan}{\operatorname{atan2}}
+\lstset{language=Python,basicstyle=\footnotesize\ttfamily,keywordstyle=\ttfamily,commentstyle=\ttfamily,stringstyle=\ttfamily,showstringspaces=false,breaklines=true,columns=fullflexible,frame=none,aboveskip=8pt,belowskip=8pt}
+\BeforeBeginEnvironment{tabularx}{\par\noindent}
+\tikzset{exspring/.style={decorate,decoration={coil,segment length=4pt,amplitude=2.5pt}},bookaxis/.style={->,>=Stealth,line width=.4pt},bookcurve/.style={line width=.7pt},bookguide/.style={dashed,line width=.35pt},every node/.style={font=\small}}
+\providecommand{\ExpansionDiagram}[3]{\begin{figure}[H]\centering\begin{tikzpicture}#3\end{tikzpicture}\caption{#2}\label{#1}\end{figure}}
+\providecommand{\kb}{k_{\mathrm B}}
+
+
+\theoremstyle{definition}\newtheorem{exercise}{练习}[chapter]
+\newcommand{\Needspace}[1]{\par\begingroup\ifdim\pagegoal<\maxdimen\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax\newpage\fi\fi\endgroup}\let\LectureNeedspace\Needspace
+\newcommand{\Prob}{\mathbb P}\newcommand{\avg}[1]{\left\langle#1\right\rangle}
+\DeclareMathOperator{\arsinh}{arsinh}\DeclareMathOperator{\arcosh}{arcosh}\DeclareMathOperator{\artanh}{artanh}\DeclareMathOperator{\sgn}{sgn}\DeclareMathOperator{\sech}{sech}
+\newcommand{\ke}{k_{\rm e}}
+\newcommand{\Res}[3]{\draw[curve](#1)--(#2)node[midway,sloped,draw,fill=white,minimum width=6mm,minimum height=2mm,inner sep=0pt]{}node[midway,sloped,above=4pt]{$#3$};}
+\newcommand{\CircuitCap}[3]{\draw[curve](#1)--(#2)node[midway,sloped,fill=white,inner sep=1pt]{$\vert\,\vert$}node[midway,sloped,above=5pt]{$#3$};}
+\newcommand{\Src}[3]{\draw[curve](#1)--(#2)node[midway,circle,draw,fill=white,minimum size=6mm,inner sep=1pt]{\scriptsize$+\,-$}node[midway,below=5pt]{$#3$};}
+\let\Diagram\ExpansionDiagram
+\newcommand{\OptAxis}{\draw[axis](-.5,0)--(7,0)node[right]{$z$};}
+\tikzset{axis/.style={->,>=Stealth,line width=.4pt},curve/.style={line width=.7pt},guide/.style={dashed,line width=.35pt},spring/.style={decorate,decoration={coil,aspect=.45,segment length=4pt,amplitude=3pt}},flow/.style={curve,postaction={decorate},decoration={markings,mark=at position .22 with {\arrow{Stealth}},mark=at position .68 with {\arrow{Stealth}}}},particle/.style={circle,fill,inner sep=1.3pt}}
+\let\cleardoublepage\clearpage
+\BeforeBeginEnvironment{tikzpicture}{\begin{adjustbox}{max width=.98\linewidth}}\AfterEndEnvironment{tikzpicture}{\end{adjustbox}}
+\allowdisplaybreaks[2]
+
+% Keep the statement and its diagram together when the pair fits on one printed page.
+\newsavebox{\statementdiagram}
+\newenvironment{statementwithdiagram}{%
+  \par\addvspace{.55\baselineskip}\setbox\statementdiagram=\vbox\bgroup
+  \hsize=\linewidth\relax
+}{%
+  \par\egroup
+  \ifdim\dimexpr\ht\statementdiagram+\dp\statementdiagram\relax>\dimexpr\textheight-\topskip\relax
+    \unvbox\statementdiagram
+  \else
+    \box\statementdiagram
+  \fi\par
+}
+\input{edition-style}
+\AtBeginDocument{\hypersetup{pdftitle={物理竞赛数学讲义·矢量运算},pdfsubject={竞赛工程修订版},pdfdisplaydoctitle=true}}
+\begin{document}\frontmatter
+\begin{titlepage}\centering\vspace*{33mm}
+{\Large 物理竞赛数学讲义\par}\vspace{13mm}
+{\Huge\bfseries 矢量运算\par}\vspace{12mm}
+{\Large 几何约束、移动基与空间转动\par}\vfill{\large 二〇二六年\par}
+\end{titlepage}
+\chapter*{写在前面}\addcontentsline{toc}{chapter}{写在前面}
+取一根斜杆，比较两端速度。沿杆分量相同，垂直于杆的相对速度却决定杆的角速度。同一根杆在加速时，沿杆方向的相对加速度又与角速度的平方相联。这三句话来自对一个长度约束连续求导，点积和叉积在其中各起一种作用。
+
+本册从这类几何关系出发，讲到空间曲线的移动基、旋转的复合、两个坐标系间的微商、惯量张量以及定点刚体的运动。题中写出的每个角速度都附有参照物。处理速度时先选材料点，处理力矩时先选取矩点；转动系中的纸面投影随基底一起转动，应在求导前写出基矢和分量的对应。基础练习随前半册编排，各专题另有集中练习。
+\par\noindent\textbf{角度与方向}\quad 平面直角坐标中，极角 $\theta$ 从 $+x$ 轴逆时针量起。球坐标的天顶角从 $+z$ 轴量起，方位角由 $+x$ 朝 $+y$ 增大。光线与界面法线的夹角、摆角和装置的转角由各题图规定。\par
+\begingroup\footnotesize\setlength{\parskip}{0pt}\linespread{.96}\selectfont\tableofcontents\endgroup
+\mainmatter
+\input{chapters/01-geometry}
+\input{chapters/new-rotations}
+\input{chapters/05-constraints}
+\input{chapters/06-moving}
+\input{chapters/07-inertia}
+\InputIfFileExists{geometry-optics.tex}{}{}
+\IfFileExists{extra.tex}{\input{extra}}{}
+\end{document}

@@ -1,0 +1,253 @@
+\chapter{特征线、反射和有限传播速度}
+\section{从弦微元到两族直线}
+\label{edition:sec:6-1}
+\begin{problem}
+一次有限宽的击弦何时传到观察点？
+\end{problem}
+\begin{solution}[推导]
+取一段有小横向位移 $y(x,t)$ 的均匀弦。线密度为 $\mu$，张力 $T$，平衡态水平。图\ref{mp:char:element}中，左右端张力的横向分量近似为 $-Ty_x(x,t)$ 和 $+Ty_x(x+\Delta x,t)$。除以质量 $\mu\Delta x$ 并使 $\Delta x\to0$，便有
+\[
+ \boxed{y_{tt}=c^2y_{xx},\qquad c=\sqrt{T/\mu}}.
+\]
+\lessonfig{mp:char:element}{取随弦作横向运动的一小段，两端张力沿弦切向。}{\draw[physMain,thick](0,.2)..controls(1,.3)and(2,.55)..(3,.9)..controls(3.6,1.13)and(4.3,1.45)..(5.5,1.6);\fill(1.8,.52)circle(1.8pt)node[below]{$x$};\fill(3.55,1.12)circle(1.8pt)node[below right]{$x+\Delta x$};\draw[->,very thick](1.8,.52)--(.7,.22);\draw[->,very thick](3.55,1.12)--(4.45,1.5);\node[above]at(2.85,1.18){$\mu\Delta x$};}
+取新坐标 $\xi=x-ct,\eta=x+ct$。链式法则给出 $\partial_x=\partial_\xi+\partial_\eta$、$\partial_t=-c\partial_\xi+c\partial_\eta$。相减得到 $y_{tt}-c^2y_{xx}=-4c^2y_{\xi\eta}=0$，积分可写成
+\[
+ y(x,t)=F(x-ct)+H(x+ct).
+\]
+$F$ 的固定相位向右以 $c$ 传开，$H$ 的固定相位以同样速率向左传开。给定 $y(x,0)=f(x)$ 和 $y_t(x,0)=g(x)$，则 $F+H=f$，$-cF'+cH'=g$。将第二式与第一式的导数联立，
+\[
+ F'=\tfrac12(f'-g/c),\qquad H'=\tfrac12(f'+g/c).
+\]
+在 $x-ct$ 与 $x+ct$ 之间积分，得达朗贝尔公式
+\begin{equation}\label{mp:eq:dalembert}
+ y(x,t)=\frac{f(x-ct)+f(x+ct)}2+
+ \frac1{2c}\int_{x-ct}^{x+ct}g(s)\dd s .
+\end{equation}
+起始形状只在这两个端点取值，起始速度对整个区间都有贡献。若初值有尖角，可以在各个光滑片段使用公式，并要求位移连续。
+
+\begin{statementwithdiagram}
+\begin{example}[局部敲击造成的平台]\label{mp:q:strike}\hypertarget{edq-61}{}
+无限长弦初始平直。在 $-a<x<a$ 的弦段上瞬时赋予横向速度 $v_0>0$，其余各点速度为零。求任意时刻位移，画出弦中点的时间记录，并指出该信号何时达到最大值。
+\lessonfig{mp:strike:q}{局部受击区间中的初始速度相同。}{\draw[axis](-2.65,0)--(2.8,0)node[right]{$x$};\draw[axis](0,-.18)--(0,1.85)node[above]{$g$};\draw[physMain,very thick](-2.5,0)--(-1.4,0)--(-1.4,1.25)--(1.4,1.25)--(1.4,0)--(2.6,0);\node[below]at(-1.4,0){$-a$};\node[below]at(1.4,0){$a$};\node[above right]at(0,1.25){$v_0$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-61}{}
+图\ref{mp:strike:q}的初始速度是矩形，式\eqref{mp:eq:dalembert}中的积分只计算两个区间的交长。记 $[z]_+=\max(z,0)$，有
+\[
+ y(x,t)=\frac{v_0}{2c}
+ \big[\min(a,x+ct)-\max(-a,x-ct)\big]_+ .
+\]
+在 $x=0$ 处，积分区间是 $[-ct,ct]$。当 $ct<a$ 时全区间位于受击段内，$y=v_0t$；当 $ct\ge a$ 时交长锁定为 $2a$，$y=v_0a/c$。
+\lessonfig{mp:strike:a}{中点位移先匀速增加，两个速度跳变的波前到达后形成平台。}{\draw[axis](0,0)--(5.25,0)node[right]{$t$};\draw[axis](0,0)--(0,2.5)node[above]{$y(0,t)$};\draw[physMain,very thick](0,0)--(2,1.75)--(4.95,1.75);\draw[guide](2,0)node[below]{$a/c$}--(2,1.75)--(0,1.75)node[left]{$v_0a/c$};}
+图\ref{mp:strike:a}的拐点给出最早达到最大位移的时刻 $a/c$。中点最终停止，而两个向外运动的过渡区仍含弦的动能和拉伸能；无限弦上恒定的局部平移可以与向外携能的波前并存。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+击弦区到观察点的距离除以波速得到传播时间；在横坐标为空间、纵坐标为时间的图上，向右特征线的斜率是波速的倒数。固定受击区的宽度，将观察点继续向右移远时，两端信号的到达时刻一起推迟，它们的到达时差保持原值。
+\end{limitcheck}
+\begin{olympiadext}
+无限弦仅在 $-a<x<a$ 具有向上初速 $v_0$，初位移为零，求 $x=2a$ 处位移何时开始、何时停止增长。（提示：把观察点的向后特征锥与受击区间求交，分别取近边缘与远边缘作为特征线的出发点，见图~\ref{edition:variant:6-1}，原图~\ref{mp:strike:q}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-2.65,0)--(2.8,0)node[right]{$x$};\draw[axis](0,-.18)--(0,1.85)node[above]{$g$};\draw[physMain,very thick](-2.5,0)--(-1.4,0)--(-1.4,1.25)--(1.4,1.25)--(1.4,0)--(2.6,0);\node[below]at(-1.4,0){$-a$};\node[below]at(1.4,0){$a$};\node[above right]at(0,1.25){$v_0$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-1}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{端点反射与初始数据的延拓}
+\label{edition:sec:6-2}
+\begin{problem}
+反射端的约束如何改变波形的正负？
+\end{problem}
+\begin{solution}[推导]
+对 $x>0$ 的半无限弦，若端点固定，约束为 $y(0,t)=0$。将 $f,g$ 向 $x<0$ 作奇延拓，式\eqref{mp:eq:dalembert}中的两项在 $x=0$ 同时为零，反射位移便反号。若端点由质量可忽略的光滑环支持，可自由横移，条件是 $Ty_x(0,t)=0$。向负半轴作偶延拓，解在原点的导数为零，反射位移同号。固定端承受横力而速度为零，自由端速度可变而横力为零；两种理想端点的瞬时输入功率都为零。
+\lessonfig{mp:char:xt}{观察点的两条反向特征线确定可影响该点的初始区间。}{\draw[axis](-2.55,0)--(2.8,0)node[right]{$x$};\draw[axis](-2.3,-.15)--(-2.3,2.55)node[above]{$t$};\draw[physMain,thick](-1.65,0)--(.45,1.9)--(2.55,0);\fill(.45,1.9)circle(1.6pt)node[above]{$(x,t)$};\node[below]at(-1.65,0){$x-ct$};\node[below]at(2.45,0){$x+ct$};\draw[guide](.45,0)--(.45,1.9);}
+图\ref{mp:char:xt}中，若左端 $x-ct$ 已越过支撑处，就会读到延拓的数据，对应反射信号到达。若一根弦两端都固定，一次奇延拓跨越左端，再奇延拓跨越右端，得到 $2L$ 周期延拓。经过周期 $2L/c$，所有波形恢复。左端固定、右端自由时，完成一次往返只发生一次位移反号，通常要 $4L/c$ 才能恢复原有波形。长度为 $L$ 的均匀弦因而有两种一般复现周期
+\[
+\boxed{T_{\rm fixed}=2L/c,\qquad T_{\rm mixed}=4L/c} .
+\]
+这里前者取两端固定，后者取一端固定、另一端自由。若初形只激发部分谐波，实际最短周期还可缩短。
+\end{solution}
+\begin{limitcheck}
+往返时间由路程除以波速给出。测点移到固定端时，入射与反射位移相消。若把测量点到端点的距离增加一倍，脉冲往与返之间的时差也加倍；位移反号来自端点约束，仅改变脉冲的极性而保持其宽度和量纲。
+\end{limitcheck}
+\begin{olympiadext}
+固定端左侧距端点 $d$ 的测点接收一窄正脉冲，两次过点时极性和时间间隔各为何？（提示：画向端点传播与从端点返回的两条特征线，给两次过点沿同一竖直方向规定正位移，见图~\ref{edition:variant:6-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](3,-.28)--(3,.95)node[above]{固定端};
+\draw[axis](-.1,0)--(3.45,0)node[right]{$x$};\fill(.8,0)circle(2pt)node[below]{$P$};
+\draw[vecKin](1,.32)--(2.78,.32);\draw[vecKin](2.78,.68)--(1,.68);
+\draw[<->](.8,-.52)--(3,-.52)node[midway,below]{$d$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{两段弦接在一起时怎样传能}
+\label{edition:sec:6-3}
+\begin{problem}
+接头两侧的振幅和能流为何有不同的透射率？
+\end{problem}
+\begin{solution}[推导]
+把张力同为 $T$、线密度不同的两根弦系在 $x=0$。左弦送来一个向上的脉冲，刚接触绳结的一小段波前究竟会把右弦带动多快？考察绳结的横向速度 $v$，同时考察左侧通过截面向右侧施加的横向力 $F=-Ty_x$。图\ref{mp:char:junction}在结的两侧取同一传力正向。右行波 $f(t-x/c)$ 有 $y_x=-y_t/c$，因此 $F=Zv$；左行波 $g(t+x/c)$ 有 $F=-Zv$。这里 $Z=T/c=\sqrt{T\mu}$，单位为 $\mathrm{N\,s/m}$。同样的材料点速度，在较重的弦上需要较大的传力。
+\lessonfig{mp:char:junction}{截面上向右传递的横力与材料点速度，传播箭头表示信息通过绳结的方向。}{
+\draw[line width=.65pt](-3.05,0)--(0,0);\draw[line width=1.5pt](0,0)--(3.05,0);
+\fill(0,0)circle(2pt);\node[below]at(0,-.05){$x=0$};
+\draw[vecKin,->,thick](-2.85,.94)--(-1.2,.94)node[midway,above]{入射 $v_i$};
+\draw[physMain,<-,thick](-2.85,-.65)--(-1.2,-.65)node[midway,below]{返回 $v_r$};
+\draw[vecKin,->,thick](1.15,.94)--(2.8,.94)node[midway,above]{传出 $v_t$};
+\draw[vecKin,->](0,.12)--(0,1.12)node[above]{$v$ 的正向};
+\node at(-1.9,.3){$Z_1$};\node at(2,.3){$Z_2$};}
+在绳结处，入射波、返回波、传出波各自贡献的横向速度记为 $v_i,v_r,v_t$，均以向上为正。绳结只有一个速度，故 $v_i+v_r=v_t$。若把绳结取作质量可忽略的小体积，左弦对它施力 $Z_1(v_i-v_r)$，右弦对它施力 $-Z_2v_t$。横向合力为零，联立得
+\[
+ \boxed{r_{12}=\frac{v_r}{v_i}=\frac{Z_1-Z_2}{Z_1+Z_2},\qquad
+ t_{12}=\frac{v_t}{v_i}=\frac{2Z_1}{Z_1+Z_2}=1+r_{12}}.
+\]
+这两式是一对随时间逐点成立的线性关系。若脉冲来临前弦在平衡位置，对速度积分可知位移也按相同比例反射和透射。$Z_2\gg Z_1$ 时绳结几乎静止，反射位移反号；$Z_2\ll Z_1$ 时右侧难以施加横力，返回波与入射波同号，绳结的横移接近来波的两倍。这正是前节固定端和自由端的两个极限。
+
+对角频率 $\omega$ 的谐波，采用 $\Rea\{\widetilde y(x)\ee^{\ii\omega t}\}$。设入射、反射和透射位移振幅分别为 $A,B,C$，则 $r=B/A=r_{12}$、$t_y=C/A=t_{12}$。两侧材料的振动频率相同，波数各为 $k_j=\omega/c_j$。
+瞬时能流沿 $+x$ 的代数值为 $P=-Ty_xy_t$。右行波满足 $y_x=-y_t/c_1$，故入射波的平均能流为 $Z_1\omega^2|A|^2/2$。左行波满足 $y_x=y_t/c_1$，反射波的平均能流为 $-Z_1\omega^2|B|^2/2$。用返回的能量大小除以入射能量，得能量反射率 $\mathcal R=|r|^2$，透射率 $\mathcal T=(Z_2/Z_1)|t_y|^2$；其和为 $[(Z_1-Z_2)^2+4Z_1Z_2]/(Z_1+Z_2)^2=1$。
+
+\begin{statementwithdiagram}
+\begin{example}[一段匹配弦]\label{mp:q:match}\hypertarget{edq-62}{}
+阻抗分别为 $Z_1$ 和 $Z_3$ 的两根长弦，中间插入长 $d$、阻抗 $Z_2$ 的弦，三者张力相同。在角频率 $\omega$ 下令中间弦长等于其四分之一波长。选取 $Z_2$ 使入射波在左侧没有反射，求相应线密度。
+\lessonfig{mp:match:q}{两处接点间隔中间介质中的四分之一波长。}{\draw[line width=.8pt](0,0)--(1.6,0);\draw[line width=1.4pt](1.6,0)--(3.9,0);\draw[line width=2pt](3.9,0)--(6,0);\foreach\x in{1.6,3.9}{\fill(\x,0)circle(2pt);}\node[above]at(.8,0){$Z_1$};\node[above]at(2.75,0){$Z_2$};\node[above]at(5,0){$Z_3$};\draw[<->](1.6,-.45)--(3.9,-.45)node[midway,below]{$d$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-62}{}
+图\ref{mp:match:q}的两个接点各会产生反射。先给左段送入一个很短的位移脉冲，观察返回左侧的波。令 $r_{ij},t_{ij}$ 为由第 $i$ 段射向第 $j$ 段的系数。最先返回的是左接点的直接反射，振幅为 $r_{12}A$。穿入中段的脉冲在右接点反射，再穿出左接点，返回振幅为 $t_{12}r_{23}t_{21}A$，比直接反射晚 $\Delta=2d/c_2$。此后中段每多往返一次，振幅又乘 $r_{21}r_{23}$，时间又推迟 $\Delta$。
+\lessonfig{mp:match:a}{从左往右读时间。垂直短线标出先后从左接点返回的三列信号。}{
+\draw[axis](0,0)--(6.75,0)node[right]{$t$};
+\draw[physMain,thick](.65,0)--(.65,.72);\node[above]at(.65,.72){$r_{12}A$};
+\draw[physMain,thick](2.95,0)--(2.95,.72);\node[above]at(2.95,.72){$H$};
+\draw[physMain,thick](5.25,0)--(5.25,.72);\node[above]at(5.25,.72){$r_{21}r_{23}H$};
+\foreach \x/\t in {.65/0,2.95/\Delta,5.25/2\Delta}{\node[below]at(\x,0){$\t$};}
+\node at(3,-.86){$H=t_{12}r_{23}t_{21}A$};}
+图\ref{mp:match:a}只标出三个到达时刻，各脉冲的正负由旁边的系数给出。改用连续的谐波驱动，一段延迟 $\Delta$ 产生相位因子 $z=\ee^{-\ii\omega\Delta}$。把各次回波的相量相加，有
+\begin{align*}
+ \frac{B}{A}
+ &=r_{12}+t_{12}t_{21}r_{23}z
+       [1+r_{21}r_{23}z+(r_{21}r_{23}z)^2+\cdots]\\
+ &=r_{12}+\frac{(1-r_{12}^2)r_{23}z}{1+r_{12}r_{23}z}
+   =\frac{r_{12}+r_{23}z}{1+r_{12}r_{23}z}.
+\end{align*}
+第二步用了 $r_{21}=-r_{12}$、$t_{12}t_{21}=1-r_{12}^2$。两段之间的阻抗都是有限正数，所以每往返一次，留在中段的振幅绝对值都变小，级数收敛。四分之一波长时，$\Delta$ 正好是半个周期，$z=-1$。返回波在左侧相消要求 $r_{12}=r_{23}$，即
+\[
+ (Z_1-Z_2)(Z_2+Z_3)=(Z_2-Z_3)(Z_1+Z_2).
+\]
+展开并合并得 $Z_2^2=Z_1Z_3$。取正根并代回张力、线密度，得 $\mu_2=\sqrt{\mu_1\mu_3}$，$d=\pi c_2/(2\omega)$。
+
+例如 $Z_1:Z_2:Z_3=1:2:4$ 时，直接返回的脉冲振幅为 $-A/3$，第一列延迟回波为 $-8A/27$。短脉冲的这两个回声可分开记录。连续谐波达到稳态时，第一列延迟回波晚半周期，抵达左端时相量变为 $+8A/27$；后续回波每项再乘 $1/9$，总和恰为 $+A/3$。匹配对应这些回声在指定频率上的相消。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+弦的波阻抗以千克每秒计。两弦阻抗相等时，单个接头的反射能流趋于零。能流等于横力与横速度的乘积，具有瓦的单位。若右弦的波阻抗趋于无限大，接头速度趋零，入射的平均能流几乎全部返回左弦。
+\end{limitcheck}
+\begin{olympiadext}
+两弦张力相同，右弦线密度为左弦的四倍，求从左射入时的位移反射系数与能量透射率。（提示：同时接续横速度和横向力，再用阻抗计算透射功率，能流取一周期平均，见图~\ref{edition:variant:6-3}，原图~\ref{mp:char:junction}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+
+\draw[line width=.65pt](-3.05,0)--(0,0);\draw[line width=1.5pt](0,0)--(3.05,0);
+\fill(0,0)circle(2pt);\node[below]at(0,-.05){$x=0$};
+\draw[vecKin,->,thick](-2.85,.94)--(-1.2,.94)node[midway,above]{入射 $v_i$};
+\draw[physMain,<-,thick](-2.85,-.65)--(-1.2,-.65)node[midway,below]{返回 $v_r$};
+\draw[vecKin,->,thick](1.15,.94)--(2.8,.94)node[midway,above]{传出 $v_t$};
+\draw[vecKin,->](0,.12)--(0,1.12)node[above]{$v$ 的正向};
+\node at(-1.9,.3){$Z_1$};\node at(2,.3){$Z_2$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-3}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+\section{练习}
+\label{edition:sec:6-4}
+\begin{problem}
+附着的小珠怎样筛掉高频波？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[由端点记录还原入射波]\label{mp:q:freeend}\hypertarget{edq-63}{}
+半无限弦占据 $x\le0$，右端套在无质量的光滑竖直环上。右行位移波抵达端点，端点位移记录为 $Y(t)=A\exp[-t^2/\tau^2]$。求入射波与反射波的表达式，以及 $x=-c\tau$ 处的位移。
+\lessonfig{mp:freeend:q}{圆环可以自由上下滑动，测点 $P$ 在端点左侧。}{\draw[physMain,very thick](4.6,-.85)--(4.6,1.15);\draw[physMain,thick](4.6,0)circle(.14);\draw[physMain](0,0)--(4.46,0);\fill(2.5,0)circle(1.5pt)node[below]{$P$};\draw[<->](2.5,-.57)--(4.6,-.57)node[midway,below]{$c\tau$};\draw[->](.7,.42)--(2.15,.42)node[midway,above]{入射};}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[集中质量形成的滤波器]\label{mp:q:bead}\hypertarget{edq-64}{}
+同一条无限长弦在原点串入质量 $M$ 的小珠。弦的波阻抗为 $Z$，两侧张力相同。角频率为 $\omega$ 的小振幅横波自左入射。求位移透射系数和半功率频率。再令小珠原来静止，送来一段有限的速度脉冲：在绳结处，入射波单独给出的横向速度在 $0<t<t_p$ 时为 $v_0$，其余时刻为零。求小珠的速度记录，并比较长、短两种脉冲的峰值。
+\lessonfig{mp:bead:q}{串在两段相同弦之间的小珠与两侧端点共用同一位移。}{\draw[physMain,thick](0,0)--(5.6,0);\fill[gray!35,draw](2.8,0)circle(.19);\node[above]at(2.8,.26){$M$};\node[below]at(1,0){$Z$};\node[below]at(4.65,0){$Z$};\draw[->](.5,.55)--(1.95,.55);\node[above]at(1.15,.55){$A$};}
+\lessonfig{mp:bead:input}{第二问所给入射速度是一列持续 $t_p$ 的短脉冲。}{
+\draw[axis](-.5,0)--(4.7,0)node[right]{$t$};\draw[axis](0,-.15)--(0,1.6)node[above]{$v_i$};
+\draw[physMain,very thick](-.45,0)--(0,0)--(0,1.08)--(2.65,1.08)--(2.65,0)--(4.3,0);
+\node[below]at(2.65,0){$t_p$};\node[left]at(0,1.08){$v_0$};}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+质量除以两侧弦阻抗之和得到时间常数。质量趋零时，同种弦间透射趋于完全。在高频极限，接点的惯性有更大的影响，透射能流比例按频率平方的倒数下降；在低频极限，小珠的运动接近一条完整弦中的材料点。
+\end{limitcheck}
+\begin{olympiadext}
+同种弦接点附质量 $m$，入射频率由半功率频率提高至其三倍，求新的透射能流比例。（提示：以小珠横速度列动力学方程，取复振幅的模平方，用无量纲频率写出同一支传递函数，见图~\ref{edition:variant:6-4}，原图~\ref{mp:bead:a}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(4.9,0)node[right]{$\omega M/(2Z)$};\draw[axis](0,0)--(0,2.45)node[above]{$\mathcal T$};\draw[physMain,thick,domain=0:4.4,samples=100]plot(\x,{2/(1+\x^2)});\draw[guide](0,1)node[left]{$1/2$}--(1,1)--(1,0)node[below]{1};\node[left]at(0,2){1};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-4}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:6-5}
+\begin{problem}
+小珠收到短速度脉冲后怎样回到静止？
+\end{problem}
+\begin{solution}[]
+\noindent\textbf{练习\ref{mp:q:freeend}}
+\begin{solution}\hypertarget{eda-63}{}
+以端点处时间波形表示两个行波，令入射位移为 $p(t-x/c)$，反射位移为 $q(t+x/c)$。图\ref{mp:freeend:q}的环可自由横移，因此端点弦斜率为零：
+\[
+ -p'(t)/c+q'(t)/c=0 .
+\]
+脉冲到达之前弦在平衡位置，积分常数为零，于是 $p=q=Y/2$。总位移为 $[Y(t-x/c)+Y(t+x/c)]/2$。
+\lessonfig{mp:freeend:a}{在 $P$ 依次记录到入射脉冲与返回脉冲（曲线各自峰高 $A/2$）。}{\draw[axis](-3.25,0)--(3.4,0)node[right]{$t/\tau$};\draw[physMain,thick,domain=-3:3,samples=100]plot(\x,{1.45*exp(-(\x+1)^2)});\draw[auxLine,dashed,domain=-3:3,samples=100]plot(\x,{1.45*exp(-(\x-1)^2)});\node[below]at(-1,0){$-1$};\node[below]at(1,0){$1$};\node[above]at(-1,1.48){入射};\node[above]at(1,1.48){反射};}
+把 $x=-c\tau$ 代入，得 $y(P,t)=\frac A2\{\exp[-(t/\tau+1)^2]+\exp[-(t/\tau-1)^2]\}$。图\ref{mp:freeend:a}中两条曲线中心相隔 $2\tau$，等于从 $P$ 至端点的往返时间；实际记录是两条曲线在同一时刻的纵坐标之和。
+\end{solution}
+\noindent\textbf{练习\ref{mp:q:bead}}
+\begin{solution}\hypertarget{eda-64}{}
+小珠两侧同速。按图\ref{mp:bead:q}，把前面无质量绳结换成质量 $M$，左右两支弦对小珠的横力之和便给出它的加速度：
+\[
+ M\dot v=Z(v_i-v_r)-Zv,\qquad v_i+v_r=v .
+\]
+消去 $v_r$，定义 $\tau=M/(2Z)$，得到 $\tau\dot v+v=v_i$。这个时间尺度由小珠惯性与两边弦传力的能力共同决定。对谐波取 $v=\Rea(\widetilde v\ee^{\ii\omega t})$，速度振幅和位移振幅都相差相同的因子 $\ii\omega$，故
+\[
+ t_y=\frac{1}{1+\ii\omega\tau},\qquad
+ \mathcal T=|t_y|^2=\frac{1}{1+\omega^2\tau^2}.
+\]
+\lessonfig{mp:bead:a}{小珠惯性使高频横波的透射功率降低。}{\draw[axis](0,0)--(4.9,0)node[right]{$\omega M/(2Z)$};\draw[axis](0,0)--(0,2.45)node[above]{$\mathcal T$};\draw[physMain,thick,domain=0:4.4,samples=100]plot(\x,{2/(1+\x^2)});\draw[guide](0,1)node[left]{$1/2$}--(1,1)--(1,0)node[below]{1};\node[left]at(0,2){1};}
+图\ref{mp:bead:a}的半功率点给出 $\omega=2Z/M$，普通频率为 $f=Z/(\pi M)$。低频时小珠能随弦运动，高频时为维持同样的位移需要较大的惯性力，透射振幅因而减小。
+
+图\ref{mp:bead:input}的两个跳变把后续运动分为两个时间段。驱动持续时，$\dd(v-v_0)/\dd t=-(v-v_0)/\tau$，初值 $v(0)=0$；驱动停止时，以 $v(t_p)$ 作新初值，解 $\dot v=-v/\tau$。于是
+\[
+ v(t)=\begin{cases}
+ 0,&t\le0,\\
+ v_0(1-\ee^{-t/\tau}),&0<t<t_p,\\
+ v_0(1-\ee^{-t_p/\tau})\ee^{-(t-t_p)/\tau},&t\ge t_p .
+ \end{cases}
+\]
+\lessonfig{mp:bead:pulse}{取 $t_p=2\tau$。虚线为入射速度，实线为小珠及透射波的速度。}{
+\draw[axis](0,0)--(5.6,0)node[right]{$t/\tau$};
+\draw[axis](0,0)--(0,2.45)node[above]{$v/v_0$};
+\draw[auxLine,dashed](0,1.8)--(2,1.8)--(2,0)--(5,0);
+\draw[physMain,very thick,domain=0:2,samples=100]plot(\x,{1.8*(1-exp(-\x))});
+\draw[physMain,very thick,domain=2:5,samples=100]plot(\x,{1.8*(1-exp(-2))*exp(2-\x)});
+\node[left]at(0,1.8){$1$};\node[below]at(2,0){$2$};}
+图\ref{mp:bead:pulse}中，峰值恰在驱动截止时。$t_p\gg\tau$ 时，小珠有充分时间达到接近 $v_0$ 的速度；$t_p\ll\tau$ 时，峰值约为 $v_0t_p/\tau$。驱动停止后，小珠仍将动能以横波送往两边，故速度连续衰减。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+发射横波带走动量，松弛时间为 $m/(2Z)$。脉冲持续时间远短于此值时，珠的峰速正比于脉宽。珠速增量与入射速度同单位，归一化后只含脉宽与松弛时间之比；若脉冲持续很久，珠速在截止前趋于入射速度，随后以原松弛时间衰减。
+\end{limitcheck}
+\begin{olympiadext}
+给小珠送入持续一个松弛时间、速度为 $v_0$ 的方脉冲。求脉冲结束后珠速再降至 $v_0/4$ 所需时间。（提示：先用接通时的阶跃响应求截止瞬间速度，再接自由指数衰减，见图~\ref{edition:variant:6-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(3.8,0)node[right]{$t/\tau$};\draw[axis](0,0)--(0,1.4)node[above]{$v/v_0$};\draw[auxLine](0,1)--(1,1)--(1,0)--(3.4,0);\draw[physMain,domain=0:1,samples=100]plot(\x,{1-exp(-\x)});\draw[physMain,domain=1:3.4,samples=100]plot(\x,{(1-exp(-1))*exp(1-\x)});\node[below]at(1,0){$1$};\draw[auxLine](0,.25)--(3.3,.25);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

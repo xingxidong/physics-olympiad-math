@@ -1,0 +1,546 @@
+﻿分册,顺序,源文件,行号,公式源码,量纲与物理含义
+高等数学,1,lecture1.tex,207,\dot\theta^2=\frac{3g}{l}(\cos\theta_0-\cos\theta),角度按弧度计。g/l 为 s⁻²，乘两余弦之差仍为角速度平方的 s⁻²。
+高等数学,2,lecture1.tex,215,\ddot\theta=\frac{3g}{2l}\sin\theta,正弦无量纲，g/l 为 s⁻²，与角加速度同量纲。
+高等数学,3,lecture1.tex,259,\frac{r\{\beta\sin(\theta/2)+q^2\cos(\theta/2)\}}{2\sin^3(\theta/2)},β 为角加速度，q² 为角速度平方，都是 s⁻²；半角函数无量纲，乘半径 r 得 m·s⁻²。
+高等数学,4,lecture1.tex,359,(1+cx+x^2)^{-1/2}=1-\frac c2x+\left(\frac{3c^2}8-\frac12\right)x^2+O(x^3),以无量纲 x 作局部展开，c 也为纯数；二项式底数及各阶修正均无量纲。
+高等数学,5,lecture1.tex,367,(1+kx+x^2)^{3/2}=1+\frac32kx+\left(\frac32+\frac38k^2\right)x^2+O(x^3),x、k 取题中无量纲值，kx 与 x² 可相加，各阶二项展开同为纯数。
+高等数学,6,lecture1.tex,402,h_0=\frac{v_0^2}{g},v₀²/g 的量纲是 (m²·s⁻²)/(m·s⁻²)=m，与平衡高度相同。
+高等数学,7,lecture1.tex,417,"T_r=\frac{2\pi v_0}{\sqrt3\,g\cos\alpha}",v₀/g 是 s，角度因子无量纲，与径向振动周期相同。
+高等数学,8,lecture1.tex,619,3\pi/4,这是正弦四次幂对无量纲相角的积分；3π/4 为无量纲数。
+高等数学,9,lecture1.tex,689,\frac{16}{15}\pi a^2b,a 与 b 为长度，a²b 为 m³，与旋转体体积同量纲。
+高等数学,10,lecture1.tex,708,\frac{128}{315}\rho\pi a^4b=\frac8{21}Ma^2,ρa⁴b 为 (kg·m⁻³)m⁵=kg·m²，Ma² 也是转动惯量单位。
+高等数学,11,lecture1.tex,857,"J'(a)=f(v(a),a)v'(a)-f(u(a),a)u'(a)+\int_{u(a)}^{v(a)}\partial_af(x,a)\dd x",若 x 的单位为 X、参数 a 的单位为 A、被积函数单位为 F，两个端点的导数单位是 X/A；积分项同为 FX/A，与 J 对 a 的导数一致。
+高等数学,12,lecture1.tex,1229,h_*=h_0(1+\varepsilon)^{2/3},扰动 ε 是比值，幂函数无量纲；h₀ 与 h* 都是长度。
+高等数学,13,lecture1.tex,1233,\omega_*^2=\frac{3g\cos^2\alpha}{h_*},g/h* 是 s⁻²，角度余弦为纯数，左端为角频率平方。
+高等数学,14,lecture1.tex,1239,h(t)=h_0+\frac23\varepsilon h_0 [1-\cos(\omega_{r0}t)]+O(\varepsilon^2h_0),余弦自变量 ωt 无量纲；常数项、一阶修正及余项都带 h₀ 的长度单位。
+高等数学,15,lecture1.tex,1262,F=1-\frac{1+\kappa}{2}x^2 +\frac{3(1+\kappa)^2}{8}x^4+O(x^6),x 与 κ 为归一参数。F 的常数、二次、四次及六阶余项均为无量纲数。
+高等数学,16,lecture1.tex,1305,0\le\tau\le\frac{2\varepsilon v_0}{a(1-\varepsilon)},ε 是相对容差，v₀/a 是时间；不等式两端与 τ 同为 s。
+高等数学,17,lecture1.tex,1369,"P_{\max}=\frac{2A^{3/2}}{3\sqrt{3B}},\qquad F(v_*)=\frac{2A}3",F=A−Bv² 给出 A 的单位为 N，B 的单位为 N/(m/s)²。A√(A/B) 为 N·m/s=W，另一式 F=2A/3 为 N。
+高等数学,18,lecture1.tex,1401,W=F_0\{(a+L)\ln(1+L/a)-L\},对数中的 L/a 无量纲，花括号内为长度；F₀ 乘长度为焦耳。
+高等数学,19,lecture1.tex,1441,v^2(x)=v_0^2-2g_0a_0\frac{x}{a_0+x},x/(a₀+x) 是纯数，g₀a₀ 与 v₀² 都为 m²·s⁻²。
+高等数学,20,lecture1.tex,1446,v_0\ge\sqrt{2g_0a_0},重力加速度乘尺度长度为速度平方，开平方后与 v₀ 均为 m/s。
+高等数学,21,lecture1.tex,1481,K=\frac12mv^2+\frac38\frac{mv^4}{c^2}+O\!\left(\frac{mv^6}{c^4}\right),每一项均为 m 乘速度平方；其余速度因子均以 v/c 进入，单位都是 J。
+高等数学,22,lecture1.tex,1523,T=2\pi\sqrt{\frac mk}\left(1-\frac38\frac{\lambda A^2}{k}+O(\eta^2)\right),m/k 的平方根为 s；λA²/k 为三次与线性刚度项之比，和余项均无量纲。
+高等数学,23,lecture1.tex,1555,"x_C=(5/6)/(3/2)\,L=5L/9",质心由一阶矩除质量得到，5/9 为几何比，两边均为 m。
+高等数学,24,lecture1.tex,1558,"R_A=4Mg/9=2\mu_0Lg/3,\quad R_B=5Mg/9=5\mu_0Lg/6",两端反力各为 Mg 的数倍；线密度 μ₀ 乘 L 是质量，μ₀Lg 是 N。
+高等数学,25,lecture1.tex,1583,s(L)=\frac12\left[L\sqrt{1+\frac{L^2}{p^2}}+p\arsinh\frac Lp\right],L/p 为纯数，反双曲函数无量纲；两项各含一个长度因子，均为 m。
+高等数学,26,lecture1.tex,1587,L+\frac{L^3}{6p^2}-\frac{L^5}{40p^4}+O(L^7/p^6),L³/p²、L⁵/p⁴、L⁷/p⁶ 的净长度幂都是一，与主项 L 相同。
+高等数学,27,lecture1.tex,1611,f_E(E)=\frac3{2E_0}\sqrt{\frac E{E_0}},f_E 乘 dE 才是概率。根号内 E/E₀ 为纯数，前因子为 J⁻¹。
+高等数学,28,lecture1.tex,1620,\frac35E_0,平均能量为 E₀ 乘纯数 3/5，单位 J。
+高等数学,29,lecture1.tex,1655,\overline P=\frac{RI_0^2}{2}- \frac{RI_0^2}{4\omega\tau}\{\sin(2\omega\tau+2\phi)-\sin2\phi\},RI₀² 为 W；ωτ 与所有正弦相位均无量纲，两个功率项的单位相同。
+高等数学,30,lecture1.tex,1688,mgR\frac{H}{R+H},H/(R+H) 为纯数，mgR 为力乘长度，故势能差为 J。
+高等数学,31,lecture1.tex,1715,\Delta t=\frac{h^2}{c(\sqrt{L^2+h^2}+L)},h² 除以括号内的长度给长度，再除传播速度 c 给 s。
+高等数学,32,lecture1.tex,1718,\Delta t=\frac Lc\left(\frac{\eta^2}{2}-\frac{\eta^4}{8}+O(\eta^6)\right),η=h/L 无量纲，整个括号为纯数；L/c 与传播延时均为 s。
+高等数学,33,lecture1.tex,1746,\Delta U=mg_0\left(x-\frac{x^2}{r_0} +\frac{x^3}{r_0^2}\right)+O\left(\frac{mg_0x^4}{r_0^3}\right),三个括号项和余项中的 x⁴/r₀³ 各有一重长度，乘 mg₀ 得势能差 J。
+高等数学,34,lecture1.tex,1788,"J'=k_0[a+\alpha a^2/(2L)],\qquad J''=k_0(1+\alpha a/L)=k(a)",k₀ 是被积密度 k 的单位；J 含两个长度因子，J' 的单位为 [k₀]m，J'' 的单位为 [k₀]，与 k(a) 相等。
+高等数学,35,lecture1.tex,1817,\sqrt{\frac{2m\varepsilon}{U'(A)}},ε 是转向点附近的距离，U' 是力，mε/U' 的单位为 s²；根号给停留时间。
+高等数学,36,lecture1.tex,1885,x_C=L\frac{1-p}{2-p}\qquad(p<1),p 是密度幂次，无量纲；质心为杆长 L 乘纯数，单位 m。
+高等数学,37,lecture1.tex,1911,r_0=\frac{h^2}{\mu},h 为比角动量 m²/s，μ 为引力参数 m³/s²，h²/μ 为 m。
+高等数学,38,lecture1.tex,1922,\omega_r^2=\frac\mu{r_0^3}=\Omega^2,μ/r₀³ 为 s⁻²，与两个角频率的平方同量纲。
+高等数学,39,lecture1.tex,1927,\omega_r^2=V''(r_0)+\frac{3V'(r_0)}{r_0},V 为单位质量势能 m²/s²，V'' 与 V'/r 均为 s⁻²。
+高等数学,40,lecture1.tex,1959,A=\varepsilon/2-\varepsilon^2/8+\varepsilon^3/16+O(\varepsilon^4),ε 为无量纲扰动；平方根相减所得的 A、各次幂及其余项全为无量纲。
+高等数学,41,lecture1.tex,1960,B=\varepsilon+\varepsilon^3/8+7\varepsilon^5/128+O(\varepsilon^7),B 为同尺度根式之差，ε、ε³、ε⁵ 和高阶余项均为无量纲数。
+高等数学,42,lecture2.tex,75,"h(t)=h_0(1-t/T)^2,\qquad T=\frac{S_0}{S}\sqrt{\frac{2h_0}g}",t/T、S₀/S 是纯数；√(h₀/g) 为 s。高度式右端保留 h₀ 的长度单位。
+高等数学,43,lecture2.tex,174,y(x)=y_0\exp(-ax-bx^2/2),a 与 b 的单位分别为 [x]⁻¹、[x]⁻²，故指数无量纲，y 与 y₀ 同单位。
+高等数学,44,lecture2.tex,181,y(x)=Y_0+V_0\int_{x_0}^x \exp\left[-\int_{x_0}^{\eta}p(\xi)\dd\xi\right]\dd\eta,p 的单位为 [x]⁻¹，内层积分无量纲；V₀ 为初始斜率 [y]/[x]，乘外层积分的 [x] 得 [y]。
+高等数学,45,lecture2.tex,262,x(t)=\frac{v_0}{\omega_d}\ee^{-\gamma t}\sin\omega_dt,γ 和 ωd 单位均为 s⁻¹，时间函数无量纲；v₀/ωd 为位移 m。
+高等数学,46,lecture2.tex,267,x(t)=v_0t\ee^{-\omega_0t},ω₀t 为纯数；v₀t 为 m，与 x 同单位。
+高等数学,47,lecture2.tex,275,x(t)=\frac{v_0}{2\delta} \left[\ee^{(-\gamma+\delta)t}-\ee^{(-\gamma-\delta)t}\right] =\frac{v_0}{\delta}\ee^{-\gamma t}\sinh\delta t,δ、γ 都是 s⁻¹，两个指数与双曲正弦无量纲；v₀/δ 为 m。
+高等数学,48,lecture2.tex,468,x(t)=v_0G(t)+\frac{F_0}{m} \int_0^tG(t-s)\cos\Omega s\dd s,响应核 G 有 s 的量纲，v₀G 为 m；G 乘时间元再乘 F₀/m 也是 m。
+高等数学,49,lecture2.tex,510,B=\frac{w+\gamma A}{\omega_d},w 与 γA 都是初始速度单位 m/s，除角频率后 B 为位移 m。
+高等数学,50,lecture2.tex,540,x(t)=\frac{v_0}{\omega_0}\sin\omega_0t+ \frac{F_0}{2m\omega_0}t\sin\omega_0t,v₀/ω₀ 为 m，F₀t/(mω₀) 同为 m，正弦无量纲。
+高等数学,51,lecture2.tex,574,x(t)=x_\tau\cos[\omega(t-\tau)] +\frac{v_\tau}{\omega}\sin[\omega(t-\tau)],xτ 和 vτ/ω 都是长度，ω(t−τ) 为相位，两项均为 m。
+高等数学,52,lecture2.tex,662,\frac{\ell_0^2}{2rv_0},绳长平方除以半径与速度的乘积为 s，与绕绳时间相同。
+高等数学,53,lecture2.tex,759,\dot\theta^2= \frac{v_0^2(A+\ell^2-\ell_0^2)}{A\ell^2},A 与 ℓ² 都是 m²。v₀² 乘 m² 再除 m⁴ 得 s⁻²，与角速度平方一致。
+高等数学,54,lecture2.tex,773,\ell^2(t)=\ell_0^2-2rv_0t+\frac{v_0^2t^2}{2},r v₀t 和 v₀²t² 都与 ℓ₀² 同为 m²。
+高等数学,55,lecture2.tex,779,T_2=\frac{2r}{v_0} \left(1-\sqrt{1-\frac{\ell_0^2}{2r^2}}\right),ℓ₀/r 无量纲，根号为纯数，2r/v₀ 是时间 s。
+高等数学,56,lecture2.tex,1269,T=\frac43\frac{A_0}{S}\sqrt{\frac{2H}g},A₀/S 为截面积比，√(H/g) 为 s，给出排空时间。
+高等数学,57,lecture2.tex,1302,v(t)=v_T(1-\ee^{-t/\tau}),t/τ 是纯数，vT 乘指数差保留 m/s。
+高等数学,58,lecture2.tex,1310,y(t)=v_T\{t-\tau(1-\ee^{-t/\tau})\},大括号内两项都是 s，乘终端速度 vT 后得位移 m。
+高等数学,59,lecture2.tex,1342,v=v_T\tanh(t/\tau),双曲正切自变量 t/τ 为纯数，其前因子是速度。
+高等数学,60,lecture2.tex,1350,y=\frac{v_T^2}{g}\ln\cosh(t/\tau),vT²/g 为 m，双曲余弦与对数自变量均无量纲。
+高等数学,61,lecture2.tex,1353,v(t)=v_T\coth\left(\frac t\tau+\operatorname{arccoth}\frac{v_i}{v_T}\right),t/τ 与反双曲余切的自变量 vi/vT 无量纲，所得为 vT 单位的速度。
+高等数学,62,lecture2.tex,1398,"q(t)=CU+(q_0-CU)\ee^{-t/\tau},\qquad I(t)=\frac{CU-q_0}{RC}\ee^{-t/\tau}",CU 是电荷 C，RC 是 s；电流式为电荷除以时间，单位 A。
+高等数学,63,lecture2.tex,1406,\frac12CU^2,电容乘电压平方为 F·V²=C·V=J，与储能同量纲。
+高等数学,64,lecture2.tex,1477,x_{\max}=\frac{v_0}{\ee\omega_0},v₀/ω₀ 是 m，自然常数 e 无量纲，给出最大位移。
+高等数学,65,lecture2.tex,1481,E_*/E_0=\ee^{-2},两个能量相除和 e 的幂都为纯数。
+高等数学,66,lecture2.tex,1527,t_* =\frac1\delta\artanh\frac\delta\gamma =\frac1{2\delta}\ln\frac{\gamma+\delta}{\gamma-\delta},δ/γ 和 (γ+δ)/(γ−δ) 都是频率之比，函数无量纲；1/δ 是 s。
+高等数学,67,lecture2.tex,1534,x_* =\frac{v_0}{\omega_0}\ee^{-\gamma t_*},γt* 为相位尺度，v₀/ω₀ 是 m，得到极值位移。
+高等数学,68,lecture2.tex,1566,"\Omega_r=\sqrt{\omega_0^2-2\gamma^2},\quad X_{\max}=\frac{F_0}{2m\gamma\sqrt{\omega_0^2-\gamma^2}}",根式两项都为 s⁻²，Ωr 为 s⁻¹。振幅分母为质量乘 s⁻²，使 F₀ 除之得 m。
+高等数学,69,lecture2.tex,1598,\overline P=m\gamma\Omega^2X^2 =\frac{F_0^2}{m}\frac{\gamma\Omega^2}{D(\Omega)},mγΩ²X² 的单位为 kg·m²/s³=W；D 是频率四次量，另一式也给 W。
+高等数学,70,lecture2.tex,1606,"\Omega=\omega_0,\qquad\overline P_{\max}=\frac{F_0^2}{4m\gamma}",Ω 与 ω₀ 都是 s⁻¹；F₀²/(mγ) 为 N²·s/kg=W。
+高等数学,71,lecture2.tex,1639,x(t)=\frac{F_0}{m}[S(t)-S(t-\tau)],阶跃加速度响应 S 的单位为 s²，乘 F₀/m 为 m。
+高等数学,72,lecture2.tex,1646,x(t)\longrightarrow\frac JmG(t),J 为冲量，J/m 是速度，乘时间量纲的核 G 后得到位移。
+高等数学,73,lecture2.tex,1668,y=t^\lambda(C_1+C_2\ln t),这里 t 是物理时刻除以参考时间后的纯数，t 的幂和 ln t 都无量纲；C₁、C₂ 各承载 y 的单位。
+高等数学,74,lecture2.tex,1699,"\gamma=\Lambda/T_d,\qquad \omega_0=\sqrt{(2\pi/T_d)^2+(\Lambda/T_d)^2}",Λ 为相邻峰值比的对数，故两式右端均由纯数除以周期给出 s⁻¹。
+高等数学,75,lecture2.tex,1721,u>\omega_0a\quad\Longleftrightarrow\quad t_0=\frac a{u-\omega_0a}<\infty,u 与 ω₀a 均为速度，长度 a 除以正的速度差得 t₀ 的秒数。
+高等数学,76,lecture2.tex,1754,y(t)=\frac K{1+(K/y_0-1)\ee^{-at}}\qquad(t\ge0),at 无量纲，K/y₀ 是同类量之比；y 继承容量 K 的单位。
+高等数学,77,lecture2.tex,1786,y(t)=\frac{y_0}{\sqrt{1+2ky_0^2t}},ky₀²t 无量纲，即 [k]=[y]⁻²·s⁻¹；结果与初值 y₀ 同单位。
+高等数学,78,lecture2.tex,1873,\omega_*^2=(g/l)\cos\theta_*,g/l 为 s⁻²，角度余弦无量纲，与扰动角频率平方同单位。
+高等数学,79,lecture2.tex,1908,y=C_1t+C_2t^2,取有单位的时间表示，C₁、C₂ 分别具有 [y]/s 和 [y]/s²，两项同为 [y]。若以时间单位归一，系数相应吸收时间尺度。
+高等数学,80,lecture2.tex,1945,"G(0^+)=G(0^-)=0,\qquad G'(0^+)-G'(0^-)=1",单位加速度脉冲的卷积核 G 有时间单位，G' 无量纲，其导数跳跃为 1；两侧 G 的零初值同为时间量。
+高等数学,81,lecture2.tex,1988,w(x)=\frac{2g}{\lambda}-\frac{2kx}{m\lambda} +\frac{2k}{m\lambda^2} -\left(\frac{2g}{\lambda}+\frac{2k}{m\lambda^2}\right)\ee^{-\lambda x},λ 是长度倒数。g/λ、(k/m)x/λ、(k/m)/λ² 均为 m²/s²，正是 w=v² 的单位。
+高等数学,82,lecture3.tex,88,2x(1+x^2y)\ee^{x^2y},这是抽象变量的混合偏导；指数 x²y 为纯数。保留变量尺度时 [y]=[x]⁻²，故 1/([x][y])=[x]，与右侧因子 2x 相合。
+高等数学,83,lecture3.tex,124,"z_x=-\frac{6xz-2xy^2}{3x^2+6z^2+3y},\qquad z_y=-\frac{-2x^2y+3z}{3x^2+6z^2+3y}",题中的隐式多项式以坐标数值书写。两式分别是 −F_x/F_z、−F_y/F_z；还原坐标尺度后，单位依次为 [z]/[x]、[z]/[y]。
+高等数学,84,lecture3.tex,287,"T_{\min}=25,\quad (x,y,z)=(3,-1,1),(-1,3,1)",球面、平面及目标多项式用数值坐标；两个约束和极小值在指定单位表示下比较，25 是目标的单位数。
+高等数学,85,lecture3.tex,288,"T_{\max}=91/3,\quad (x,y,z)=(1\mp2/\sqrt3,1\mp2/\sqrt3,1\pm4/\sqrt3)",与极小值用同一坐标与目标标度；极大值 91/3 是目标的单位数，各坐标分量以相同长度单位给出。
+高等数学,86,lecture3.tex,360,"a=4/\sqrt3,\quad b=2/\sqrt3,\quad V_{\min}=\frac{64\pi}{9\sqrt3}",半轴 a、b 是题设长度单位下的数值；体积 4πab²/3 含该长度单位的三次方。
+高等数学,87,lecture3.tex,403,"x_* =\sqrt{L^2+L/k}-L,\quad t_* =\frac{\sqrt2}{v_0}x_*",k 为长度倒数，L² 与 L/k 均为 m²；开方减 L 得长度，再除 v₀ 得时间。
+高等数学,88,lecture3.tex,405,\alpha_{\max}=\arctan(1-2kx_*),kx* 为纯数，可取反正切，α 为以弧度计的角。
+高等数学,89,lecture3.tex,450,"I_1=I_2=\frac{\mathcal E}{3r},\qquad U=\frac{\mathcal E}{3},\qquad P_1=P_2=\frac{\mathcal E^2}{9r}.",电动势除内阻为 A；端电压为 V；电动势平方除电阻为 V²/Ω=W，与单负载输出功率一致。
+高等数学,90,lecture3.tex,461,"U=\frac{\mathcal E}{n+1},\qquad I_i=\frac{\mathcal E}{(n+1)r}.",n 为负载个数，无量纲。电动势除 n+1 仍为 V，再除内阻 r 得 A。
+高等数学,91,lecture3.tex,497,"x=\frac{1660}{167},\quad y=\frac{2344}{167}",两位移已除以同一参考长度，1660/167 和 2344/167 均为无量纲。还原位移各乘该长度。
+高等数学,92,lecture3.tex,511,P_{\max}=369-\frac{145119}{167}=-\frac{83496}{167},P 是负总势能除以 U₀ 的数值，三个数均无量纲；物理势能为 −U₀P，单位 J。
+高等数学,93,lecture3.tex,557,"H_{\max}=\ln n,\quad H_{\min}=0",n 为状态数，概率和概率的自然对数均无量纲；熵以自然对数单位计。
+高等数学,94,lecture3.tex,751,\Phi=\frac{kp\cos\theta}{r^2},kp/r² 中 k 为库仑常数、p 为 C·m，单位 V。角因子无量纲。
+高等数学,95,lecture3.tex,752,"E_r=\frac{2kp\cos\theta}{r^3},\quad E_\theta=\frac{kp\sin\theta}{r^3},\quad E_\varphi=0",比电势再多一次径向长度的倒数，两个非零电场分量均为 V/m；零分量具有相同场强单位。
+高等数学,96,lecture3.tex,763,r=C\sin^2\theta,正弦平方无量纲，积分常数 C 是长度，故等式两侧均为 m。
+高等数学,97,lecture3.tex,1165,k_xk_y-c^2>0,三个刚度系数都为 N/m；对角刚度的乘积和交叉刚度平方同为 (N/m)²。
+高等数学,98,lecture3.tex,1204,\lambda<-2-\sqrt3\quad\text{或}\quad\lambda>-2+\sqrt3,λ 为直线约束的斜率，无量纲，故可与由平方根组成的纯数阈值比较。
+高等数学,99,lecture3.tex,1205,\omega^2=\frac{k(1+4\lambda+\lambda^2)}{m(1+\lambda^2)},λ 无量纲，k/m 为 (N/m)/kg=s⁻²，和 ω² 相合。
+高等数学,100,lecture3.tex,1231,"x_0=\frac{Fa}{2mg},\qquad y_0=\frac{F^2a}{4m^2g^2}",F/(mg) 为力比，a 为长度，x₀、y₀ 均为 m。
+高等数学,101,lecture3.tex,1246,\omega^2=\frac{2g/a}{1+(F/mg)^2},分母含同类力之比，无量纲，2g/a 是 s⁻²。
+高等数学,102,lecture3.tex,1281,D_{\vct n}T=R(b-a),温度场中 a、b 的单位为 K/m²。半径 R 乘二者之差为 K/m，与沿单位方向的温度导数相合。
+高等数学,103,lecture3.tex,1310,w_s^2+w_t^2/s^2=f_x^2+f_y^2,s 为极径，t 是无量纲极角；w_s 与 w_t/s 的单位均为 [f]/m，与两个直角坐标偏导相同。
+高等数学,104,lecture3.tex,1399,"f_{\max,\min}=\pm\sqrt{a^2u^2+b^2v^2},\quad (x,y)=\pm\frac{(a^2u,b^2v)}{\sqrt{a^2u^2+b^2v^2}}",u、v 分别是 f 对 x、y 的系数，au 与 bv 均为 [f]；平方相加开根后仍为 [f]，极值点的两坐标还原为长度。
+高等数学,105,lecture3.tex,1423,f_{\min}=0,约束中按数值坐标运算，f=x；最小值 0 表示与 x 相同尺度的零值。
+高等数学,106,lecture3.tex,1458,"\nabla\cdot\vct A=C(n+2)r^{n-1},\qquad \nabla\times\vct A=0\quad(r>0)",若场量单位为 [A]，则 C 的单位为 [A]m⁻ⁿ。散度和旋度都是每单位长度的场量，Crⁿ⁻¹ 同为 [A]/m。
+高等数学,107,lecture3.tex,1490,"\nabla\cdot\vct v=0,\qquad\nabla\times\vct v=2\Omega\vct e_z=2\vct\Omega",速度梯度的单位为 s⁻¹，与角速度 Ω 一致；旋度、散度的零或非零值均用此单位。
+高等数学,108,lecture3.tex,1498,\oint\vct v\cdot\dd\vct l=2\pi\Omega R^2,速度乘长度给 m²/s，ΩR² 同为 m²/s，是速度环量。
+高等数学,109,lecture3.tex,1519,\oint\vct A\cdot\dd\vct l=\int_0^{2\pi}(K/r)r\dd\varphi =[K\varphi]_0^{2\pi}=2\pi K,A 的大小为 K/r，故 K 和 A 乘线元同单位；角积分只给纯数 2π。
+高等数学,110,lecture3.tex,1544,f=A\ln(r/r_*)+B\qquad(r>0),r/r* 是半径比，可取对数。A、B 均有 [f] 的单位，故两项可相加。
+高等数学,111,lecture3.tex,1547,f=A/r+B\qquad(r>0),球对称解中 A 具有 [f]·m 的单位，A/r 和常量 B 都具有 [f] 的单位。
+高等数学,112,lecture3.tex,1587,\vct F=(\vct p\cdot\nabla)\vct E =\nabla(\vct p\cdot\vct E),偶极矩 p 为 C·m，电场梯度为 (N/C)/m，乘积为力 N；p·E 为 J，再取梯度为 N。
+高等数学,113,lecture3.tex,1602,\left(\frac{\partial p}{\partial V}\right)_T=-\frac{nRT}{V^2}=-\frac pV,p/V 为 Pa/m³；nRT 为能量 Pa·m³，除 V² 后得到同一单位。
+高等数学,114,lecture3.tex,1616,\frac{\dd p}{\dd V}=-\kappa\frac pV,κ 为无量纲绝热指数；压强对体积的导数和 κp/V 同为 Pa/m³。
+高等数学,115,lecture3.tex,1677,\partial_j\partial_i\Phi=\frac{3x_ix_j-r^2\delta_{ij}}{r^5},Φ=1/r 单位为 m⁻¹，二阶空间导数为 m⁻³；右端分子为 m²、分母为 m⁵。
+高等数学,116,lecture3.tex,1729,"\Phi(r)=\begin{cases}\rho(3R^2-r^2)/(6\varepsilon_0),&r\le R,\\ \rho R^3/(3\varepsilon_0r),&r\ge R.\end{cases}",ρ/ε₀ 为 V/m²；内区括号为 m²，外区 R³/r 也为 m²，故两段电势都为 V。
+高等数学,117,lecture3.tex,1801,T_{\rm parcel}(t)=T_0+ax_0+aut+by_0\ee^{-\lambda t}+ct,a、b 为温度梯度，ax₀、aut、by₀ 都是温差；c 是温度变化率，ct 是 K，λt 无量纲。
+高等数学,118,lecture3.tex,1823,T_{\rm parcel}-T_{\rm fixed}=aut+by_0(\ee^{-\lambda t}-1),aut 及 by₀ 乘无量纲指数差均为 K，与随体、定点温度的差相合。
+高等数学,119,lecture4.tex,86,I=\sqrt6\int_0^1(u^2+u)\dd u =\sqrt6\left[\frac{u^3}{3}+\frac{u^2}{2}\right]_0^1 =\frac{5\sqrt6}{6},"x,y,z 按题中选好的长度单位取数值，权函数 x²−y+3z 是按该标度定义的数值函数。归一坐标下积分值为 5√6/6；若只将弧元还原到米，积分再乘所选长度单位。"
+高等数学,120,lecture4.tex,127,M=\lambda_0LD,λ₀ 是 kg/m，L 为 m，D 是无量纲参数积分。结果为线体质量 kg。
+高等数学,121,lecture4.tex,151,"x_C=0,\quad y_C=-\frac{LS}{2D}",S 与 D 都由归一参数积分给出，S/D 无量纲；零的横坐标和含 L 的纵坐标都按长度计算。
+高等数学,122,lecture4.tex,168,z_C=L\frac{S^2/(2\sqrt2)+S^3/6}{D},S 的幂与 D 都无量纲，z 方向质心由长度 L 乘纯数得到。
+高等数学,123,lecture4.tex,202,3\pi F_0L/4,常力尺度 F₀ 乘路径长度 L 为 N·m=J，是力沿曲线作的功。
+高等数学,124,lecture4.tex,244,\dd S=R^2\sin\theta\sqrt{1+(R_\theta/R)^2+[R_\varphi/(R\sin\theta)]^2}\dd\theta\dd\varphi,两个角度无量纲，角度导数 Rθ、Rφ 都与 R 有相同长度单位。根号内各比值无量纲，面积元为 m²。
+高等数学,125,lecture4.tex,335,I=81\pi/4,圆盘的方程、被积多项式和上下限均用抽象数值坐标。若引入参考长度给数值圆盘定标，物理面积元须另乘该尺度的平方；81π/4 是题设数值积分。
+高等数学,126,lecture4.tex,376,\frac\pi{6k^2}[(1+4k^2r_0^2)^{3/2}-1],抛物面 z=kr² 给出 k 为 m⁻¹，kr₀ 无量纲，1/k² 为 m²，与表面积一致。
+高等数学,127,lecture4.tex,455,3h/4,质心高度是体积一阶矩与体积之比，3h/4 与圆锥高度 h 同为 m。
+高等数学,128,lecture4.tex,494,16r^3/3,两柱交叠体积仅有尺度 r，r³ 为 m³。
+高等数学,129,lecture4.tex,556,"Q=0,\qquad\vct p=\vct0",Q 是 C，向量 p 是 C·m；对称性使各自同单位的贡献抵消为零。
+高等数学,130,lecture4.tex,585,\frac{\rho_0\pi^2r_0^5}{48},二阶电荷矩是 C·m²。ρ₀r₀⁵=(C/m³)m⁵=C·m²。
+高等数学,131,lecture4.tex,624,\oint_{\partial D}(P\dd x+Q\dd y)=\iint_D(Q_x-P_y)\dd A,假定两坐标用相同长度单位，P 与 Q 同单位；线积分为 [P]m，偏导乘面积也为 ([P]/m)m²。
+高等数学,132,lecture4.tex,686,1/4,"题中的闭路由单位坐标确定，Green 积分的数值为 1/4；若 x,y 是同单位的有量纲坐标，三次场量乘线元对应所选长度的四次方。"
+高等数学,133,lecture4.tex,740,G_n(a)=\tfrac12a^{-(n+1)/2}\Gamma((n+1)/2),由指数 ax² 无量纲知 [a]=[x]⁻²。右端 a 的幂给 [x]ⁿ⁺¹，即 x 的 n 次幂乘 dx 的单位。
+高等数学,134,lecture4.tex,780,"B(m,n)=\Gamma(m)\Gamma(n)/\Gamma(m+n)","Beta 积分在纯数区间上，m,n 是无量纲幂及 Gamma 参数。左、右均为无量纲特殊函数值。"
+高等数学,135,lecture4.tex,817,G_0(a)=\sqrt\pi/(2\sqrt a),a 的量纲为 [x]⁻²，1/√a 为 [x]，即零阶高斯积分的单位。
+高等数学,136,lecture4.tex,830,\frac1{2a^2},三阶高斯矩的被积量为 x³dx，单位 [x]⁴；a⁻² 具有相同单位。
+高等数学,137,lecture4.tex,832,\frac1{a^3},五阶高斯矩的被积量为 x⁵dx，单位 [x]⁶；a⁻³ 具有相同单位。
+高等数学,138,lecture4.tex,1001,f(t)=\frac4\pi\sum_{j=0}^\infty\frac{\sin[(2j+1)t]}{2j+1},此方波取值 ±1，t 是归一相位；谐波角与所有幅系数无量纲。若有信号幅度单位，各傅里叶系数同乘该幅度。
+高等数学,139,lecture4.tex,1062,x(t)=\frac{v_0}{\omega_d}\ee^{-\gamma t}\sin\omega_dt +\frac{f_0}{\omega_0^2}\left[1-\ee^{-\gamma t}\left(\cos\omega_dt+\frac\gamma{\omega_d}\sin\omega_dt\right)\right],v₀/ωd、f₀/ω₀² 都是 m，f₀ 为驱动加速度；指数和三角函数只含频率乘时间。
+高等数学,140,lecture4.tex,1117,x(t)=\frac{F_0}{m\tau} [R(t)-R(t-\tau)-\tau S(t-\tau)],R 是阶跃核再积分，有 s³ 的单位，τS 也为 s³；F₀/(mτ) 为 m/s³，相乘为位移。
+高等数学,141,lecture4.tex,1236,x_n=\frac1{2\pi}\int_{-\pi}^\pi X(\omega)\ee^{\mathrm in\omega}\dd\omega,离散角频率按每采样间隔的弧度计，nω 是纯相位；归一频率积分保留 X 与 xₙ 相同的信号单位。
+高等数学,142,lecture4.tex,1548,Q=8\pi\rho_0R^3/15,体电荷密度 ρ₀ 乘 R³ 得 C。
+高等数学,143,lecture4.tex,1549,"E_r(r)=\frac{\rho_0}{\epsilon_0} \begin{cases} r/3-r^3/(5R^2),&0\le r\le R,\\ 2R^3/(15r^2),&r\ge R. \end{cases}",内部 r、r³/R² 以及外部 R³/r² 均是长度，乘 ρ₀/ε₀ 后为 V/m。
+高等数学,144,lecture4.tex,1569,"\Phi(r)=\frac{\rho_0}{\epsilon_0} \begin{cases} R^2/4-r^2/6+r^4/(20R^2),&r\le R,\\ 2R^3/(15r),&r\ge R. \end{cases}",内部 R²、r²、r⁴/R² 和外部 R³/r 均为 m²，乘 ρ₀/ε₀ 后为 V。
+高等数学,145,lecture4.tex,1589,"r_{\max}=\frac{\sqrt5}{3}R,\qquad E_{\max}=\frac{2\sqrt5}{27}\frac{\rho_0R}{\epsilon_0}",极值半径是 R 的纯数倍；最大场的尺度 ρ₀R/ε₀ 为 V/m。
+高等数学,146,lecture4.tex,1634,\frac1{15},在题设数值坐标下积分上下限和结果为纯数；若引入长宽参考尺度，还原 y dy dx 需乘一个横向尺度和两个纵向尺度。
+高等数学,147,lecture4.tex,1648,\pi\sigma_0R^2(1+\alpha/2),面密度 σ₀ 乘 R² 得 kg，α 是无量纲的径向变化系数。
+高等数学,148,lecture4.tex,1651,\pi\sigma_0R^4(1/2+\alpha/3),σ₀R⁴=(kg/m²)m⁴=kg·m²，给绕轴转动惯量。
+高等数学,149,lecture4.tex,1654,k_g=R\sqrt{\frac{1/2+\alpha/3}{1+\alpha/2}},括号为纯数比，惯性半径等于几何半径乘该比的平方根，单位 m。
+高等数学,150,lecture4.tex,1692,I_z=\frac M5(a^2+b^2),M(a²+b²) 为 kg·m²，和主轴转动惯量相同。
+高等数学,151,lecture4.tex,1714,\pi kR^4/2,k 由 z=kr² 定为 m⁻¹；kR⁴ 为 m³。本题场分量为 z，故通量是长度场量乘面积，也为 m³。
+高等数学,152,lecture4.tex,1752,\pi R^2,给定向量场各分量与坐标同为长度；A·dl 为 m²，结果 πR² 同为面积单位。
+高等数学,153,lecture4.tex,1802,x_C=L p/(p+q),p、q 为 Beta 型密度的无量纲参数；质心 x_C 为 m。
+高等数学,154,lecture4.tex,1846,A=\frac1{\sqrt{2\pi}\sigma},一维概率密度的积分为一，故归一系数 A 具有 1/[x] 的单位，与 1/σ 相同。
+高等数学,155,lecture4.tex,1855,\langle x^2\rangle=-Z'(a)/Z(a)=1/(2a)=\sigma^2,对 a 求导为原单位乘 [x]²，故 −Z'/Z、1/(2a) 与方差 σ² 同为 [x]²。
+高等数学,156,lecture4.tex,1869,\langle r^2\rangle =\langle x^2\rangle+\langle y^2\rangle+\langle z^2\rangle =3\sigma^2,三个坐标方差以及半径的平方平均都为 m²，独立同方差时数值可相加为 3σ²。
+高等数学,157,lecture4.tex,1896,F(\omega)=\tau\operatorname{sinc}(\omega\tau/2),单位峰值矩形脉冲的时间积分为 s，ωτ 无量纲，故频域振幅为 τ 的单位。恢复有量纲峰值后为幅度乘时间。
+高等数学,158,lecture4.tex,1920,X(\omega)=\sum_{n=0}^\infty(a\ee^{-\mathrm{i}\omega})^n=\frac1{1-a\ee^{-\mathrm{i}\omega}},时间序列是归一的 aⁿ；a 为无量纲公比，离散频率是每采样间隔的弧度，几何和为纯数。
+高等数学,159,lecture4.tex,1958,"X_m=X_{N-m}=N/2,\qquad\text{其余}X_k=0",采样数 N 无量纲。未除以 N 的离散变换把 N 个单位幅值读数相加，所以 N/2 是以样本幅值为单位的谱系数。
+高等数学,160,lecture4.tex,1990,Y(s)=\frac{F_0\ee^{-s\tau}}{s(s+a)},s 和 a 具有 s⁻¹ 的单位，F₀ 为 [y]/s 的驱动量；结果 Y 的单位为 [y]·s，即 y 的拉普拉斯变换单位。
+高等数学,161,lecture4.tex,1999,y(t)=\frac{F_0}{a} [1-\ee^{-a(t-\tau)}]H(t-\tau),F₀/a 具有 [y] 的单位，延时指数和阶跃是无量纲函数。
+高等数学,162,lecture4.tex,2031,\frac{\ee^{-at}-\ee^{-bt}}{b-a},两指数相减无量纲，除以两个衰减率之差得到 s，为两个单位指数的时间卷积。
+高等数学,163,lecture4.tex,2035,g(t)=t\ee^{-at}H(t),at 无量纲，H(t) 无量纲；重根卷积 t exp(−at) 的单位仍为 s。
+高等数学,164,lecture4.tex,2042,t_* =\frac{\ln(b/a)}{b-a}>0,b/a 是速率比，取对数无量纲；(b−a)⁻¹ 是时间，给出峰值时刻。
+高等数学,165,lecture4.tex,2063,\sum_{j=0}^\infty\frac1{(2j+1)^2}=\frac{\pi^2}{8},求和项只含整数谐波编号，和与 π²/8 同为无量纲数。
+高等数学,166,lecture4.tex,2066,S=\pi^2/6,所有项以正整数平方为分母，S 与 π²/6 均为纯数。
+高等数学,167,lecture4.tex,2099,"F(\omega)=\sqrt{\frac\pi a}\,\ee^{-\omega^2/(4a)}",对时间高斯 exp(−at²)，a 为 s⁻²，ω²/a 无量纲；√(π/a) 为 s，与单位峰信号的傅里叶积分相同。
+高等数学,168,lecture4.tex,2164,"M=2\pi\rho_0R^3B(3/2,p+1)",Beta 值为无量纲，ρ₀R³ 为 kg，故积分给总质量。
+高等数学,169,lecture4.tex,2169,\frac2{2p+5},p 为无量纲幂指数；左侧是经 MR² 归一的惯量比，2/(2p+5) 同为纯数。
+高等数学,170,lecture4.tex,2200,x(t)=\frac{4F_0}{k}\sin^2\frac{\omega\tau}{2} \cos[\omega(t-\tau)],F₀/k 是 m，每一处 ω 乘时间都是纯相位，x(t) 保留长度单位。
+高等数学,171,lecture4.tex,2203,A=\frac{4F_0}{k}\sin^2\frac{\omega\tau}{2},振幅是 F₀/k 乘纯数，单位为 m。
+高等数学,172,lecture4.tex,2204,E=\frac12kA^2=\frac{8F_0^2}{k}\sin^4\frac{\omega\tau}{2},kA² 与 F₀²/k 均为力乘长度 N·m=J；正弦四次幂为纯数。
+高等数学,173,trajectory.tex,65,"\ s(Y)=\frac{\sqrt{2g}}{\pi}\int_0^Y\frac{T(H)}{\sqrt{Y-H}}\,dH\",T(H) 的单位是 s，dH/√(Y−H) 为 m 的平方根；再乘 √g 后得到 m，即轨道弧长。
+线性代数,1,chapters/01-spaces.tex,1581,\varepsilon_1=\frac{\lambda_1-\nu\lambda_2}{E}=46.5\times10^{-6},主应力和杨氏模量同为帕斯卡，泊松比无量纲，一条主轴的相对伸长为纯数。
+线性代数,2,chapters/01-spaces.tex,1582,\varepsilon_2=\frac{\lambda_2-\nu\lambda_1}{E}=-18.5\times10^{-6},第二主方向的压缩应变是应力与模量之比，负号表收缩，量纲为一。
+线性代数,3,chapters/04-networks.tex,75,R_{AB}=\frac32r,等效电阻和单边电阻都以欧姆计，对称并联、串联所得的系数没有量纲。
+线性代数,4,chapters/04-networks.tex,179,R_{AB}=\frac{2V}I=\frac{13}7r,两端电势差除以输入电流的单位为伏每安，即欧姆；数值系数及分流比无量纲。
+线性代数,5,chapters/04-networks.tex,212,x_A=\frac{R_{AB}R_{CA}}S,星臂由两项三角边电阻的积除以电阻和给出，两侧均为欧姆。
+线性代数,6,chapters/04-networks.tex,218,R_{AB}=x_A+x_B+\frac{x_Ax_B}{x_C} =\frac{x_Ax_B+x_Bx_C+x_Cx_A}{x_C},两个星臂电阻可直接相加；其乘积除以第三臂又给欧姆，右侧各项同次。
+线性代数,7,chapters/04-networks.tex,283,R_{AB}^{\rm port}=x_A+x_B=\frac56r,等效电阻和单边电阻都以欧姆计，对称并联、串联所得的系数没有量纲。
+线性代数,8,chapters/04-networks.tex,367,R_{AB}=R_{AX}+R_{XB}=\frac38r,等效电阻和单边电阻都以欧姆计，对称并联、串联所得的系数没有量纲。
+线性代数,9,chapters/04-networks.tex,480,"R_{AB}=\frac{13}{11}r,\quad\frac{I_{X\to Y}}I=-\frac1{11}",端口电阻以欧姆计；横向电流除以总电流是无量纲的有向分流比例。
+线性代数,10,chapters/04-networks.tex,492,R_{AB}^{\rm new}=R_{AB}^{\rm old} -\frac{g(V_{XY}/I)^2}{1+gR_{XY}},转移压降除以试探电流为欧姆，电导乘其平方仍是欧姆；分母中电导乘端口电阻无量纲。
+线性代数,11,chapters/04-networks.tex,556,\frac{13}{11}r,等效电阻和单边电阻都以欧姆计，对称并联、串联所得的系数没有量纲。
+线性代数,12,chapters/04-networks.tex,649,R_{AB}=\frac{U_{AB}^{(1)}+U_{AB}^{(2)}}{s_A} =\frac{2Jr/3}{8J/7}=\frac7{12}r,两端电势差除以输入电流的单位为伏每安，即欧姆；数值系数及分流比无量纲。
+线性代数,13,chapters/04-networks.tex,724,R_{AC}=\frac{2(3Jr/7)}{8J/7}=\frac34r,两端电势差除以输入电流的单位为伏每安，即欧姆；数值系数及分流比无量纲。
+线性代数,14,chapters/04-networks.tex,725,R_{AD}=\frac{2(10Jr/21)}{8J/7}=\frac56r,两端电势差除以输入电流的单位为伏每安，即欧姆；数值系数及分流比无量纲。
+线性代数,15,chapters/04-networks.tex,819,R_{\text{邻}}=\frac{2Jr/3}{20J/19}=\frac{19}{30}r,两端电势差除以输入电流的单位为伏每安，即欧姆；数值系数及分流比无量纲。
+线性代数,16,chapters/04-networks.tex,956,\begin{array}{c|ccccc}d&1&2&3&4&5\\\hline R_{AE}/r&19/30&9/10&16/15&17/15&7/6\end{array},图上距离按经过的边数计，电阻与单边电阻的比值也无量纲，整张表均为纯数。
+线性代数,17,chapters/04-networks.tex,990,\sum_{\text{实际边 }e}R_e=(n-1)r,每项实际边端口电阻均以欧姆计，右侧无量纲的顶点数减一乘单边欧姆值。
+线性代数,18,chapters/04-networks.tex,1106,R_*=\frac7{12}r,等效电阻和单边电阻都以欧姆计，对称并联、串联所得的系数没有量纲。
+线性代数,19,chapters/04-networks.tex,1224,R_o=\frac{8r-4(7r/12)}8=\frac{17}{24}r,等效电阻和单边电阻都以欧姆计，对称并联、串联所得的系数没有量纲。
+线性代数,20,chapters/04-networks.tex,1257,\vct t^{\mathsf{T}}\vct\varphi =\vct s^{\mathsf{T}}\vct\psi,试探节点电流点乘另一工况的节点电势，左右都是安培乘伏特，即瓦。
+线性代数,21,chapters/04-networks.tex,1310,"R_{AB,CD}=\tfrac12(R_{AD}+R_{BC}-R_{AC}-R_{BD})",四个两端电阻和互阻的单位均为欧姆，交换电压表笔影响有向互阻的符号。
+线性代数,22,chapters/04-networks.tex,1346,"R_{AB,BC}=\frac{V_B-V_C}I=-\frac r3",两端电势差除以输入电流的单位为伏每安，即欧姆；数值系数及分流比无量纲。
+线性代数,23,chapters/04-networks.tex,1442,P=I_AV_A+I_BV_B=15rI^2,各电极的电压与注入电流的乘积及电流平方乘电阻均为瓦，即输入功率。
+线性代数,24,chapters/04-networks.tex,1490,\frac{\partial R_{\rm eff}}{\partial r_e} =\left(\frac{i_e}I\right)^2,电阻微分比无量纲，与支路电流对源电流的无量纲比例平方相符。
+线性代数,25,chapters/04-networks.tex,1570,\delta R_{\text{端}}=\frac{\delta r}{9},等效电阻和单边电阻都以欧姆计，对称并联、串联所得的系数没有量纲。
+线性代数,26,chapters/04-networks.tex,1571,\delta R_{\text{中}}=\frac{\delta r}{36},等效电阻和单边电阻都以欧姆计，对称并联、串联所得的系数没有量纲。
+线性代数,27,chapters/04-networks.tex,1635,R_{AB}=\left(\frac1{r_d}+\frac{n-2}{2r}\right)^{-1},括号中各项都是西门子，取倒数恢复为欧姆，计数因子没有单位。
+线性代数,28,chapters/04-networks.tex,1708,R_{AB}=\frac{m+n-1}{mn}r,两组顶点数及其比值无量纲，乘边电阻后端口量为欧姆。
+线性代数,29,chapters/04-networks.tex,1836,R_{AB}=\frac{2V}I=\frac{19}{33}r,两端电势差除以输入电流的单位为伏每安，即欧姆；数值系数及分流比无量纲。
+线性代数,30,chapters/04-networks.tex,1912,R_{AB}=15r/26,等效电阻和单边电阻都以欧姆计，对称并联、串联所得的系数没有量纲。
+线性代数,31,chapters/04-networks.tex,1935,R_{AB}\to2R_*=r/\sqrt3,等效电阻和单边电阻都以欧姆计，对称并联、串联所得的系数没有量纲。
+线性代数,32,chapters/04-networks.tex,2052,R_{AB}=\frac{2r}{\sqrt{\mu(\mu+4)}}\frac{1-b^N}{1+b^N},无量纲的差分谱参数和递推公比仅改变系数，式中电阻尺度由单边电阻给出。
+线性代数,33,chapters/04-networks.tex,2150,"R_{AB}=r\, \frac{-(1-1/\sqrt3)+ \sqrt{(1-1/\sqrt3)^2+16\alpha/9}}{2\alpha}",自相似电阻倍率无量纲，根号内部和分子各项均为纯数，剩下电阻尺度为欧姆。
+线性代数,34,chapters/04-networks.tex,2514,R_1R_4=R_2R_3,电桥两臂的电阻乘积比较，两侧皆为平方欧姆。
+线性代数,35,chapters/04-networks.tex,2525,R_{AB}=\left(\frac1{R_1+R_2}+\frac1{R_3+R_4}\right)^{-1},括号中各项都是西门子，取倒数恢复为欧姆，计数因子没有单位。
+线性代数,36,chapters/04-networks.tex,2536,"R_{\rm oct,adj}=\frac5{12}r",等效电阻和单边电阻都以欧姆计，对称并联、串联所得的系数没有量纲。
+线性代数,37,chapters/04-networks.tex,2552,"R_{\rm oct,opp}=\frac VI=\frac r2",两端电势差除以输入电流的单位为伏每安，即欧姆；数值系数及分流比无量纲。
+线性代数,38,chapters/04-networks.tex,2566,"R_{AB,CD}=\frac{V_C-V_D}I=r",两端电势差除以输入电流的单位为伏每安，即欧姆；数值系数及分流比无量纲。
+线性代数,39,chapters/04-networks.tex,2567,"R_{AB,DC}=-r",四个两端电阻和互阻的单位均为欧姆，交换电压表笔影响有向互阻的符号。
+线性代数,40,chapters/04-networks.tex,2617,"R_{\rm in}=r\frac{8+5\varepsilon}{8+3\varepsilon},\qquad \frac{I_{CD}}{I_{\rm in}}=-\frac{\varepsilon}{8+3\varepsilon}",相对电阻扰动无量纲，输入电阻有欧姆单位，横电流与输入电流之比无量纲。
+线性代数,41,chapters/04-networks.tex,2640,R_{\rm in}=\frac{U_1}{I_1}=R_{11}-\frac{R_{12}^2}{R_L+R_{22}},负载与网络自阻均为欧姆，互阻平方除以二者之和后仍为欧姆，可从输入自阻中减去。
+线性代数,42,chapters/04-networks.tex,2671,\frac{R_{ab}}R=\frac\lambda3+1+\frac{\lambda}{3(3\lambda+2)},端口与基准电阻相除得到纯数，右端由同样无量纲的支路电阻比组成。
+线性代数,43,chapters/05-modes.tex,247,"\omega_x=\sqrt{g/(5l)},\qquad\omega_y=\sqrt{g/l}",重力加速度除以摆长为每平方秒，开方后的角频率为每秒。
+线性代数,44,chapters/05-modes.tex,278,T_z=2\pi\sqrt{b/(2g)},长度除以重力加速度为秒平方，开方乘圆周因子给出周期的秒数。
+线性代数,45,chapters/05-modes.tex,309,"\frac ba<\sqrt{\frac23},\qquad T_\theta=2\pi\sqrt{\frac{b(a^2+b^2)}{g(2a^2-3b^2)}}",稳定条件比较长度比与纯数；周期根号内为长度除以加速度，故周期以秒计。
+线性代数,46,chapters/05-modes.tex,399,"\omega_\pm^2=\left(3\pm\frac6{\sqrt7}\right)\frac gl, \qquad\frac{a_2}{a_1}=\frac{3\lambda_\pm}{3-2\lambda_\pm}",几何因子乘重力加速度除以长度给每平方秒；两个同类振幅的比是纯数。
+线性代数,47,chapters/05-modes.tex,467,"\omega_\pm^2=\frac{a+3b\pm\sqrt{(a+b)^2+4b^2}}2, \qquad B/A=\frac{b}{b-\omega_\pm^2}",两个参数分别含重力加速度除长度、刚度除质量，单位均为每平方秒；振幅比无量纲。
+线性代数,48,chapters/05-modes.tex,536,"T_x=2\pi\sqrt{\frac{ma^3}{2k_eqQ(2-\alpha)}},\quad T_y=2\pi\sqrt{\frac{ma^3}{2k_eqQ(2\alpha-1)}}",库仑常量乘两电荷的单位是牛顿平方米，质量乘长度三次方与其相除得秒平方，开方为周期。
+线性代数,49,chapters/05-modes.tex,578,\tfrac12\le\alpha\le2,这里比较无量纲的电荷配置参数与两个纯数阈值。
+线性代数,50,chapters/05-modes.tex,617,\omega=\sqrt{\frac{g}{(1+\beta)(R-a)}}.,重力加速度除以摆长为每平方秒，开方后的角频率为每秒。
+线性代数,51,chapters/05-modes.tex,651,"\mu_{s,\min}=\frac{\beta}{1+\beta}\tan\Theta.",无量纲转动惯量系数与倾角正切都无量纲，求出的静摩擦系数是纯数。
+线性代数,52,chapters/05-modes.tex,790,"x_1=\frac{v_0}{2}\left(\frac{\sin\omega_st}{\omega_s} +\frac{\sin\omega_at}{\omega_a}\right),\quad x_2=\frac{v_0}{2}\left(\frac{\sin\omega_st}{\omega_s} -\frac{\sin\omega_at}{\omega_a}\right)",初速度除以角频率给米，每个正弦的角频率乘时间无量纲，两坐标都是位移。
+线性代数,53,chapters/05-modes.tex,845,"\omega_s^2=k/m,\ \omega_a^2=3k/m",弹簧劲度除以质量是每平方秒，左右都是固有角频率的平方。
+线性代数,54,chapters/05-modes.tex,858,"\omega_\pm^2=\frac{3\pm\sqrt3}{2}\frac km,\qquad \frac{a_2}{a_1}=2-\lambda_\pm=\frac{1\mp\sqrt3}{2}",劲度除以质量乘纯数给固有角频率平方，模态位移分量的比无量纲。
+线性代数,55,chapters/05-modes.tex,926,\omega_{\pm}^2= \frac{k+(M+m)g/\ell\ \pm\sqrt{[k+(M+m)g/\ell]^2-4Mkg/\ell}}{2M}.,刚度与总质量乘重力加速度除摆长同为牛顿每米，根号内是刚度平方，整体除以质量给每平方秒。
+线性代数,56,chapters/05-modes.tex,1001,"\omega_-^2=(2-\sqrt2)g/\ell,\qquad \omega_+^2=(2+\sqrt2)g/\ell.",重力加速度除以长度为每平方秒，两个无量纲的本征系数不改变频率平方单位。
+线性代数,57,chapters/05-modes.tex,1021,"\theta_1=\frac\Theta2(\cos\omega_-t+\cos\omega_+t),\qquad \theta_2=\frac\Theta{\sqrt2}(\cos\omega_-t-\cos\omega_+t).",起始偏角及两角振幅均按弧度取数，角频率乘时间无量纲，余弦项为纯数。
+线性代数,58,chapters/05-modes.tex,1080,"\begin{aligned} x_1=x_3&=\frac{J}{2\sqrt2m}\left(\frac{\sin\omega_1t}{\omega_1}-\frac{\sin\omega_3t}{\omega_3}\right),\\ x_2&=\frac{J}{2m}\left(\frac{\sin\omega_1t}{\omega_1}+\frac{\sin\omega_3t}{\omega_3}\right). \end{aligned}",冲量除以质量给米每秒，再除以频率给米，各坐标按同一位移单位相加。
+线性代数,59,chapters/05-modes.tex,1227,\omega_\pm^2=\omega_c^2+c\pm\sqrt{d^2+c^2}.,失谐、耦合参数在该平方频率矩阵中均为每平方秒；根号内部为每四次方秒。
+线性代数,60,chapters/05-modes.tex,1279,"X_1=\frac{F_0b}{b^2-\kappa^2},\qquad X_2=\frac{F_0\kappa}{b^2-\kappa^2}.",动刚度与耦合劲度均为牛顿每米，力乘刚度再除刚度平方给米，两个振幅均为位移。
+线性代数,61,chapters/05-modes.tex,1306,"\nu_{\rm ar}^2=(k+\kappa)/m,\qquad X_1=0,\quad X_2=-F_0/\kappa.",总刚度除质量给每平方秒；力除耦合劲度给米，零值同样代表零位移。
+线性代数,62,chapters/05-modes.tex,1422,"u_1=\frac JM t+\frac{m_2J}{Mm_1\omega}\sin\omega t, \qquad u_2=\frac JM t-\frac{J}{M\omega}\sin\omega t.",冲量除以质量给米每秒，再除以频率给米，各坐标按同一位移单位相加。
+线性代数,63,chapters/05-modes.tex,1476,"\omega_r=\sqrt{k/m},\qquad \omega_\theta=\sqrt{g/r_0}.",重力加速度除以摆长为每平方秒，开方后的角频率为每秒。
+线性代数,64,chapters/05-modes.tex,1480,k\ell_0=3mg.,静态弹簧力与重量同为牛顿，左侧以牛顿每米乘自然长度。
+线性代数,65,chapters/05-modes.tex,1727,"\begin{aligned} \theta_1&=\frac{J}{2\sqrt2m\ell}\left(\frac{\sin\omega_-t}{\omega_-}-\frac{\sin\omega_+t}{\omega_+}\right),\\ \theta_2&=\frac{J}{2m\ell}\left(\frac{\sin\omega_-t}{\omega_-}+\frac{\sin\omega_+t}{\omega_+}\right). \end{aligned}",冲量除质量与摆长后为每秒，再除角频率得到无量纲偏角，正弦函数的自变量为弧度。
+线性代数,66,chapters/05-modes.tex,1837,"\begin{aligned} x_1&=\frac{F_0}{2k}(\cos\omega_st-\cos\omega_at),\\ x_2&=-\frac{F_0}{k}\cos\nu t+\frac{F_0}{2k}(\cos\omega_st+\cos\omega_at). \end{aligned}",外力振幅除以刚度为米；每个余弦的相位无量纲，两条位移解同为米。
+线性代数,67,chapters/05-modes.tex,1855,"k=m\omega_s^2,\qquad \kappa=\frac m2(\omega_a^2-\omega_s^2)>0.",质量乘角频率平方为千克每平方秒，即牛顿每米；两根刚度都以此计。
+线性代数,68,chapters/05-modes.tex,1876,B=A\frac{\omega_a-\omega_s}{\omega_a+\omega_s}.,两个角频率的差与和之比无量纲，所以两侧振幅具有相同的长度单位。
+线性代数,69,chapters/05-modes.tex,1895,"x_2=\frac{Ac}{\sqrt{d^2+c^2}}\sin\bar\omega t\, \sin\frac{\Delta\omega t}{2}.",耦合率与同单位的平方和之根的比值无量纲；调制正弦乘载波正弦亦无量纲，余下振幅为米。
+线性代数,70,chapters/05-modes.tex,1906,"|d|=\sqrt3c,",归一化动力学矩阵中的失谐与耦合均按每平方秒计，数值因子无量纲。
+线性代数,71,chapters/05-modes.tex,1923,\omega_\pm^2=\frac{k}{m}\frac{3\pm\sqrt5}{2}.,弹簧劲度除以质量是每平方秒，左右都是固有角频率的平方。
+线性代数,72,chapters/new-measure.tex,26,A^{\mathsf{T}}A\hat{\vct f}=A^{\mathsf{T}}\vct y,传感器方向余弦无量纲，左右两列分量均以牛顿计。
+线性代数,73,chapters/new-measure.tex,87,\hat{\vct f}=(A^{\mathsf{T}}WA)^{-1}A^{\mathsf{T}}W\vct y,权矩阵以牛顿负二次方计，前方逆阵抵消权矩阵的量纲，结果为牛顿。
+线性代数,74,chapters/new-spectrum.tex,17,R(\vct z)=\frac{\vct z^{\mathsf{T}}K\vct z}{\vct z^{\mathsf{T}}M\vct z},试探位移给出的分子为能量，分母为质量乘长度平方，商为每平方秒。
+线性代数,75,extra.tex,151,R_{AB}(r)=\frac{3R}{4}-\frac{R^2}{4(r+R)},电阻平方除以电阻仍为欧姆，端口电阻与两项都以欧姆计。
+线性代数,76,extra.tex,158,"(\boldsymbol{L}_0+g\boldsymbol{d}\boldsymbol{d}^{\mathsf{T}})^{-1} =\boldsymbol{G}-\frac{g\boldsymbol{G}\boldsymbol{d}\,\boldsymbol{d}^{\mathsf{T}}\boldsymbol{G}}{1+gR_d}",电导乘端口电阻无量纲，电导乘阻抗矩阵的两个因子给出欧姆，与逆电导矩阵一致。
+线性代数,77,extra.tex,164,R_b'=R_b-\frac{g(\boldsymbol{b}^{\mathsf{T}}\boldsymbol{G}\boldsymbol{d})^2}{1+gR_d},转移电阻平方乘新增电导有欧姆量纲，分母无量纲，故修正与原端口电阻同单位。
+概率论,1,chapters/01.tex,40,P(B\mid A)=\frac{P(A\cap B)}{P(A)},输运以及条件样本都按事件个数计数，概率乘积和联合概率均无量纲，被条件化事件需有非零概率。
+概率论,2,chapters/03.tex,16,f_Y(y)=\sum_{x_j:g(x_j)=y}\frac{f_X(x_j)}{|g'(x_j)|},密度 f_X 具有 [X]⁻¹，除导数 [Y]/[X] 后为 [Y]⁻¹；各反支的贡献同单位。
+概率论,3,chapters/04.tex,24,\widehat I=\frac1N\sum_{i=1}^N f(X_i),f 是单次抽样读数；归一密度下的期望和 N 个读数之平均都保留 [f]。
+概率论,4,chapters/04.tex,151,I=\int f(x)\frac{p(x)}{q(x)}q(x)\dd x,p 与 q 都是同一变量的密度，p/q 是权重纯数，期望保留 f 的物理单位。
+概率论,5,chapters/05.tex,17,"H(X)=-\sum_i p_i\ln p_i,\qquad0\ln0:=0",各 p_i 均为概率纯数，其对数为纯数，信息熵以自然对数单位计。
+概率论,6,chapters/05.tex,144,"P_i=\frac{\e^{-E_i/(kT)}}{Z},\qquad Z=\sum_i\e^{-E_i/(kT)}",Ei 与 kT 都为 J，指数、配分和与各离散状态概率都无量纲。
+概率论,7,chapters/06.tex,37,f(\vct v)=\left(\frac{m}{2\pi\kb T}\right)^{3/2}\ee^{-mv^2/(2\kb T)},三维密度乘速度体积元归一。[m/(kT)] 为速度的负二次幂，取二分之三次幂给速度的负三次幂。
+概率论,8,chapters/06.tex,220,g(v)=4\pi\left(\frac{m}{2\pi\kb T}\right)^{3/2}v^2\ee^{-mv^2/(2\kb T)},m/(kT) 的二分之三次幂为速度的负三次幂，乘 v² 后为速度倒数，是速率密度。
+概率论,9,chapters/06.tex,513,z_{12}=n_2\sigma_{12}\bar u =n_2\pi(r_1+r_2)^2\sqrt{\frac{8\kb T}{\pi\mu}},数密度乘碰撞截面和相对速率，(m⁻³)(m²)(m/s)=s⁻¹，为单粒子的碰撞率。
+概率论,10,chapters/06.tex,689,u_{\rm free}=\sqrt{\frac{3N\kb T_0}{4\mu_p}},kBT 为焦耳，N 是粒子个数；能量除以约化质量后开平方是 m/s。
+概率论,11,chapters/06.tex,693,u_{\rm eq}=\sqrt{\frac{3N\kb T_0}{\mu_p} (1-2^{-2/3})},kBT/μp 是速度平方，等压条件给出的 1−2 的负三分之二次方为纯数，结果仍为 m/s。
+概率论,12,chapters/06.tex,1069,"\bar u(v,w)=\frac12\int_{-1}^1\sqrt{v^2+w^2-2vw\mu}\dd\mu",角余弦无量纲，根号内三项都是速度平方，方向平均以后仍为速度。
+概率论,13,chapters/06.tex,1347,D=\frac{v^2\tau}{3}=\frac{v\ell}{3},速度平方乘相关时间与速度乘自由程都为 m²/s，给出三维扩散系数。
+概率论,14,chapters/07.tex,10,"\rho(q,p)=\frac{\e^{-\beta h(q,p)}}{z}",β 的单位为 J⁻¹，势能与 β 的乘积无量纲。相空间密度与所选相空间测度相乘给纯概率。
+概率论,15,chapters/07.tex,93,\operatorname{Var}(E)=kT^2C_\lambda,k 为 J/K，C 为 J/K，乘温度平方后为 J²，与能量方差相同。
+概率论,16,chapters/08.tex,98,"U=-\left(\frac{\partial\ln Z}{\partial\beta}\right)_{V,N}, \quad F=-kT\ln Z",ln Z 为纯数，对 β 求导得 J；kT 乘纯数也为 J，分别对应内能与自由能。
+概率论,17,chapters/08.tex,159,g_d(\epsilon)=\frac{\mathcal V_dS_{d-1}}{(2\pi\hbar)^d} p^{d-1}\frac{\dd p}{\dd\epsilon},相空间胞元 (2πℏ) 的 d 次幂抵消长乘动量的 d 次幂；动量对能量的导数留下 J⁻¹，正是态密度。
+概率论,18,chapters/08.tex,468,T_c=\frac{2\pi\hbar^2}{mk} \left(\frac{n}{\zeta(3/2)}\right)^{2/3},n 的三分之二次幂为 m⁻²，与 ℏ²/(mk) 相乘得到 K；冷凝份额及温度比均无量纲。
+概率论,19,chapters/09.tex,36,p(a)=\langle\psi|P_a|\psi\rangle,投影算符无量纲，归一化态在该本征子空间的投影范数平方同样无量纲，等于测量概率。
+概率论,20,chapters/09.tex,130,U(\theta)=I\cos\theta+i(n\cdot\sigma)\sin\theta,角度、Pauli 矩阵、单位方向向量和恒等算符都无量纲，幺正旋转不改变振幅的单位。
+概率论,21,chapters/angle.tex,76,\dd\Omega=\frac{|\vct n\cdot\widehat{\vct R}|}{R^2}\dd S =\frac{|\vct n\cdot\vct R|}{R^3}\dd S,面积元除距离平方是纯数，法向投影是余弦，结果为以球面度计的立体角。
+概率论,22,chapters/angle.tex,370,\frac{\dd\sigma}{\dd\Omega} =\frac b{\sin\theta}\left|\frac{\dd b}{\dd\theta}\right|,b 与按弧度求导的 db/dθ 都有长度单位，微分截面按 m²/sr 计。
+概率论,23,chapters/angle.tex,672,"\frac{\dd N_1}{\dd\chi}\simeq\frac{jTa_c^2w}{4D}, \quad -\pi<\chi\le\pi.",入射通量 j 的单位是 m⁻²s⁻¹，乘时间 T、截面尺度 a_c² 和宽距比 w/D 得计数；按方位角密度可记为每弧度计数。
+概率论,24,chapters/angle.tex,677,"\frac{\dd N_2}{\dd\chi}\simeq \begin{cases}jTa_c^2(w/D)\cos\chi,&|\chi|<\pi/2,\\0,&|\chi|\ge\pi/2.\end{cases}",余弦因子无量纲，jTa_c²w/D 是计数；有角接受的区间内外都采用每弧度计数。
+概率论,25,chapters/spectrum.tex,18,"\frac{\dd P}{\dd E}=\frac1{2\Gamma\beta cp_*},\qquad E_-\leq E\leq E_+,\quad E_\pm=\Gamma(E_*\pm\beta cp_*)",β、Γ 为无量纲量，cp* 是能量。因此端点为 J，均匀能谱密度为 J⁻¹。
+概率论,26,chapters/spectrum.tex,86,\frac{8\pi\nu^2}{c^3},每单位体积、每单位频率的模态数单位为 m⁻³Hz⁻¹，ν²/c³ 也为 s/m³。
+概率论,27,chapters/spectrum.tex,144,u_\nu=\frac{8\pi h\nu^3}{c^3}\frac1{\ee^{h\nu/(\kb T)}-1},hν 是 J，ν²/c³ 为 m⁻³Hz⁻¹，故谱密度为 J·m⁻³·Hz⁻¹。
+概率论,28,chapters/spectrum.tex,300,\operatorname{Var}E=(h\nu)^2\bar n+(h\nu\bar n)^2,单光量子 hν 有能量单位，平均占据数为纯数。两项均为 J²，描述能量方差。
+概率论,29,original/chains.tex,12,"p_{n+1,j}=\sum_i p_{n,i}P_{ij}",转移矩阵中的元素都是条件概率，向量分量和传播后的分量都是无量纲概率。
+概率论,30,original/chains.tex,75,"\frac{\pi_{k+1}}{\pi_k}=\frac{N-k}{k+1},\qquad \pi_k=\frac{1}{2^N}\binom Nk",正反跃迁的计数比及二项质量皆无量纲，π_k 为第 k 个占据态的概率。
+概率论,31,original/chains.tex,108,\dot p_i=\sum_{j\ne i}(p_jw_{ji}-p_iw_{ij}),p 为纯数，w 为 s⁻¹，每条边的入流、出流以及 dp/dt 的单位相同。
+概率论,32,original/continuous.tex,16,f_Z(z)=\int_{-\infty}^{\infty} f_X(x)f_Y(z-x)\dd x,两个同单位的时间或长度相加，各密度带一个倒数单位。乘 dx 积分后仍为和变量的倒数单位。
+概率论,33,original/count.tex,19,"\binom N{n_1}\binom{N-n_1}{n_2}\cdots =\frac{N!}{n_1!\cdots n_s!},\qquad \sum_{j=1}^s n_j=N",粒子总数和各占据数皆为整数，阶乘之比是微观排列的计数，无量纲。
+概率论,34,original/discrete.tex,9,P(K=k)=\binom Nk p^k(1-p)^{N-k},成功率和概率质量都是纯数；次数均值按计数、方差按计数平方报告。
+概率论,35,original/discrete.tex,92,"f_m(t)=\frac{r^m t^{m-1}\ee^{-rt}}{(m-1)!},\quad t>0",r 的单位为 s⁻¹；r 的 m 次方乘 t 的 m−1 次方净为 s⁻¹，是等待时间密度。
+概率论,36,original/gain.tex,16,"E S=q E N,\qquad \operatorname{Var}S=v EN+q^2\operatorname{Var}N",单次输出均值 q 有电荷单位，v 是电荷平方；初级个数无量纲，因此总电荷及其方差分别为 C、C²。
+概率论,37,original/gain.tex,82,"V_n=v\,m^{n-1}\frac{m^n-1}{m-1}",m、v 分别是单电子后代数的均值与方差，整数级数 n 无量纲，结果是按计数平方计的级联方差。
+概率论,38,original/information.tex,9,H(X)=-\sum_b\sum_{x\in b} p_x\ln p_x =H(B)+\sum_b p_bH(X\mid B=b),粗刻度熵和每组的条件熵均按同一对数底计算，组概率是无量纲加权系数。
+概率论,39,original/limit.tex,9,P(|M_n-\mu|\ge\varepsilon)\le\frac{\sigma^2}{n\varepsilon^2},方差与容差平方具有相同单位，除以次数后右侧无量纲，才能界定概率。
+概率论,40,original/occupation.tex,11,M_E(t)=E(\ee^{tE})=\frac{Z(\beta-t)}{Z(\beta)},t 与 β 都是能量倒数，e 的指数 tE 无量纲。使用同一计量约定的两个配分和之比为纯数。
+概率论,41,original/quantum.tex,23,P_n=\cos^{2n}\frac\pi{2n},逐片传输几率无量纲，n 是偏振片数，乘积给无量纲总透过率。
+概率论,42,original/uncertainty.tex,25,n\ge\frac{\ln 0.05}{\ln 0.99}\simeq 298.07,对数作用于概率，两个对数之比无量纲；n 是要求的重复次数，应向上取整。
+概率论,43,original/uncertainty.tex,81,"\bar X\pm t_{n-1,1-\alpha/2}\,s/\sqrt n",学生分位数无量纲，s/√n 与样本均值的单位相同，因而可作区间两侧的增减量。
+概率论,44,original/uncertainty.tex,122,"P_A(M/A\le r)=r^n,\quad 0\le r\le1",M、A 是同一长度尺度，M/A 及阈值 r 无量纲。r 的 n 次方是概率。
+概率论,45,original/weighted.tex,9,f_{\rm time}(\ell)\dd\ell=\frac{\ell f(\ell)}{m}\dd\ell,长度或时长 ℓ 与均值 m 同单位；长度偏置因子 ℓ/m 是纯数，因此原密度和时间抽样密度同单位。
+概率论,46,special/detector.tex,16,"P(W>t)=\mathrm{e}^{-rt},\qquad f_W(t)=re^{-rt}\quad(t>0)",rt 为无量纲的期望事件数，尾概率无量纲，等待时间密度 re⁻ʳᵗ 为 s⁻¹。
+概率论,47,special/detector.tex,75,m=\frac{1}{d+1/r}=\frac{r}{1+rd},死时间 d 与 1/r 均为 s，等待时长之和取倒数给有效计数率 s⁻¹。
+概率论,48,special/detector.tex,127,E(N_{\rm pair})=ab[T^2-(T-w)^2]=ab(2Tw-w^2),a、b 各是 s⁻¹；两个时间因子形成时间平面的面积 s²，乘积给符合对的期望数。
+概率论,49,special/firstpassage.tex,12,"u_i=p u_{i+1}+q u_{i-1},\qquad u_0=0,\quad u_N=1",p、q 是一步转向概率，u 是无量纲命中概率，端点 0 和 1 与内部使用同一尺度。
+概率论,50,special/firstpassage.tex,77,u(x)=\frac{1-\mathrm{e}^{-vx/D}}{1-\mathrm{e}^{-vL/D}},v 为 m/s，D 为 m²/s，因此 vx/D、vL/D 都是纯数；分子与分母之比为概率。
+概率论,51,special/firstpassage.tex,120,E_i(K\tau)=i(N-i)\tau=\frac{x(L-x)}{2D},i(N−i) 是平均步数，乘单步时间 τ 得 s；x(L−x)/D 也是 s。
+概率论,52,special/propagation.tex,4,u_Y^2\simeq\sum_iJ_i^2u_i^2+2\sum_{i<j}J_iJ_j C_{ij} =\boldsymbol J C\boldsymbol J^{\mathsf{T}},J_i 的单位为 [Y]/[X_i]，Cij 有 [X_i][X_j] 单位，所以每项为 [Y]²，即输出方差。
+概率论,53,special/record.tex,12,S(t)=\mathrm{e}^{-\lambda t},λ 为 s⁻¹，λt 为无量纲的累计危险量，生存函数是纯概率。
+概率论,54,special/record.tex,60,"A=\int_0^T Y(t)\,dt=\sum_{j=1}^k t_j+(n-k)T",每个在险粒子贡献一段时长。个数乘时间并求和得到 A 的时间单位 s。
+概率论,55,special/record.tex,126,"\frac{t}{T-t}=\sqrt{\frac{s+b}{b}},\qquad V_{\min}=\frac{(\sqrt{s+b}+\sqrt b)^2}{T}",两率之比及时间分配比均无量纲；平方根速率之和的平方除以总时间为 s⁻²，正是率估计的方差。
+概率论,56,special/regression.tex,12,"y=c+kx,\qquad k=4\pi^2/g,\quad c=kd",y 和 c 的单位为 s²，k 为 s²/m，故 kx 和 kd 均有平方周期单位。
+概率论,57,special/regression.tex,119,"\widehat g=9.84\,\mathrm{m/s^2},\qquad \sigma_g=\frac{4\pi^2}{\widehat k^2}\sigma_k \simeq0.08\,\mathrm{m/s^2}",k 的单位 s²/m，4π²/k 为 m/s²，对 k 的导数乘斜率标准差后仍为 m/s²。
+概率论,58,special/regression.tex,185,C_{ij}=\delta_{ij}\sigma_i^2+4s_\alpha^2y_i^{(0)}y_j^{(0)},yi 是周期平方，单位 s²；共同标定项与独立项都是 s⁴，为两次周期平方的协方差。
+概率论,59,special/tracks.tex,12,x\cos\varphi+y\sin\varphi=s,法线是单位向量，x、y 的投影相加仍为长度，等于有向法距 s。
+概率论,60,special/tracks.tex,65,"E(L)=\frac2R\int_0^R\sqrt{R^2-b^2}\,db=\frac{\pi R}{2}",积分把弦的长度对均匀法距平均，πR/2 与平均弦长都为 m。
+概率论,61,special/tracks.tex,131,E(L\mid\mathrm{hit})=\frac{A/(2R)}{P/(2\pi R)}=\frac{\pi A}{P},轮廓面积除以周长为 m，命中条件只改变权重，不改变弦长的单位。
+概率论,62,special/tracks.tex,168,"P(D>r)=\mathrm{e}^{-\lambda\pi r^2},\qquad f_D(r)=2\pi\lambda r \mathrm{e}^{-\lambda\pi r^2}",强度 λ 为 m⁻²，λπr² 无量纲，λr 为 m⁻¹，分别给尾概率和距离密度的单位。
+数学物理方法,1,chapters/01-complex.tex,111,\bigl||z|-|w|\bigr|\le |z+w|\le |z|+|w|,相加的两相量具有同一单位，模长及其和也都保留该振幅单位。
+数学物理方法,2,chapters/01-complex.tex,168,z_k=r^{1/n}\ee^{\ii(\theta+2k\pi)/n},复根的模为原模的 n 次方根，指数是无量纲相位；将根乘方后恢复原量的单位。
+数学物理方法,3,chapters/01-complex.tex,258,\frac{\dd}{\dd t}\ee^{\ii\omega t} =\left.\frac{\dd\ee^u}{\dd u}\right|_{u=\ii\omega t} \frac{\dd(\ii\omega t)}{\dd t} =\ii\omega\ee^{\ii\omega t},相因子及其指数无量纲，对时间求导及乘角频率都得每秒。
+数学物理方法,4,chapters/01-complex.tex,315,|f-L|^2=(u-A)^2+(v-B)^2,在复函数值平面，两实部之差、两虚部之差及复距离同单位，平方和与距离平方同量纲。
+数学物理方法,5,chapters/01-complex.tex,364,\sin(\ii y)=\ii\sinh y,自变量 y 无量纲，复正弦与双曲正弦都给出无量纲数。
+数学物理方法,6,chapters/01-complex.tex,423,"u_x=v_y,\qquad u_y=-v_x",解析函数的实部与虚部同单位，两个坐标同单位，四个偏导量纲相同。
+数学物理方法,7,chapters/01-complex.tex,590,\left(x+\frac53\right)^2+y^2=\frac{25}9-1=\frac{16}9,此处复坐标已用两固定点的半间距归一化，圆方程两侧均为无量纲的坐标平方。
+数学物理方法,8,chapters/01-complex.tex,671,"w_+(z)=\sqrt r\,\ee^{\ii\theta/2},\qquad w_-(z)=-w_+(z)",两个复平方根均具有原复量单位的平方根，半角与指数均无量纲。
+数学物理方法,9,chapters/01-complex.tex,738,f(a)=\frac1{2\pi\ii}\oint_C\frac{f(z)}{z-a}\dd z,积分微元与分母的差有相同单位，积分结果与函数值同单位。
+数学物理方法,10,chapters/01-complex.tex,768,R=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|,相邻泰勒系数的单位相差一个自变量单位，系数之比与收敛半径同量纲。
+数学物理方法,11,chapters/01-complex.tex,985,J(b)=\frac\pi a\ee^{-a|b|},积分变量与 a 同单位，b 与 a 互为倒数量纲，指数无量纲。原积分与结果都带 a 的逆单位。
+数学物理方法,12,chapters/01-complex.tex,1020,"\Res(f,a)=\frac{g^{(m-1)}(a)}{(m-1)!}",去除极点后的 g 带有函数单位乘坐标的 m 次幂；求 m 减一次导数后剩函数单位乘一个坐标，与留数相同。
+数学物理方法,13,chapters/01-response.tex,15,f(t)=\frac{a_0}{2}+\sum_{n=1}^{\infty}[a_n\cos n\omega_ft+b_n\sin n\omega_ft],常数项、全部谐波系数与周期信号同单位，各角频率乘时间为无量纲相位。
+数学物理方法,14,chapters/01-response.tex,109,\widetilde X=\sum_j\widetilde X_j,等频位移相量的各项和矢量和都以米计，复相位因子不改变长度单位。
+数学物理方法,15,chapters/01-response.tex,285,\widetilde X=\frac{F_0}{k-m\omega^2+\ii b\omega},分母三项都为牛顿每米，驱动力除以复劲度得到以米计的位移振幅。
+数学物理方法,16,chapters/01-response.tex,437,q=\ee^{-\zeta\tau}\left[\cos(\sqrt{1-\zeta^2}\tau)+\frac{\zeta}{\sqrt{1-\zeta^2}}\sin(\sqrt{1-\zeta^2}\tau)\right],衰减比、归一时间和初位移归一后的 q 均无量纲；三角与指数的自变量也无量纲。
+数学物理方法,17,chapters/01-response.tex,628,"\omega_-=\sqrt{\omega_0^2+\gamma^2}-\gamma, \qquad \omega_+=\sqrt{\omega_0^2+\gamma^2}+\gamma",阻尼率和固有角频率都以每秒计，其平方和开根仍为每秒，两半功率点同单位。
+数学物理方法,18,chapters/01-response.tex,837,i(t)=\frac1{\sqrt{73}}\cos(100t+\phi)\ \mathrm A,峰值与瞬时值均为安培；括号中的角频率以每秒计，与时间相乘后才与初相相加。
+数学物理方法,19,chapters/01-response.tex,905,"P=\tfrac12U_0I_0\cos\phi,\qquad Q_{\rm re}=\tfrac12U_0I_0\sin\phi",峰值电压乘电流均给出伏安；有功分量用瓦标示，无功分量用乏标示，角函数无量纲。
+数学物理方法,20,chapters/02-transform.tex,242,x(t)=\frac{F_0}{m\tau} [R(t)-R(t-\tau)-\tau S(t-\tau)],自由核有时间量纲，积分一次得到的 S 为秒平方，再积分的 R 为秒立方；括号各项均为秒立方，乘力除以质量与时间后为米。
+数学物理方法,21,chapters/02-transform.tex,280,\frac1T\int|f|^2\dd t=\frac{a_0^2}{4}+\frac12\sum_{n\ge1}(a_n^2+b_n^2),模平方对周期的时间平均保留信号单位的平方；右侧每个实傅里叶系数平方同单位。
+数学物理方法,22,chapters/02-transform.tex,364,x_n=\frac1{2\pi}\int_{-\pi}^\pi X(\omega)\ee^{\mathrm in\omega}\dd\omega,离散角频率是每个采样间隔的相位增量，积分微元与指数均无量纲；频谱是原序列的离散和，故逆式两端同为样点值的单位。
+数学物理方法,23,chapters/03-spectral.tex,24,\|f-f_n\|^2=\|f\|^2-\sum_{j=0}^n|c_j|^2,基函数已按给定权重归一化；投影系数的模平方与函数范数平方同量纲，残差亦然。
+数学物理方法,24,chapters/03-spectral.tex,235,Q_n(x)=\frac1{w(x)}\frac{\dd^n}{\dd x^n}[w(x)\sigma^n(x)],此处各正交族均用标准无量纲自变量；权函数、微分运算和所得标准多项式均无量纲。
+数学物理方法,25,chapters/04-wave.tex,112,"u(x,t)=\frac{f(x-ct)+f(x+ct)}2 +\frac1{2c}\int_{x-ct}^{x+ct}g(s)\dd s",初位移以米计，初速度对弦坐标积分后除以波速，也得到米；两特征坐标以米计。
+数学物理方法,26,chapters/04-wave.tex,407,"u(x,t)=\int_{\mathbb R}K_t(x-x')f(x')\dd x',\qquad K_t(z)=\frac{\mathrm{e}^{-z^2/(4\kappa t)}}{\sqrt{4\pi\kappa t}}",一维热核为逆长度，乘初始温差与空间微元再积分后仍为温差。指数中的距离平方与扩散率乘时间同单位。
+数学物理方法,27,chapters/04-wave.tex,516,P_l^m(x)=(-1)^m(1-x^2)^{m/2}D^mP_l(x),勒让德多项式对无量纲变量求导，系数和结果均无量纲，角模概率幅另由归一化给定。
+数学物理方法,28,chapters/05-characteristics.tex,10,"y_{tt}=c^2y_{xx},\qquad c=\sqrt{T/\mu}",张力除以线密度后开方得米每秒；位移的时间二阶导数与波速平方乘空间二阶导数都为米每秒平方。
+数学物理方法,29,chapters/05-characteristics.tex,67,"T_{\rm fixed}=2L/c,\qquad T_{\rm mixed}=4L/c",弦长除以波速为秒，固定端与混合端两种一般复现周期均以秒计。
+数学物理方法,30,chapters/05-characteristics.tex,103,"r_{12}=\frac{v_r}{v_i}=\frac{Z_1-Z_2}{Z_1+Z_2},\qquad t_{12}=\frac{v_t}{v_i}=\frac{2Z_1}{Z_1+Z_2}=1+r_{12}",两弦波阻抗同为千克每秒，阻抗和差之比与入射、反射、透射速度的振幅比均无量纲。
+数学物理方法,31,chapters/05-green.tex,16,"y(x)=\int_0^L G(x,\xi)f(\xi)\dd\xi",格林函数以米每牛顿计；线载荷乘长度微元为牛顿，积分给出以米计的弦位移。
+数学物理方法,32,chapters/05-green.tex,72,"G(x,\xi)=\sum_{n=1}^\infty\frac{e_n(x)e_n(\xi)}{Tk_n^2}",归一模态的乘积为逆长度，张力乘波数平方为牛顿每平方米，商为米每牛顿。
+数学物理方法,33,chapters/05-green.tex,102,"G_t(t,s)=H(u)\frac{\ee^{-\gamma u}\sin(\omega_d u)}{m\omega_d}",阶跃、衰减指数及正弦无量纲，质量乘阻尼角频率的倒数为秒每千克，即位移除以冲量。
+数学物理方法,34,chapters/05-green.tex,128,"K(x-\xi,t)=\frac1{\sqrt{4\pi Dt}}\exp\left[-\frac{(x-\xi)^2}{4Dt}\right]",根号下的扩散率乘时间为平方米，热核为逆米；指数为距离平方除以扩散长度平方。
+数学物理方法,35,chapters/06-optics.tex,10,\nabla^2\vct E-\varepsilon\mu\partial_t^2\vct E=0,介电常数乘磁导率等于波速平方的倒数；两项均为场强除以长度平方。
+数学物理方法,36,chapters/06-optics.tex,59,r\simeq L+\frac{(x-\xi)^2+(y-\eta)^2}{2L},距离与纵横错位平方除以传播距离均为米，几何光程的展开每一项同量纲。
+数学物理方法,37,chapters/06-optics.tex,97,I(\theta)=I(0)(\sin\beta/\beta)^2,角宽、相位跨度和正弦比均无量纲，角分布及轴上强度均以瓦每平方米计。
+数学物理方法,38,chapters/06-optics.tex,181,I=4I_a(0)\operatorname{sinc}^2\beta\cos^2\alpha,双缝干涉和单缝包络只能以无量纲因子改变强度，左右两侧均为瓦每平方米。
+数学物理方法,39,chapters/06-optics.tex,235,N_{\min}=\lceil982.17/m\rceil,波长除以分辨波长差为纯数，除以整数级次并向上取整得到缝数。
+数学物理方法,40,chapters/06-optics.tex,327,\lambda_B=b\sin2\alpha/m,正弦与整数级数无量纲，闪耀波长与沟槽周期同为米。
+数学物理方法,41,chapters/06-optics.tex,366,F(q)=\int U_0(\xi)\ee^{-iq\xi}\dd\xi,空间频率乘孔面位置无量纲；一维频谱 F 的单位为孔面场的单位乘米。
+数学物理方法,42,chapters/06-optics.tex,391,\int_{-\infty}^{\infty}|F(q)|^2\dd q =2\pi\int_{-\infty}^{\infty}|U_0(\xi)|^2\dd\xi,频谱单位为孔面场单位乘长度，平方后乘逆长度的频率微元，与孔面场平方乘长度一致。
+数学物理方法,43,chapters/06-optics.tex,423,I_{\rm inc}=I_1+I_2,两点像在同一位置分别产生的强度及合强度以相同的强度单位计，干涉交叉项经平均后为零。
+数学物理方法,44,chapters/06-optics.tex,524,\frac I{I_0}=\frac{(1/2+C)^2+(1/2+S)^2}{2},两个菲涅耳积分以无量纲坐标积分，结果无量纲，右式与强度归一化比值一致。
+数学物理方法,45,chapters/06-optics.tex,620,"\frac{U}{U(0)}=\frac{2J_1(qa)}{qa},\qquad \frac I{I(0)}=\left[\frac{2J_1(qa)}{qa}\right]^2",场幅比、强度比及波数乘半径均无量纲；强度比等于场幅比的模平方。
+数学物理方法,46,chapters/06-optics.tex,713,I(x)=\int I_{\rm geom}(x')g(x-x')\dd x',归一化的一维强度点扩散函数以逆米计，积分中的坐标微元消去该因子，输出仍为强度。
+数学物理方法,47,chapters/06-optics.tex,872,\mathcal S\simeq1-[\langle\phi^2\rangle_P-\langle\phi\rangle_P^2],峰强除以理想峰强得到无量纲比值；弧度相位的方差无量纲，可与一相减。
+数学物理方法,48,chapters/07-wkb.tex,16,j=\frac{\hbar}{m}\Im(\psi^*\nabla\psi),三维波函数模平方为逆立方米，梯度多一个逆米；乘约化普朗克常数除以质量后，为每平方米每秒的概率流。
+数学物理方法,49,chapters/07-wkb.tex,245,T=\left[1+\frac{V_0^2}{4E(V_0-E)}\sinh^2(\kappa a)\right]^{-1},分子与分母同为能量平方，势垒衰减常数乘宽度无量纲；透射流与入射流之比是纯数。
+数学物理方法,50,chapters/07-wkb.tex,303,"\psi_n(x)=\frac{(m\omega/(\pi\hbar))^{1/4}}{\sqrt{2^nn!}}\, H_n(\xi)\mathrm{e}^{-\xi^2/2}",质量乘角频率除以约化普朗克常数的单位是逆平方米；取四次方根为米的负二分之一次方，符合一维归一化波函数。余下因子均无量纲。
+数学物理方法,51,chapters/07-wkb.tex,349,\varphi_\pm\simeq\frac{C_\pm}{\sqrt{p(x)}} \exp\left[\pm\frac{\mathrm{i}}\hbar\int^x p(q)\dd q\right],动量对位置的积分是作用量，除以约化普朗克常数无量纲。归一化常数乘动量的负半次幂具有一维波函数的单位。
+数学物理方法,52,chapters/07-wkb.tex,407,\Delta x\Delta p\geq\frac\hbar2,位置和动量的标准差乘积是焦耳秒，与约化普朗克常数同量纲。
+数学物理方法,53,chapters/07-wkb.tex,459,E_n=\frac{\hbar^2k_n^2}{2m}=\frac{n^2h^2}{8mL^2},普朗克常数的平方除以质量和阱宽平方是焦耳，波数量子数无量纲。
+数学物理方法,54,chapters/07-wkb.tex,585,\Delta E\simeq\frac h{T(E)},普朗克常数为焦耳秒，除以经典周期得焦耳，等于能级间距的单位。
+数学物理方法,55,chapters/07-wkb.tex,741,P_{\rm out}=A^2\frac{\cos^2(ka/2)}\kappa =\frac{2}{\pi+4}\simeq0.2800,归一化振幅的平方为逆米，除以衰减常数后为纯数，等于阱外概率。
+数学物理方法,56,series-case.tex,13,D=\frac{k}{\rho c},导热系数除以单位体积热容为平方米每秒，即热扩散率。
+数学物理方法,57,series-case.tex,110,D_{\rm amp}D_{\rm phase}=\left(\frac{\omega}{2\alpha\beta}\right)^2=D^2,两个表观扩散率及真实扩散率均为平方米每秒。角频率除以两空间斜率之积也为平方米每秒，乘积恒等式各项均为米四次方每秒平方。
+数学物理方法,58,series-case.tex,149,J(0)=kqA_0\tanh(qL),导热系数乘温差及逆长度是瓦每平方米，双曲正切的自变量为长度比。
+矢量运算,1,chapters/01-geometry.tex,331,\Delta v_1=v_{c1}\left(\sqrt{\frac{2q}{1+q}}-1\right),轨道半径比及根式无量纲，近端速度增量以米每秒计。
+矢量运算,2,chapters/01-geometry.tex,332,\Delta v_2=v_{c2}\left(1-\sqrt{\frac{2}{1+q}}\right),远端圆轨道速率乘纯数，速度增量也以米每秒计。
+矢量运算,3,chapters/01-geometry.tex,352,\tan(\chi/2)=\frac{\mu}{b v_\infty^2},引力参数与碰撞参数乘远处速率平方均以立方米每平方秒计，偏角正切无量纲。
+矢量运算,4,chapters/01-geometry.tex,361,b=\frac{\kappa}{2E}\cot\frac{\chi}{2},库仑势参数以焦耳米计，除以动能后为米，余切无量纲。
+矢量运算,5,chapters/01-geometry.tex,366,\frac{d\sigma}{\dd \Omega}=\left(\frac{\kappa}{4E}\right)^2\frac{1}{\sin^4(\chi/2)},库仑势参数除动能给长度，微分截面以平方米每球面度计。
+矢量运算,6,chapters/01-geometry.tex,380,\rho^2=4fz,圆柱半径平方与焦距乘轴向高度均为平方米。
+矢量运算,7,chapters/01-geometry.tex,1069,N(x)=\frac{mg(1+a^2/R^2)}{(1+x^2/R^2)^{3/2}},重力项以牛顿计，振幅和坐标各自除以曲率尺度后无量纲，支持力为牛顿。
+矢量运算,8,chapters/01-geometry.tex,1131,\frac{T_{\rm circle}}{T_0} =1+\frac{a^2}{16R^2}+O((a/R)^4),周期比无量纲，振幅除以曲率半径也是纯数，所以各阶展开项同次。
+矢量运算,9,chapters/01-geometry.tex,1306,\Omega=\sum_{j=1}^{m}A_j-(m-2)\pi,球面各顶角按弧度取数；单位球面面积给无量纲立体角，采用球面度。
+矢量运算,10,chapters/05-constraints.tex,1484,"\vct v_C=(2,0)r\omega,\qquad \vct a_C=(2\sqrt3,0)r\omega^2.",半径乘角速度为米每秒，半径乘角速度平方为米每平方秒，各分量前的比例数无量纲。
+矢量运算,11,chapters/05-constraints.tex,1495,"\vct v_M=(3,\sqrt3)r\omega,\qquad \vct a_M=(5\sqrt3,1)r\omega^2.",半径乘角速度为米每秒，半径乘角速度平方为米每平方秒，各分量前的比例数无量纲。
+矢量运算,12,chapters/05-constraints.tex,1500,"\vct v_N=(3/2,-\sqrt3/2)r\omega,\qquad \vct a_N=(-\sqrt3/2,-3/2)r\omega^2.",半径乘角速度为米每秒，半径乘角速度平方为米每平方秒，各分量前的比例数无量纲。
+矢量运算,13,chapters/05-constraints.tex,1510,"\vct v_P=(5/2,\sqrt3/2)r\omega,\qquad \vct a_P=(5\sqrt3/2,-1/2)r\omega^2.",半径乘角速度为米每秒，半径乘角速度平方为米每平方秒，各分量前的比例数无量纲。
+矢量运算,14,chapters/05-constraints.tex,1547,"v_x=2\sqrt3l(\omega_2-\omega_1),\qquad v_y=2l\omega_2.",杆长乘角速度或同单位角速度之差，两个水平速度分量均为米每秒。
+矢量运算,15,chapters/05-constraints.tex,1572,"\begin{aligned} a_x&=l[12\omega_1^2-28\omega_1\omega_2+12\omega_2^2 +2\sqrt3(\beta_2-\beta_1)],\\ a_y&=l[4\sqrt3\omega_2(\omega_2-\omega_1)+2\beta_2]. \end{aligned}",角速度乘积、角速度平方与角加速度均为每平方秒；各项乘杆长后都是米每平方秒。
+矢量运算,16,chapters/05-constraints.tex,2121,\frac{x_P^2}{(1-\lambda)^2l^2} +\frac{y_P^2}{\lambda^2l^2}=1,每一项都是位置平方除以长度平方，内分位置比例无量纲，左右都是纯数。
+矢量运算,17,chapters/05-constraints.tex,2146,\vct v_P=(1-\lambda)u\vct e_x -\lambda\frac{xu}{y}\vct e_y,长度比以及杆上位置比例无量纲，乘给定速率后水平、竖直分量均为米每秒。
+矢量运算,18,chapters/05-constraints.tex,2148,\vct a_P=-\lambda\frac{l^2u^2}{y^3}\vct e_y,杆长平方除以坐标三次方给倒米，乘速率平方后为米每平方秒。
+矢量运算,19,chapters/05-constraints.tex,2636,y_K-y_{\rm road}(x_K) =-\frac{V^2}{2d}\tau^2+o(\tau^2)<0.,速率平方除长度是加速度，乘时间平方给相对高度的米数；余项是同一高度增量中的高阶项。
+矢量运算,20,chapters/06-moving.tex,1613,"\vct v_C=(-l\omega_2,2l\omega_1)",杆长乘角速度或同单位角速度之差，两个水平速度分量均为米每秒。
+矢量运算,21,chapters/06-moving.tex,1615,"\vct a_C=(-2l\omega_1^2-l\beta_2, 2l\beta_1-l\omega_2^2)",角速度乘积、角速度平方与角加速度均为每平方秒；各项乘杆长后都是米每平方秒。
+矢量运算,22,chapters/06-moving.tex,1683,\dot v=-\omega^2R\sin\theta,角速度平方乘回转半径有加速度量纲，与切向速度对时间的导数同为米每平方秒。
+矢量运算,23,chapters/06-moving.tex,1687,\vct N_h=-m\left[\frac{v^2}{R}+2\omega v +\omega^2R(1+\cos\theta)\right]\vct n,角速度平方乘半径、角速度乘速率均为加速度，再乘质量得到牛顿。
+矢量运算,24,chapters/06-moving.tex,1733,"\vct v_C=l\omega(1,2\sqrt2-1)",长度乘角速度后给米每秒，几何比例和单位方向都无量纲。
+矢量运算,25,chapters/06-moving.tex,1745,"\begin{aligned} a_x&=l\big[(4\sqrt2-2)\omega^2+\beta\big],\\ a_y&=l\big[(10-8\sqrt2)\omega^2+(2\sqrt2-1)\beta\big]. \end{aligned}",角速度乘积、角速度平方与角加速度均为每平方秒；各项乘杆长后都是米每平方秒。
+矢量运算,26,chapters/06-moving.tex,1805,\vct v=\frac{2l\omega}{\sqrt3}\vct e_y,杆长乘角速度或同单位角速度之差，两个水平速度分量均为米每秒。
+矢量运算,27,chapters/06-moving.tex,1806,\vct a=\left(\frac{2l\beta}{\sqrt3} +\frac{2l\omega^2}{3}\right)\vct e_y,角速度乘积、角速度平方与角加速度均为每平方秒；各项乘杆长后都是米每平方秒。
+矢量运算,28,chapters/06-moving.tex,1919,\vct W=\omega\vct e_z-\frac{R}{r}\omega\vct e_y,半径比没有单位，两组角速度分量同为每秒。
+矢量运算,29,chapters/06-moving.tex,1923,\vct\alpha=\frac{R}{r}\omega^2\vct e_x,半径比乘角速度平方给每平方秒，表示角加速度。
+矢量运算,30,chapters/06-moving.tex,1934,\vct v_C=-R\omega\vct e_x-r\omega\vct e_y -R\omega\vct e_z,长度乘角速度后给米每秒，几何比例和单位方向都无量纲。
+矢量运算,31,chapters/06-moving.tex,1938,\vct a_C=\left(r+\frac{R^2}{r}\right)\omega^2\vct e_x -R\omega^2\vct e_y,小半径与大半径平方除以小半径同为长度，乘角速度平方为米每平方秒。
+矢量运算,32,chapters/06-moving.tex,1982,\vct W=-\Omega\cot\theta\vct e_x,半径比没有单位，两组角速度分量同为每秒。
+矢量运算,33,chapters/06-moving.tex,2003,"\vct v_{O'}=\Omega h\cos\theta\vct e_y, \qquad\vct a_{O'}=-\Omega^2h\cos\theta\vct e_x",高度乘角速度给米每秒，乘角速度平方给米每平方秒，倾角余弦无量纲。
+矢量运算,34,chapters/06-moving.tex,2018,\vct v_B=2\Omega h\cos\theta\vct e_y,长度乘角速度后给米每秒，几何比例和单位方向都无量纲。
+矢量运算,35,chapters/06-moving.tex,2019,\vct a_B=-2\Omega^2h\cos\theta\vct e_x -\frac{\Omega^2h}{\sin\theta}\vct e_z,高度或半径乘角速度平方或两角速度乘积，各加速度分量皆以米每平方秒计。
+矢量运算,36,chapters/06-moving.tex,2075,\vct v_A=[-\Omega hs+\Omega rc+\omega r]\vct e_y,长度乘角速度后给米每秒，几何比例和单位方向都无量纲。
+矢量运算,37,chapters/06-moving.tex,2078,\vct a_A=[\Omega^2hs-\Omega^2rc-2\Omega\omega r -\omega^2rc]\vct e_x +\omega^2rs\vct e_z,高度或半径乘角速度平方或两角速度乘积，各加速度分量皆以米每平方秒计。
+矢量运算,38,chapters/06-moving.tex,2084,\vct v_B=r(\Omega+\omega c)\vct e_x -\Omega hs\vct e_y-\omega rs\vct e_z,长度乘角速度后给米每秒，几何比例和单位方向都无量纲。
+矢量运算,39,chapters/06-moving.tex,2088,\vct a_B=\Omega^2hs\vct e_x +r(\Omega^2+2\Omega\omega c+\omega^2)\vct e_y,高度或半径乘角速度平方或两角速度乘积，各加速度分量皆以米每平方秒计。
+矢量运算,40,chapters/06-moving.tex,2646,\rho_B=\frac{S^{3/2}}{\omega^3l^2},这里的量是速率平方，其二分之三次幂为速率三次方，除以角速度三次方与杆长平方得米。
+矢量运算,41,chapters/06-moving.tex,2689,-\frac{S}{\omega^2l}\vct i +\frac{uS}{\omega^3l^2}\vct j,第一项为速率平方除以角速度平方与长度，第二项再含无量纲的速率对轮缘速率之比，均为米。
+矢量运算,42,chapters/07-inertia.tex,134,I_d=\frac{a^2}{a^2+b^2}I_x+ \frac{b^2}{a^2+b^2}I_y=\frac{ma^2b^2}{6(a^2+b^2)},主惯量前的长度平方之比无量纲，质量乘四次长度再除以平方长度得千克平方米。
+矢量运算,43,chapters/07-inertia.tex,202,I_{\text{体}}=ml^2/6,质量乘棱长平方给千克平方米，平行移轴附加项也是质量乘轴距平方。
+矢量运算,44,chapters/07-inertia.tex,204,I_{\text{面}}=\frac{ml^2}{6}+m\left(\frac l2\right)^2 =\frac5{12}ml^2,质量乘棱长平方给千克平方米，平行移轴附加项也是质量乘轴距平方。
+矢量运算,45,chapters/07-inertia.tex,275,\frac{mR^2(R^2+5H^2/6)}{H^2+4R^2},主惯量前的长度平方之比无量纲，质量乘四次长度再除以平方长度得千克平方米。
+矢量运算,46,chapters/07-inertia.tex,339,"I_x=\frac m5(b^2+c^2),\quad I_y=\frac m5(c^2+a^2), \quad I_z=\frac m5(a^2+b^2)",椭球各主惯量是质量乘两半轴长度平方之和，均为千克平方米。
+矢量运算,47,chapters/07-inertia.tex,550,\Omega=\frac{mg\ell}{I_3\omega}=\frac{5gh}{2r^2\omega},重力矩除以自转角动量为每秒，与进动角速度同单位。
+矢量运算,48,chapters/07-inertia.tex,592,"\Omega=\frac{5gh}{2r^2\omega},\qquad \tan\theta=\frac{\Omega^2}{g} \left(\frac{3h}{4}+\frac h2\sin\theta\right)",进动角速度的单位为每秒；角速度平方除以重力加速度是倒长度，乘括号中的高度后与倾角正切同为纯数。
+矢量运算,49,chapters/07-inertia.tex,600,\theta\simeq\frac{3h\Omega^2}{4g} =\frac{75gh^3}{16r^4\omega^2},高度乘进动角速度平方除重力加速度无量纲，右侧的高度三次方与半径四次方等因素同样相消。
+矢量运算,50,chapters/07-inertia.tex,676,\Omega_\pm=\frac{-I_3\omega\pm \sqrt{I_3^2\omega^2+4Amg\ell}}{2A},惯量乘角速度是角动量，根号中为角动量平方；整体除以惯量后给每秒。
+矢量运算,51,chapters/07-inertia.tex,785,\dot E=\vct f\cdot\vct v_A=-\mu N|\vct v_A|\le0,摩擦力点乘接触点速度为牛顿米每秒，与机械能对时间的导数同为瓦。
+矢量运算,52,chapters/07-inertia.tex,789,\dot L_z=R\alpha(\vct e_3\times\vct f)\cdot\vct e_z,半径乘无量纲偏心率是力臂，乘摩擦力是牛顿米，与竖直角动量的变化率同单位。
+矢量运算,53,chapters/07-inertia.tex,1164,"A=\frac{(1+\beta)F}D,\quad a=\frac{\beta F}D,\quad \alpha=\frac F{RD},\quad f=\frac{\beta MF}D.",组合量为等效质量，力除它给线加速度，再除半径为角加速度，质量乘线加速度给摩擦力。
+矢量运算,54,chapters/07-inertia.tex,2049,\delta=\frac23\Omega H\sqrt{\frac{2H}g}\cos\lambda.,高度除重力加速度开方是下落时间，乘角速度无量纲，再乘高度给偏转距离。
+矢量运算,55,chapters/07-inertia.tex,2172,\zeta=a \mathrm{e}^{-i\Omega t} \left(\cos\omega_0t+i\frac\Omega{\omega_0}\sin\omega_0t\right).,指数与三角函数相位均无量纲，两角频率的比也是纯数，复位置与初始幅度均以米计。
+矢量运算,56,chapters/07-inertia.tex,2876,"v_{0,\min}^2= \frac{ga}{1+\beta}\left[2+\sqrt{(3+\beta)^2+(\beta/\mu)^2}\right].",重力加速度乘半径给速度平方，其余惯量比、摩擦系数与根式皆无量纲。
+矢量运算,57,chapters/07-inertia.tex,3001,-g\frac{\mu\cos\gamma+\sin\gamma}{\cos\gamma-\mu\sin\gamma} \le A\le g\frac{\mu\cos\gamma-\sin\gamma}{\cos\gamma+\mu\sin\gamma}.,分式中只有角函数和摩擦系数，均无量纲；两极值与夹在其间的水平加速度均为米每平方秒。
+矢量运算,58,chapters/07-inertia.tex,3233,\mu_{\min}=\frac rg\sqrt{\Omega_0^4+\alpha^2}.,根号内的角速度四次方与角加速度平方均为每四次方秒，开方后乘半径再除重力加速度为纯数。
+矢量运算,59,chapters/07-inertia.tex,3293,"T=\frac{10.4882}{\Theta}\sqrt{\frac ag}\,[1+O(\Theta^2)].",角振幅无量纲，长度除重力加速度再开方给秒；相对高阶修正同样无量纲。
+矢量运算,60,chapters/07-inertia.tex,3330,"x(T)=-\frac{4\Omega u^3\cos\lambda}{3g^2},\qquad \dot x(T)=0.",角速度乘速率三次方除加速度平方给米，与落点偏移同单位；零末速度仍以米每秒计。
+矢量运算,61,chapters/07-inertia.tex,3357,\delta=\frac{2\Omega uH}{g}\sin\lambda +\frac{2\Omega H}{3}\sqrt{\frac{2H}{g}}\cos\lambda.,第一项角速度乘初速与高度再除重力加速度给米，第二项角速度乘下落时间无量纲，再乘高度也是米。
+矢量运算,62,chapters/07-inertia.tex,3368,u_*= -\frac{gT}{3}\cot\lambda>0.,重力加速度乘飞行时间给米每秒，地理纬度余切无量纲，临界初速具有速度量纲。
+矢量运算,63,chapters/07-inertia.tex,3390,"F_r=-mr\Omega^2,\qquad N_\varphi=m(r\alpha+2u\Omega).",半径乘角速度平方、半径乘角加速度、速度乘角速度均为加速度；乘质量为径向或方位力。
+矢量运算,64,chapters/07-inertia.tex,3407,P_r=F_ru=-mr\Omega^2u.,径向力乘径向速度给瓦，等价于质量乘半径、角速度平方和速率的乘积。
+矢量运算,65,chapters/07-inertia.tex,3411,P_{\rm rot}=\Omega rN_\varphi =m\alpha\Omega r^2+2m\Omega^2ru.,外加转矩乘角速度给瓦；展开的两项也都是质量乘长度平方除以时间三次方。
+矢量运算,66,chapters/07-inertia.tex,3436,r_* =\frac{k\ell}{k-m\Omega^2} =\frac{\omega_0^2\ell}{\omega_0^2-\Omega^2}>0.,劲度与质量乘角速度平方同为牛顿每米；两种写法的系数无量纲，余下自然长度给米。
+矢量运算,67,chapters/07-inertia.tex,3441,\omega_{\rm small}=\sqrt{\omega_0^2-\Omega^2}.,两个平方频率相减仍是每平方秒，正根给小振动角频率，每秒计。
+矢量运算,68,chapters/07-inertia.tex,3510,"x'=\frac a2(3\cos\tau-\cos3\tau),\qquad y'=\frac a2(-3\sin\tau+\sin3\tau).",角函数中的相位无量纲，初始几何尺度乘各纯数因子给平面坐标，单位为米。
+矢量运算,69,chapters/07-inertia.tex,3537,T_{\rm orbit}=\frac{2\pi}{\omega_0}.,圆周角无量纲，除以角频率得到完成一周的时间，以秒计。
+矢量运算,70,chapters/new-rotations.tex,139,R\vct x=\vct x\cos\theta+(\vct n\times\vct x)\sin\theta +\vct n(\vct n\cdot\vct x)(1-\cos\theta),轴向单位矢量和各三角因子无量纲，等式各项均继承被旋转物理矢量的单位。
+矢量运算,71,extra.tex,127,J=E_{\mathrm{lab}}-\Omega L_z =\tfrac12mR^2\dot\theta^2+mgz-\tfrac12m\Omega^2s^2 =\mathrm{const},地面系机械能、角速度乘轴向角动量、相对动能、重力势能和离心势能均为焦耳。
+矢量运算,72,extra.tex,136,\boldsymbol a=(\ddot\rho-\rho\dot\phi^2)\boldsymbol e_\rho +(\rho\ddot\phi+2\dot\rho\dot\phi)\boldsymbol e_\phi +\ddot z\boldsymbol e_z,三个柱坐标分量均为米每平方秒；方位角速度乘径向速度、半径乘角加速度也给相同单位。
+矢量运算,73,extra.tex,142,"\dd V=\rho\,\dd \rho\,\dd \phi\,\dd z",径向及轴向微元为米，方位角宽乘半径是弧长，三者的积为立方米。
+矢量运算,74,extra.tex,150,I_z=\tfrac12M(R_1^2+R_2^2),两侧单位为千克平方米，内外半径平方之和乘上质量就是轴向转动惯量的量纲。
+场论,1,chapters/01-flux.tex,16,D_{\vct e}T=|\nabla T|\cos\alpha,单位方向上的温升率与梯度模都为开尔文每米，方向余弦无量纲。
+场论,2,chapters/01-flux.tex,63,"\int_V\nabla\cdot\vct j\,\dd V=\oint_{\partial V}\vct j\cdot\vct n\,\dd S",通量密度乘面积与其散度乘体积都得到净通过率；取热流密度时，两侧都是瓦。
+场论,3,chapters/01-flux.tex,91,"\oint_{\partial S}\vct v\cdot\dd\vct r =\int_S(\nabla\times\vct v)\cdot\vct n\,\dd S",速度乘路径长度为平方米每秒；旋度为每秒，乘有向面积也是平方米每秒。
+场论,4,chapters/01-flux.tex,125,\oint_C\vct v\cdot\dd\vct l=2\pi K,速度乘路径长度为平方米每秒；涡流强度 K 是切向速度乘半径，同单位。
+场论,5,chapters/01-flux.tex,168,\vct g(P)=-\frac{4\pi G\rho}{3}(\overrightarrow{OP}-\overrightarrow{CP}) =-\frac{4\pi G\rho}{3}\vct d,引力常数乘质量密度为每秒平方，再乘球心偏距得米每秒平方，即空腔中的引力场强度。
+场论,6,chapters/02-field.tex,11,"\Psi(s,z)=2\pi\int_0^s F_z(u,z)u\dd u",圆环半径乘径向微元是面积，通量函数的单位是轴向场量乘平方米。
+场论,7,chapters/02-field.tex,70,\nabla^2\varphi=-\frac\rho{\epsilon_0},势的拉普拉斯算子以伏特每平方米计；体电荷密度除以介电常数得到同一单位。
+场论,8,chapters/02-field.tex,96,y^2-x^2=C_1,横纵坐标平方均为平方米，积分常数也以平方米计。
+场论,9,chapters/02-field.tex,143,E_2S_2-E_1S_1=\frac q{\epsilon_0},场强乘面积为伏特米；电荷除以真空介电常数也是伏特米。
+场论,10,chapters/02-field.tex,188,\frac{x+l}{\sqrt{(x+l)^2+y^2}} -\frac{x-l}{\sqrt{(x-l)^2+y^2}}=C,两个分式均为长度除以长度，即方向余弦；相减所得的积分常数无量纲。
+场论,11,chapters/02-field.tex,236,x^2+(y-b)^2=l^2+b^2,坐标与圆心位移均有长度量纲；等式四个平方项都是平方米。
+场论,12,chapters/02-field.tex,274,"d'=R^2/d,\qquad\frac{|A-P'|}{|A-P|}=R/d",反演距离为半径平方除以距离，单位为米；两组距离之比均为纯数。
+场论,13,chapters/02-field.tex,477,"\varphi_{\rm d}(r,\theta)=\ke\frac{p\cos\theta}{r^2}",库仑系数乘偶极矩再除以距离平方，单位为伏特；角余弦无量纲。
+场论,14,chapters/02-field.tex,523,"E_r=\frac{2\ke p\cos\theta}{r^3},\qquad E_\theta=\frac{\ke p\sin\theta}{r^3},\qquad E_\phi=0",库仑系数乘偶极矩除以距离立方等于伏特每米，各坐标分量均为场强，零分量也按此单位计。
+场论,15,chapters/02-field.tex,529,r=C\sin^2\theta,正弦平方无量纲，场线方程的积分常数与半径同为米。
+场论,16,chapters/02-field.tex,581,\varphi_{\rm q}=-\frac{\ke q\ell^2}{r^3}(3\cos^2\theta-1),电量乘间距平方是四极矩的尺度；再乘库仑系数并除以距离立方，所得为伏特。
+场论,17,chapters/02-field.tex,587,"E_r=-\frac{3\ke A}{r^4}(3\cos^2\theta-1),\qquad E_\theta=-\frac{6\ke A}{r^4}\sin\theta\cos\theta",四极量 A 的单位是库仑米平方；库仑系数乘 A 再除以距离四次方，为伏特每米。
+场论,18,chapters/02-field.tex,638,r^2=C\sin^2\theta\cos\theta,角因子无量纲；流线常数与半径平方同为平方米。
+场论,19,chapters/02-field.tex,749,"\nabla\cdot\vct D=\rho_f,\qquad \nabla\cdot\vct B=0",电位移的散度有库仑每立方米量纲，与自由体电荷密度相同；磁场散度的零值按特斯拉每米计。
+场论,20,chapters/02-field.tex,806,\vct f_s=\sigma\frac{E_n}{2}\vct n =\frac{\varepsilon_0 E_n^2}{2}\vct n =\frac{\sigma^2}{2\varepsilon_0}\vct n,面电荷密度乘电场是牛顿每平方米，等于介电常数乘场强平方及面电荷平方除以介电常数的单位。
+场论,21,chapters/02-field.tex,1283,"\vct F=\nabla(\vct p\cdot\vct E),\qquad U=-\vct p\cdot\vct E",偶极矩乘场强以焦耳计；再对位置求梯度，得到焦耳每米，即牛顿。
+场论,22,chapters/02-field.tex,1299,U=\frac{\ke}{R^3}[\vct p_1\cdot\vct p_2 -3(\vct p_1\cdot\vct n)(\vct p_2\cdot\vct n)],两个偶极矩的乘积除以间距立方，再乘库仑系数为焦耳；单位连心矢量不改变量纲。
+场论,23,chapters/02-field.tex,1336,"U_{\rm eq}=-\frac12\alpha E^2,\qquad \vct F=\frac\alpha2\nabla E^2",极化率等于偶极矩除以场强，乘场强平方得到焦耳；对位置取梯度得到牛顿。
+场论,24,chapters/02-field.tex,1391,\sigma=\epsilon_0(B/a^2-Aa),括号中 B 除以半径平方与 A 乘半径均为伏特每米；乘介电常数为库仑每平方米。
+场论,25,chapters/02-field.tex,1431,r=C\sin\theta,圆柱坐标中的角正弦无量纲，场线常数与半径同为米。
+场论,26,chapters/03-field.tex,11,\int_V(v\rho_1-u\rho_2)\dd V =\oint_{\partial V}\epsilon(u\partial_n v-v\partial_nu)\dd S,体积分是电势乘电量，单位焦耳；面上介电常数乘电势乘势梯度再乘面积也为焦耳。
+场论,27,chapters/03-field.tex,46,\int_V|\nabla u|^2\dd V =\iint_{\partial V}u\frac{\partial u}{\partial n}\dd S=0,势梯度平方乘体积为伏特平方米；势乘法向导数再乘面积同单位，两者同为零。
+场论,28,chapters/03-field.tex,220,\omega=\sqrt{\frac{2\ke Qq}{ml^3}(3\cos^2\theta-1)},库仑系数乘两电量除以质量和距离立方为每秒平方；几何角因子无量纲，开平方得每秒。
+场论,29,chapters/03-field.tex,260,"\varphi(s,z)=\sum_{n=0}^{\infty} \frac{(-1)^n s^{2n}}{4^n(n!)^2}f^{(2n)}(z)",轴势的二 n 阶导数带伏特每米的二 n 次方，乘横向半径的相同次幂后，每项均为伏特。
+场论,30,chapters/03-field.tex,298,"\varphi(s,z)=\frac{\ke Q}{a} +\frac{\ke Q}{4a^3}(s^2-2z^2) +O\left(\frac{\ke|Q|(s^2+z^2)^2}{a^5}\right)",库仑系数乘电量除以半径为伏特；二阶项及四阶余项各由相应长度比的幂次乘同一电势尺度。
+场论,31,chapters/03-field.tex,324,\omega_z^2=-\frac{\ke Qq}{ma^3},库仑系数乘两电量除以质量和半径立方为每秒平方，等于角频率平方的单位。
+场论,32,chapters/03-field.tex,364,\varphi=\ke\left(\frac Qr+\frac{p_in_i}{r^2} +\frac{\mathcal Q_{ij}n_in_j}{2r^3}+\cdots\right),单极、偶极、四极量分别为库仑、库仑米、库仑米平方；各自除以相应距离幂后均为库仑每米，再乘库仑系数为伏特。
+场论,33,chapters/03-field.tex,479,r=R_0+\frac{l^2}{R_0}P_2(\cos\theta)+O(l^4/R_0^3),基准半径、间距平方除以基准半径及四阶余项均为米；勒让德多项式以方向余弦为自变量。
+场论,34,chapters/03-field.tex,712,\varphi=C-E_0(r-a^2/r)\cos\theta,常数 C 为伏特；场强乘括号内的长度为伏特，两径向项可直接相减。
+场论,35,chapters/03-field.tex,748,\varphi=\frac d{2\pi\epsilon_0}(1/r-r/a^2)\cos\theta,二维线偶极矩是线电荷密度乘间距，单位为库仑；它除以介电常数再乘逆长度得到伏特。
+场论,36,chapters/03-field.tex,788,"\phi\simeq A r^\lambda\sin(\lambda\theta), \qquad \lambda=\pi/\Omega",角比给出无量纲幂指数；展开系数 A 带伏特除以长度的该次幂，乘径向幂后为伏特。
+场论,37,chapters/03-field.tex,888,"\delta\phi_m(r,\theta)=\delta V_m(r/b)^m\cos m\theta",归一半径与角模均无量纲，内部电势误差与边缘电压系数均以伏特计。
+场论,38,chapters/04-field.tex,13,"V=V_a+(V_b-V_a)\frac{u}{\ln(b/a)},\qquad E_r=-\frac1r\frac{V_b-V_a}{\ln(b/a)}",对数坐标与半径比的对数均无量纲，给定势按该比例相加仍为伏特；势差除以半径给出伏特每米。
+场论,39,chapters/04-field.tex,130,U=-\frac12\vct p\cdot\vct E_{\rm im} =-\frac{\ke p^2}{16h^3}(1+\cos^2\theta),偶极矩乘像场为焦耳；库仑系数乘偶极矩平方除以高度立方也为焦耳。
+场论,40,chapters/04-field.tex,390,C=\frac{2q_0\ln2}{U}=8\pi\epsilon_0R\ln2,电荷除以电势为法拉；介电常数乘球半径同为法拉，对数的自变量为纯数。
+场论,41,chapters/04-field.tex,484,C=2\pi\epsilon_0R\sinh\alpha\sum_{j=1}^\infty\frac1{\sinh(j\alpha)},双曲函数与级数均无量纲；真空介电常数乘球半径为法拉。
+场论,42,chapters/04-field.tex,500,C=\pi\epsilon_0R\ln(R/\Delta)+O(\epsilon_0R),对数的自变量是两长度之比；主项与余项均以介电常数乘半径为尺度，单位为法拉。
+场论,43,chapters/04-field.tex,530,\omega^2=\frac gh-\frac{7\zeta(3)\ke q^2}{8ml^3},重力加速度除以长度为每秒平方。库仑势能除以质量和长度平方同为每秒平方，数值级数无量纲。
+场论,44,chapters/04-field.tex,625,c_{\!L}=\frac\lambda V=\frac{2\pi\epsilon_0}{\eta},线电荷密度除以电势为法拉每米；除以无量纲保角坐标差的介电常数亦为法拉每米。
+场论,45,chapters/04-field.tex,636,f_d=-\frac{\partial w}{\partial d}\bigg|_\lambda =\frac{\lambda^2d}{2\pi\epsilon_0\sqrt K},单位长度场能对偏心距求导为牛顿每米；K 为长度四次方，右式中线电荷平方除以介电常数后再乘逆长度为牛顿每米。
+场论,46,chapters/04-field.tex,741,C=\frac{8\pi\epsilon_0c}{\ln[(a+c)/(a-c)]} =\frac{4\pi\epsilon_0c}{\artanh(c/a)},对数和反双曲正切的自变量均为长度比；介电常数乘焦距参数得法拉。
+场论,47,chapters/04-field.tex,782,C=\frac{4\pi\epsilon_0c_o}{\arctan(c_o/a)},反正切的自变量是两长度之比，分子介电常数乘焦距参数为法拉。
+场论,48,chapters/04-field.tex,786,C_{\rm disk}=8\epsilon_0b,真空介电常数以法拉每米计，乘圆盘半径得法拉。
+场论,49,chapters/04-field.tex,837,\mathcal P=VI=I^2R=GV^2 =\int_\Omega\sigma|\nabla\varphi|^2\dd V,电压乘电流为瓦，电流平方乘电阻以及电导乘电压平方也为瓦；焦耳热密度积分后从瓦每立方米变为瓦。
+场论,50,chapters/04-field.tex,872,\varphi_o=-E_0(r+a^3/(2r^2))\cos\theta,匀强场乘径向长度为伏特；半径立方除以径向距离平方仍为长度。
+场论,51,chapters/04-field.tex,874,"E_r=E_0(1-a^3/r^3)\cos\theta,\quad E_\theta=-E_0(1+a^3/(2r^3))\sin\theta",括号中的半径立方比与角函数均为纯数；两个球坐标分量都以伏特每米计。
+场论,52,chapters/04-field.tex,892,(r^2-a^3/r)\sin^2\theta=C,半径平方与孔半径立方除以半径均是平方米；乘角因子后积分常数仍为平方米。
+场论,53,chapters/04-field.tex,964,\Delta R=\frac{2\pi a^3}{\sigma A^2} =\frac{2a^3}{\pi\sigma R^4},导电率的倒数为欧姆米，乘以孔半径立方除以截面积平方或管半径四次方，均为欧姆。
+场论,54,chapters/04-field.tex,966,\frac{\Delta R}{R_0}=\frac{2a^3}{HR^2}=\frac32\frac{V_h}{AH},电阻增量比无量纲；右侧分别为长度立方比和孔体积占总体积之比。
+场论,55,chapters/04-field.tex,1010,Q_a=(C_{aa}-C_{af}C_{ff}^{-1}C_{fa})V_a +C_{af}C_{ff}^{-1}Q_f,电容矩阵的消元组合仍有法拉量纲，乘受控电势得库仑；其余两矩阵相乘无量纲，再乘浮置电量也得库仑。
+场论,56,chapters/05-field.tex,16,E_n=(D_n-\epsilon_{nt}E_t)/\epsilon_{nn},介电矩阵元乘场强为库仑每平方米，与法向电位移同单位；除以法向介电矩阵元得伏特每米。
+场论,57,chapters/05-field.tex,82,\vct E_{\rm pol}=-\vct P/(3\epsilon_0),极化强度以库仑每平方米计，除以真空介电常数得伏特每米。
+场论,58,chapters/05-field.tex,223,B=a^3E_0\frac{\epsilon_i-\epsilon_m}{\epsilon_i+2\epsilon_m},介电常数分式无量纲，势展开系数 B 的单位为场强乘球半径立方，即伏特米平方。
+场论,59,chapters/05-field.tex,225,E_{\rm in}=C= \left(1-\frac{\epsilon_i-\epsilon_m}{\epsilon_i+2\epsilon_m}\right)E_0 =\frac{3\epsilon_m}{\epsilon_i+2\epsilon_m}E_0,介电常数比无量纲，内部场系数及外场均为伏特每米。
+场论,60,chapters/05-field.tex,239,\vct p=4\pi\epsilon_ma^3 \frac{\epsilon_i-\epsilon_m}{\epsilon_i+2\epsilon_m}\vct E_0,介电常数乘场强为库仑每平方米，再乘球半径立方得到库仑米，即诱导偶极矩。
+场论,61,chapters/05-field.tex,268,"\epsilon_{r,\rm eff}=1+4\pi a^3n\frac{\epsilon_r-1}{\epsilon_r+2}+O(f^2) =1+3f\frac{\epsilon_r-1}{\epsilon_r+2}+O(f^2)",数密度乘球半径立方、填充分数及介电常数之比都无量纲；有效相对介电常数为纯数。
+场论,62,chapters/05-field.tex,318,"\varphi=\frac{Q}{2\pi(\epsilon_1+\epsilon_2)r},\qquad \vct E=\frac{Q\vct e_r}{2\pi(\epsilon_1+\epsilon_2)r^2}",电量除以介电常数与距离为伏特，再除一次距离为伏特每米；单位径向矢量保持模长为一。
+场论,63,chapters/05-field.tex,359,C=2\pi R(\epsilon_1+\epsilon_2),半径乘两介电常数之和为法拉，等于电容。
+场论,64,chapters/05-field.tex,514,C_-\le C\le C_+,三个量都是同一端口的电量除以电势差，均以法拉计，故可比较上下限。
+场论,65,chapters/05-field.tex,551,c=\frac{\alpha\epsilon_1+(2\pi-\alpha)\epsilon_2}{\ln(b/a)},弧度与半径比的对数均无量纲。所得 c 与介电常数同为法拉每米，是单位轴长电容。
+场论,66,chapters/05-field.tex,741,A_l=-q\frac{(\epsilon_2-\epsilon_1)l}{\epsilon_2l+\epsilon_1(l+1)} \frac{a^{2l+1}}{d^{l+1}},介电常数的分式无量纲；半径的二 l 加一次幂除以源距的 l 加一次幂剩下长度 l 次幂，故系数的单位为库仑乘米的 l 次方。
+场论,67,chapters/05-field.tex,792,"F_{q,z}=qE_{p,z} =-\frac{2\alpha_mk_m^2q^2}{d^5} =-\frac{2k_mq^2a^3}{d^5}\gamma_1",电量乘电场为牛顿。介质中的库仑系数乘电量平方是牛顿平方米，再乘半径立方除以距离五次方得到牛顿，反射因子无量纲。
+场论,68,chapters/05-field.tex,897,\frac{427}{277}\simeq1.5415,数值为相对介电常数，是材料介电常数与参考介电常数之比；整数比及其小数近似均无量纲。
+场论,69,chapters/05-field.tex,973,\vct A=\frac{\mu_0}{4\pi r^2}\vct m\times\vct n =\frac{\mu_0\vct m\times\vct r}{4\pi r^3},磁导率乘磁偶极矩除以距离平方为特斯拉米；位置矢量替代单位矢量时分母增加一个距离因子。
+场论,70,chapters/05-field.tex,1073,\frac{E_c}{E_0}=\frac{9\kappa}{\Delta},内外场强之比无量纲；相对介电常数和由半径比构成的分母也均无量纲。
+场论,71,chapters/05-field.tex,1395,"\vct E_{\rm in}=-\beta\vct r/\epsilon_0,\quad \vct E_{\rm out}=0",径向极化系数乘半径是库仑每平方米，除以真空介电常数得伏特每米；内外同为电场分量。
+场论,72,chapters/05-field.tex,1411,\frac{\beta(r^2-a^2)}{2\epsilon_0},极化系数以库仑每立方米计，乘半径平方再除以介电常数得伏特，为相对球面的电势。
+场论,73,chapters/05-field.tex,1430,\theta_2=\arctan\frac{E_{2t}}{E_{2n}} =\arctan\frac4{\sqrt3}\simeq66.59^\circ,两场分量之比无量纲；反正切给出角度，末项按度表示同一角。
+场论,74,chapters/05-field.tex,1432,\frac{E_2}{E_1} =\sqrt{\frac3{64}+\frac14}=\frac{\sqrt{19}}8,场强之比、根号中的两个系数及最终分数均无量纲。
+场论,75,chapters/06-changing.tex,42,\mathcal E=-\frac{\dd\Phi_B}{\dd t},磁通为韦伯，其对时间的导数以韦伯每秒计，等于伏特。
+场论,76,chapters/06-changing.tex,86,\mathcal E=-\pi a^2\dot B-2\pi aB\dot a =-\frac{\dd}{\dd t}(\pi a^2B),半径平方乘磁场变化率与半径乘磁场及径向速度均为韦伯每秒，即伏特。
+场论,77,chapters/06-changing.tex,223,(\nabla\times\nabla f)_i =\epsilon_{ijk}\partial_j\partial_kf=0,纯量场依次取梯度与旋度，共有两个空间导数；两种顺序的混合导数均为原场单位除以平方米，反对称相减给同单位的零。
+场论,78,chapters/06-changing.tex,265,\vct E=-\partial_t\vct A-\nabla\varphi,磁矢势是特斯拉米，时间导数为伏特每米；电势的空间梯度也为伏特每米。
+场论,79,chapters/06-changing.tex,285,\vct A(\vct r)=\frac{\mu_0}{4\pi} \int\frac{\vct j(\vct r')}{|\vct r-\vct r'|}\dd V',电流密度乘体积再除以距离为安培，乘真空磁导率后为特斯拉米，即磁矢势。
+场论,80,chapters/06-changing.tex,462,"X=x+\frac{mv_y}{qB},\qquad Y=y-\frac{mv_x}{qB}",荷质比乘磁感应强度是回旋角频率；速度除以此频率为长度，因此导引中心两坐标均是米。
+场论,81,chapters/06-changing.tex,640,\vct E=\frac\alpha2\vct e_z\times\vct r+\text{高阶项},磁场变化率乘半径为特斯拉米每秒，即伏特每米，轴单位矢量及数因子无量纲。
+场论,82,chapters/06-changing.tex,681,\mathcal E_{AB}^{\rm straight}=\frac{\alpha a^2}{2},磁场变化率乘面积是韦伯每秒，即两端路径电动势的伏特。
+场论,83,chapters/06-changing.tex,709,-\alpha c\vct e_y,磁场变化率乘两源中心的距离尺度为特斯拉米每秒，即感生电场的伏特每米。
+场论,84,chapters/06-changing.tex,771,"\begin{aligned} E_r&=-\frac K8(2R^2-r^2)\cos\xi,& E_\theta&=\frac K8(2R^2-3r^2)\sin\xi\quad(r<R),\\ E_r&=-\frac{KR^4}{8r^2}\cos\xi,& E_\theta&=-\frac{KR^4}{8r^2}\sin\xi\quad(r>R). \end{aligned}",源系数 K 是单位径向长度的磁场变化率。内区平方长度项、外区半径四次方除以距离平方均使各场分量以伏特每米计。
+场论,85,chapters/06-changing.tex,907,\mathcal E_{A\to B}=\frac{B\omega}{2}(a+b)^2,磁场乘角频率和长度平方为韦伯每秒，即伏特。
+场论,86,chapters/06-changing.tex,948,I=\frac{BS}{L}(1-\cos\psi),磁通除以自感为韦伯每亨，即安培；角函数为纯数。
+场论,87,chapters/06-changing.tex,983,\tan\frac{\psi_c}{2}=2\psi_c,角以弧度计，两侧都是无量纲数，临界角的正切与该角本身可比较。
+场论,88,chapters/06-changing.tex,989,B^2<\frac{mgL\sin\theta}{4rh^2k_c},右侧重力乘自感除以三个长度因子，以牛顿亨每立方米计，等于特斯拉平方；角度因子和临界比例均无量纲。
+场论,89,chapters/06-changing.tex,998,\frac32mr^2\ddot\psi =mgr\sin\theta-K(1-\cos\psi)\sin\psi,转动惯量乘角加速度是牛顿米；重力臂矩和磁能尺度 K 乘角函数也均为牛顿米。
+场论,90,chapters/06-changing.tex,1032,\Delta\phi=\frac{q\Phi}{\hbar},电荷乘磁通为焦耳秒，除以约化普朗克常数得到无量纲相位，以弧度计。
+场论,91,chapters/06-changing.tex,1053,\Delta\Phi=\frac{2\pi\hbar}{|q|}=\frac h{|q|},普朗克常数除以电量为焦耳秒每库仑，即伏特秒或韦伯，等于磁通周期。
+场论,92,chapters/06-changing.tex,1157,\varphi_{B_1}-\varphi_A=\frac12B\omega a^2,磁场乘面积和角频率为韦伯每秒，即伏特，符合两个接点的电势差。
+场论,93,chapters/06-changing.tex,1168,\tau_z=-\frac12IBa^2,电流乘磁场及面积的单位为牛顿米，与轴向磁力矩一致。
+场论,94,chapters/07-transport.tex,10,"\frac{\dd}{\dd t}c(\vct r(t),t)=\partial_t c+ \dot x\partial_xc+\dot y\partial_yc+\dot z\partial_zc",局部浓度变化率为浓度每秒，各速度分量乘空间浓度梯度也为浓度每秒。
+场论,95,chapters/07-transport.tex,57,"\frac{\dd Q}{\dd t}=\int_{V(t)}s\dd V -\oint_{\partial V(t)}q(\vct v-\vct w)\cdot\vct n\,\dd S",体源密度对体积积分得到每秒的广延量，相对速度乘面积与体密度的积也有同一每秒输运量。
+场论,96,chapters/07-transport.tex,86,\frac{\mathrm D\rho}{\mathrm Dt}=-\rho\nabla\cdot\vct v,密度的随体变化率为千克每立方米每秒；速度散度为每秒，乘密度得到相同单位。
+场论,97,chapters/07-transport.tex,113,\rho c_p\partial_tT=-\nabla\cdot\vct j_Q+s_Q =\nabla\cdot(k\nabla T)+s_Q,体热容乘升温率为瓦每立方米；热流密度的散度与体热源密度同为瓦每立方米。
+场论,98,series-case.tex,12,"\int_A^B (u_x\,\dd y-u_y\,\dd x)=\psi(B)-\psi(A)",速度分量乘路径坐标微元为平方米每秒，等于单位柱长的体积流量和流函数差。
+场论,99,series-case.tex,73,\psi=U(r-a^2/r)\sin\theta,来流速度乘括号中的长度为平方米每秒；角正弦不改变流函数的单位。
+场论,100,series-case.tex,185,"F_x-\mathrm{i}F_y=\frac{\mathrm{i}\rho}{2}\oint_{C_b} w(z)^2\,\dd z",复速度平方乘弧长为立方米每秒平方；乘体密度后得千克每秒平方，即牛顿每米，与两个单位柱长力分量同量纲。
+场论,101,series-case.tex,192,"\boldsymbol F=\rho\,\boldsymbol U_\infty\times(\Gamma\boldsymbol e_z)",密度乘速度和环流的单位是千克每秒平方，即牛顿每米。叉乘单位法向只给方向，式中是单位柱长的升力。

@@ -1,0 +1,2029 @@
+\chapter{微分方程与振动}\label{ch:c2}
+
+排水、绕绳和阻力运动都可以从过程的收支关系建立微分方程。状态变量随模型选取：液面高度可直接决定出流速率，质点运动通常还需同时给出位置与速度。初始条件确定解，约束边界确定这段解的适用区间。可分离变量时应保留平衡解，采用能量降阶时应保留速度的正负支。
+
+本讲先由具体过程列式，再推导一阶线性方程和二阶常系数方程的解法。阻尼与受迫振动的解始终带入初值，分别计算瞬态、稳态以及位移峰和功率峰。接触条件或外源改变时，以边界状态连接下一段运动。
+
+
+\section{由过程建立方程}\label{sec:c2-model}
+\label{edition:sec:2-1}
+\begin{problem}
+阻力怎样进入一次动量变化？
+\end{problem}
+\begin{solution}[推导]
+微分方程来自局部过程的受力或守恒关系。状态变量、参考系和正方向确定后，对同一时间段或微元列式，再补上初始或边界条件。
+
+\subsection{状态、初值与终止事件}
+微分方程把同一时刻的状态与变化率联系起来。例如$\dot x=v$、$m\dot v=F(x,v,t)$构成两个一阶方程，也可合并为一个二阶方程。求解前须给出坐标方向、参数的物理含义和初始状态；到达边界、速度反向或接触消失时，方程的适用分支还可能改变。
+
+对于$\dot y=f(y)$，若$f$在所讨论的分支上非零，可分离为$\dd t=\dd y/f(y)$，从而
+\begin{equation}t-t_0=\int_{y_0}^{y(t)}\frac{\dd\eta}{f(\eta)}.
+\end{equation}
+积分上限随当前状态$y(t)$变化。还须单列$f(y_*)=0$对应的平衡解，因为分离时除以$f$已将它排除。边界处的积分是否收敛，还决定到达该边界所需时间是否有限。
+
+二阶方程的初态通常需要位置与速度两个条件。若方程来自能量守恒，平方根只给出速度大小，正负支还须由初始方向和转向过程选择。对于无显式时间的方程，也可设$v=v(x)$，用$\ddot x=v\dd v/\dd x$降低阶数。
+
+\Needspace{8\baselineskip}
+\subsection{由收支关系建立状态方程}
+状态变量应足以确定后续演化。质点在同一位置可以有不同速度，一般需要$(x,v)$两个量；准稳态排水的出流速率由水深决定，只需$h$。约束关系可减少独立变量，消去变量后，相应的动能、流量和几何关系仍进入方程。
+
+建立微分方程通常先写有限时间内的收支。若$Q$为某累计量，流入、流出率分别为$J_{\rm in},J_{\rm out}$，则
+\[Q(t+\Delta t)-Q(t)=\int_t^{t+\Delta t}(J_{\rm in}-J_{\rm out})\dd s.\]
+除以$\Delta t$取极限后得到$\dot Q=J_{\rm in}-J_{\rm out}$。水缸中$Q$可取体积，电容中可取电荷；对质点动量，右侧则是合力。先规定$Q$增加为正，流出项便以负号进入收支式。
+
+若$Q=Q(y)$，方程应为$Q'(y)\dot y=J(y,t)$。截面变化的水缸有$\dd V/\dd h=A(h)$，因此液面变化率的系数是当前水深处的截面积，而非总容积除以高度。系统参数改变时，局部截面函数$A(h)$仍进入同一收支方程。
+
+运动模型还包含停止或换支规则。水深降至零后不再继续排水；绕绳自由段缩至零时，质点--轻绳模型到达其几何边界；相对绕入角速度变零时，则可能开始反向相对运动。方程及初值确定一段解，事件条件确定这段解何时终止。
+
+\subsection{分离变量中的符号与唯一性}
+设液面从 $h_0$ 下降，向外体积流量为 $q(h)>0$，水缸水平截面为 $A(h)$。薄层 $[h,h+\dd h]$ 中有 $A(h)\dd h$ 的水。用当前流量排出它约需 $A(h)\dd h/q(h)$，于是降到读数 $h_1>0$ 的时间为
+\[
+ t(h_1)=\int_{h_1}^{h_0}\frac{A(h)}{q(h)}\,\dd h.
+\]
+靠近底部时，若 $A(h)\sim A_* (h/h_*)^m$、$q(h)\sim q_* (h/h_*)^n$，低处的时间由 $\int h^{m-n}\dd h$ 决定。指数 $m-n>-1$ 时剩余时间有限；等于 $-1$ 时每再把水深减半，都要经历趋于同一常数的时间；小于 $-1$ 时，越到低处，减半所需的时间越长。
+
+同一个思路适用于速度趋近终值的过程。取 $y=v_T-v>0$ 表示速度差，若 $-\dot y=ky$，从 $y$ 降至 $y/2$ 总需 $(\ln2)/k$。有限时刻的读数可以很接近终值，精确达到它要经过无限多个这样的时段。习题~\ref{ex:c2-h5}将用一种随流量改变的孔口规律比较这两类末段。
+
+\begin{statementwithdiagram}
+\begin{example}[水缸泄水]\label{ex:c2-e1}\hypertarget{edq-33}{}
+竖直水缸的水平截面积为常数$S_0$，初始水深$h_0$。底部开一面积$S\ll S_0$的小孔，两处均通大气，忽略黏性和收缩，采用准稳态理想流模型。求水深$h(t)$及排空时间$T$。 见图~\ref{fig:c2-e1-q}。
+\end{example}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\fill[highlightFill](0,.45)rectangle(3,2.5);\draw[physMain,thick](0,3.2)--(0,.45)--(2.87,.45);\draw[physMain,thick](3,.55)--(3,3.2);\draw[curve](0,2.5)--(3,2.5);\draw[axis](3,.45)--(4,.45)node[right]{$v$};\draw[guide](-.4,.45)--(0,.45);\draw[<->](-.4,.45)--(-.4,2.5)node[midway,left]{$h$};\node at(1.5,1.5){$S_0$};\node[right]at(3.1,.9){孔面积$S$};
+\end{tikzpicture}
+\caption{高度向上量，孔口流速向外，液面下降。}\label{fig:c2-e1-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-33}{}
+未知量是液面高度$h(t)$。图~\ref{fig:c2-e1-q}中的小孔面积远小于液面面积，使液面动能可在首阶忽略；两处压强相同，重力势差主要转为出口动能。先由伯努利关系求当前水深下的出流速度，再以体积连续性把它转成液面下降率。
+
+
+相同一段时间内，流出体积等于液面下降减少的体积。按图~\ref{fig:c2-e1-s}的方向，
+\[S_0\dot h=-Sv,\qquad v\simeq\sqrt{2gh}.
+\]
+因此$\dot h=-(S/S_0)\sqrt{2gh}$，负号来自$h$向上而水面向下。分离变量并在两端同时代入初态，
+\begin{align*}
+\int_{h_0}^{h(t)}h^{-1/2}\dd h
+&=[2\sqrt h]_{h_0}^{h(t)}\\
+&=-\frac S{S_0}\sqrt{2g}\int_0^t\dd s
+=-\frac S{S_0}\sqrt{2g}\,t,\\
+\sqrt{h(t)}&=\sqrt{h_0}-\frac S{S_0}\sqrt{\frac g2}\,t.
+\end{align*}
+故在$0\le t\le T$上，
+\[\boxed{h(t)=h_0(1-t/T)^2,\qquad
+T=\frac{S_0}{S}\sqrt{\frac{2h_0}g}}.
+\]
+解中的 $\sqrt h$ 是随时间匀速降低的量。若在缸壁从孔口高度起依次画 $h_0,h_0/4,h_0/16$ 三道刻线，液面经过后两道的时刻分别为 $T/2$ 和 $3T/4$。再往下每次把水深降为四分之一，所需时间也跟着减半；这些时段的几何级数之和就是 $T$。
+
+若不忽略液面速度，但仍采用同一理想准稳态模型，令 $\varepsilon=S/S_0<1$。连续性给出液面速度大小 $u=\varepsilon v$，伯努利关系 $v^2-u^2=2gh$ 给出 $v=\sqrt{2gh/(1-\varepsilon^2)}$，因此 $\dot h=-\varepsilon\sqrt{2gh/(1-\varepsilon^2)}$。分离变量后，时间积分只是原积分乘以 $\sqrt{1-\varepsilon^2}$，
+\[
+T_{\rm finite}=\frac{\sqrt{1-\varepsilon^2}}{\varepsilon\sqrt{2g}}
+\int_0^{h_0}h^{-1/2}\dd h
+=\frac{\sqrt{1-\varepsilon^2}}{\varepsilon}\sqrt{\frac{2h_0}{g}}.
+\]
+这个修正改变时间的系数，仍保留 $q(h)\propto\sqrt h$。若孔口接上一段细管，低流量时黏性压降可以正比于流量，末段的时间规律便会改变。
+
+
+理想水缸在 $t=T$ 时刚好排空，此后 $h=0$。
+
+图~\ref{fig:c2-e1-s}中流出体积微元为$Sv\dd t$，液面减少体积为$-S_0\dd h$。底部附近$v\to0$，但$\dd t\propto h^{-1/2}\dd h$的奇性可积，所以排空仍在有限时间完成。整个过程的平均出流速度为初始出口速度的一半，因为排出总体积$S_0h_0$除以$ST$正好等于$\sqrt{2gh_0}/2$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\fill[highlightFill](0,.45)rectangle(3,2.5);\draw[physMain,thick](0,3.2)--(0,.45)--(2.87,.45);\draw[physMain,thick](3,.55)--(3,3.2);\draw[curve](0,2.5)--(3,2.5);\draw[axis](3,.45)--(4,.45)node[right]{$v$};\draw[guide](-.4,.45)--(0,.45);\draw[<->](-.4,.45)--(-.4,2.5)node[midway,left]{$h$};\node at(1.5,1.5){$S_0$};\node[right]at(3.1,.9){孔面积$S$};\draw[axis](1.5,2.5)--(1.5,1.8)node[right]{$-\dot h$};\node[right]at(4.7,2.4){$S_0(-\dot h)=Sv$};
+\end{tikzpicture}
+\caption{体积流率联系液面下降与孔口流速。}\label{fig:c2-e1-s}
+\end{figure}
+\end{solution}
+
+\Needspace{8\baselineskip}
+\end{solution}
+\begin{limitcheck}
+线性阻力系数 $b$ 的量纲为质量除以时间。时间远短于 $m/b$ 时，可先用初速度计算首个阻力冲量。动量变化是力对时间的积分，阻力时间常数加倍且初动量固定时，同一短观测窗中的相对损失约减半；在许多个时间常数以后剩余动量趋零。
+\end{limitcheck}
+\begin{olympiadext}
+让滑块离开推手后只受与速度成正比的阻力，比较窗口起点和终点所记录的动量。水平滑块受线性阻力，求头一个时间常数内损失的动量比例。（提示：积分 $\dot p=-(b/m)p$，见图~\ref{edition:variant:2-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$bt/m$};\draw[axis](0,0)--(0,1.65)node[above]{$p/p_0$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(exp(-2*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{线性方程与初始条件}\label{sec:c2-linear}
+\label{edition:sec:2-2}
+\begin{problem}
+平衡量变化后，应以哪个值作为指数弛豫的终点？
+\end{problem}
+\begin{solution}[推导]
+初态确定线性方程自由响应中的常数。变量分离和积分因子按方程形式选择，初值可直接放进积分上下限，同时保留除法可能丢失的常数解。
+
+\subsection{线性、齐次与阶数}
+未知函数及其各阶导数只以一次形式出现，且相乘的系数不依赖未知函数时，方程才是线性的。系数可以依赖自变量，例如$y^{\prime\prime}+a(x)y^{\prime}+b(x)y=f(x)$仍是线性方程；$(y^{\prime})^2$、$\sin y$或$yy^{\prime}$则是非线性项。方程的阶由其中出现的最高阶导数决定。
+
+设线性算子$\mathcal L[y]=y^{\prime\prime}+ay^{\prime}+by$。若$y_h$满足$\mathcal L[y_h]=0$，$y_p$满足$\mathcal L[y_p]=f$，则$y_h+y_p$满足原非齐次方程。两个非齐次解之差为齐次解，因此一般解可写为$y=y_h+y_p$。线性组合的外源按同样系数组合；同一外源下的全部解因此构成$y_p+y_h$这一族。
+
+\subsection{一阶线性方程的积分因子}
+在$p,q$连续的区间上，考虑初值问题$y'+p(x)y=q(x)$、$y(x_0)=y_0$。寻找非零函数$\mu$，使左侧乘上它后成为乘积导数：
+\[
+ \mu y'+\mu p y=(\mu y)'=\mu y'+\mu' y.
+\]
+比较$y$的系数，得到$\mu'=p\mu$。取$\mu(x_0)=1$的正解，分离变量并带入初值积分：
+\[
+ \int_1^{\mu(x)}\frac{\dd u}{u}=\int_{x_0}^xp(\xi)\dd\xi,
+ \qquad \mu(x)=\exp\left(\int_{x_0}^xp(\xi)\dd\xi\right).
+\]
+原方程于是化为$(\mu y)'=\mu q$。从$x_0$积到$x$，
+\[
+ \mu(x)y(x)-y_0=\int_{x_0}^x\mu(\eta)q(\eta)\dd\eta,
+\]
+除以始终为正的$\mu(x)$，得到
+\[
+ y(x)=\frac{y_0}{\mu(x)}+
+ \frac1{\mu(x)}\int_{x_0}^x\mu(\eta)q(\eta)\dd\eta.
+\]
+第一项承载初态，第二项累计外源。归一化使$\mu(x_0)=1$；乘上任一非零常数也给出相同的$y$。当$q=0$时，解为$y_0/\mu(x)$，其中自然包含$y_0=0$的恒零解。
+
+若方程不显含未知函数本身，例如$y''+p(x)y'=q(x)$，可先设$u=y'$。用积分因子求出$u$后，再由$y(x)=y(x_0)+\int_{x_0}^xu(\eta)\dd\eta$求$y$。两个初值分别确定导数和函数值。若方程不显含自变量，则可尝试设$v=v(y)$，此时$y''=v\dd v/\dd y$，按变换后的方程继续求解。
+
+当已知系数的积分无法化成初等函数时，带固定初值边界的积分式仍确定了初值解，也可用于研究其符号、单调性和渐近行为。另作近似时，保留积分限并分析相应误差。
+
+\begin{statementwithdiagram}
+\begin{example}[变化系数的衰减与降阶]\label{ex:c2-e4}\hypertarget{edq-34}{}
+求解：(1)$y^{\prime}=-(a+bx)y$，$y(0)=y_0$；(2)$y^{\prime\prime}+p(x)y^{\prime}=0$，$y(x_0)=Y_0,y^{\prime}(x_0)=V_0$。讨论第一式中$b>0$时的图形，并说明第二式怎样降低阶数。 见图~\ref{fig:c2-e4-q}。
+\end{example}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.00000cm,y=1.38462cm]\draw[axis](0,0)--(3.25,0)node[right]{$x$};\draw[axis](0,0)--(0,1.3)node[above]{$y/y_0$};\draw[curve,domain=0:3,samples=101]plot(\x,{exp(-.5*\x-.25*(\x)^2)});\end{scope}
+\end{tikzpicture}
+\caption{例示$a,b>0$时的非匀速指数衰减。}\label{fig:c2-e4-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-34}{}
+第一式可直接分离，但积分因子法能同时包含零初态。第二式中未知函数本身没有出现，适合把导数$y'$作为新未知量。图~\ref{fig:c2-e4-q}的示意曲线只代表某一组参数，单调性仍须由系数$a+bx$及$y$的符号判断。
+
+
+第一式的积分因子为 $\mu(x)=\exp[\int_0^x(a+b\xi)\dd\xi]=\exp(ax+bx^2/2)$。按链式法则，$\mu'=(a+bx)\mu$，所以原方程乘以它后化为
+\[
+(\mu y)'=\mu y'+\mu'y=\mu[y'+(a+bx)y]=0.
+\]
+从 $0$ 积到 $x$，$\mu(x)y(x)-\mu(0)y_0=0$；利用 $\mu(0)=1$，得到
+\[\boxed{y(x)=y_0\exp(-ax-bx^2/2)}.
+\]
+若由$\dd y/y=-(a+bx)\dd x$求解，要补回被除法排除的$y_0=0$解；积分因子法自然包含它。图~\ref{fig:c2-e4-s}画出对数幅值，$\ln|y/y_0|=-ax-bx^2/2$是抛物线，只有$b=0$时才是直线。若$a+bx$变号，$y$的单调性也随之改变，增长与衰减的区间由此分别确定。
+
+第二式不显含 $y$，令 $u=y'$，得到 $u'+p(x)u=0$。记 $P(x)=\int_{x_0}^xp(\xi)\dd\xi$，则 $P'=p$，乘积求导给出 $(\ee^Pu)'=\ee^P(u'+pu)=0$。积分并用 $P(x_0)=0,u(x_0)=V_0$，得 $\ee^{P(x)}u(x)=V_0$，即
+\[u(x)=V_0\exp\left[-\int_{x_0}^x p(\xi)\dd\xi\right],
+\]
+\[\boxed{y(x)=Y_0+V_0\int_{x_0}^x
+\exp\left[-\int_{x_0}^{\eta}p(\xi)\dd\xi\right]\dd\eta}.
+\]
+这里第二次积分用了 $y(x)-Y_0=\int_{x_0}^xu(\eta)\dd\eta$，两个初值分别确定两个常数。若 $p=\gamma>0$，外层积分可继续计算：
+\[
+y-Y_0=V_0\int_{x_0}^x\ee^{-\gamma(\eta-x_0)}\dd\eta
+=V_0\left[-\frac1\gamma\ee^{-\gamma(\eta-x_0)}\right]_{x_0}^x
+=\frac{V_0}{\gamma}[1-\ee^{-\gamma(x-x_0)}].
+\]
+导数趋于零而函数趋于另一个常数，这与直接把 $y$ 本身当作衰减指数不同。
+
+
+对第一式，设 $y_0\ne0$，在不变号的解分支上分离变量积分，也有 $\ln|y(x)/y_0|=-ax-bx^2/2$。
+指数式从而保留初态符号。$b>0$时可配方为$-b(x+a/b)^2/2+a^2/(2b)$；若允许整个实轴，幅度在$x=-a/b$最大，峰两侧的幅度随离峰距离增加而下降。图~\ref{fig:c2-e4-s}画出的对数幅值斜率为$-(a+bx)$，可以直接读出这种转折。
+
+对第二式求导验证，变上限积分给出 $y'=V_0\ee^{-P(x)}$，再按链式法则求导得 $y''=-V_0\ee^{-P(x)}P'(x)=-p(x)y'$。因此即使 $p$ 没有初等原函数，积分式仍完整满足原方程和两个初值。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.00000cm,y=1.00000cm]\draw[axis](0,0)--(3.25,0)node[right]{$x$};\draw[axis](0,-4)--(0,0.3)node[above]{$\ln|y/y_0|$};\draw[curve,domain=0:3,samples=101]plot(\x,{-.5*\x-.25*(\x)^2});\end{scope}\node[right]at(3.5,-1){局部斜率$=-(a+bx)$};
+\end{tikzpicture}
+\caption{对数幅值的斜率由位置相关系数决定。}\label{fig:c2-e4-s}
+\end{figure}
+\end{solution}
+\subsection{常系数齐次方程的三种根}
+对$y^{\prime\prime}+ay^{\prime}+by=0$，设$y=\ee^{\lambda x}$，得到特征方程$\lambda^2+a\lambda+b=0$。若两根不等，通解为$C_1\ee^{\lambda_1x}+C_2\ee^{\lambda_2x}$。重根$\lambda=-a/2$时，第二个独立解为$x\ee^{\lambda x}$，所以
+\[y=(C_1+C_2x)\ee^{-ax/2}.
+\]
+若$\lambda=-a/2\pm \mathrm{i}\omega$，$\omega=\sqrt{b-a^2/4}>0$，实通解为
+\[y=\ee^{-ax/2}(C_1\cos\omega x+C_2\sin\omega x).
+\]
+复指数形式与实三角形式完全等价，常数须由初态确定；当要求$y$实值时，复指数的两个系数互为共轭。不同根型由判别式$a^2-4b$决定，共轭复根对应上式的实振荡解。
+
+\Needspace{8\baselineskip}
+\subsection{特征根与独立解的来源}
+把指数$\ee^{\lambda t}$代入常系数线性方程，所有导数只产生$\lambda$的幂，因而微分方程化成特征多项式。这种简化依赖系数恒定；变系数方程按其系数结构选取变换或积分因子。
+
+若二阶算子可因式分解为$(D-\lambda_1)(D-\lambda_2)$，可先设$z=y'-\lambda_2y$，原方程成为$z'-\lambda_1z=0$。乘$\ee^{-\lambda_1t}$后，$(\ee^{-\lambda_1t}z)'=0$，故$z=A\ee^{\lambda_1t}$。再解关于$y$的一阶方程：
+\[(\ee^{-\lambda_2t}y)'=A\ee^{(\lambda_1-\lambda_2)t}.\]
+两根不同时，右侧的原函数为$A\ee^{(\lambda_1-\lambda_2)t}/(\lambda_1-\lambda_2)$，因此
+\[y=\frac{A}{\lambda_1-\lambda_2}\ee^{\lambda_1t}+B\ee^{\lambda_2t}.\]
+将$A/(\lambda_1-\lambda_2)$、$B$重记为两个独立常数，便得到两指数通解。两根相同为$\lambda$时，上式改为$(\ee^{-\lambda t}y)'=A$，积分得到$\ee^{-\lambda t}y=At+B$，即$y=(At+B)\ee^{\lambda t}$。重根第二解的时间因子来自一次独立积分。
+
+也可从两根靠拢的极限看出重根结构：
+\[\frac{\ee^{(\lambda+\epsilon)t}-\ee^{\lambda t}}{\epsilon}
+\longrightarrow t\ee^{\lambda t}.\]
+直接令两个指数相同会把原来的两维解空间错误压成一维，取这个差商则保留了第二个独立方向。
+
+当根为$\sigma\pm \mathrm{i}\omega$时，由Euler公式得到$\ee^{\sigma t}\cos\omega t$和$\ee^{\sigma t}\sin\omega t$两个实独立解。实部决定包络增长或衰减，虚部决定振荡频率。对阻尼振子，根为$-\gamma\pm\sqrt{\gamma^2-\omega_0^2}$。因此有无振荡取决于判别式，而能否从某一侧穿越零点还取决于两种模态的系数，也就是初值。
+
+初值应在通解上代入求出两个常数。若写成$\ee^{-\gamma t}(A\cos\omega_dt+B\sin\omega_dt)$，零时刻导数为$-\gamma A+\omega_dB$，其中包络的导数不可遗漏。下面统一用同一初态比较三类阻尼，使根型变化与初态变化分开。
+
+\begin{statementwithdiagram}
+\begin{example}[同一初态下的三种阻尼]\label{ex:c2-e5}\hypertarget{edq-35}{}
+振子满足$\ddot x+2\gamma\dot x+\omega_0^2x=0$，其中$\gamma\ge0$、$\omega_0>0$，初态$x(0)=0,\dot x(0)=v_0$。分别求$\gamma<\omega_0$、$\gamma=\omega_0$和$\gamma>\omega_0$时的解；包括无阻尼情形。见图~\ref{fig:c2-e5-q}。
+\end{example}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[physMain,thick](0,-.05)--(0,2.1);
+\draw[physMain,thick](0,1.4)--(.3,1.4)--(.45,1.65)--(.7,1.15)--(.95,1.65)--(1.2,1.15)--(1.45,1.65)--(1.7,1.15)--(1.85,1.4)--(2.5,1.4);
+\draw[physMain](2.5,.9)rectangle(3.4,1.95);\node at(2.95,1.4){$m$};
+\draw[physMain](0,.35)--(.75,.35);\draw[physMain](.75,.1)rectangle(1.45,.6);\draw[physMain,thick](1.05,.16)--(1.05,.54);
+\draw[physMain](1.05,.35)--(2.95,.35)--(2.95,.9);
+\node[above]at(1.1,1.8){$k=m\omega_0^2$};\node[below]at(1.15,0){$b=2m\gamma$};
+\draw[axis](3.4,1.4)--(4.7,1.4)node[right]{$v_0$};
+\draw[axis](2.5,-.7)--(4.9,-.7)node[right]{$x$};
+\end{tikzpicture}
+\caption{弹簧与黏性阻尼器并联，阻尼力为$-b\dot x$；图示初态$x=0,\dot x=v_0$。}\label{fig:c2-e5-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-35}{}
+三种阻尼使用相同初态$x(0)=0,\dot x(0)=v_0$，图~\ref{fig:c2-e5-q}中的阻尼器系数为$2m\gamma$。按特征根分别写出两个独立自由解，再用这两个初值确定常数；临界阻尼须采用重根通解。
+
+
+特征方程为 $s^2+2\gamma s+\omega_0^2=0$，根为 $s=-\gamma\pm\sqrt{\gamma^2-\omega_0^2}$。欠阻尼时，记 $\omega_d=\sqrt{\omega_0^2-\gamma^2}$，实通解为 $x=\ee^{-\gamma t}(A\cos\omega_dt+B\sin\omega_dt)$。对乘积求导，
+\[
+\dot x=\ee^{-\gamma t}\left[-\gamma(A\cos\omega_dt+B\sin\omega_dt)
+-A\omega_d\sin\omega_dt+B\omega_d\cos\omega_dt\right].
+\]
+由 $x(0)=A=0$、$\dot x(0)=-\gamma A+\omega_dB=v_0$，得 $B=v_0/\omega_d$，因此
+\[\boxed{x(t)=\frac{v_0}{\omega_d}\ee^{-\gamma t}\sin\omega_dt}.
+\]
+当$\gamma=0$时退化为$x=(v_0/\omega_0)\sin\omega_0t$，这也可由两个纯虚特征根直接得到。
+
+临界阻尼为重根 $-\omega_0$，通解 $(A+Bt)\ee^{-\omega_0t}$。乘积求导为 $\dot x=[B-\omega_0(A+Bt)]\ee^{-\omega_0t}$，初态给出 $A=0$、$B-\omega_0A=v_0$，故
+\[\boxed{x(t)=v_0t\ee^{-\omega_0t}}.
+\]
+过阻尼时记 $\delta=\sqrt{\gamma^2-\omega_0^2}$，两根为 $-\gamma\pm\delta$。通解写成 $x=C_+\ee^{(-\gamma+\delta)t}+C_-\ee^{(-\gamma-\delta)t}$，代入两个初值，
+\[
+C_++C_-=0,\qquad
+(-\gamma+\delta)C_++(-\gamma-\delta)C_-=v_0.
+\]
+先用 $C_-=-C_+$，第二式化为 $2\delta C_+=v_0$，所以 $C_+=v_0/(2\delta)$、$C_-=-v_0/(2\delta)$，得到
+\[\boxed{x(t)=\frac{v_0}{2\delta}
+\left[\ee^{(-\gamma+\delta)t}-\ee^{(-\gamma-\delta)t}\right]
+=\frac{v_0}{\delta}\ee^{-\gamma t}\sinh\delta t}.
+\]
+因为$\delta<\gamma$，过阻尼式两项都随时间衰减。图~\ref{fig:c2-e5-s}用相同初始斜率画出三条曲线：欠阻尼允许穿过零点，临界和过阻尼在$v_0>0$时从右侧趋近原点。
+
+
+两个根均为负，但较慢模态的衰减率是 $\gamma-\delta$。有理化得 $\gamma-\delta=\omega_0^2/(\gamma+\delta)$，在 $\gamma\gg\omega_0$ 时约为 $\omega_0^2/(2\gamma)$，并不随阻尼增大而一直加快。
+
+欠阻尼第一正零点为$\pi/\omega_d$；临界和过阻尼在$v_0>0,t>0$时均为正。图~\ref{fig:c2-e5-s}因此具有共同初始斜率，却有不同的穿越性质。两个极限中$\sin(\omega_dt)/\omega_d$和$\sinh(\delta t)/\delta$都趋于$t$，保留了重根的第二独立解。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[axis](0,0)--(6.2,0)node[right]{$\omega_0t$};\draw[axis](0,-.6)--(0,1.2)node[above]{$\omega_0x/v_0$};\draw[curve] plot[domain=0:6,samples=121] ({\x},{exp(-.2*\x)*sin(deg(sqrt(.96)*\x))/sqrt(.96)});\draw[auxLine,dashed] plot[domain=0:6,samples=121] ({\x},{\x*exp(-\x)});\draw[auxLine,dotted] plot[domain=0:6,samples=121] ({\x},{(exp((-1.5+sqrt(1.25))*\x)-exp((-1.5-sqrt(1.25))*\x))/(2*sqrt(1.25))});
+\end{tikzpicture}
+\caption{实线、虚线、点线分别取$\gamma/\omega_0=0.2,1,1.5$，初始斜率相同。}\label{fig:c2-e5-s}
+\end{figure}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+冷却系数是时间的倒数，温差而非绝对温度按指数衰减。初始温差为零时系统保持平衡。以环境温度为基准时，样品剩余温差除以初始温差只依赖时间与热弛豫时间之比；在经历了许多个弛豫时间之后，样品和环境的温差渐近消失。
+\end{limitcheck}
+\begin{olympiadext}
+样品最初与旧环境达到热平衡，瞬间移入新恒温槽，两槽温度在各自的测量期间保持不变。环境温度突然升高 $\Delta T$，求样品升温达到 $0.9\Delta T$ 的时刻。（提示：以新环境温度与样品温度之差列方程，见图~\ref{edition:variant:2-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$t/\tau$};\draw[axis](0,0)--(0,1.65)node[above]{$\Delta T_s/\Delta T$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1-exp(-3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{非齐次方程与外力响应}\label{sec:c2-forcing}
+\label{edition:sec:2-3}
+\begin{problem}
+短脉冲停止后，系统还保留多少响应？
+\end{problem}
+\begin{solution}[推导]
+外力决定特解的形式，初态决定齐次解的系数。先求响应结构，再用初始条件连接两部分，才能区分短时建立过程与长期稳态。
+
+图~\ref{fig:c2-characteristic-roots}将三类根画在复平面上。根的实部决定指数衰减，虚部决定振荡；重复实根还须配上$t\ee^{rt}$才能补足第二个独立解。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}
+\draw[axis](-2,0)--(.5,0)node[right]{$\Re r$};\draw[axis](0,-1.15)--(0,1.25)node[above]{$\Im r$};
+\fill(-1.7,0)circle(1.8pt)node[below]{$r_-$};\fill(-.6,0)circle(1.8pt)node[below]{$r_+$};\node at(-.8,-1.65){两个负实根};
+\end{scope}
+\begin{scope}[shift={(3.7,0)}]
+\draw[axis](-2,0)--(.5,0)node[right]{$\Re r$};\draw[axis](0,-1.15)--(0,1.25)node[above]{$\Im r$};
+\draw[physMain,thick](-1.2,0)circle(.10);\fill(-1.2,0)circle(1pt)node[below=4pt]{$-\omega_0$};\node at(-.8,-1.65){重负实根};
+\end{scope}
+\begin{scope}[shift={(7.4,0)}]
+\draw[axis](-2,0)--(.5,0)node[right]{$\Re r$};\draw[axis](0,-1.15)--(0,1.25)node[above]{$\Im r$};
+\draw[guide](-1,-.85)--(-1,.85);\fill(-1,.85)circle(1.8pt)node[left]{$-\gamma+\ii\omega_d$};\fill(-1,-.85)circle(1.8pt)node[left]{$-\gamma-\ii\omega_d$};\node at(-.8,-1.65){共轭复根};
+\end{scope}
+\end{tikzpicture}
+\caption{阻尼振子的特征根：过阻尼、临界阻尼与欠阻尼。}\label{fig:c2-characteristic-roots}
+\end{figure}
+
+\subsection{待定系数与共振重数}
+多项式、指数以及正弦余弦在反复求导后仍属于同一有限维函数族，可以用有限个未知系数构造特解。设$\mathcal L=D^2+aD+b$，$D=\dd/\dd x$。若外源为$P_n(x)\ee^{\eta x}$，令$y=\ee^{\eta x}Q(x)$。连续两次使用乘积法则，得到
+\[
+ y'=\ee^{\eta x}(Q'+\eta Q),\qquad
+ y''=\ee^{\eta x}(Q''+2\eta Q'+\eta^2Q).
+\]
+将这两式代回算子，并按$Q''$、$Q'$、$Q$收集系数，得到
+\begin{equation}\mathcal L[\ee^{\eta x}Q]=\ee^{\eta x}
+\left[Q''+(2\eta+a)Q'+(\eta^2+a\eta+b)Q\right].
+\end{equation}
+这一代换使算子中的$D$替成$D+\eta$。若$\eta$不是特征根，$Q$的常数项系数非零，可取$n$次多项式匹配外源；若为单根，算子含一个$D$因子，多项式次数降低一次，试探式需多乘$x$；若为二重根，则含$D^2$，需多乘$x^2$。多出的低次项属于齐次解，其系数并入齐次常数，故统一写成
+\[y_p=x^s\ee^{\eta x}Q_n(x),\qquad
+s=\eta\text{作为特征根的重数，取 }0,1,2.
+\]
+三角外源可写成复指数的实部。对于$\ee^{\eta x}[P_l(x)\cos\omega x+P_n(x)\sin\omega x]$，试探式同时含正弦与余弦，两个多项式均取次数$\max(l,n)$，再乘$x^s$；$s$由复数$\eta+\mathrm{i}\omega$的特征根重数决定。求导会使正弦、余弦相互转换，保留两项才能匹配全部系数。求出任一特解后，将两个自由常数留在齐次解中，由初值确定。
+
+\subsection{一般外源的常数变易法}
+待定系数适用于上述有限维函数族。对一般外源$f(x)$，可用常数变易法。若$y_1,y_2$是两个齐次独立解，$W=y_1y_2'-y_1'y_2\ne0$，令$y_p=u_1y_1+u_2y_2$并附加$u_1'y_1+u_2'y_2=0$。于是
+\[y_p'=u_1y_1'+u_2y_2',\qquad
+y_p''=u_1'y_1'+u_2'y_2'+u_1y_1''+u_2y_2''.\]
+代入方程时，含$u_j$的项因齐次方程相消，留下
+\[u_1'y_1+u_2'y_2=0,\qquad u_1'y_1'+u_2'y_2'=f.\]
+前式乘$y_2'$、后式乘$y_2$再相减，可解$u_1'$；消去$u_1'$同理解$u_2'$，得
+\[u_1'=-\frac{y_2f}{W},\qquad u_2'=\frac{y_1f}{W}.
+\]
+积分常数统一并入齐次解。外源为脉冲或分段函数时，按时间边界拼接往往比把每一段常数全部重写更清楚。
+
+\begin{statementwithdiagram}
+\begin{example}[特解何时需要乘自变量]\label{ex:c2-e6}\hypertarget{edq-36}{}
+分别构造下列方程的一个特解，并写出通解：(1)$y^{\prime\prime}-2y^{\prime}+y=\ee^x$；(2)$y^{\prime\prime}+y=\cos x$；(3)$y^{\prime\prime}+y=x^2\ee^x$。说明三式中指数或复指数与特征根的关系。 见图~\ref{fig:c2-e6-q}。
+\end{example}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[axis](-1.5,0)--(2,0)node[right]{$\Re\lambda$};\draw[axis](0,-1.6)--(0,1.8)node[above]{$\Im\lambda$};\fill(1,0)circle(2pt)node[above]{$1$：重根};\fill(0,1)circle(1.5pt)node[left]{$i$};\fill(0,-1)circle(1.5pt)node[left]{$-i$};\node[right,align=left]at(2.7,.7){第一式：$\eta=1$\\[6pt]第二式：$\eta+\mathrm{i}\omega=i$\\[6pt]第三式：$\eta=1\ne\pm i$};
+\end{tikzpicture}
+\caption{用外源对应的复指数与各方程的特征根比较，重数决定试探式的补因子。}\label{fig:c2-e6-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-36}{}
+先将外源对应的指数与特征根比较，再选试探函数。图~\ref{fig:c2-e6-q}中的第一式是实指数二重重合，第二式是复指数单根重合，第三式则没有重合。三种情况需要乘的$x$次数不同，取错后会把试探特解变成齐次解。
+
+
+第一式的特征多项式是 $(\lambda-1)^2$，外源指数 $\eta=1$ 为二重根。图~\ref{fig:c2-e6-s}中设 $y=\ee^xu$，乘积求导为 $y'=\ee^x(u+u')$、$y''=\ee^x(u+2u'+u'')$。代回左端，括号内 $u+2u'+u''-2(u+u')+u=u''$，所以 $u''=1$。依次积分得 $u'=x+C_2$、$u=x^2/2+C_2x+C_1$，通解为
+\[y=\ee^x\left(C_1+C_2x+\frac{x^2}{2}\right).
+\]
+第二式的特征根为 $\pm i$，外源 $\cos x$ 对应 $i$，是单根共振。取完整试探 $y_p=x(A\cos x+B\sin x)$，逐次求导，
+\[
+\begin{aligned}
+y_p'&=A\cos x+B\sin x+x(-A\sin x+B\cos x),\\
+y_p''&=2(-A\sin x+B\cos x)-x(A\cos x+B\sin x).
+\end{aligned}
+\]
+因此 $y_p''+y_p=-2A\sin x+2B\cos x$，匹配外源得 $A=0,B=1/2$，通解为
+\[y=C_1\cos x+C_2\sin x+\frac x2\sin x.
+\]
+第三式中 $1$ 不是 $\lambda^2+1$ 的根，可令 $y_p=\ee^xQ_2(x)$。乘积求导为 $y_p'=\ee^x(Q_2+Q_2')$、$y_p''=\ee^x(Q_2+2Q_2'+Q_2'')$，约去指数因子后得 $Q_2''+2Q_2'+2Q_2=x^2$。设 $Q_2=Ax^2+Bx+C$，则 $Q_2'=2Ax+B$、$Q_2''=2A$；代入并收集幂次为
+\[
+2Ax^2+(4A+2B)x+(2A+2B+2C)=x^2.
+\]
+比较系数，依次得到 $A=1/2$、$B=-2A=-1$、$C=-A-B=1/2$，因此
+\[y=C_1\cos x+C_2\sin x+\ee^x\left(\frac{x^2}{2}-x+\frac12\right).
+\]
+这里第一式若只乘一次$x$，所得函数仍是齐次解，代回后左边为零；第二式若只猜$A\cos x$也有同样问题。所需的$x$次幂由特征根的重数决定。
+
+
+图~\ref{fig:c2-e6-s}中的算子降阶与系数匹配给出的只是特解；通解中的两项齐次模态仍要保留，以便以后施加任意两个初值。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\node[draw,align=center]at(0,1){$y=\ee^xu$\\$(D-1)^2y=\ee^xu^{\prime\prime}$};\node[draw,align=center]at(4.7,1){$y_p=Ax\sin x$\\$(D^2+1)y_p=2A\cos x$};\draw[axis](0,.3)--(0,-.7)node[below]{$u=x^2/2$};\draw[axis](4.7,.3)--(4.7,-.7)node[below]{$A=1/2$};
+\end{tikzpicture}
+\caption{把试探特解代回算子，分别剩下常数与余弦外源。}\label{fig:c2-e6-s}
+\end{figure}
+\end{solution}
+\subsection{因果响应与完整初值解}
+对$\ddot x+2\gamma\dot x+\omega_0^2x=f(t)$，定义单位初速响应$G(t)$：正时间内满足齐次方程，$G(0)=0,G'(0)=1$。沿用前面三类阻尼解，记$\omega_d=\sqrt{\omega_0^2-\gamma^2}$、$\delta=\sqrt{\gamma^2-\omega_0^2}$，分别在欠阻尼和过阻尼情形使用，则
+\begin{equation}\label{eq:c2-G}
+G(t)=\begin{cases}
+\ee^{-\gamma t}\sin(\omega_dt)/\omega_d,&\gamma<\omega_0,\\
+t\ee^{-\omega_0t},&\gamma=\omega_0,\\
+\ee^{-\gamma t}\sinh(\delta t)/\delta,&\gamma>\omega_0.
+\end{cases}
+\end{equation}
+负时间取$G(t)=0$。时刻$s$的一小段加速度外源$f(s)\dd s$使速度增加$f(s)\dd s$；经过$t-s$后，它的位移贡献为$G(t-s)f(s)\dd s$。线性叠加全部过去的输入，得到零初态响应
+\[
+ z(t)=\int_0^tG(t-s)f(s)\dd s.
+\]
+在$f$连续的区间逐次求导，端点项分别含$G(0)$和$G'(0)$：
+\[
+ z'=G(0)f(t)+\int_0^tG'(t-s)f(s)\dd s
+ =\int_0^tG'(t-s)f(s)\dd s,
+\]
+\[
+ z''=G'(0)f(t)+\int_0^tG''(t-s)f(s)\dd s
+ =f(t)+\int_0^tG''(t-s)f(s)\dd s.
+\]
+将$z''+2\gamma z'+\omega_0^2z$合并，积分中的$G''+2\gamma G'+\omega_0^2G$为零，留下$f(t)$；同时$z(0)=z'(0)=0$。
+
+初速度$v_0$由$v_0G(t)$承载。对于非零初位移，还需一个满足$K(0)=1,K'(0)=0$的自由解。取$K=G'+2\gamma G$：常系数齐次方程对时间求导后仍成立，所以$K$也是自由解。又由原方程$G''(0^+)=-2\gamma$，得
+\[
+ K(0)=G'(0)+2\gamma G(0)=1,\qquad
+ K'(0^+)=G''(0^+)+2\gamma G'(0)=0.
+\]
+于是初态$x(0)=x_0,\dot x(0)=v_0$的完整解为
+\begin{equation}\label{eq:c2-duhamel}
+ x(t)=x_0K(t)+v_0G(t)+\int_0^tG(t-s)f(s)\dd s.
+\end{equation}
+三项依次给出初位移、初速度与外源的贡献。矩形脉冲或延迟开启的外源按其作用区间取积分限；$x_0=0$时第一项消失。
+
+当$\gamma>0$时，自由响应逐渐衰减，周期特解给出最终稳态。图~\ref{fig:c2-e7-s}中完整解与稳态曲线的短时差别，来自满足初态所需的齐次项。
+
+\begin{statementwithdiagram}
+\begin{example}[简谐外力下的完整初值解]\label{ex:c2-e7}\hypertarget{edq-37}{}
+质量$m$的振子满足$\ddot x+2\gamma\dot x+\omega_0^2x=(F_0/m)\cos\Omega t$，初始$x(0)=0,\dot x(0)=v_0$。给出适用于三种阻尼的积分解，并在欠阻尼时写成瞬态加稳态的显式形式。另讨论无阻尼共振。 见图~\ref{fig:c2-e7-q}。
+\end{example}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[physMain,thick](0,-.05)--(0,2.1);
+\draw[physMain,thick](0,1.4)--(.3,1.4)--(.45,1.65)--(.7,1.15)--(.95,1.65)--(1.2,1.15)--(1.45,1.65)--(1.7,1.15)--(1.85,1.4)--(2.5,1.4);
+\draw[physMain](2.5,.9)rectangle(3.4,1.95);\node at(2.95,1.4){$m$};
+\draw[physMain](0,.35)--(.75,.35);\draw[physMain](.75,.1)rectangle(1.45,.6);\draw[physMain,thick](1.05,.16)--(1.05,.54);
+\draw[physMain](1.05,.35)--(2.95,.35)--(2.95,.9);
+\node[above]at(1.1,1.8){$k=m\omega_0^2$};\node[below]at(1.15,0){$b=2m\gamma$};
+\draw[axis](3.4,1.4)--(4.7,1.4)node[right]{$F_0\cos\Omega t$};
+\draw[axis](2.5,-.7)--(4.9,-.7)node[right]{$x$};
+\end{tikzpicture}
+\caption{右端外力驱动弹簧与黏性阻尼器并联的振子，阻尼系数$b=2m\gamma$。}\label{fig:c2-e7-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-37}{}
+图~\ref{fig:c2-e7-q}中的驱动从$t=0$施加，初位移和初速度也须同时满足。
+由式\eqref{eq:c2-duhamel}，三种阻尼共用的积分解为
+\[
+ \boxed{x(t)=v_0G(t)+\frac{F_0}{m}
+ \int_0^tG(t-s)\cos\Omega s\dd s}.
+\]
+这一卷积满足原方程，可由变上限求导直接看出。记 $I(t)=\int_0^tG(t-s)\cos\Omega s\dd s$，用 $G(0)=0,G'(0)=1$，有
+\[
+I'=\int_0^tG'(t-s)\cos\Omega s\dd s,\qquad
+I''=\cos\Omega t+\int_0^tG''(t-s)\cos\Omega s\dd s.
+\]
+将 $I''+2\gamma I'+\omega_0^2I$ 合并，积分核为 $G''+2\gamma G'+\omega_0^2G=0$，只剩 $\cos\Omega t$；同时 $I(0)=I'(0)=0$，所以初速度由 $v_0G$ 给出。
+
+为写出显式解，先设 $x_p=C\cos\Omega t+D\sin\Omega t$。求导得 $\dot x_p=-C\Omega\sin\Omega t+D\Omega\cos\Omega t$、$\ddot x_p=-C\Omega^2\cos\Omega t-D\Omega^2\sin\Omega t$，代回方程比较系数：
+\[
+ \begin{cases}
+ (\omega_0^2-\Omega^2)C+2\gamma\Omega D=F_0/m,\\
+ (\omega_0^2-\Omega^2)D-2\gamma\Omega C=0.
+ \end{cases}
+\]
+记 $\Delta=\omega_0^2-\Omega^2$、$\mathcal D=\Delta^2+4\gamma^2\Omega^2$。第一式乘 $\Delta$，减去第二式乘 $2\gamma\Omega$，消去 $D$，得 $\mathcal DC=(F_0/m)\Delta$；第一式乘 $2\gamma\Omega$，加上第二式乘 $\Delta$，消去 $C$，得 $\mathcal DD=(F_0/m)2\gamma\Omega$。在 $\mathcal D>0$ 时，
+\[
+ C=\frac{(F_0/m)(\omega_0^2-\Omega^2)}{\mathcal D},\qquad
+ D=\frac{(F_0/m)2\gamma\Omega}{\mathcal D}.
+\]
+对$\gamma>0$，也可写$x_p=X\cos(\Omega t-\delta)$，其中
+\[
+ X=\frac{F_0/m}{\sqrt{\mathcal D}},\qquad
+ \delta=\operatorname{atan2}(2\gamma\Omega,\omega_0^2-\Omega^2).
+\]
+两自变量反正切确定相位象限，$\Omega>\omega_0$时滞后角取在第二象限。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=.4cm,y=1.2cm]\draw[axis](0,0)--(16.5,0)node[right]{$\tau$};\draw[axis](0,-1.2)--(0,1.5)node[above]{$x$};\draw[curve] plot[domain=0:16,samples=121] ({\x},{0.621546961*cos(deg(.8*\x))+0.690607735*sin(deg(.8*\x))+exp(-.25*\x)*(-0.621546961*cos(deg(0.968245837*\x))+(-0.317969793)*sin(deg(0.968245837*\x)))});\draw[auxLine,dashed] plot[domain=0:16,samples=121] ({\x},{0.621546961*cos(deg(.8*\x))+0.690607735*sin(deg(.8*\x))});\foreach\t in{4,8,12,16}{\draw[physMain](\t,.04)--(\t,-.04)node[below]{$\t$};}\node at(8,1.55){含初值解与稳态};\end{scope}\begin{scope}[shift={(8.2,0)},x=.3cm,y=1.2cm]\draw[axis](0,0)--(12.5,0)node[right]{$\tau$};\draw[axis](0,-1.2)--(0,1.5)node[above]{$x$};\draw[curve] plot[domain=0:12,samples=121] ({\x},{.08*\x*sin(deg(\x))});\draw[guide](0,0)--(12,.96) (0,0)--(12,-.96);\node at(6,1.55){无阻尼共振};\end{scope}
+\end{tikzpicture}
+\caption{左图取$\omega_0=1,\gamma=.25,\Omega=.8,F_0/m=.5,v_0=.4$，实线含初值，虚线为稳态；右图为$.08\tau\sin\tau$，$\tau=\omega_0t$。}\label{fig:c2-e7-s}
+\end{figure}
+记齐次部分的初值为
+$A=-x_p(0)=-C$、$w=v_0-\dot x_p(0)=v_0-\Omega D$。
+在欠阻尼情形，取$\omega_d=\sqrt{\omega_0^2-\gamma^2}$，有
+\[
+ x=x_p+\ee^{-\gamma t}(A\cos\omega_dt+B\sin\omega_dt).
+\]
+零时刻齐次部分的导数为$-\gamma A+\omega_dB=w$，因此
+\[
+ \boxed{B=\frac{w+\gamma A}{\omega_d}}.
+\]
+图~\ref{fig:c2-e7-s}中的完整解由给定初态出发，衰减的齐次部分消失后才接近周期曲线。
+另两种阻尼使用相同的$A,w$，分别为
+\[
+ \begin{aligned}
+ \gamma=\omega_0:\quad
+ x&=x_p+\ee^{-\omega_0t}[A+(w+\omega_0A)t],\\
+ \gamma>\omega_0:\quad
+ x&=x_p+\ee^{-\gamma t}
+ \left[A\cosh(\dd t)+\frac{w+\gamma A}{d}\sinh(\dd t)\right],
+ \quad d=\sqrt{\gamma^2-\omega_0^2}.
+ \end{aligned}
+\]
+这两式的初值系数可分别从齐次通解求出：临界解 $\ee^{-\omega_0t}(A+Bt)$ 的零时刻导数为 $B-\omega_0A=w$，故 $B=w+\omega_0A$；过阻尼解 $\ee^{-\gamma t}(A\cosh \dd t+B\sinh \dd t)$ 的零时刻导数为 $dB-\gamma A=w$，故 $B=(w+\gamma A)/d$。
+
+无阻尼时，若$\Omega\ne\omega_0$，由同样的初值修正得到
+\[
+ x(t)=\frac{v_0}{\omega_0}\sin\omega_0t+
+ \frac{F_0}{m(\omega_0^2-\Omega^2)}
+ (\cos\Omega t-\cos\omega_0t).
+\]
+共振处须将余弦差与分母一起取极限。对$\Omega$用一次洛必达法则，
+\[
+ \lim_{\Omega\to\omega_0}
+ \frac{\cos\Omega t-\cos\omega_0t}{\omega_0^2-\Omega^2}
+ =\frac{-t\sin\omega_0t}{-2\omega_0}.
+\]
+所以
+\[
+ \boxed{x(t)=\frac{v_0}{\omega_0}\sin\omega_0t+
+ \frac{F_0}{2m\omega_0}t\sin\omega_0t}.
+\]
+此时$\mathcal D=0$，有界周期试探式失效，响应具有随时间增长的包络；有限阻尼下的周期稳态则有有限振幅。
+\end{solution}
+
+
+\begin{statementwithdiagram}
+\begin{example}[缓慢增大后突然撤去的外力]\label{ex:c2-v1}\hypertarget{edq-38}{}
+
+质量$m$的无阻尼弹簧振子，劲度系数$k$，$\omega=\sqrt{k/m}$，初始静止于平衡点。外力在$0<t<\tau$为$F(t)=F_0t/\tau$，随后为零，$F_0>0$。求撤力前后的运动，并说明$t=\tau$处各阶运动量的连接关系。 见图~\ref{fig:c2-v1-q}。
+\end{example}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\draw[axis](-.3,0)--(4.3,0)node[right]{$t$};\draw[axis](0,-.2)--(0,2)node[above]{$F$};
+\draw[curve](0,0)--(2.4,1.5)--(2.4,0)--(4,0);\node[below]at(2.4,0){$\tau$};\node[left]at(0,1.5){$F_0$};\draw[guide](0,1.5)--(2.4,1.5);
+
+\end{tikzpicture}
+\caption{外力在开启时连续，从零线性增大，在$\tau$时由$F_0$降至零。}\label{fig:c2-v1-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-38}{}
+图~\ref{fig:c2-v1-q}的外力有限，故撤力不会产生速度冲量。先在$0<t<\tau$解完整初值问题：
+\[\ddot x+\omega^2x=\frac{F_0}{m\tau}t,
+\quad x(0)=\dot x(0)=0.\]
+取一次函数特解 $x_p=ct$，$\ddot x_p=0$，比较 $\omega^2ct=F_0t/(m\tau)$ 得 $c=F_0/(k\tau)$。通解 $x=ct+C\cos\omega t+D\sin\omega t$ 求导为 $\dot x=c-C\omega\sin\omega t+D\omega\cos\omega t$；两个初值分别给出 $C=0$、$c+D\omega=0$。因此
+\[x(t)=\frac{F_0}{k}\left[\frac t\tau-\frac{\sin\omega t}{\omega\tau}\right],
+\quad\dot x(t)=\frac{F_0}{k\tau}(1-\cos\omega t).\]
+记$b=\omega\tau$，撤力瞬间
+\[x_\tau=\frac{F_0}{k}\left(1-\frac{\sin b}{b}\right),\qquad
+v_\tau=\frac{F_0}{k\tau}(1-\cos b).\]
+撤力后只剩齐次方程，以这两个量为新初值，故
+\[\boxed{x(t)=x_\tau\cos[\omega(t-\tau)]
++\frac{v_\tau}{\omega}\sin[\omega(t-\tau)]},\quad t\ge\tau.\]
+图~\ref{fig:c2-v1-s}在同一坐标中连接两段，接点的值和切线相同。由原方程直接求跳变，
+\[x(\tau^+)=x(\tau^-),\quad
+\dot x(\tau^+)=\dot x(\tau^-),\quad
+\ddot x(\tau^+)-\ddot x(\tau^-)=-\frac{F_0}{m}.\]
+有限力跃变导致加速度跃变；如果输入改成冲量，才需允许速度跳变。
+
+也可直接按响应核叠加。对单位加速度输入，$G(u)=\sin(\omega u)/\omega$（$u\ge0$，负时间为零），因果积分为
+\[x(t)=\frac{F_0}{m\tau\omega}
+\int_0^{\min(t,\tau)}s\sin[\omega(t-s)]\dd s.\]
+积分上限选择尚未撤力或已经撤力的时间区间。分部积分时，对 $s$ 求微分，对正弦积分，得到
+\[\int s\sin[\omega(t-s)]\dd s
+=\frac{s\cos[\omega(t-s)]}{\omega}
++\frac{\sin[\omega(t-s)]}{\omega^2},\]
+其中 $\int\sin[\omega(t-s)]\dd s=\cos[\omega(t-s)]/\omega$，相位的负导数确定了此处正号。令 $a=\min(t,\tau)$，上下限代入为
+\[
+\int_0^as\sin[\omega(t-s)]\dd s
+=\frac{a\cos[\omega(t-a)]}{\omega}
++\frac{\sin[\omega(t-a)]-\sin\omega t}{\omega^2}.
+\]
+当 $a=t$ 时，第一项为 $t/\omega$；当 $a=\tau$ 时，用正弦加角公式把 $\sin\omega t$ 展开，可读出余弦、正弦系数分别为上面的 $x_\tau$、$v_\tau/\omega$。第四讲继续计算这一输入的 Laplace 形式，其中的延迟因子对应同一撤力边界。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\begin{scope}[x=.65cm,y=1.25cm]
+\draw[axis](0,0)--(10,0)node[right]{$\omega t$};\draw[axis](0,-1.4)--(0,1.5)node[above]{$kx/F_0$};
+\draw[curve,domain=0:3.14159265,samples=100]plot(\x,{(\x-sin(\x r))/pi});
+\draw[curve,domain=3.14159265:9.5,samples=121]plot(\x,{cos((\x-pi) r)+2/pi*sin((\x-pi) r)});
+\draw[guide](3.14159265,-1.3)--(3.14159265,1.35);\fill(3.14159265,1)circle(1.5pt);\node[below]at(3.14159265,0){$b$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{取$b=\omega\tau=\pi$；撤力时位移和速度连续，曲线的曲率发生跳变。}\label{fig:c2-v1-s}
+\end{figure}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+一阶电路的 $\tau=RC$ 有时间量纲。宽度远短于 $\tau$ 时，电容电压增量正比脉冲宽。充电电压除以电源电压得到介于零与一之间的纯数；脉冲持续远超过一个充电时间时，脉冲终点几乎已达电源电压，继续延长的增益趋于零。
+\end{limitcheck}
+\begin{olympiadext}
+每次施加相同电压之前，先让电容完全放电，再比较两次方波结束前一瞬间的端电压。将恒压脉冲宽度从 $\tau$ 加到 $2\tau$，峰值电压之比为何？（提示：分别用 $(1-e^{-1})$ 与 $(1-e^{-2})$ 计算充电终值，见图~\ref{edition:variant:2-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$t/\tau$};\draw[axis](0,0)--(0,1.65)node[above]{$V_C/V$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1-exp(-3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+
+\section{约束运动中的降阶与终止条件}
+\label{edition:sec:2-4}
+\begin{problem}
+单侧接触的运动方程应延续至哪个时刻？
+\end{problem}
+\begin{solution}[推导]
+运动方程不显含某个变量时，可以利用第一积分降阶。降阶得到的分支仍受接触、可达区域和过程终止条件限制，转折点附近尤其需要保留原方程的含义。
+
+绕筒运动的初值解还受到接触几何和可达边界的限制。不可伸长条件联系自由绳长与绕入角，能量、角动量和张力方程则用于消去其余变量。固定筒与自由筒分别使用各自的能量和角动量关系。以下两题完整讨论首次接触至完全绕入或相对转向这一段过程。
+\begin{statementwithdiagram}
+\begin{example}[质点绕固定圆筒]\label{ex:c2-e2}\hypertarget{edq-39}{}
+光滑水平面上固定一半径$r$的圆筒。轻而不可伸长的绳一端固定在筒上，初始自由直段长度$\ell_0$，另一端系质量$m$的质点。绳始终绷紧并逐渐绕上筒，质点初速$v_0$垂直绳，方向使自由段缩短。求完全绕上的理想极限时间。 见图~\ref{fig:c2-e2-q}。
+\end{example}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[curve](0,0)circle(1.1);\draw[guide](0,0)--(0,1.55);\fill(0,0)circle(1.4pt)node[below left]{$O$};\draw[guide](0,0)--(0.749803,0.804858)node[midway,below]{$r$};\draw[physMain,thick](0.749803,0.804858)--(2.140011,-0.490256)node[midway,right]{$\ell$};\fill(0.749803,0.804858)circle(1.4pt)node[above right]{$P$};\fill(2.140011,-0.490256)circle(2pt)node[right]{$m$};\draw[physMain](0,.55)arc(90:47.028165:.55);\node at(.22,.75){$q$};
+\end{tikzpicture}
+\caption{切点$P$随绳绕入而移动，质点沿自由绳段的垂直方向运动。}\label{fig:c2-e2-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-39}{}
+固定筒不向系统输入能量，绳张力与质点速度正交，所以质点速率恒定。变化的是接触几何：绳自由段越短，切点转角变化越快。图~\ref{fig:c2-e2-q}中$P$是几何切点，质点沿圆筒渐开线运动，其曲率随自由绳长改变。
+
+
+令$q$为切点半径从初始半径起转过的角，$\ell=\ell_0-rq$。质点的位置可写成
+\[\vct R=r\vct e_r(q)+\ell\vct e_t(q),\qquad
+\frac{\dd\vct e_r}{\dd q}=\vct e_t,\quad
+\frac{\dd\vct e_t}{\dd q}=-\vct e_r.
+\]
+对位置按乘积法则求导，
+\[
+\dot{\vct R}=r\dot q\vct e_t+\dot\ell\vct e_t-\ell\dot q\vct e_r.
+\]
+图~\ref{fig:c2-e2-s}中，前两项沿 $\vct e_t$ 的速度由 $\dot\ell=-r\dot q$ 相消，留下 $\vct v=-\ell\dot q\vct e_r$。因此 $\dot q=v_0/\ell$，
+\[T_1=\int_0^{\ell_0/r}\frac{\ell_0-rq}{v_0}\dd q
+=\frac1{v_0}\left[\ell_0q-\frac{rq^2}{2}\right]_0^{\ell_0/r}
+=\boxed{\frac{\ell_0^2}{2rv_0}}.
+\]
+也可直接求绳长：$\ell\dot\ell=-rv_0$，分离变量积分得 $[\ell^2/2]_{\ell_0}^{\ell(t)}=-rv_0[t]_0^t$，所以 $\ell(t)=\sqrt{\ell_0^2-2rv_0t}$，取正根直到 $T_1$。自由段趋零时角速度发散，但质点速率仍为 $v_0$，到达时间有限。
+
+由于 $\ell\dot q=v_0$ 恒定，对 $\vct v=-v_0\vct e_r$ 再求导，$\vct a=-v_0\dot q\vct e_t=-(v_0^2/\ell)\vct e_t$，故张力为 $mv_0^2/\ell$。完全绕上只作为轻绳与质点模型的极限；有限强度、绳厚或有限质点尺寸会在此前改变运动。反向初速度对应自由段先增长的另一运动分支。
+
+
+剩余速度垂直自由绳，张力沿 $-\vct e_t$，两者点积为零，与开头使用的能量守恒一致。图~\ref{fig:c2-e2-s}显示，自由段越短，速度方向转动越快，因而角速度与张力虽在终点发散，质点速率仍不发散。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[curve](0,0)circle(1.1);\draw[guide](0,0)--(0,1.55);\fill(0,0)circle(1.4pt)node[below left]{$O$};\draw[guide](0,0)--(0.749803,0.804858)node[midway,below]{$r$};\draw[physMain,thick](0.749803,0.804858)--(2.140011,-0.490256)node[midway,right]{$\ell$};\fill(0.749803,0.804858)circle(1.4pt)node[above right]{$P$};\fill(2.140011,-0.490256)circle(2pt)node[right]{$m$};\draw[physMain](0,.55)arc(90:47.028165:.55);\node at(.22,.75){$q$};\node[right,align=left]at(3.6,.1){$r\dot q+\dot\ell=0$\\[5pt]$v=\ell\dot q$\\[5pt]$\mathcal T=mv_0^2/\ell$};
+\end{tikzpicture}
+\caption{切点移动与自由段缩短的切向速度相消，质点速率为$\ell\dot q$。}\label{fig:c2-e2-s}
+\end{figure}
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}[可自由转动的圆筒与绕入条件]\label{ex:c2-e3}\hypertarget{edq-40}{}
+将上题的圆筒改为绕固定竖直轴自由转动的薄壁圆筒，质量也为$m$，惯量$I=mr^2$，初始静止。其余初态相同。绳在筒上不滑动。求完全绕上的时间；若并非任意$\ell_0$都能绕完，给出可达条件。 见图~\ref{fig:c2-e3-q}。
+\end{example}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[curve](0,0)circle(1.1);\draw[guide](0,0)--(0,1.55);
+\fill(0,0)circle(1.4pt)node[below left]{$O$};
+\draw[guide](0,0)--(0.925618,0.594333)node[midway,below]{$r$};
+\draw[physMain,thick](0.925618,0.594333)--(1.898162,-0.920315)node[midway,right]{$\ell$};
+\fill(0.925618,0.594333)circle(1.4pt)node[above right]{$P$};
+\fill(1.898162,-0.920315)circle(2pt)node[right]{$m$};
+\draw[physMain](0,.4)arc(90:32.704220:.4);\node at(.18,.42){$q$};
+\draw[guide](0,0)--(0.325072,1.050870);
+\fill(0.325072,1.050870)circle(1.5pt)node[above right]{$A$};
+\draw[->](0,1.4)arc(90:72.811266:1.4);\node at(.2,1.65){$\alpha$};
+\draw[->](72.811266:.77)arc(72.811266:32.704220:.77);
+\node[fill=white,inner sep=1pt]at(.57,.72){$\theta$};
+\node[right,align=left]at(3.5,1){$\theta=q-\alpha$\\[5pt]$\ell=\ell_0-r\theta$};
+\end{tikzpicture}
+\caption{$A$是随筒转动的材料标记；$q$为切点的绝对角，$\alpha$为圆筒转角。}\label{fig:c2-e3-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-40}{}
+图~\ref{fig:c2-e3-q}中，材料标记$A$随筒转过角$\alpha$，绝对切点角为$q$，相对绕入角为$\theta=q-\alpha$，均取顺时针为正。自由绳长及其导数为
+\[
+ \ell=\ell_0-r\theta,\qquad
+ \dot\ell=-r(\dot q-\dot\alpha).
+\]
+仍以 $\vct R=r\vct e_r+\ell\vct e_t$ 描述质点位置，求导得 $\dot{\vct R}=(r\dot q+\dot\ell)\vct e_t-\ell\dot q\vct e_r$。将绳长导数代入，第一项系数为 $r\dot q-r(\dot q-\dot\alpha)=r\dot\alpha$，得到图~\ref{fig:c2-e3-s}中的两个正交速度分量：
+\[
+ \vct v=r\dot\alpha\vct e_t-\ell\dot q\vct e_r,\qquad
+ v^2=r^2\dot\alpha^2+\ell^2\dot q^2.
+\]
+圆筒转动动能与质点切向动能各贡献$mr^2\dot\alpha^2/2$；
+质点对轴角动量为$m(r^2\dot\alpha+\ell^2\dot q)$，
+圆筒自身再贡献$mr^2\dot\alpha$。初始$\dot\alpha=0$、
+$\dot q=v_0/\ell_0$，能量和轴角动量守恒分别写成
+\begin{align}
+ 2r^2\dot\alpha^2+\ell^2\dot q^2&=v_0^2,
+ \label{eq:c2-windE}\\
+ 2r^2\dot\alpha+\ell^2\dot q&=\ell_0v_0.
+ \label{eq:c2-windL}
+\end{align}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[shift={(-2.6,0)}]
+\fill(0,1.4)circle(1.5pt)node[above right]{$m$};
+\draw[axis](0,1.4)--(0,0)node[below right]{$r\dot\alpha\vct e_t$};
+\draw[axis](0,1.4)--(-1.8,1.4)node[above]{$-\ell\dot q\vct e_r$};
+\draw[axis](0,1.4)--(-1.8,0)node[below left]{$\vct v$};
+\draw[guide](-1.8,1.4)--(-1.8,0)--(0,0);
+\node at(-.7,-.9){局部正交分解};\end{scope}
+\begin{scope}[shift={(1.9,0)},x=1.1cm,y=.85cm]
+\draw[axis](0,0)--(3.15,0)node[right]{$\ell$};\draw[axis](0,-.45)--(0,2.5)node[above]{$A+\ell^2-\ell_0^2$};
+\draw[curve,domain=.3:2.5,samples=101]plot(\x,{.38*((\x)^2-.64)});
+\draw[guide](.8,-.4)--(.8,.3);\fill(.8,0)circle(1.5pt)node[below right]{$\ell_{\min}$};
+\node at(1.6,2.1){$\ell_0>\sqrt2r$};\end{scope}
+\end{tikzpicture}
+\caption{左图将局部基矢整体旋转，使$\vct e_r$向右、$\vct e_t$向下，保持顺时针取向；右图的零点给出首次相对转向时的最小绳长。}\label{fig:c2-e3-s}
+\end{figure}
+记$A=2r^2$、$p=\ell_0v_0$，用$\dot q=\dot\alpha+\dot\theta$消元：
+\[
+ \dot\alpha=\frac{p-\ell^2\dot\theta}{A+\ell^2},\qquad
+ \dot q=\frac{p+A\dot\theta}{A+\ell^2}.
+\]
+代入能量式，分子先展开为
+\[
+\begin{aligned}
+&A(p-\ell^2\dot\theta)^2+\ell^2(p+A\dot\theta)^2\\
+&\quad=Ap^2-2Ap\ell^2\dot\theta+A\ell^4\dot\theta^2
++\ell^2p^2+2Ap\ell^2\dot\theta+A^2\ell^2\dot\theta^2\\
+&\quad=(A+\ell^2)p^2+A\ell^2(A+\ell^2)\dot\theta^2.
+\end{aligned}
+\]
+再除以共同分母 $(A+\ell^2)^2$，得到
+\[
+ v_0^2=\frac{p^2}{A+\ell^2}
+ +\frac{A\ell^2}{A+\ell^2}\dot\theta^2,\qquad
+ \boxed{\dot\theta^2=
+ \frac{v_0^2(A+\ell^2-\ell_0^2)}{A\ell^2}}.
+\]
+右端非负决定相对绕入的可达范围。取绕入支$\dot\theta>0$，
+结合 $\dot\ell=-r\dot\theta$，根式按链式法则求导，
+\[
+ \frac{\dd}{\dd t}\sqrt{A+\ell^2-\ell_0^2}
+ =\frac{2\ell\dot\ell}{2\sqrt{A+\ell^2-\ell_0^2}}
+ =-\frac{rv_0}{\sqrt A}.
+\]
+初始根式等于 $\sqrt A$，所以两边从 $0$ 积到 $t$，右侧为 $-(rv_0/\sqrt A)[s]_0^t$，得到
+\[
+ \sqrt{A+\ell^2-\ell_0^2}
+ =\sqrt A-\frac{rv_0}{\sqrt A}t,\qquad
+ \boxed{\ell^2(t)=\ell_0^2-2rv_0t+\frac{v_0^2t^2}{2}}.
+\]
+第一式要求右端非负，故本绕入支持续到完全绕上，或$t=2r/v_0$处首次相对转向。
+
+若$\ell_0\le\sqrt2r$，长度平方在转向前可达到零。取其第一个零点，
+\[
+ \boxed{T_2=\frac{2r}{v_0}
+ \left(1-\sqrt{1-\frac{\ell_0^2}{2r^2}}\right)},
+ \qquad \ell_0\le\sqrt2r.
+\]
+临界$\ell_0=\sqrt2r$时，$\dot\theta=v_0/(\sqrt2r)$恒定，
+$T_2=2r/v_0$，没有时间发散。
+若$\ell_0>\sqrt2r$，在$t=2r/v_0$先达到
+\[
+ \ell_{\min}=\sqrt{\ell_0^2-2r^2}>0,\qquad
+ \theta_{\max}=\frac{\ell_0-\ell_{\min}}r.
+\]
+此时$\dot\theta=0$，但$\dot q=\dot\alpha=p/A\ne0$，筒与切点仍一起转动；之后相对绕入角反向，自由段重新增长。
+
+还须确认轻绳没有提前松弛。圆筒转矩及质点沿绳方向的方程为
+\[
+ I\ddot\alpha=r\mathcal T,\qquad
+ mr\ddot\alpha-m\ell\dot q^2=-\mathcal T.
+\]
+代入$I=mr^2$得$\mathcal T=m\ell\dot q^2/2\ge0$，轻绳在上述阶段保持绷紧。
+最后令$z=\ell_0^2/(2r^2)\ll1$。由$\sqrt{1-z}=1-z/2+O(z^2)$，时间式成为
+\[
+ T_2=\frac{2r}{v_0}\left[\frac z2+O(z^2)\right]
+ =\frac{\ell_0^2}{2rv_0}
+ +O\!\left(\frac{\ell_0^4}{r^3v_0}\right).
+\]
+首项等于固定筒的$T_1$，两种模型在短绳极限相合。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+支持力与 $mv^2/R$ 同量纲。在轨道顶部，重力恰能提供向心加速度时，内侧接触压力为零。沿内圆的正法线指向圆心，顶部压力中的重力项因此与向心需求相减；在临界速率以上，随速度平方增大的压力有牛顿的量纲，在临界点连续降到零。
+\end{limitcheck}
+\begin{olympiadext}
+使小珠贴着固定竖直圆环的内壁运动，只记录它到达最高点那一瞬间的速度和接触压力。内圆最高点速度增至临界速度的 $\sqrt2$ 倍，支持力多大？（提示：取向心为正写 $N+mg=mv^2/R$，见图~\ref{edition:variant:2-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$v^2/(gR)$};\draw[axis](0,0)--(0,1.65)node[above]{$1+N/(mg)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{解的结构与非线性方程的局部行为}
+\label{edition:sec:2-5}
+\begin{problem}
+为什么多重平衡根附近的驰豫可以慢于指数？
+\end{problem}
+\begin{solution}[推导]
+局部存在性和唯一性决定同一初态能否对应多条解。在线性化之前，先辨认平衡点、奇异点及解的延拓范围，再讨论近似解能维持多长时间。
+
+图~\ref{fig:c2-causal-superposition}中驱动发生在$\tau$，响应传播的时间是$t-\tau$。积分变量只遍历已发生的驱动；每一窄条先乘驱动幅值与宽度，再乘相应传播时间的核，最后相加。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[axis](-.2,0)--(6.2,0)node[right]{$\tau$};\draw[axis](0,-.1)--(0,2.3)node[above]{$f(\tau)$};
+\fill[gray!16,domain=0:4.8,samples=100](0,0)--plot(\x,{.85+.5*sin(38*\x)})--(4.8,0)--cycle;
+\draw[curve,domain=0:5.7,samples=100]plot(\x,{.85+.5*sin(38*\x)});
+\fill[highlightFill](1.75,0)rectangle(1.92,1.308);\draw[guide](4.8,0)--(4.8,1.8);\node[below]at(0,0){$0$};\node[below]at(1.83,0){$\tau$};\node[below]at(4.8,0){$t$};
+\draw[->](1.85,1.53)to[bend left=22](4.8,1.53);\node[above]at(3.3,1.85){传播时间$t-\tau$};
+\node[below]at(2.7,-.65){$\dd x(t)=G(t-\tau)f(\tau)\dd\tau$};
+\end{tikzpicture}
+\caption{因果卷积把每一次驱动的响应传播到同一个观察时刻$t$。}\label{fig:c2-causal-superposition}
+\end{figure}
+
+\subsection{一阶自治方程的相线}
+对$\dot y=f(y)$，先找$f(y_*)=0$，再在各平衡点之间标出$f$的符号。$f>0$时状态向较大$y$移动，$f<0$时向较小$y$移动。导数为零的平衡不能只靠线性项判断，例如$\dot y=-y^3$仍稳定，但衰减为幂律；$\dot y=y^2$在零点两侧的行为又不相同。
+
+局部线性化描述平衡附近的运动。解接近另一个平衡、触及边界或状态变得很大时，需要回到原方程。分离变量积分$\int\dd y/f(y)$既能给出轨迹，也能判断到达特定边界是有限还是无限时间。
+
+相线还可与扰动大小定量联系。若$f$在平衡附近二阶光滑，写$y=y_*+\eta$、$c=f'(y_*)$，则$\dot\eta=c\eta+O(\eta^2)$。线性近似下，
+\[\frac{\dd}{\dd t}(\ee^{-ct}\eta)=\ee^{-ct}(\dot\eta-c\eta)=0,\]
+积分并用初值$\eta(t_0)=\eta_0$，得$\eta(t)=\eta_0\ee^{c(t-t_0)}$。因此$c<0$时线性弛豫时间为$-1/c$，$c>0$时扰动增长；线性判据依赖$c\ne0$，导数为零时应直接考察$f$在两侧的符号。
+
+稳定与渐近稳定也有区别。稳定要求初态足够接近时，解在以后仍留在平衡附近；渐近稳定还要求解趋近平衡。对一阶自治方程，相线两侧箭头都指向平衡时，通常可结合唯一性与单调有界性证明渐近趋近；一侧指向、一侧离开时，平衡对两侧扰动具有不同的稳定性。
+
+解的显式表达常能给出线性化看不到的时间尺度。习题~\ref{ex:c2-h15}的三次衰减在原点没有非零线性项，却仍从两侧向零移动，长时为幂律。在饱和模型中，初态位于容量值上方、下方或恰在容量值处，对应不同解支。分离变量时保留对数绝对值，可同时处理容量值两侧。
+
+\subsection{二阶运动在相平面上的方向}
+对$\ddot x+2\gamma\dot x+\omega_0^2x=0$，取$v=\dot x$，初值问题写成
+\[
+ \frac{\dd}{\dd t}\binom{x}{v}
+ =\binom{v}{-\omega_0^2x-2\gamma v}.
+\]
+相平面中的一个点同时给出位置与速度，右侧矢量给出该点之后的运动方向。图~\ref{fig:c2-phase-flow}画出无阻尼情形：在$v=0$的右端点，速度开始向负值变化；在$x=0,v>0$处，位置向右增加。各点方向合成顺时针轨道。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,x=1.1cm,y=1.1cm]
+\draw[axis](-2.8,0)--(2.9,0)node[right]{$x$};
+\draw[axis](0,-2.2)--(0,2.35)node[above]{$v/\omega_0$};
+\draw[curve](0,0)circle(1.65);
+\draw[vecKin,->,thick](0,1.65)--(.8,1.65)node[right]{$\dot x>0$};
+\draw[vecKin,->,thick](1.65,0)--(1.65,-.8)node[right]{$\dot v<0$};
+\draw[->,thick](0,-1.65)--(-.8,-1.65);
+\draw[->,thick](-1.65,0)--(-1.65,.8);
+\node[fill=white]at(-1.15,.65){$E=\mathrm{const}$};
+\end{tikzpicture}
+\caption{同尺度的 $x,v/\omega_0$ 相平面中，能量固定给出圆周，箭头为沿轨道的变化方向}
+\label{fig:c2-phase-flow}
+\end{figure}
+有阻尼时，同一状态处的竖直分量再减去$2\gamma v$。沿解对能量求导，
+\[
+ \frac{\dd E}{\dd t}=mv\dot v+m\omega_0^2x\dot x
+ =mv(-\omega_0^2x-2\gamma v)+m\omega_0^2xv
+ =-2m\gamma v^2.
+\]
+所以相轨迹依次进入能量较低的等能圆内部。欠阻尼轨道绕原点趋近，临界和过阻尼则沿实模态趋近。转向点只使$\dot x=0$；相平面中的运动通常仍有非零竖直分量，因而可以连续连接转向前后的两个速度分支。
+
+\subsection{Wronskian与两个独立解}
+对$y''+p(t)y'+q(t)y=0$，设$y_1,y_2$为两解，定义$W=y_1y_2'-y_1'y_2$。乘积求导中两个$y_1'y_2'$抵消，再代入各解的方程：
+\[\begin{aligned}
+W'&=y_1y_2''-y_1''y_2\\
+&=y_1(-py_2'-qy_2)-(-py_1'-qy_1)y_2\\
+&=-p(y_1y_2'-y_1'y_2)=-pW.
+\end{aligned}\]
+令$P(t)=\int_{t_0}^tp(s)\dd s$，则$(\ee^PW)'=\ee^P(W'+pW)=0$。从$t_0$积分，得到
+\[W(t)=W(t_0)\exp\!\left[-\int_{t_0}^tp(s)\dd s\right].\]
+只要系数在同一连通区间连续，$W$一旦在某点非零，就在整段区间非零，两个解线性独立。
+
+若已知非零解$y_1$，在$y_1\ne0$的区间令$y=y_1u$。两次求导为
+\[y'=y_1'u+y_1u',\qquad
+y''=y_1''u+2y_1'u'+y_1u''.\]
+代入原方程，含$u$的系数因$y_1$满足齐次方程而消失，余下
+\[y_1u''+(2y_1'+py_1)u'=0.\]
+把$w=u'$视作未知函数。积分因子为
+\[\exp\!\left(\int\left[2\frac{y_1'}{y_1}+p\right]\dd t\right)
+=y_1^2\ee^{\int p\dd t},\]
+其中$\int y_1'/y_1\dd t=\ln|y_1|$，常数因子可约去。因此
+$(y_1^2\ee^{\int p\dd t}w)'=0$，即$w=C\ee^{-\int p\dd t}/y_1^2$。再积分，
+\[y=y_1\left(C_0+C\int\frac{\ee^{-\int p\dd t}}{y_1^2}\dd t\right).
+\]
+取$C=1,C_0=0$便得到第二个独立解。$C_0y_1$属于已有解，不是第三个自由方向。该公式解释了重根的时间因子，也适用于某些变系数方程；$y_1$有零点时先分区间使用，再依据原方程系数的正则性讨论延拓。
+
+\subsection{稳态、瞬态与共振极限}
+对阻尼振子，齐次解由初态决定并随时间衰减，周期特解由驱动频率决定。只有在衰减后的长时间区间内，才可把完整响应近似为稳态。弱阻尼时这个等待时间可以很长。阻尼趋零与时间趋于无穷的先后会给出不同过程：前者保留自由振动和共振增长，后者先抹去瞬态。
+
+无阻尼近共振响应含$[\cos\Omega t-\cos\omega_0t]/(\omega_0^2-\Omega^2)$。把分子化为两个正弦之积，可看出拍频；在固定$t$下令$\Omega\to\omega_0$则得到$t\sin\omega_0t$。频率差很小时，若时间已长到其倒数量级，拍包络开始弯曲，需保留完整的慢正弦。
+
+\subsection{耗散、共振与频率响应的两种峰}
+对质量$m$的阻尼振子，将方程乘$m\dot x$，得到
+\[\frac{\dd}{\dd t}\left(\tfrac12m\dot x^2+\tfrac12m\omega_0^2x^2\right)
+=F(t)\dot x-2m\gamma\dot x^2.\]
+左侧为机械能变化率，右侧为外力输入功率减去黏性耗散。自由运动时能量单调减小，但位置不一定单调；受驱运动时，瞬时输入功率可正可负，只有周期平均才在稳态下与平均耗散相等。
+
+设稳态位移为$X\cos(\Omega t-\delta)$。复指数计算给出响应分母$\omega_0^2-\Omega^2+2i\gamma\Omega$，其模决定振幅，其辐角决定相位滞后。低频时位移近似跟随力，高频时位移与力近乎反相，$\Omega=\omega_0$时相差四分之一周期。用普通反正切而不确定象限，会把高频区相位写错。
+
+位移峰最大化$X$，功率峰最大化$\Omega^2X^2$，两个目标函数不同。因此“共振频率”须注明观察量；习题~\ref{ex:c2-h8}和~\ref{ex:c2-h9}分别求这两种峰。自由运动的振荡条件由特征根决定，内部位移峰的条件由振幅对驱动频率的极值决定。
+
+近共振与精确共振的时间范围同样要说明。频率差$\Delta$很小时，响应有快振荡与慢包络；只有$|\Delta|t\ll1$时慢包络可线性展开，才近似精确共振的$t$增长。若观测到$t\sim1/|\Delta|$，拍的回落已不可忽略。零阻尼极限与长时间极限改变的是不同过程，取极限的先后顺序应与问题的观测条件相符。
+\end{solution}
+\begin{limitcheck}
+$\dot u=-a u^2$ 给 $[a]=[u]^{-1}T^{-1}$。小偏离时瞬时相对衰减率 $au$ 随幅值一起减小。反振幅对时间的斜率等于非线性弛豫系数，其单位与方程相符；当初始偏离越小，以一次减半来定义的观察时长越长，因而无法指定一个与初值无关的减半时间。
+\end{limitcheck}
+\begin{olympiadext}
+同一次自由弛豫中先记从初幅到半幅的时间，再从该点继续计至四分之一初幅，外界在两段均不补充驱动。从正的 $u_0$ 出发，第二个减半过程比第一个长几倍？（提示：用 $1/u-1/u_0=at$ 给每段计时，见图~\ref{edition:variant:2-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$au_0t$};\draw[axis](0,0)--(0,1.65)node[above]{$u/u_0$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1/(1+3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+
+\section{本讲小结}
+\label{edition:sec:2-6}
+\begin{problem}
+一个时间常数怎样把不同装置的响应放到同一图上？
+\end{problem}
+\begin{solution}[]
+微分方程来自同一段过程的动量、体积或能量收支，初始位置和速度决定具体解，接触几何与状态范围决定这一段解持续到何时。一阶线性方程以积分因子凑成乘积导数，二阶常系数方程按特征根构造两个独立解；重复根所带的时间因子来自额外的一次积分。
+
+外源决定一个特解，初值再确定齐次部分。受迫振动中的位移峰与功率峰对应不同的最优化量，瞬态衰减与共振增长也有各自的时间尺度。约束运动降阶时保留速度方向和相对运动变量，到达转向点、撤力时刻或接触终点后，以连续的位置和相应的速度连接后续过程。
+\end{solution}
+\begin{limitcheck}
+归一的温差、速度偏差和电压偏差都无量纲。单时间常数模型在 $t=\tau$ 时都剩 $e^{-1}$。半衰时间与弛豫时间的比为纯数，二者都只决定曲线的横向伸缩；升高初始温差而保持线性换热律时，归一曲线不变，原始温差的初始下降速率则等比例增大。
+\end{limitcheck}
+\begin{olympiadext}
+将两条实验曲线的初始温差分别归一为一，并把每条曲线的剩余温差降至一半的时刻读出。若两个冷却实验的半衰时间之比为三，它们的初始归一降温斜率之比为何？（提示：用 $t_{1/2}=\tau\ln2$ 联系斜率，见图~\ref{edition:variant:2-6}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$t/t_{1/2}$};\draw[axis](0,0)--(0,1.65)node[above]{$\Delta T/\Delta T_i$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(exp(-2*ln(2)*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-6}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}\label{sec:c2-exercises}
+\label{edition:sec:2-7}
+\begin{problem}
+若不直接测速度，能否从一段路程反求阻力时间？
+\end{problem}
+\begin{solution}[]
+
+\begin{statementwithdiagram}
+\begin{exercise}[变截面水缸]\label{ex:c2-h1}\hypertarget{edq-41}{}
+水缸的水平截面积随高度变为$A(h)=A_0(1+h/H)$，初水深$H$，底孔面积$S\ll A_0$。沿用理想准稳态出流模型，求排空时间，并与截面积恒为$A_0$的水缸比较。 见图~\ref{fig:c2-h1-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[physMain,thick](-1,0)--(-1.5,3) (1,0)--(1.5,3);\draw[physMain,thick](-1,0)--(.75,0);\draw[curve](-1.4,2.4)--(1.4,2.4);\draw[axis](1,0)--(2,0)node[right]{$v$};\node at(0,1.3){$A(h)$};\draw[<->](-1.9,0)--(-1.9,2.4)node[midway,left]{$H$};
+\end{tikzpicture}
+\caption{缸体向上扩张，图示侧形只表达截面积随高度增加。}\label{fig:c2-h1-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[线性阻力下落]\label{ex:c2-h2}\hypertarget{edq-42}{}
+质点由静止下落，向下为正，重力$mg$，阻力为$-bv$，$b>0$。求$v(t)$、下落距离$y(t)$和终端速度，并讨论短时极限。 见图~\ref{fig:c2-h2-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[axis](0,2.5)--(0,-.3)node[below]{$y$};\fill(1.3,1.3)circle(2pt)node[right]{$m$};\draw[axis](1.3,1.3)--(1.3,.1)node[below]{$mg$};\draw[axis](1.3,1.3)--(1.3,2.2)node[above]{$bv$};
+\end{tikzpicture}
+\caption{阻力在质点向下运动时向上，坐标正向向下。}\label{fig:c2-h2-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[平方阻力与双曲函数]\label{ex:c2-h3}\hypertarget{edq-43}{}
+质点向下运动时满足$m\dot v=mg-cv^2$，$c>0$。求从静止开始的速度与距离，并给出初速$v_i>v_T=\sqrt{mg/c}$时的速度分支。 见图~\ref{fig:c2-h3-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.69697cm,y=1.00000cm]\draw[axis](0,0)--(1.65,0)node[right]{$v/v_T$};\draw[axis](0,-1.2)--(0,1.3)node[above]{$\dot v/g$};\draw[curve,domain=0:1.4,samples=101]plot(\x,{1-(\x)^2});\end{scope}
+\end{tikzpicture}
+\caption{相线在$v=v_T$处变号；高于终端速率的粒子减速。}\label{fig:c2-h3-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[电容充电的时间边界]\label{ex:c2-h4}\hypertarget{edq-44}{}
+串联$R,C$电路在$t=0$接入恒电压$U$，电容初电荷为$q_0$。取电源正极向电容正极的电流为正，求$q(t)$、$I(t)$，并计算从未充电状态到充满时电阻耗散的能量。 见图~\ref{fig:c2-h4-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[curve](0,0)--(0,.95) (0,1.45)--(0,2.4)--(1,2.4);\draw[physMain,thick](-.35,1.45)--(.35,1.45) (-.2,.95)--(.2,.95);\node[left]at(-.35,1.5){$+$};\node[left]at(-.35,.9){$-$};\draw[physMain](1,2.2)rectangle(2,2.6);\draw[curve](2,2.4)--(3.3,2.4)--(3.3,1.5) (3.3,1.1)--(3.3,0)--(0,0);\draw[physMain,thick](2.9,1.5)--(3.7,1.5) (2.9,1.1)--(3.7,1.1);\node at(1.5,2.9){$R$};\node[right]at(3.7,1.3){$C$};\node[left]at(-.5,1.2){$U$};\draw[axis](.2,2.9)--(.8,2.9)node[midway,above]{$I$};
+\end{tikzpicture}
+\caption{正电流增加电容正极板的电荷。}\label{fig:c2-h4-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[是否在有限时间到达零]\label{ex:c2-h5}\hypertarget{edq-45}{}
+非负量$y(t)$满足$\dot y=-ky^\nu$，$k>0,\nu>0$，$y(0)=y_0>0$。按指数分类求从 $y_0$ 降至零的时间，以及到达后的非负解。图~\ref{fig:c2-h5-q}右图是一只截面积为 $A$ 的水缸，底部细管与出口的合计水头为 $h=aq+bq^2$，$q$ 是向外体积流量，$a,b>0$。初始流量为 $q_0$。求降至流量 $q_1$ 所需的时间，说明在很低的水深处，液面读数每减半一次约需多久。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.24444cm,y=1.00000cm]\draw[axis](0,0)--(2.25,0)node[right]{$y$};\draw[axis](0,-1.8)--(0,0.3)node[above]{$\dot y/k$};\draw[curve,domain=0:2,samples=101]plot(\x,{-(\x)^.5});\end{scope}
+\begin{scope}[xshift=5.2cm,yshift=-.45cm]
+\fill[highlightFill](0,-.7)rectangle(2,.55);
+\draw[physMain,thick](0,1.05)--(0,-.7)--(3,-.7) (2,1.05)--(2,-.53)--(3,-.53);
+\draw[physMain](0,.55)--(2,.55);\node at(1,.05){$A$};
+\draw[<->](-.28,-.62)--(-.28,.55)node[midway,left]{$h$};
+\draw[->,thick](3,-.615)--(3.7,-.615)node[right]{$q$};
+\end{scope}
+\end{tikzpicture}
+\caption{左图取 $\nu=1/2$。右图中水深从管口中心量起，流量 $q$ 沿细管向外。}\label{fig:c2-h5-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[临界阻尼的最大位移]\label{ex:c2-h6}\hypertarget{edq-46}{}
+临界阻尼振子由$x(0)=0,\dot x(0)=v_0>0$启动。求最大位移、到达时刻以及该时刻剩余机械能相对于初始能量的比例。 见图~\ref{fig:c2-h6-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.00000cm,y=3.00000cm]\draw[axis](0,0)--(4.25,0)node[right]{$\omega_0t$};\draw[axis](0,0)--(0,0.6)node[above]{$\omega_0x/v_0$};\draw[curve,domain=0:4,samples=101]plot(\x,{\x*exp(-\x)});\end{scope}
+\end{tikzpicture}
+\caption{位置只出现一个正的最大值，之后从右侧回到平衡。}\label{fig:c2-h6-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[过阻尼运动的转向时刻]\label{ex:c2-h7}\hypertarget{edq-47}{}
+取$\gamma>\omega_0$，振子由$x(0)=0,\dot x(0)=v_0>0$启动。求位移唯一的正极大值时刻，并说明临界阻尼极限。 见图~\ref{fig:c2-h7-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.00000cm,y=3.00000cm]\draw[axis](0,0)--(5.25,0)node[right]{$\omega_0t$};\draw[axis](0,0)--(0,0.6)node[above]{$\omega_0x/v_0$};\draw[curve,domain=0:5,samples=101]plot(\x,{exp(-1.25*\x)*sinh(.75*\x)/.75});\end{scope}
+\end{tikzpicture}
+\caption{示意取$\gamma/\omega_0=1.25$。}\label{fig:c2-h7-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[位移共振峰是否存在]\label{ex:c2-h8}\hypertarget{edq-48}{}
+受迫阻尼振子中$\gamma>0$，固定驱动力幅度$F_0$，改变频率$\Omega\ge0$。求稳态位移振幅的最大值，并讨论没有内部共振峰的情形。 见图~\ref{fig:c2-h8-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.01818cm,y=1.00000cm]\draw[axis](0,0)--(2.75,0)node[right]{$\Omega/\omega_0$};\draw[axis](0,0)--(0,3)node[above]{$m\omega_0^2X/F_0$};\draw[curve,domain=0:2.5,samples=101]plot(\x,{1/sqrt((1-(\x)^2)^2+.16*(\x)^2)});\end{scope}
+\end{tikzpicture}
+\caption{图示$\gamma/\omega_0=0.2$的位移振幅。}\label{fig:c2-h8-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[吸收功率的峰值]\label{ex:c2-h9}\hypertarget{edq-49}{}
+仍取稳态受迫阻尼振子。求驱动力每周期的平均功率，确定功率最大时的驱动频率，并与位移共振比较。 见图~\ref{fig:c2-h9-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[axis](0,0)--(5,0)node[right]{$\Omega t$};\draw[axis](0,-1.3)--(0,1.5);\draw[curve,domain=0:4.7]plot(\x,{cos(\x r)});\draw[auxLine,dashed,domain=0:4.7]plot(\x,{cos(\x r-.8 r)});\node at(3.8,1.4){实线$F$，虚线$v$};
+\end{tikzpicture}
+\caption{平均功率取决于力与速度之间的相位差。}\label{fig:c2-h9-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[有限时长的驱动与冲量极限]\label{ex:c2-h10}\hypertarget{edq-50}{}
+欠阻尼振子初始静止，外力在$0<t<\tau$为$F_0$，其余时刻为零。用响应函数写出全时间解，并取$F_0\tau=J$固定、$\tau\to0$的极限。 见图~\ref{fig:c2-h10-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[axis](-.4,0)--(4.5,0)node[right]{$t$};\draw[axis](0,-.3)--(0,2)node[above]{$F$};\draw[curve](-.3,0)--(0,0)--(0,1.4)--(2.5,1.4)--(2.5,0)--(4,0);\node[above]at(1.2,1.4){$F_0$};\node[below]at(2.5,0){$\tau$};
+\end{tikzpicture}
+\caption{矩形脉冲有明确的开启与关闭边界。}\label{fig:c2-h10-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[变系数方程的对数坐标]\label{ex:c2-h11}\hypertarget{edq-51}{}
+选定参考时间 $t_*>0$，以无量纲变量 $t=t_{\mathrm{phys}}/t_*$ 表示物理时刻。在 $t>0$ 上求 $t^2y^{\prime\prime}+at y^\prime+by=0$的通解，讨论重复根，并解释为什么不能直接把$t=0$作为普通初值点。 见图~\ref{fig:c2-h11-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[axis](-.4,0)--(4,0)node[right]{$t$};\draw[axis](0,-1.5)--(0,1.8)node[above]{$u=\ln t$};\draw[curve,domain=.25:3.5,samples=101]plot(\x,{ln(\x)});\fill(1,0)circle(1.5pt)node[below]{$1$};
+\end{tikzpicture}
+\caption{对数坐标把伸缩变为平移，但不包含$t=0$。}\label{fig:c2-h11-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[由衰减峰值确定阻尼]\label{ex:c2-h12}\hypertarget{edq-52}{}
+实测欠阻尼振子的相邻同侧位移峰值为$A_n,A_{n+1}$，间隔为$T_d$。由这些量求$\gamma,\omega_0$；若记录的是相邻异侧峰值的绝对值，公式如何改变？ 见图~\ref{fig:c2-h12-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.00000cm,y=1.00000cm]\draw[axis](0,0)--(7.25,0)node[right]{$\omega_dt$};\draw[axis](0,-1.1)--(0,1.2)node[above]{$x/A_0$};\draw[curve,domain=0:7,samples=101]plot(\x,{exp(-.15*\x)*(cos(\x r)+.15*sin(\x r))});\end{scope}
+\end{tikzpicture}
+\caption{衰减包络限制峰值，实测峰间隔须注明同侧或异侧。}\label{fig:c2-h12-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[临界阻尼是否穿越平衡点]\label{ex:c2-h13}\hypertarget{edq-53}{}
+临界阻尼振子初态为$x(0)=a>0,\dot x(0)=-u$，$u\ge0$。求首次到达$x=0$的条件与时间，讨论临界边界。 见图~\ref{fig:c2-h13-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[curve](0,0)--(.2,0)--(.4,.2)--(.6,-.2)--(.8,.2)--(1,-.2)--(1.2,.2)--(1.4,-.2)--(1.6,.2)--(1.8,-.2)--(2,0)--(2.2,0);
+\draw[physMain,thick](0,-.35)--(0,.35);\draw[physMain](2.2,-.3)rectangle(2.8,.3);
+\draw[axis](2.4,.65)--(1.3,.65)node[midway,above]{$u$};
+\draw[axis](.7,-.8)--(4,-.8)node[right]{$x$};
+\draw[physMain](1,-.74)--(1,-.86)node[below]{$0$};
+\draw[guide](2.5,-.3)--(2.5,-.8);\draw[physMain](2.5,-.74)--(2.5,-.86)node[below]{$a$};
+\end{tikzpicture}
+\caption{位移原点取在平衡位置，初态$x=a>0$，初速度向左；弹簧固定端与位移原点分开标示。}\label{fig:c2-h13-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[带饱和项的一阶增长]\label{ex:c2-h14}\hypertarget{edq-54}{}
+状态量$y>0$满足$\dot y=ay(1-y/K)$，$a,K>0$，$y(0)=y_0>0$。求解并讨论$y_0<K$与$y_0>K$两侧的趋近过程。 见图~\ref{fig:c2-h14-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.60000cm,y=1.38462cm]\draw[axis](0,0)--(1.75,0)node[right]{$y/K$};\draw[axis](0,-0.9)--(0,0.4)node[above]{$\dot y/(aK)$};\draw[curve,domain=0:1.5,samples=101]plot(\x,{\x*(1-\x)});\end{scope}
+\end{tikzpicture}
+\caption{正根$y=K$两侧的变化率异号。}\label{fig:c2-h14-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[线性化失效时的幂律弛豫]\label{ex:c2-h15}\hypertarget{edq-55}{}
+求$\dot y=-ky^3$在$k>0,y(0)=y_0\ne0$下的解，判断零平衡的稳定性，并与$\dot y=-\lambda y$的衰减比较。 见图~\ref{fig:c2-h15-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.05660cm,y=1.00000cm]\draw[axis](-1.2,0)--(1.45,0)node[right]{$y$};\draw[axis](0,-2)--(0,2)node[above]{$\dot y/k$};\draw[curve,domain=-1.2:1.2,samples=101]plot(\x,{-(\x)^3});\end{scope}
+\end{tikzpicture}
+\caption{两侧箭头都指向零点，但在零点处线性项消失。}\label{fig:c2-h15-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[速度作为位置函数的降阶]\label{ex:c2-h16}\hypertarget{edq-56}{}
+质点满足$\ddot x=-\omega_0^2x$，$x(0)=0,\dot x(0)=v_0>0$。用$v\dd v/\dd x$求相轨道，说明为何一条能量曲线还不足以确定带方向的时间解。 见图~\ref{fig:c2-h16-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[axis](-1.8,0)--(1.8,0)node[right]{$x$};\draw[axis](0,-1.7)--(0,1.8)node[above]{$v$};\draw[curve](0,0)ellipse(1.4 and 1.4);\fill(0,1.4)circle(1.5pt)node[right]{初态};
+\end{tikzpicture}
+\caption{相轨道是能量椭圆，运动方向需要由方程补充。}\label{fig:c2-h16-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[拍与共振的连续极限]\label{ex:c2-h17}\hypertarget{edq-57}{}
+无阻尼振子初始静止，受单位质量外力$f_0\cos\Omega t$，$\Omega\ne\omega_0$。求解并在$|\Omega-\omega_0|\ll\omega_0$时写出拍包络，说明何时可用精确共振的线性包络近似。 见图~\ref{fig:c2-h17-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[axis](0,0)--(6,0)node[right]{$t$};\draw[axis](0,-1.4)--(0,1.5)node[above]{$f$};\draw[curve,domain=0:5.8,samples=151]plot(\x,{cos(4*\x r)});\draw[auxLine,dashed,domain=0:5.8,samples=151]plot(\x,{cos(4.4*\x r)});
+\end{tikzpicture}
+\caption{驱动与固有频率接近，二者相位差缓慢积累。}\label{fig:c2-h17-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[线性化的摆与受驱平衡]\label{ex:c2-h18}\hypertarget{edq-58}{}
+单摆满足$\ddot\theta+2\gamma\dot\theta+(g/l)\sin\theta=\tau/(ml^2)$，$\tau$为恒定外力矩，$\gamma\ge0$。求静平衡及其附近小扰动频率，讨论静平衡不存在的条件。 见图~\ref{fig:c2-h18-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\fill(0,0)circle(2pt)node[above]{$O$};\draw[guide](0,0)--(0,-2.8);\draw[curve](0,0)--(1.4,-2.2);\fill(1.4,-2.2)circle(3pt)node[right]{$m$};\draw[axis](.5,.1)arc(10:-70:.5);\node at(.9,-.3){$\tau$};
+\end{tikzpicture}
+\caption{恒力矩使平衡位置偏离竖直向下方向。}\label{fig:c2-h18-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[由已知解构造第二解]\label{ex:c2-h19}\hypertarget{edq-59}{}
+在$t>0$上求$t^2y^{\prime\prime}-2ty^{\prime}+2y=0$的两个独立解。先验证$y_1=t$，再用降阶公式求$y_2$，以Wronskian确认独立性。 见图~\ref{fig:c2-h19-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[axis](0,0)--(3,0)node[right]{$t$};\draw[axis](0,0)--(0,2.5)node[above]{$y$};\draw[curve](0,0)--(2,2);\node[right]at(1.8,1.6){$y_1=t$};
+\end{tikzpicture}
+\caption{已知一个解后，第二解仍需有不同的时间依赖。}\label{fig:c2-h19-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[单位冲量的连接条件]\label{ex:c2-h20}\hypertarget{edq-60}{}
+设因果函数$G$满足$G^{\prime\prime}+2\gamma G^{\prime}+\omega_0^2G=\delta(t)$，负时间为零。推导$G(0^+)$与$G^{\prime}(0^+)$，解释为什么输入冲量改变速度而不改变位置。 见图~\ref{fig:c2-h20-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[axis](-1.5,0)--(2.5,0)node[right]{$t$};\draw[axis](0,0)--(0,2)node[above]{$\delta(t)$};\draw[axis](0,0)--(0,1.5);\node[right]at(.2,1.4){单位面积冲量};
+\end{tikzpicture}
+\caption{单位冲量以面积定义，跨越零点的积分等于一。}\label{fig:c2-h20-q}
+\end{figure}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[有阻力的弹簧下落]\label{ex:c2-v2}\hypertarget{edq-61}{}
+
+质量$m$的小球挂在竖直轻弹簧下端，弹簧劲度系数$k$。从弹簧原长位置静止释放，以向下伸长量$x$为坐标。空气阻力大小为$\beta v^2$，方向总与速度相反，$\beta>0$。求首次下落阶段$v$与$x$的关系，确定最低点的方程，并讨论是否能把同一方程继续用于回升。 见图~\ref{fig:c2-v2-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\draw[physMain,thick](-.6,2.6)--(.6,2.6);\draw[curve](0,2.6)--(.2,2.35)--(-.2,2.1)--(.2,1.85)--(-.2,1.6)--(0,1.35);
+\fill(0,1.1)circle(.16);\draw[axis](.65,1.1)--(.65,.2)node[below]{$x,\ v>0$};
+\draw[axis](0,.9)--(0,.15)node[left]{$mg$};\draw[axis](-.35,1.1)--(-.35,2)node[left]{$kx+\beta v^2$};
+\node[right]at(1.6,1.7){$x(0)=v(0)=0$};
+
+\end{tikzpicture}
+\caption{首次下落时弹力和阻力均向上；回升后只有阻力改变方向。}\label{fig:c2-v2-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+在线性阻尼下总滑距 $v_0\tau$ 有长度量纲，时间趋于无穷时仍是有限量。剩余动量等于当时速度乘质量，未走完的路程等于当时速度乘时间常数，二者之比始终为同一个带单位的常数；临近停稳时两者同步趋零。
+\end{limitcheck}
+\begin{olympiadext}
+光学标记只给出当前滑过的距离，另一次充分长的标定给出同样初速度对应的最终滑距。滑块已滑过最终距离的四分之三，还剩多少初动量？（提示：把速度与尚余路程同时写成指数函数，见图~\ref{edition:variant:2-7}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$t/\tau$};\draw[axis](0,0)--(0,1.65)node[above]{$x/(v_0\tau)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1-exp(-3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-7}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习解答}
+\label{edition:sec:2-8}
+\begin{problem}
+一体两面受不同阻力时，哪一个分支决定回程？
+\end{problem}
+\begin{solution}[]
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h1}}\par\nobreak
+\begin{solution}\hypertarget{eda-41}{}
+图~\ref{fig:c2-h1-q}中缸体上部较宽，液面下降$\dd h$所排出的体积为$-A(h)\dd h$。连续性方程为$A(h)\dot h=-S\sqrt{2gh}$。图~\ref{fig:c2-h1-s}按水深积分求总时间，得到
+\[T=\frac{A_0}{S\sqrt{2g}}\int_0^H\frac{1+h/H}{\sqrt h}\dd h.
+\]
+对 $h^{-1/2}+h^{1/2}/H$ 逐项积分，
+\[
+T=\frac{A_0}{S\sqrt{2g}}\left[2\sqrt h+\frac{2h^{3/2}}{3H}\right]_0^H
+=\frac{A_0\sqrt H}{S\sqrt{2g}}\left(2+\frac23\right),
+\]
+所以
+\[\boxed{T=\frac43\frac{A_0}{S}\sqrt{\frac{2H}g}}.
+\]
+恒截面模型只含第一个积分，所以时间比为$(2+2/3)/2=4/3$。图~\ref{fig:c2-h1-s}的时间权重$h^{-1/2}$在低水深处更大；高处新增面积所占权重较小，计算总时间时，这些面积按当前水深的出流速率分别加权。若要求隐式水深关系，积分从$h$到$H$可写为
+\[t=\frac{A_0}{S\sqrt{2g}}\left[2(\sqrt H-\sqrt h)+\frac{2}{3H}(H^{3/2}-h^{3/2})\right].
+\]
+这已给出单调的时间--水深对应，无需为求显式根而引入不必要的高次方程。
+
+
+隐式 $h(t)$ 式在 $h=H$ 时给 $t=0$，在 $h=0$ 时给 $t=T$。对它关于 $h$ 求导，
+\[
+\frac{\dd t}{\dd h}=\frac{A_0}{S\sqrt{2g}}\left[-h^{-1/2}-\frac{h^{1/2}}H\right]
+=-\frac{A(h)}{S\sqrt{2gh}}.
+\]
+在 $h>0$ 的下降分支取倒数，恢复 $\dot h=-S\sqrt{2gh}/A(h)$，由此可直接在$h=0$处求排空时间。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=2.39316cm,y=1.00000cm]\draw[axis](0,0)--(1.25,0)node[right]{$h/H$};\draw[axis](0,0)--(0,4.5)node[above]{$(1+h/H)/\sqrt{h/H}$};\draw[curve,domain=0.08:1,samples=101]plot(\x,{(1+\x)/sqrt(\x)});\node[right]at(1.5,2){时间积分的权重};\end{scope}
+\end{tikzpicture}
+\caption{单位水深对应的时间权重在低水深处增大，但积分仍收敛。}\label{fig:c2-h1-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h2}}\par\nobreak
+\begin{solution}\hypertarget{eda-42}{}
+向下为正，重力项为正，线性阻力项在下落中为负。图~\ref{fig:c2-h2-q}的两个力反向，初始阻力为零，因此初始加速度仍为$g$。先求一阶速度方程，再从速度积分出位移，两个初态分别用于两步计算。
+
+
+方程 $m\dot v=mg-bv$ 是一阶非齐次线性方程。记 $\tau=m/b$、$v_T=mg/b=g\tau$，乘以积分因子 $\ee^{t/\tau}$，按乘积法则有
+\[
+\frac{\dd}{\dd t}(\ee^{t/\tau}v)=\ee^{t/\tau}\dot v+\frac1\tau\ee^{t/\tau}v=g\ee^{t/\tau}.
+\]
+从 $0$ 积到 $t$，初值 $v(0)=0$ 给出 $\ee^{t/\tau}v=g[\tau\ee^{s/\tau}]_0^t=g\tau(\ee^{t/\tau}-1)$，所以
+\[\boxed{v(t)=v_T(1-\ee^{-t/\tau})}.
+\]
+再由 $y(0)=0$ 积分，
+\[
+y(t)=v_T\int_0^t(1-\ee^{-s/\tau})\dd s
+=v_T[s+\tau\ee^{-s/\tau}]_0^t,
+\]
+得到
+\[\boxed{y(t)=v_T\{t-\tau(1-\ee^{-t/\tau})\}}.
+\]
+图~\ref{fig:c2-h2-s}中速度渐近水平线$v_T$，任意有限时间的速度都小于$v_T$。短时令$s=t/\tau$，先展开$\ee^{-s}=1-s+s^2/2-s^3/6+O(s^4)$，所以$1-\ee^{-s}=s-s^2/2+s^3/6+O(s^4)$。速度乘以$v_T=g\tau$，位移中的两个一次项$s-(1-\ee^{-s})$则相消，得到
+\[v=gt-\frac{g}{2\tau}t^2+O(t^3),\qquad
+y=\frac12gt^2-\frac{g}{6\tau}t^3+O(t^4).
+\]
+初始速度与位移分别从一次、二次开始，阻力修正晚一阶出现。长时间则$y\simeq v_T(t-\tau)$；把这一渐近直线直接延长到$t=0$，会违反初态。
+
+
+位移式中的常数项保证 $y(0)=0$，它来自定积分下限的取值。
+
+终端速度由$mg-bv_T=0$得到；图~\ref{fig:c2-h2-s}中速度差$v_T-v=v_T\ee^{-t/\tau}$在有限时间始终为正。若希望达到终速的$1-\epsilon$倍，需要$t=\tau\ln(1/\epsilon)$。这给出接近终速的实际时间尺度，也说明严格到达终速需要无限时间。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.00000cm,y=1.38462cm]\draw[axis](0,0)--(4.25,0)node[right]{$t/\tau$};\draw[axis](0,0)--(0,1.3)node[above]{$v/v_T$};\draw[curve,domain=0:4,samples=101]plot(\x,{1-exp(-\x)});\draw[guide](0,1)--(4,1);\node[right]at(4,1){$1$};\end{scope}
+\end{tikzpicture}
+\caption{速度单调趋近终端值，原点斜率对应初始加速度$g$。}\label{fig:c2-h2-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h3}}\par\nobreak
+\begin{solution}\hypertarget{eda-43}{}
+平方阻力使速度方程非线性，但因右侧只含$v$，仍可分离。平衡值$v_T$把允许向下速度分成两侧：低于它时加速，高于它时减速。图~\ref{fig:c2-h3-q}的加速度曲线在$v_T$变号，反双曲函数的分支应与这个区间划分一致。
+
+
+令 $u=v/v_T$、$\tau=v_T/g$，方程变成 $\dot u=(1-u^2)/\tau$。先分解 $1/(1-u^2)=\tfrac12[1/(1+u)+1/(1-u)]$，原函数为 $\tfrac12\ln|(1+u)/(1-u)|$。静止释放对应 $0\le u<1$，从初态积分，
+\[
+\int_0^{u(t)}\frac{\dd w}{1-w^2}=\frac1\tau\int_0^t\dd s,\qquad
+\left[\frac12\ln\frac{1+w}{1-w}\right]_0^{u(t)}=\frac t\tau.
+\]
+左侧是 $\artanh u$，所以
+\[\artanh u=t/\tau,\qquad \boxed{v=v_T\tanh(t/\tau)}.
+\]
+求距离时令 $s=t/\tau$，并用 $\tanh s=\sinh s/\cosh s$。分子正是分母的导数，因此
+\[
+y(t)=v_T\tau\int_0^{t/\tau}\frac{\sinh s}{\cosh s}\dd s
+=v_T\tau[\ln\cosh s]_0^{t/\tau},
+\]
+利用 $\cosh0=1$，得到
+\[\boxed{y=\frac{v_T^2}{g}\ln\cosh(t/\tau)}.
+\]
+若$v_i>v_T$，采用实反双曲余切分支。令 $u=\coth z$，由 $\dd(\coth z)/\dd z=1-\coth^2z$，代入原方程得 $(1-u^2)\dot z=(1-u^2)/\tau$。因 $u>1$，可约去非零因子，得 $\dot z=1/\tau$、$z=z_0+t/\tau$，初值确定 $z_0=\operatorname{arccoth}(v_i/v_T)$，故
+\[\boxed{v(t)=v_T\coth\left(\frac t\tau+\operatorname{arccoth}\frac{v_i}{v_T}\right)}.
+\]
+图~\ref{fig:c2-h3-s}中两支分别从终端值下方和上方趋近同一水平线，$v=v_T$本身也是平衡解。平方阻力的方向应写成$-cv|v|$；本题限定向下，才可化为$-cv^2$。上抛阶段$v<0$时，阻力项相应为$+cv^2$。
+
+
+上方分支的积分常数为
+\[z_0=\operatorname{arccoth}(v_i/v_T)
+=\tfrac12\ln\frac{v_i+v_T}{v_i-v_T}>0.\]
+若也从 $y(0)=0$ 计距离，令 $w=t/\tau+z_0$，则
+\[
+y(t)=v_T\tau\int_{z_0}^{t/\tau+z_0}\frac{\cosh w}{\sinh w}\dd w
+=v_T\tau[\ln\sinh w]_{z_0}^{t/\tau+z_0}
+=v_T\tau\ln\frac{\sinh(t/\tau+z_0)}{\sinh z_0}.
+\]
+求导可恢复$coth$速度；$t=0$时距离为零。图中的上、下两支分别满足$\dot v<0$与$\dot v>0$，它们以平衡解$v=v_T$为界，各自使用相应的反双曲分支。
+
+同一实对数原函数在 $0\le u<1$ 时是 $\artanh u$，在 $u>1$ 时用 $\operatorname{arccoth}u$ 表示。前者反解为 $\tanh$，后者反解为 $\coth$，两支分别在终速两侧使用。
+
+静止分支的短时距离还须展开对数与双曲余弦的复合函数。先用$\cosh s=1+s^2/2+s^4/24+O(s^6)$，记$z=\cosh s-1$，再用$\ln(1+z)=z-z^2/2+O(z^3)$，得到
+\[
+ \ln\cosh s=\frac{s^2}{2}
+ +\left(\frac1{24}-\frac18\right)s^4+O(s^6)
+ =\frac{s^2}{2}-\frac{s^4}{12}+O(s^6).
+\]
+代入$s=t/\tau=gt/v_T$及$y=(v_T^2/g)\ln\cosh s$，有
+\[
+ y=\frac12gt^2-\frac{g^3t^4}{12v_T^2}
+ +O\!\left(\frac{g^5t^6}{v_T^4}\right).
+\]
+阻力首个修正比线性阻力情形晚一阶，因为本题初期$v^2\sim g^2t^2$。图~\ref{fig:c2-h3-s}的两支在长时趋于同一终端值，都不在有限时刻穿过它。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.00000cm,y=1.00000cm]\draw[axis](0,0)--(4.25,0)node[right]{$t/\tau$};\draw[axis](0,0)--(0,2)node[above]{$v/v_T$};\draw[curve,domain=0:4,samples=101]plot(\x,{tanh(\x)});\draw[auxLine,dashed,domain=0:4,samples=101]plot(\x,{1/tanh(\x+.7)});\draw[guide](0,1)--(4,1);\end{scope}
+\end{tikzpicture}
+\caption{实线从静止趋近终端值，虚线从更大初速衰减至终端值。}\label{fig:c2-h3-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h4}}\par\nobreak
+\begin{solution}\hypertarget{eda-44}{}
+电容电压是$q/C$，电源与它的电压差驱动电阻电流。图~\ref{fig:c2-h4-q}规定正电流流向电容正极，故回路方程为$R\dot q=U-q/C$。初电荷可以大于最终值，这时同一方程自然给出反向电流，不必另改符号约定。
+
+
+回路方程为 $RI+q/C=U$，$I=\dot q$。令 $\tau=RC$、$z=q-CU$，则 $\dot z+z/\tau=0$。乘以积分因子，$(\ee^{t/\tau}z)'=0$；从 $0$ 积到 $t$，$\ee^{t/\tau}z(t)=q_0-CU$。因此 $q=CU+(q_0-CU)\ee^{-t/\tau}$，求导时指数产生 $-1/\tau$，得到
+\[\boxed{q(t)=CU+(q_0-CU)\ee^{-t/\tau},\qquad
+I(t)=\frac{CU-q_0}{RC}\ee^{-t/\tau}}.
+\]
+图~\ref{fig:c2-h4-s}取$q_0=0$，电荷渐近$CU$，电流由$U/R$衰减至零。若$q_0>CU$，初始电流反向，公式无需更换分支；负的电流值按同一正向约定表示放电。
+
+未充电时，电阻总耗散为
+\[W_R=\int_0^\infty RI^2\dd t
+=\frac{U^2}{R}\left[-\frac{RC}{2}\ee^{-2t/(RC)}\right]_0^\infty
+=\boxed{\frac12CU^2}.
+\]
+电源做功 $U\int_0^\infty I\dd t=U[q(t)]_0^\infty=CU^2$，其余 $CU^2/2$ 储于电容。理想模型里，耗散总量与 $R$ 无关，电阻只改变过程的快慢；将 $R\to0$ 与忽略所有电磁暂态同时使用，则超出了该单纯 RC 模型。
+
+
+偏差 $z=q-CU$ 的指数衰减说明，初态高于或低于平衡值只改变偏差的符号，不改变时间常数。
+
+一般初电荷下，电阻耗散为
+\[W_R=R\left(\frac{CU-q_0}{RC}\right)^2\int_0^\infty\ee^{-2t/(RC)}\dd t
+=R\left(\frac{CU-q_0}{RC}\right)^2\frac{RC}{2}
+=\frac{(CU-q_0)^2}{2C}.\]
+电源做功为$U(CU-q_0)$，电容能量增加为$[(CU)^2-q_0^2]/(2C)$，两者之差正好是上式。图~\ref{fig:c2-h4-s}选择$q_0=0$，于是输入能量的一半储能、另一半耗散；一般初态的能量分配由上面的$q_0$表达式给出。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.00000cm,y=1.38462cm]\draw[axis](0,0)--(4.25,0)node[right]{$t/(RC)$};\draw[axis](0,0)--(0,1.3)node[above]{$q/(CU)$};\draw[curve,domain=0:4,samples=101]plot(\x,{1-exp(-\x)});\draw[auxLine,dashed,domain=0:4,samples=101]plot(\x,{exp(-\x)});\node[right]at(4,.5){虚线：$IR/U$};\end{scope}
+\end{tikzpicture}
+\caption{未充电初态下的电荷与电流，二者具有同一时间常数。}\label{fig:c2-h4-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h5}}\par\nobreak
+\begin{solution}\hypertarget{eda-45}{}
+在$y>0$阶段可除以$y^\nu$分离变量，直到状态到达$y=0$为止。图~\ref{fig:c2-h5-q}中变化率随$y$趋零；到达所需时间是否有限，要由相应积分的收敛性判断。
+
+
+对 $\nu\ne1$，在正值分支上分离变量并代入初态，
+\[
+\int_{y_0}^{y(t)}u^{-\nu}\dd u=-k\int_0^t\dd s,\qquad
+\left[\frac{u^{1-\nu}}{1-\nu}\right]_{y_0}^{y(t)}=-kt.
+\]
+乘以 $1-\nu$ 并移项，得到
+\[y^{1-\nu}=y_0^{1-\nu}-(1-\nu)kt.
+\]
+若$0<\nu<1$，右边在$T=y_0^{1-\nu}/[(1-\nu)k]$变零；到达前
+\[y(t)=[y_0^{1-\nu}-(1-\nu)kt]^{1/(1-\nu)}.
+\]
+由于模型限定 $y\ge0$ 且随时间不增加，可在 $t\ge T$ 接上 $y=0$。若 $\nu=1$，分离变量的积分改为 $[\ln u]_{y_0}^{y(t)}=-kt$，取指数得 $y=y_0\ee^{-kt}$，只在无穷远趋零。若 $\nu>1$，将正值关系写为 $y^{-(\nu-1)}=y_0^{-(\nu-1)}+(\nu-1)kt$，两边取 $-1/(\nu-1)$ 次幂，得到
+\[y(t)=\frac{y_0}{[1+(\nu-1)ky_0^{\nu-1}t]^{1/(\nu-1)}},
+\]
+仍在无限时间趋零。图~\ref{fig:c2-h5-s}比较这些过程，有限到达由$\int_0^{y_0}y^{-\nu}\dd y$是否收敛决定。
+
+在零点原方程给出 $\dot y=0$，因此 $y\equiv0$ 本身也是解。对 $0<\nu<1$，余下时间可写为 $T-t=y^{1-\nu}/[k(1-\nu)]$。当 $t\uparrow T$ 时，正值分支的导数从负侧趋零，可以光滑地接到恒零段。图~\ref{fig:c2-h5-s}中的虚线画出了这个接点。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.1cm,y=2cm]
+\draw[axis](0,0)--(4.3,0)node[right]{$\tau$};\draw[axis](0,0)--(0,1.3)node[above]{$y/y_0$};
+\draw[curve,domain=0:4,samples=101]plot(\x,{exp(-\x)});
+\draw[auxLine,dashed,domain=0:2,samples=101]plot(\x,{(1-.5*\x)^2});\draw[auxLine,dashed](2,0)--(4,0);
+\draw[auxLine,dotted,domain=0:4,samples=101]plot(\x,{1/(1+\x)});
+\node[below]at(2,0){$2$};
+\node[align=left,right]at(4.55,.7){实线：$\nu=1$\\虚线：$\nu=1/2$\\点线：$\nu=2$};\end{scope}
+\end{tikzpicture}
+\caption{每条曲线均取无量纲时间$\tau=ky_0^{\nu-1}t$。虚线在$\tau=2$到达零并接恒零段，其余两条只渐近趋零。}\label{fig:c2-h5-s}
+\end{figure}
+
+图~\ref{fig:c2-h5-q}右图中，直管内的黏性压降给出 $aq$ 这项水头，出口的动能给出 $bq^2$。从缸内排出 $q\dd t$ 的体积，液面因此降低，$A\dd h=-q\dd t$。又由 $\dd h=(a+2bq)\dd q$，直接用流量作积分变量，
+\[
+ t(q_1)=A\int_{q_1}^{q_0}\left(\frac aq+2b\right)\dd q
+       =Aa\ln\frac{q_0}{q_1}+2Ab(q_0-q_1).
+\]
+这里 $Aa$ 具有时间量纲。两项水头相等的流量为 $q_c=a/b$，对应水深 $h_c=2a^2/b$。若 $q\gg q_c$，则 $q\simeq\sqrt{h/b}$，正是例~\ref{ex:c2-e1}中的平方根规律。进入 $q\ll q_c$ 的末段后，$h\simeq aq$，水深减半也就对应流量近似减半。代入上式，一次减半所需时间趋于 $Aa\ln2$。连续减半可达到任何给定的正读数，而理想模型中降到严格的零需无限时间。
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h6}}\par\nobreak
+\begin{solution}\hypertarget{eda-46}{}
+临界阻尼解含$t\ee^{-\omega_0t}$，一开始随$t$增长，随后指数衰减占优，所以只有一次正峰。图~\ref{fig:c2-h6-q}的峰对应速度为零；这一瞬间机械能全为势能，但此前阻尼已经耗散了一部分初能。
+
+
+由$x=v_0t\ee^{-\omega_0t}$，速度为$\dot x=v_0(1-\omega_0t)\ee^{-\omega_0t}$。因此图~\ref{fig:c2-h6-s}中的唯一正转向时刻为$t_*=1/\omega_0$，
+\[\boxed{x_{\max}=\frac{v_0}{\ee\omega_0}}.
+\]
+此刻速度为零，机械能全为弹性势能，
+\[E_* =\frac12m\omega_0^2x_{\max}^2=\frac12mv_0^2\ee^{-2},
+\qquad \boxed{E_*/E_0=\ee^{-2}}.
+\]
+转向前阻尼已耗散一部分初始动能。下面从$\dot E=-2m\omega_0\dot x^2$积分求这部分损失。转向后$x(t)$仍为正，并在$t\to\infty$时趋零，整个过程只出现一次正向峰值。
+
+
+能量损失也可算成完整积分。设$s=\omega_0t$，则
+\[\frac{E(t)}{E_0}=\ee^{-2s}\{(1-s)^2+s^2\}.\]
+其中第一项来自速度平方，第二项来自位移平方。在图中$s=1$的峰点，第一项为零。另一方面，将耗散功率$2m\omega_0\dot x^2$积分后除以初能$E_0=mv_0^2/2$，再用$\dd t=\dd s/\omega_0$换元，得到
+\[
+\frac{W_{\rm diss}(0,t_*)}{E_0}=4\int_0^1(1-2s+s^2)\ee^{-2s}\dd s.
+\]
+积分中的一次、二次多项式分别作分部积分：
+\[
+\int s\ee^{-2s}\dd s=-\frac{s}{2}\ee^{-2s}+\frac12\int\ee^{-2s}\dd s
+=-\left(\frac s2+\frac14\right)\ee^{-2s}+C,
+\]
+\[
+\int s^2\ee^{-2s}\dd s=-\frac{s^2}{2}\ee^{-2s}+\int s\ee^{-2s}\dd s
+=-\left(\frac{s^2}{2}+\frac s2+\frac14\right)\ee^{-2s}+C.
+\]
+组合三项原函数并代入上下限，得到
+\[
+\frac{W_{\rm diss}(0,t_*)}{E_0}
+=[(-2s^2+2s-1)\ee^{-2s}]_0^1=1-\ee^{-2}.
+\]
+峰点剩余机械能与此前耗散之和等于初始能量。
+
+把时间无量纲化为$s=\omega_0t$，位移为$x=(v_0/\omega_0)s\ee^{-s}$。导数符号由$1-s$决定，$0<s<1$时正、$s>1$时负，因此峰点不只是局部驻点，也是正时间轴上的全局最大值。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.00000cm,y=3.00000cm]\draw[axis](0,0)--(4.25,0)node[right]{$\omega_0t$};\draw[axis](0,0)--(0,0.6)node[above]{$\omega_0x/v_0$};\draw[curve,domain=0:4,samples=101]plot(\x,{\x*exp(-\x)});\fill(1,.3678794)circle(1.5pt)node[above]{$E$};\draw[guide](1,0)--(1,.3678794);\node[below]at(1,0){$1$};\end{scope}
+\end{tikzpicture}
+\caption{最大位移发生于$\omega_0t=1$，高度为$1/\ee$。}\label{fig:c2-h6-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h7}}\par\nobreak
+\begin{solution}\hypertarget{eda-47}{}
+过阻尼运动由两个不同的衰减指数叠加。图~\ref{fig:c2-h7-q}中的曲线初始斜率为正，长时回到零；峰点须保留两个指数共同求导，单个慢模态只决定长时行为。
+
+
+令 $\delta=\sqrt{\gamma^2-\omega_0^2}$。过阻尼初值解为 $x=(v_0/\delta)\ee^{-\gamma t}\sinh\delta t$，乘积求导的两项是 $-\gamma\ee^{-\gamma t}\sinh\delta t$ 和 $\delta\ee^{-\gamma t}\cosh\delta t$，故
+\[\dot x=\frac{v_0}{\delta}\ee^{-\gamma t}
+ [\delta\cosh(\delta t)-\gamma\sinh(\delta t)].\]
+图~\ref{fig:c2-h7-s}的水平切线满足$\tanh(\delta t_*)=\delta/\gamma$。由于$0<\delta/\gamma<1$，而$\tanh$在正半轴严格增加，该方程只有一个解：
+\[\boxed{t_* =\frac1\delta\artanh\frac\delta\gamma
+ =\frac1{2\delta}\ln\frac{\gamma+\delta}{\gamma-\delta}}.\]
+为计算峰值，先将双曲函数化成参数。记 $z=\delta t_*$，则 $\sinh z=(\delta/\gamma)\cosh z$；代入 $\cosh^2z-\sinh^2z=1$，得 $\cosh^2z(1-\delta^2/\gamma^2)=1$。因为 $z>0$、$\gamma^2-\delta^2=\omega_0^2$，取正根有
+\[
+\cosh z=\frac\gamma{\omega_0},\qquad \sinh z=\frac\delta{\omega_0}.
+\]
+再代回 $x(t_*)=(v_0/\delta)\ee^{-\gamma t_*}\sinh z$，得到
+\[\boxed{x_* =\frac{v_0}{\omega_0}\ee^{-\gamma t_*}}.\]
+$t<t_*$时速度为正，之后为负；位置始终为正，故这是全局最大值。令$\delta\to0$，用$\artanh u=u+O(u^3)$，得到$t_*\to1/\omega_0$与$x_*\to v_0/(\ee\omega_0)$，连续接上临界阻尼结果。
+
+强阻尼下 $\delta=\gamma\sqrt{1-\omega_0^2/\gamma^2}\simeq\gamma-\omega_0^2/(2\gamma)$。用 $(\gamma+\delta)(\gamma-\delta)=\omega_0^2$，时间式改写为 $t_*=\ln[(\gamma+\delta)/\omega_0]/\delta$，于是 $t_*\simeq\ln(2\gamma/\omega_0)/\gamma$。较大的阻尼可以让第一次转向更早，却使随后靠近原点的慢模态衰减率 $\gamma-\delta$ 更小；第一次转向时刻与长时间弛豫率应分别比较。
+
+
+图~\ref{fig:c2-h7-s}的水平切线前后分别对应正、负速度。临界极限中$\delta$趋零，但$\artanh(\delta/\gamma)$也同阶趋零，两者的比值有限；整体取极限便得到有限的临界转向时间。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.00000cm,y=3.00000cm]\draw[axis](0,0)--(5.25,0)node[right]{$\omega_0t$};\draw[axis](0,0)--(0,0.6)node[above]{$\omega_0x/v_0$};\draw[curve,domain=0:5,samples=101]plot(\x,{exp(-1.25*\x)*sinh(.75*\x)/.75});\draw[guide](.9242,0)--(.9242,.31498);\draw[auxLine,dashed](.3,.31498)--(1.65,.31498);\node[below]at(.9242,0){$\omega_0t_*$};\end{scope}
+\end{tikzpicture}
+\caption{正极大值的切线水平；运动不会穿越平衡点。}\label{fig:c2-h7-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h8}}\par\nobreak
+\begin{solution}\hypertarget{eda-48}{}
+驱动力幅度固定时，最大位移振幅对应响应分母的最小值。驱动频率限制为非负，图~\ref{fig:c2-h8-q}的内部峰可能随阻尼增加移到端点并消失。求极值时需同时处理内部驻点与零频端点。
+
+
+振幅的平方与
+\[D(\Omega)=(\omega_0^2-\Omega^2)^2+4\gamma^2\Omega^2\]
+成反比。求极值可改为求$D$在非负半轴的最小值：
+\[D'=2(\omega_0^2-\Omega^2)(-2\Omega)+8\gamma^2\Omega
+=4\Omega(\Omega^2-\omega_0^2+2\gamma^2).\]
+令$u=\Omega^2$，先把分母配方：
+\[D=(u-\omega_0^2+2\gamma^2)^2+4\gamma^2(\omega_0^2-\gamma^2),\qquad u\ge0.\]
+当$0<\gamma<\omega_0/\sqrt2$时，顶点$u_r=\omega_0^2-2\gamma^2$位于可行半轴内。将它代回，
+\[D(\Omega_r)=4\gamma^4+4\gamma^2(\omega_0^2-2\gamma^2)
+=4\gamma^2(\omega_0^2-\gamma^2).\]
+由$X=F_0/(m\sqrt D)$得到
+\[\boxed{\Omega_r=\sqrt{\omega_0^2-2\gamma^2},\quad
+ X_{\max}=\frac{F_0}{2m\gamma\sqrt{\omega_0^2-\gamma^2}}}.\]
+$D'$在驻点之前为负、之后为正；又有$X\sim F_0/(m\Omega^2)\to0$，故图~\ref{fig:c2-h8-s}实线的内部峰是全局最大值。上述存在条件也保证根号均为实正。
+
+当$\gamma\ge\omega_0/\sqrt2$时，抛物线顶点在$u\le0$，可行半轴上的最小点为$u=0$。此时$D'$在$\Omega>0$为正，振幅单调下降，最大值是静态响应$F_0/(m\omega_0^2)$，如图~\ref{fig:c2-h8-s}虚线所示。位移峰消失的临界值$\gamma=\omega_0/\sqrt2$给出$D=\omega_0^4+\Omega^4$；原点附近曲线较平，仍没有非零频率的峰。此时全局最大值位于零频端点。
+
+弱阻尼时$\Omega_r\simeq\omega_0$，但二者通常并不严格相等。欠阻尼条件仅为$\gamma<\omega_0$；在$\omega_0/\sqrt2\le\gamma<\omega_0$内，自由运动仍有振荡，位移频率响应却没有内部峰。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.01818cm,y=1.00000cm]\draw[axis](0,0)--(2.75,0)node[right]{$\Omega/\omega_0$};\draw[axis](0,0)--(0,3)node[above]{$m\omega_0^2X/F_0$};\draw[curve,domain=0:2.5,samples=101]plot(\x,{1/sqrt((1-(\x)^2)^2+.16*(\x)^2)});\draw[auxLine,dashed,domain=0:2.5,samples=101]plot(\x,{1/sqrt((1-(\x)^2)^2+2.56*(\x)^2)});\node[right]at(3,2.4){实线：$\gamma/\omega_0=.2$};\node[right]at(3,1.8){虚线：$\gamma/\omega_0=.8$};\end{scope}
+\end{tikzpicture}
+\caption{自由振荡存在与位移共振峰存在，阈值不同。}\label{fig:c2-h8-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h9}}\par\nobreak
+\begin{solution}\hypertarget{eda-49}{}
+图~\ref{fig:c2-h9-q}给出力与速度的相位关系。写$x=X\cos(\Omega t-\delta)$，则
+\[v=\Omega X[\sin\delta\cos\Omega t-\cos\delta\sin\Omega t].\]
+当 $\Omega>0$，令驱动周期 $T=2\pi/\Omega$。与 $F_0\cos\Omega t$ 相乘后，用到两个周期积分：
+\[
+\frac1T\int_0^T\cos^2\Omega t\dd t
+=\frac1T\left[\frac t2+\frac{\sin2\Omega t}{4\Omega}\right]_0^T=\frac12,
+\]
+\[
+\frac1T\int_0^T\sin\Omega t\cos\Omega t\dd t
+=\frac1T\left[\frac{\sin^2\Omega t}{2\Omega}\right]_0^T=0.
+\]
+因此
+\[\overline P=\frac12F_0\Omega X\sin\delta.\]
+记$D(\Omega)=(\omega_0^2-\Omega^2)^2+4\gamma^2\Omega^2$，代入稳态振幅$X=F_0/(m\sqrt D)$及$\sin\delta=2\gamma\Omega/\sqrt D$，得到
+\[\boxed{\overline P=m\gamma\Omega^2X^2
+=\frac{F_0^2}{m}\frac{\gamma\Omega^2}{D(\Omega)}}.\]
+稳态平均机械能不变，故输入功率也等于阻尼耗散$2m\gamma\overline{v^2}$。因此两种功率算法给出相同结果。
+
+令 $u=\Omega^2$，则 $D=u^2+(4\gamma^2-2\omega_0^2)u+\omega_0^4$，$D'=2u+4\gamma^2-2\omega_0^2$。商法则的分子展开为 $D-uD'=u^2+(4\gamma^2-2\omega_0^2)u+\omega_0^4-u(2u+4\gamma^2-2\omega_0^2)=\omega_0^4-u^2$，所以
+\[\frac{\dd}{\dd u}\frac uD=\frac{D-uD'}{D^2}
+=\frac{\omega_0^4-u^2}{D^2}.\]
+分子在$0\le u<\omega_0^2$为正，之后为负，因此图~\ref{fig:c2-h9-s}的唯一正峰位于
+\[\boxed{\Omega=\omega_0,\qquad\overline P_{\max}=\frac{F_0^2}{4m\gamma}}.\]
+此处$\delta=\pi/2$，速度与驱动力同相，位移落后驱动力四分之一周期。位移峰优化的是$1/D$，通常位于更低频率，甚至可能没有内部峰；功率峰优化$u/D$，对任意$\gamma>0$均在$\omega_0$。
+
+当 $\Omega=0$，驱动力恒定，稳态速度为零，平均功率为零，与非零频率公式的连续极限一致。$\gamma\to0$ 时峰值发散，建立稳态所需的衰减时间也趋于无穷。无阻尼精确共振的初值解具有随时间增长的包络。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.01818cm,y=1.38462cm]\draw[axis](0,0)--(2.75,0)node[right]{$\Omega/\omega_0$};\draw[axis](0,0)--(0,1.3)node[above]{$\overline P/\overline P_{\max}$};\draw[curve,domain=0:2.5,samples=101]plot(\x,{.16*(\x)^2/((1-(\x)^2)^2+.16*(\x)^2)});\draw[guide](1,0)--(1,1);\fill(1,1)circle(1.5pt);\node[below]at(1,0){$1$};\end{scope}
+\end{tikzpicture}
+\caption{归一化功率在驱动频率等于无阻尼固有频率时最大。}\label{fig:c2-h9-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h10}}\par\nobreak
+\begin{solution}\hypertarget{eda-50}{}
+图~\ref{fig:c2-h10-q}规定外力只在$0<s<\tau$输入。取因果响应核
+\[G(t)=\frac{\ee^{-\gamma t}\sin\omega_dt}{\omega_d},\quad t\ge0,
+\qquad G(t)=0,\quad t<0.\]
+零初态的响应为
+\[x(t)=\frac{F_0}{m}\int_0^{\min(t,\tau)}G(t-s)\dd s.\]
+定义阶跃响应 $S(t)=\int_0^tG(u)\dd u$，并令负时间 $S=0$。为求原函数，取 $F(u)=\ee^{-\gamma u}(A\cos\omega_du+B\sin\omega_du)$，其导数为
+\[
+F'=\ee^{-\gamma u}[(-\gamma A+\omega_dB)\cos\omega_du
++(-\omega_dA-\gamma B)\sin\omega_du].
+\]
+与 $G(u)$ 比较系数，要求 $-\gamma A+\omega_dB=0$、$-\omega_dA-\gamma B=1/\omega_d$。用 $\gamma^2+\omega_d^2=\omega_0^2$ 消元，得 $A=-1/\omega_0^2$、$B=-\gamma/(\omega_d\omega_0^2)$，所以
+\[
+S(t)=\left[-\frac{\ee^{-\gamma u}}{\omega_0^2}
+\left(\cos\omega_du+\frac\gamma{\omega_d}\sin\omega_du\right)\right]_0^t.
+\]
+代入两端，得到
+\[S(t)=\frac{1-\ee^{-\gamma t}[\cos\omega_dt+(\gamma/\omega_d)\sin\omega_dt]}{\omega_0^2},\quad t\ge0.\]
+当$t<\tau$，换元后积分为$S(t)$；当$t>\tau$，积分区间为$[t-\tau,t]$，故统一写为
+\[\boxed{x(t)=\frac{F_0}{m}[S(t)-S(t-\tau)]}.\]
+它也可解释为开启阶跃与延迟关闭阶跃的响应之差。$S$具有时间平方的量纲，与表示单位阶跃的无量纲函数$H$不同。
+
+图~\ref{fig:c2-h10-s}的关闭点处，$S(0)=0$、$S'(0)=G(0)=0$保证位置和速度连续。原方程则给出加速度减少$F_0/m$。逐段求解时，也应以关闭点的连续位置、速度为自由振动的新初态。
+
+固定 $J=F_0\tau$ 并取 $\tau\to0$。在任意固定 $t>0$ 处，Taylor 展开给出 $S(t-\tau)=S(t)-\tau S'(t)+\tau^2S''(t)/2+O(\tau^3)$，再用 $S'=G$，得到
+\[S(t)-S(t-\tau)=\tau G(t)+O(\tau^2),\qquad
+\boxed{x(t)\longrightarrow\frac JmG(t)}.\]
+于是$x(0^+)=0$，$\dot x(0^+)=J/m$。冲量极限中力幅按$\tau^{-1}$增大，跨零积分留下有限动量变化；它允许速度跳变，与有限力撤去时只发生加速度跳变的情况不同。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.60000cm,y=1.05882cm]\draw[axis](0,0)--(1.75,0);\draw[axis](0,0)--(0,1.7)node[above]{$m\omega_0^2x/F_0$};\draw[curve,domain=0:1.5,samples=101]plot(\x,{(1-exp(-.2*\x)*(cos(.9797959*\x r)+.204124*sin(.9797959*\x r)))});\draw[curve,domain=1.5:6,samples=101]plot(\x,{exp(-.2*(\x-1.5))*(cos(.9797959*(\x-1.5) r)+.204124*sin(.9797959*(\x-1.5) r))-exp(-.2*\x)*(cos(.9797959*\x r)+.204124*sin(.9797959*\x r))});\draw[guide](1.5,0)--(1.5,1.3);\node[below]at(1.5,0){$\omega_0\tau$};\draw[axis](1.5,0)--(6.2,0)node[right]{$\omega_0t$};\end{scope}
+\end{tikzpicture}
+\caption{取$\gamma/\omega_0=.2,\ \omega_0\tau=1.5$；撤去外力后继续自由运动。}\label{fig:c2-h10-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h11}}\par\nobreak
+\begin{solution}\hypertarget{eda-51}{}
+系数中$t^2,t$的幂次提示对数坐标。令$u=\ln t$后，相邻导数带来的$t$因子恰好被这些系数抵消。图~\ref{fig:c2-h11-q}画出$t>0$到整个$u$实轴的对应，零点被推到$u=-\infty$而非一个普通有限初值点。
+
+
+取$u=\ln t$，$Y(u)=y(\ee^u)$。链式法则给出
+\[y'=Y'\frac{\dd u}{\dd t}=\frac{Y'}t,\qquad
+y''=\frac1tY''\frac{\dd u}{\dd t}-\frac{Y'}{t^2}=\frac{Y''-Y'}{t^2},\]
+故方程化为常系数形式 $Y''+(a-1)Y'+bY=0$。特征方程为 $\lambda^2+(a-1)\lambda+b=0$，根为 $\lambda_{1,2}=[1-a\pm\sqrt{(a-1)^2-4b}]/2$。不同实根时，$Y=C_1\ee^{\lambda_1u}+C_2\ee^{\lambda_2u}$；用 $\ee^u=t$，得到
+\[y=C_1t^{\lambda_1}+C_2t^{\lambda_2};\]
+重复实根 $\lambda$ 时，令 $Y=\ee^{\lambda u}Z$，则 $Y'=\ee^{\lambda u}(\lambda Z+Z')$、$Y''=\ee^{\lambda u}(\lambda^2Z+2\lambda Z'+Z'')$。代入方程后，$Z$ 的系数是特征多项式在重根处的值，$Z'$ 的系数是 $2\lambda+a-1$，两者均为零，所以 $Z''=0$。两次积分得 $Z=C_1+C_2u$，还原为
+\[\boxed{y=t^\lambda(C_1+C_2\ln t)};\]
+共轭复根$\sigma\pm\mathrm{i}\eta$时
+\[y=t^\sigma[C_1\cos(\eta\ln t)+C_2\sin(\eta\ln t)].\]
+图~\ref{fig:c2-h11-s}采用$t^2y^{\prime\prime}+ty^{\prime}+y=0$，画出$y=\cos\ln t$。振荡在$\ln t$上等间距，在$t$上则具有等比尺度。
+
+在$t=0$处最高阶系数为零，除以$t^2$后系数发散，常规二阶初值定理不适用。若题目要求延拓至零，须另以解的有界性、可微性或物理边界条件选择分支，这些条件分别约束显式解的各个分支。
+
+
+也可先试探 $y=t^\lambda$，求导得 $y'=\lambda t^{\lambda-1}$、$y''=\lambda(\lambda-1)t^{\lambda-2}$。代入后约去非零 $t^\lambda$，得到指标方程
+\[\lambda(\lambda-1)+a\lambda+b=\lambda^2+(a-1)\lambda+b=0.\]
+与对数坐标的特征方程完全相同。若有重根，第二解从$u\ee^{\lambda u}$变回$t^\lambda\ln t$；复根的振荡则发生在$\ln t$而非$t$中。
+
+图~\ref{fig:c2-h11-s}的相邻同相位点满足$\eta\ln t$相差$2\pi$，因此$t_{n+1}/t_n=\ee^{2\pi/\eta}$。这些时刻在原时间轴上按等比数列排布。讨论$t\to0^+$的有界性时，需同时看幂因子$t^\sigma$与对数振荡，其振荡在对数时间上等间隔。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.00000cm,y=1.00000cm]\draw[axis](0,0)--(5.25,0)node[right]{$t$};\draw[axis](0,-1.3)--(0,1.4)node[above]{$y$};\draw[curve,domain=0.15:5,samples=101]plot(\x,{cos(ln(\x) r)});\end{scope}
+\end{tikzpicture}
+\caption{方程$t^2y^{\prime\prime}+ty^\prime+y=0$的一支解，定义域为$t>0$。}\label{fig:c2-h11-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h12}}\par\nobreak
+\begin{solution}\hypertarget{eda-52}{}
+阻尼振子的真实峰点略偏离简单余弦的峰点，但每隔一个阻尼周期，峰点相位会重复。因此同侧相邻峰的比值仍只含指数包络。图~\ref{fig:c2-h12-q}的横轴使用阻尼角频率，先从测得周期求$\omega_d$，再恢复$\omega_0$。
+
+
+自由运动写成 $x=C\ee^{-\gamma t}\cos\psi$，其中 $\psi=\omega_dt-\varphi$。对乘积求导，$\dot x=-C\ee^{-\gamma t}(\gamma\cos\psi+\omega_d\sin\psi)$，所以峰值条件为 $\tan\psi=-\gamma/\omega_d$。同侧相邻峰的相位差为 $2\pi$，余弦因子相同；两个峰值相除，$A_n/A_{n+1}=\ee^{-\gamma t_n}/\ee^{-\gamma(t_n+T_d)}=\ee^{\gamma T_d}$，取对数得
+\[\Lambda=\ln\frac{A_n}{A_{n+1}}=\gamma T_d,\qquad
+\omega_d=\frac{2\pi}{T_d}.\]
+由图~\ref{fig:c2-h12-s}标出的两个同侧峰，得到
+\[\boxed{\gamma=\Lambda/T_d,\qquad
+\omega_0=\sqrt{(2\pi/T_d)^2+(\Lambda/T_d)^2}}.\]
+若记录相邻异侧峰，相位差为$\pi$，余弦变号而绝对值相同。设时间间隔为$\Delta t$、绝对峰值对数比为$\Lambda_{1/2}$，仍有$|A_n|/|A_{n+1}|=\ee^{\gamma\Delta t}$，故$\gamma=\Lambda_{1/2}/\Delta t$，但$\omega_d=\pi/\Delta t$。阻尼率的比值形式不变，频率关系出现因子二。
+
+实际数据可对多个同侧峰拟合 $\ln|A_n|$ 对 $t_n$ 的直线，其斜率为 $-\gamma$；取绝对值使负侧峰也能使用。峰值较小时若背景噪声占比增大，应说明使用的数据区间；这个判断来自数据质量，不改变上述解析关系。
+
+
+图~\ref{fig:c2-h12-s}标出的同侧峰间隔为$T_d=2\pi/\omega_d$。确定$\gamma$与$\omega_d$后，再用$\omega_0^2=\omega_d^2+\gamma^2$，这是从根的实部、虚部恢复原方程系数。若把$\omega_d$直接叫作无阻尼固有频率，就会系统低估$\omega_0$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.00000cm,y=1.00000cm]\draw[axis](0,0)--(7.25,0)node[right]{$\omega_dt$};\draw[axis](0,-1.1)--(0,1.2)node[above]{$x/A_0$};\draw[curve,domain=0:7,samples=101]plot(\x,{exp(-.15*\x)*(cos(\x r)+.15*sin(\x r))});\draw[auxLine,dashed,domain=0:7]plot(\x,{exp(-.15*\x)});\draw[<->](0,1.45)--(6.283185,1.45)node[midway,above]{$\omega_dT_d=2\pi$};\fill(0,1)circle(1.5pt);\fill(6.283185,.389661)circle(1.5pt);\end{scope}
+\end{tikzpicture}
+\caption{同侧峰间隔为$T_d$；虚线经过各峰，其高度按指数衰减。}\label{fig:c2-h12-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h13}}\par\nobreak
+\begin{solution}\hypertarget{eda-53}{}
+图~\ref{fig:c2-h13-q}中，质点从平衡点右侧出发，初速度向左。临界阻尼方程的重复根为$-\omega_0$，通解为$x=(C_1+C_2t)\ee^{-\omega_0t}$。由$x(0)=a$及$\dot x(0)=C_2-\omega_0C_1=-u$，得$C_1=a$、$C_2=\omega_0a-u$，所以
+\[x(t)=\ee^{-\omega_0t}[a+(\omega_0a-u)t].\]
+指数因子在有限时间内严格为正。图~\ref{fig:c2-h13-s}中的穿越，只可能由方括号变号引起。因此
+\[\boxed{u>\omega_0a\quad\Longleftrightarrow\quad
+ t_0=\frac a{u-\omega_0a}<\infty}.\]
+在$u>\omega_0a$的情形，对位移求导，并利用$t=t_0$时方括号为零，得到穿越速度
+\[\dot x(t_0)=(\omega_0a-u)\ee^{-\omega_0t_0}<0.\]
+质点以非零速度穿过原点。方括号是一次函数，只有一个零点，因而正时间内最多穿越一次。
+
+当$u=\omega_0a$时，$x=a\ee^{-\omega_0t}>0$，对应图~\ref{fig:c2-h13-s}中的虚线，只在$t\to\infty$时趋于平衡点。当$0\le u<\omega_0a$时，方括号从$a$开始增加，也始终为正。由穿越一侧令$u\downarrow\omega_0a$，可见$t_0\to\infty$；这给出了有限时间穿越与渐近趋近之间的临界边界。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.15cm,y=2.2cm]
+\draw[axis](0,0)--(5.25,0)node[right]{$\omega_0t$};\draw[axis](0,-.22)--(0,1.15)node[above]{$x/a$};
+\draw[curve,domain=0:5,samples=121]plot(\x,{(1-.6*\x)*exp(-\x)});
+\draw[auxLine,dashed,domain=0:5,samples=121]plot(\x,{exp(-\x)});
+\draw[auxLine,dotted,domain=0:5,samples=121]plot(\x,{(1+.5*\x)*exp(-\x)});
+\fill({5/3},0)circle(1.6pt)node[below]{$5/3$};
+\node[align=left,right]at(2.8,.85){$u/(\omega_0a)$：\\实线 $1.6$\\虚线 $1$，点线 $0.5$};\end{scope}
+\end{tikzpicture}
+\caption{实线在$\omega_0t=5/3$穿越原点；另外两条始终为正。扩大负位移区使一次穿越可辨。}\label{fig:c2-h13-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h14}}\par\nobreak
+\begin{solution}\hypertarget{eda-54}{}
+两个平衡值为$0$与$K$，正值状态在它们之间增长，在$K$上方下降。图~\ref{fig:c2-h14-q}的抛物线给出这三个符号区间。分离积分时先保留绝对值，才可在$y_0<K$和$y_0>K$两侧使用同一最终表达式。
+
+
+若 $y_0=K$，直接有平衡解 $y=K$。以下先取 $y_0\ne K$，分离变量并分解为 $1/[y(1-y/K)]=1/y+1/(K-y)$。从初态积到当前状态，
+\[
+\int_{y_0}^{y(t)}\left(\frac1u+\frac1{K-u}\right)\dd u
+=[\ln|u|-\ln|K-u|]_{y_0}^{y(t)}=at.
+\]
+因此 $|y/(K-y)|=|y_0/(K-y_0)|\ee^{at}$。解在正时间不穿越平衡值 $K$，比值符号由初态确定，故可写 $y/(K-y)=[y_0/(K-y_0)]\ee^{at}$。交叉相乘并把含 $y$ 的项合并，得 $y[K-y_0+y_0\ee^{at}]=Ky_0\ee^{at}$，所以
+\[\boxed{y(t)=\frac K{1+(K/y_0-1)\ee^{-at}}\qquad(t\ge0)}.
+\]
+当$y_0<K$，分母从$K/y_0>1$下降到$1$，状态单调上升；$y_0>K$时分母从小于$1$的正数上升到$1$，状态单调下降。图~\ref{fig:c2-h14-s}中两支都趋于$K$而不在有限时间穿越。平衡解$y=0$和$y=K$须另行列出，其中$K$稳定、$0$对正扰动不稳定。
+
+令 $y=K+\eta$，原方程右侧为 $a(K+\eta)(-\eta/K)=-a\eta-a\eta^2/K$，所以线性项为 $\dot\eta=-a\eta$，长时偏差按 $\ee^{-at}$ 衰减，与精确解展开一致。若分离时只取对数而丢掉绝对值，容易误以为只适用于 $y<K$；最终有理式在两侧都成立。
+
+
+当$y_0>K$时，解的分母满足
+\[1+(K/y_0-1)\ee^{-at}\ge K/y_0>0\qquad(t\ge0),\]
+所以本题正时间内没有极点。长时有$y-K\sim K(1-K/y_0)\ee^{-at}$，系数正负分别对应图中从上、下两侧趋近的曲线。
+
+在$0<y<K$内，增长率$\dot y=ay(1-y/K)$在$y=K/2$最大。若初态低于$K/2$，时间曲线先加速增长再减速；若初态已高于$K/2$，则从一开始减速。图~\ref{fig:c2-h14-s}中的趋近过程具有同一稳定终值，初期曲率则由初态所在区间决定。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.00000cm,y=1.00000cm]\draw[axis](0,0)--(5.25,0)node[right]{$at$};\draw[axis](0,0)--(0,2)node[above]{$y/K$};\draw[curve,domain=0:5,samples=101]plot(\x,{1/(1+2*exp(-\x))});\draw[auxLine,dashed,domain=0:5]plot(\x,{1/(1-.4*exp(-\x))});\draw[guide](0,1)--(5,1);\end{scope}
+\end{tikzpicture}
+\caption{分别从下方和上方趋近同一稳定平衡。}\label{fig:c2-h14-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h15}}\par\nobreak
+\begin{solution}\hypertarget{eda-55}{}
+原点处线性系数为零，稳定性由三次项确定。图~\ref{fig:c2-h15-q}中的三次变化率对正$y$为负、对负$y$为正，已经表明两侧都向零运动。分离积分后还要用初始符号选择平方根分支。
+
+
+在不为零的分支分离，
+\[
+\int_{y_0}^{y(t)}u^{-3}\dd u=-k\int_0^t\dd s,\qquad
+\left[-\frac1{2u^2}\right]_{y_0}^{y(t)}=-kt.
+\]
+所以 $1/y^2=1/y_0^2+2kt$，结合初始符号取平方根，得到
+\[\boxed{y(t)=\frac{y_0}{\sqrt{1+2ky_0^2t}}}.
+\]
+正初态递减，负初态递增，二者都趋于零，故零点渐近稳定。图~\ref{fig:c2-h15-s}中长时$|y|\sim(2kt)^{-1/2}$；它慢于任意固定衰减率的指数。
+
+恒零解与上式的非零衰减解共同构成全部正时间解。三次项使正、负初态均趋向零；各非零解在有限时间保持原有符号，在无穷远才趋零。
+
+
+若希望幅值降至初值的$\epsilon$倍，所需时间为
+\[t_\epsilon=\frac{\epsilon^{-2}-1}{2ky_0^2}.\]
+线性指数衰减所需时间则为$\ln(1/\epsilon)/\lambda$。图~\ref{fig:c2-h15-s}比较的长时尾部因此明显不同；三次系统接近零后恢复越来越弱。稳定性可由$V=y^2/2$说明：$\dot V=-ky^4<0$对非零$y$成立，并结合显式解得到渐近趋零。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.00000cm,y=1.38462cm]\draw[axis](0,0)--(5.25,0)node[right]{$\tau$};\draw[axis](0,0)--(0,1.3)node[above]{$y/y_0$};\draw[curve,domain=0:5,samples=101]plot(\x,{1/sqrt(1+2*\x)});\draw[auxLine,dashed,domain=0:5]plot(\x,{exp(-\x)});\end{scope}
+\end{tikzpicture}
+\caption{取$\tau=ky_0^2t$；实线为幂律衰减，虚线为指数衰减。}\label{fig:c2-h15-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h16}}\par\nobreak
+\begin{solution}\hypertarget{eda-56}{}
+不显含时间的简谐方程可用$v(x)$降阶，但$x$在一周内并不单调，所以$v(x)$只能分段取单值。图~\ref{fig:c2-h16-q}的相轨道把向右、向左运动同时画在同一椭圆上，初态给出应从哪一点沿哪个方向出发。
+
+
+在速度可看作位置函数的单调段，$v\dd v=-\omega_0^2x\dd x$。从初态积分，$[v^2/2]_{v_0}^{v}=-\omega_0^2[x^2/2]_0^x$，即 $v^2+\omega_0^2x^2=v_0^2$。初始向右，第一段取正根。为计算时间，令 $\xi=(v_0/\omega_0)\sin u$、$\dd\xi=(v_0/\omega_0)\cos u\dd u$，并取 $0\le u\le\pi/2$。根式为 $v_0\cos u$，约去共同因子后，
+\[t=\int_0^x\frac{\dd\xi}{\sqrt{v_0^2-\omega_0^2\xi^2}}
+=\frac1{\omega_0}\int_0^{\arcsin(\omega_0x/v_0)}\dd u
+=\omega_0^{-1}\arcsin(\omega_0x/v_0)
+\]
+恢复$x=(v_0/\omega_0)\sin\omega_0t$，直到第一次转向。图~\ref{fig:c2-h16-s}在右端转向后速度改为负根，继续沿椭圆顺时针运动，完整解仍由正弦式给出。
+
+平方后的相轨道包含两个速度分支。初始方向、经过转向点后的连接规则以及时间原点，都是恢复时间解所需的信息。只写$\dot x^2=v_0^2-\omega_0^2x^2$而不说明分支，尚未完成初值问题。
+
+
+第一段速度为正，积分出的反正弦取$[-\pi/2,\pi/2]$主支，故只直接描述$0\le t\le\pi/(2\omega_0)$。到达$x=v_0/\omega_0$时，速度为零而加速度为$-\omega_0v_0<0$，随后应接负根，返回平衡点。
+
+图~\ref{fig:c2-h16-s}中相空间速度为$(\dot x,\dot v)=(v,-\omega_0^2x)$。在椭圆顶部它向右，在右端点它向下，所以轨道顺时针遍历。能量椭圆给出允许运动集合，向量场给出方向和时间参数。两者共同确定完整的初值解和各转向点后的运动分支。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[axis](-1.8,0)--(1.8,0)node[right]{$\omega_0x/v_0$};\draw[axis](0,-1.7)--(0,1.8)node[above]{$v/v_0$};\draw[curve](0,0)circle(1.2);\draw[axis](-.2,1.2)--(.2,1.2);\draw[axis](1.2,.2)--(1.2,-.2);\draw[axis](.2,-1.2)--(-.2,-1.2);\node[right]at(1.2,-.3){转向};
+\end{tikzpicture}
+\caption{归一化相图为圆，箭头明确选择了实际运动的方向。}\label{fig:c2-h16-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h17}}\par\nobreak
+\begin{solution}\hypertarget{eda-57}{}
+为满足零初态，须在周期特解上减去自由余弦，响应中便出现两个相近频率。图~\ref{fig:c2-h17-q}中外源与固有振荡的相位差缓慢积累，形成慢包络；本题没有阻尼耗散。
+
+
+先取周期特解 $x_p=C\cos\Omega t$，代入方程得 $(\omega_0^2-\Omega^2)C=f_0$，故 $C=f_0/(\omega_0^2-\Omega^2)$。加上齐次通解，$x=x_p+C_1\cos\omega_0t+C_2\sin\omega_0t$；初位移为零给出 $C_1=-C$，初速度为零给出 $\omega_0C_2=0$。因此
+\[x=\frac{f_0}{\omega_0^2-\Omega^2}(\cos\Omega t-\cos\omega_0t).\]
+令$\Delta=\Omega-\omega_0$，和差化积给出
+\[
+ \cos\Omega t-\cos\omega_0t
+ =-2\sin\frac{(\Omega+\omega_0)t}{2}\sin\frac{\Delta t}{2}.
+\]
+分母为$-\Delta(\Omega+\omega_0)$，两个负号相消，得到
+\[
+ x=\frac{2f_0}{\Delta(\Omega+\omega_0)}
+ \sin\frac{(\Omega+\omega_0)t}{2}\sin\frac{\Delta t}{2}.
+\]
+图~\ref{fig:c2-h17-s}中的快振荡频率接近$\omega_0$，幅度包络为$2|f_0\sin(\Delta t/2)|/[|\Delta|(\Omega+\omega_0)]$，其中$\Delta=\Omega-\omega_0$。
+
+当$|\Delta|t\ll1$，慢正弦可近似$\Delta t/2$，于是$x\simeq f_0t\sin\omega_0t/(2\omega_0)$。只有在这个时间窗口内，近共振响应才近似精确共振的线性增长。长到$t\sim1/|\Delta|$，包络会弯曲并重新归零；线性包络近似的时间范围由$|\Delta|t\ll1$限定。
+
+
+包络第一次重新为零的正时刻为$2\pi/|\Delta|$，与振荡快周期约$2\pi/\omega_0$分离。
+
+图~\ref{fig:c2-h17-s}的包络在初期近似直线，但完整包络有界，最大幅值为$2|f_0|/[|\Delta|(\Omega+\omega_0)]$。固定$t$再令$\Delta\to0$得到共振增长；若$t$也随$1/|\Delta|$增长，就保留慢正弦描述完整的拍。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=0.65000cm,y=0.66667cm]\draw[axis](0,0)--(9.25,0)node[right]{$t$};\draw[axis](0,-1.3)--(0,1.4)node[above]{$x/X_*$};\draw[curve,domain=0:9,samples=101]plot(\x,{sin(4*\x r)*sin(.35*\x r)});\draw[auxLine,dashed,domain=0:9,samples=101]plot(\x,{sin(.35*\x r)});\draw[auxLine,dashed,domain=0:9,samples=101]plot(\x,{-sin(.35*\x r)});\end{scope}
+\end{tikzpicture}
+\caption{快振荡被慢包络调制，包络的初始小段近似直线。}\label{fig:c2-h17-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h18}}\par\nobreak
+\begin{solution}\hypertarget{eda-58}{}
+恒定外力矩改变平衡角，微小振动应围绕新平衡展开。图~\ref{fig:c2-h18-q}中的力矩方向固定，因此平衡条件是重力矩与外力矩相等；直接以$\theta=0$为中心作小角近似，会漏掉偏置平衡与失稳阈值。
+
+
+平衡要求 $\sin\theta_*=\tau/(mgl)=s$。若 $|s|>1$，不存在静平衡。若 $|s|<1$，每周期有两支：$\cos\theta_*>0$ 的下方支和 $\cos\theta_*<0$ 的上方支。令 $\theta=\theta_*+\eta$，展开 $\sin(\theta_*+\eta)=\sin\theta_*+\eta\cos\theta_*+O(\eta^2)$；常数项由平衡方程抵消，保留一阶得
+\[\ddot\eta+2\gamma\dot\eta+\omega_*^2\eta=0,
+\qquad \boxed{\omega_*^2=(g/l)\cos\theta_*}.\]
+图~\ref{fig:c2-h18-s}中下方支有正刚度，无阻尼频率$\omega_*$；若欠阻尼，实际衰减振荡频率为$\sqrt{\omega_*^2-\gamma^2}$。上方支刚度为负，总有一个增长模态，扰动仍沿负刚度方向增长。
+
+在$|s|=1$处刚度为零，线性方程退化，须保留非线性项讨论临界失稳。偏置平衡使用$\sin(\theta_*+\eta)$的局部展开。
+
+
+当$|s|<1$，可把两支明确写成
+\[\theta_s=\arcsin s+2j\pi,\qquad
+\theta_u=\pi-\arcsin s+2j\pi.\]
+前者有$\cos\theta_s=\sqrt{1-s^2}>0$。若无阻尼，$\omega_* =\sqrt{g/l}\,(1-s^2)^{1/4}$；它随$|s|\to1$趋零。后者的特征方程为$\lambda^2+2\gamma\lambda-|\omega_*^2|=0$，根$-\gamma+\sqrt{\gamma^2+|\omega_*^2|}>0$，故确有增长模态。
+
+在$s=1,\theta_*=\pi/2$处，$\sin(\theta_*+\eta)=1-\eta^2/2+O(\eta^4)$，因此
+\[\ddot\eta+2\gamma\dot\eta=\frac g{2l}\eta^2+O(\eta^4).\]
+任意小的正向静止扰动都会被推离，故该临界平衡也不稳定；$s=-1$时方向相反。解答图中水平线与正弦曲线相切，表示两支平衡在此合并，线性化的振动频率趋于零。
+
+一阶刚度 $(g/l)\cos\theta_*$ 的正负，直接对应图~\ref{fig:c2-h18-s}中正弦交点处的斜率。
+
+下方支在$\gamma>0$时渐近稳定；$\gamma=0$时，小扰动振荡而不衰减。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=0.75000cm,y=0.75000cm]\draw[axis](-1.6,0)--(5.05,0)node[right]{$\theta$};\draw[axis](0,-1.3)--(0,1.4)node[above]{$\sin\theta$};\draw[curve,domain=-1.6:4.8,samples=101]plot(\x,{sin(\x r)});\draw[guide](-1.6,.6)--(4.8,.6);\fill(.643501,.6)circle(1.5pt)node[above left]{稳定支};\fill(2.498092,.6)circle(1.5pt)node[above right]{不稳定支};\end{scope}
+\end{tikzpicture}
+\caption{同一恒力矩可对应稳定与不稳定两支平衡，斜率符号决定局部刚度。}\label{fig:c2-h18-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h19}}\par\nobreak
+\begin{solution}\hypertarget{eda-59}{}
+把图~\ref{fig:c2-h19-q}中的$y_1=t$代入原式，得到$0-2t+2t=0$，故它确为一个解。在$t>0$上除以$t^2$，标准形式为
+\[y''-\frac2t y'+\frac2{t^2}y=0.\]
+其中 $p(t)=-2/t$，原函数为 $\int p(t)\dd t=-2\ln t+C$，所以 $\exp(-\int p\dd t)$ 是 $t^2$ 的非零常数倍，该常数可并入第二解。因为 $y_1$ 在此区间不为零，降阶公式给出
+\[y_2=t\int1\,\dd t=t(t+C)=t^2+Ct.
+\]
+积分常数只产生已有解$t$的倍数，不必重复计入第二个独立解。因此
+\[\boxed{y=C_1t+C_2t^2}.
+\]
+图~\ref{fig:c2-h19-s}中，$t^2/t=t$随自变量变化，两曲线不是恒定倍数。相应的Wronskian为
+\[W(t)=\begin{vmatrix}t&t^2\\1&2t\end{vmatrix}=t^2>0.\]
+这确认了线性独立；$W'=2t=(-p)W$也符合Abel关系。
+
+降阶公式还可由直接代换得到。设$y=tu(t)$，则$y'=u+tu'$、$y''=2u'+tu''$，代入原方程为
+\[t^2(2u'+tu'')-2t(u+tu')+2tu=t^3u''=0.\]
+在$t>0$上有$u''=0$。两次积分得$u'=C_2$、$u=C_1+C_2t$，恢复同一通解；两个积分常数分别对应$t$和$t^2$。
+
+任给$t_0>0$处的初值$y(t_0)=y_0$、$y'(t_0)=v_0$，系数满足
+\[\begin{pmatrix}t_0&t_0^2\\1&2t_0\end{pmatrix}
+\begin{pmatrix}C_1\\C_2\end{pmatrix}=\begin{pmatrix}y_0\\v_0\end{pmatrix}.\]
+第二行减去第一行的 $1/t_0$，得到 $t_0C_2=v_0-y_0/t_0$，所以 $C_2=(t_0v_0-y_0)/t_0^2$，再由第一行得到 $C_1=(2y_0-t_0v_0)/t_0$。行列式为 $t_0^2\ne0$，两常数唯一确定。$t=0$ 是原方程的奇点，虽然多项式解可以延拓到零点，常规初值存在唯一性定理的条件在此并不成立。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.24444cm,y=1.00000cm]\draw[axis](0,0)--(2.25,0)node[right]{$t$};\draw[axis](0,0)--(0,4.5)node[above]{$y$};\draw[curve,domain=0:2,samples=101]plot(\x,{(\x)^2});\draw[auxLine,dashed](0,0)--(2,2);\node[right]at(2,3.6){实线$t^2$};\node[right]at(2,1.8){虚线$t$};\end{scope}
+\end{tikzpicture}
+\caption{两个独立解分别按一次和二次幂增长。}\label{fig:c2-h19-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-h20}}\par\nobreak
+\begin{solution}\hypertarget{eda-60}{}
+图~\ref{fig:c2-h20-q}中的$\delta(t)$表示单位面积的冲量。写$G=Hg$，其中$g$在正时间侧光滑，则分布导数为
+\[
+ G'=Hg'+g(0^+)\delta,\qquad
+ G''=Hg''+g'(0^+)\delta+g(0^+)\delta'.
+\]
+将它们代回$G''+2\gamma G'+\omega_0^2G=\delta$，奇异项分别为
+\[
+ g(0^+)\delta'
+ +[g'(0^+)+2\gamma g(0^+)]\delta.
+\]
+右端没有$\delta'$，故先得$g(0^+)=0$；再比较$\delta$的系数，得$g'(0^+)=1$。由于负时间为零，
+\[
+ \boxed{G(0^+)=G(0^-)=0,\qquad
+ G'(0^+)-G'(0^-)=1}.
+\]
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\begin{scope}[x=1.00000cm,y=1cm]\draw[axis](0,0)--(6.25,0)node[right]{$t$};\draw[axis](0,-0.8)--(0,1.2)node[above]{$G$};\draw[curve,domain=0:6,samples=101]plot(\x,{exp(-.2*\x)*sin(.9797959*\x r)/.9797959});\draw[curve](-1,0)--(0,0);\draw[auxLine,dashed](0,0)--(.7,.7);\node[right]at(.8,1.1){$G^\prime(0^+)=1$};\end{scope}
+\end{tikzpicture}
+\caption{位置连续，正侧初斜率为单位值，负侧初斜率为零。}\label{fig:c2-h20-s}
+\end{figure}
+也可在位置连续已经确定后，跨越零点积分原方程：
+\[
+ [G']_{0^-}^{0^+}+2\gamma[G]_{0^-}^{0^+}
+ +\lim_{\epsilon\to0}\omega_0^2
+ \int_{-\epsilon}^{\epsilon}G(t)\dd t=1.
+\]
+后两项为零，留下同一速度连接条件。这个积分法确定速度跃变，前面的$\delta'$比较则说明位置为什么必须连续。
+正时间上解齐次方程。欠阻尼时沿用其通解 $G=\ee^{-\gamma t}(A\cos\omega_dt+B\sin\omega_dt)$，零时刻条件给出 $A=0$、$-\gamma A+\omega_dB=1$，所以 $B=1/\omega_d$，得到 $G(t)=\ee^{-\gamma t}\sin(\omega_dt)/\omega_d$。
+
+图~\ref{fig:c2-h20-s}中的曲线因此从原点以单位斜率起步。质量$m$受到冲量$J$时，物理位移为$x=(J/m)G$，故$m[\dot x]_{0^-}^{0^+}=J$。弹簧力和有限阻尼力在趋零时间内的冲量为零；位置连续，动量由普通力冲量改变。若要求位置跳变，方程中还需更奇异的$\delta'$型外源。
+\end{solution}
+
+\par\medskip\noindent\textbf{练习\ref{ex:c2-v2}}\par\nobreak
+\begin{solution}\hypertarget{eda-61}{}
+图~\ref{fig:c2-v2-q}取向下为正，首次下落有$v\ge0$，故
+\[m\ddot x=mg-kx-\beta v^2.\]
+所求的是速度与位置的关系，方程又不显含时间，宜先把$v$看作$x$的函数。令$w(x)=v^2$，在$v>0$段由$\ddot x=v\dd v/\dd x=w'/2$得
+\[w'+\lambda w=2g-\frac{2k}{m}x,\qquad
+\lambda=\frac{2\beta}{m},\quad w(0)=0.\]
+这是关于$w$的一阶线性初值问题。乘积分因子$\ee^{\lambda x}$，从$0$积到$x$：
+\[w(x)=\ee^{-\lambda x}\int_0^x
+\left(2g-\frac{2k}{m}s\right)\ee^{\lambda s}\dd s.\]
+对积分中的 $s\ee^{\lambda s}$ 作分部积分，
+\[
+\int s\ee^{\lambda s}\dd s
+=\frac{s\ee^{\lambda s}}\lambda-\frac1\lambda\int\ee^{\lambda s}\dd s
+=\ee^{\lambda s}\left(\frac s\lambda-\frac1{\lambda^2}\right)+C.
+\]
+因此定积分可写为
+\[
+w(x)=\ee^{-\lambda x}\left[
+\ee^{\lambda s}\left(\frac{2g}{\lambda}-\frac{2ks}{m\lambda}+\frac{2k}{m\lambda^2}\right)\right]_0^x.
+\]
+代入两端并约去上端的指数因子，得到
+\[\boxed{w(x)=\frac{2g}{\lambda}-\frac{2kx}{m\lambda}
++\frac{2k}{m\lambda^2}
+-\left(\frac{2g}{\lambda}+\frac{2k}{m\lambda^2}\right)\ee^{-\lambda x}},\quad
+v=+\sqrt{w(x)}.\]
+最低点 $x_*$ 是除 $x=0$ 外的第一个正根 $w(x_*)=0$。积分核 $(2g-2ks/m)\ee^{\lambda s}$ 在 $s<mg/k$ 为正、在其后为负，所以积分先增加、再严格减小；显式式子又在 $x\to\infty$ 时趋负，故正根唯一且 $x_*>mg/k$。在该根处 $w'(x_*)=2g-2kx_*/m<0$，为简单转向点。
+
+图~\ref{fig:c2-v2-s}取$B=2\beta g/k=2$，用$X=kx/(mg)$、$W=kv^2/(mg^2)$表示，曲线为$W=3/2-X-(3/2)\ee^{-2X}$。第一正根约为$X_*=1.41072$；只取$0\le X\le X_*$这一物理分支。到达最低点的时间为$\int_0^{x_*}\dd x/\sqrt{w(x)}$，两端均是可积的平方根奇性，故时间有限。
+
+回升时 $v<0$，阻力变为向下，应重新使用 $m\ddot x=mg-kx+\beta v^2$，相应方程是 $w'-\lambda w=2g-2kx/m$。直接沿用下落的 $w(x)$ 并取负平方根，会把耗散过程误作可逆运动。
+
+最后考察 $\beta\to0$、即 $\lambda\to0$ 的极限。先将显式解重排为
+\[
+w=\left(\frac{2g}{\lambda}+\frac{2k}{m\lambda^2}\right)(1-\ee^{-\lambda x})
+-\frac{2kx}{m\lambda}.
+\]
+用 $1-\ee^{-\lambda x}=\lambda x-\lambda^2x^2/2+\lambda^3x^3/6+O(\lambda^4)$，第一项产生 $2gx+2kx/(m\lambda)-kx^2/m+O(\lambda)$；其中发散项与末项相消，留下 $w=2gx-(k/m)x^2$、$x_*=2mg/k$，与无阻力能量式相符。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\begin{scope}[x=3cm,y=2cm]
+\draw[axis](0,0)--(1.8,0)node[right]{$X$};\draw[axis](0,-.15)--(0,.65)node[above]{$W$};
+\draw[curve,domain=0:1.41072,samples=101]plot(\x,{1.5-\x-1.5*exp(-2*\x)});
+\draw[guide](1,0)--(1,.5);\node[below]at(1,0){$1$};\fill(1.41072,0)circle(1.5pt)node[below]{$X_*$};
+\node[right]at(1.85,.4){$B=2$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{速度平方在首次下落区间非负；最低点位于静力平衡位置$X=1$的下方。}\label{fig:c2-v2-s}
+\end{figure}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+平方阻力的终端速度 $\sqrt{mg/c}$ 有速度量纲。自由下落初期仍有 $v\simeq gt$。终端速度除以重力加速度给出达到明显阻力所需的时间尺度；接近终端速度时重力和阻力的差趋零，对于低于终端速度的初态，恰好到达终值所需时间趋于无穷。
+\end{limitcheck}
+\begin{olympiadext}
+在足够长的落体管中释放一个小球，取向下为正，把速度第一次等于终端速度一半时的秒表读数除以上述特征时间。由静止下落到终端速度一半需要几个 $v_T/g$？（提示：积分 $du/(1-u^2)=g\,\dd t/v_T$，见图~\ref{edition:variant:2-8}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$gt/v_T$};\draw[axis](0,0)--(0,1.65)node[above]{$v/v_T$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(tanh(2*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-8}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

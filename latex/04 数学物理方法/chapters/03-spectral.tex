@@ -1,0 +1,682 @@
+\chapter{正交投影与特殊函数}
+\section{函数空间、投影与斯特姆--刘维尔问题}
+\label{edition:sec:4-1}
+\begin{problem}
+弦上的位移怎样分配到各个正交模态？
+\end{problem}
+\begin{solution}[推导]
+\subsection{把函数当作矢量时，先选内积}
+在区间$(a,b)$取正权函数$w(x)>0$，
+定义$\langle f,g\rangle_w=\int_a^b\overline{f(x)}g(x)w(x)\dd x$，
+并要求函数平方可积。复数情况下第一个位置取共轭，
+所以$\langle f,g\rangle=\overline{\langle g,f\rangle}$；
+用实函数时共轭可以省略。
+两个只在零测集上不同的函数代表同一个$L^2_w$元素，
+这使$\|f\|_w=0$与“零元素”相容。
+柯西--施瓦茨不等式保证
+$|\langle f,g\rangle|\le\|f\|\|g\|$，练习将从投影余量非负证明。
+
+给定正交归一函数$e_0,\ldots,e_n$，
+最佳有限展开不是任意拟合系数，而是
+$f_n=\sum_{j=0}^n c_j e_j,\ c_j=\langle e_j,f\rangle$。
+因为余量与所有$e_j$正交，
+\[
+ \boxed{\|f-f_n\|^2=\|f\|^2-\sum_{j=0}^n|c_j|^2}.
+\]
+任取其他系数$d_j$，误差还要增加$\sum|d_j-c_j|^2$。
+所以投影既给出系数，也给出截断误差的准确尺度。
+
+\Mfig{t05}{
+\draw[->](0,0)--(3.5,0)node[right]{已选子空间};
+\draw[->,DeepBlue](0,0)--(2.4,1.8)node[above]{$f$};
+\draw[->](0,0)--(2.4,0)node[midway,below]{$f_n$};
+\draw[auxLine,dashed](2.4,0)--(2.4,1.8)node[midway,right]{$f-f_n$};
+\draw[physMain](2.15,0)--(2.15,.25)--(2.4,.25);
+\node[align=left]at(5.7,1){正交余量使误差最小\\$\|f\|^2=\|f_n\|^2+\|f-f_n\|^2$};
+}{函数展开的投影几何，与普通欧氏直角三角形的结构相同。}
+图\ref{h3:fig:t05}中的有限正交组不自动完备。
+完备要求其有限线性组合在$L^2_w$中稠密；
+此时$n\to\infty$有$\|f-f_n\|\to0$，才得到帕塞瓦尔等式。
+$L^2$ 收敛控制均方误差；逐点取值和逐项求导各需要相应的正则性。
+对分段光滑的傅里叶展开，还可另用收敛定理讨论连续点和跳跃点。
+
+施密特过程则从线性无关的$v_j$构造这些方向：
+$u_n=v_n-\sum_{j<n}\langle e_j,v_n\rangle e_j$，
+$e_n=u_n/\|u_n\|$。分母非零正是线性无关的保证。
+例如在$[-1,1]$、$w=1$时对$1,x,x^2$正交化，
+先得到$1/\sqrt2,\sqrt{3/2}\,x$，
+再从$x^2$减去均值$1/3$，归一化得到
+$\sqrt{5/8}(3x^2-1)$。
+正交化改变单项式空间的基，保留各阶多项式张成的子空间。
+
+\subsection{边界条件决定算符是否自伴}
+采用统一的正号谱规范
+\[
+ \mathcal Ly=\frac1w[-(py')'+qy]=\lambda y,\qquad
+ p>0,\quad w>0,\quad q\in\mathbb R.
+\]
+在有限闭区间 $[a,b]$ 上，取 $p$ 连续可微，$q,w$ 连续。这些条件给出本讲的正规问题。
+奇异端点或无穷端点须另给使算符有定义的条件。
+分部积分给出的核心是拉格朗日边界式
+\[
+ \langle f,\mathcal Lg\rangle_w-\langle\mathcal Lf,g\rangle_w
+ =\left[p(\overline{f'}g-\bar f g')\right]_a^b.
+\]
+要使左右两内积相等，须使端点项对定义域中的任意 $f,g$ 消失。
+实分离条件$\alpha_a y(a)+\beta_a p(a)y'(a)=0$及右端同类条件可做到这一点，
+每一端至少有一个系数非零。
+周期问题常用$y(a)=y(b),\ p(a)y'(a)=p(b)y'(b)$；
+若只给$y'(a)=y'(b)$，还需$p(a)=p(b)$才能直接消去边界式。
+
+若$\mathcal Ly=\lambda y$且$y\ne0$，
+则$\langle y,\mathcal Ly\rangle_w=\lambda\|y\|_w^2$。
+自伴性使同一内积等于$\lambda^*\|y\|_w^2$；
+正权保证范数不为零，故$\lambda=\lambda^*$。
+对不同本征值$\lambda_m\ne\lambda_n$，
+$(\lambda_n-\lambda_m)\langle y_m,y_n\rangle_w=0$，
+所以本征函数正交。同一本征值空间内部还可做施密特正交化。
+正规、分离、自伴问题的本征值离散、趋于正无穷且单重，
+第$n$个模态（从$n=0$计）有$n$个内部零点，归一后构成完备组。
+周期条件可以出现二重本征值，例如$\sin nx$与$\cos nx$，
+这两个独立函数对应相同的本征值。
+
+\Mfig{t06}{
+\foreach \n/\y in{1/2,2/1,3/0}{
+\draw[TextGray](0,\y)--(4,\y);
+\draw[physMain,DeepBlue,thick,domain=0:4,samples=100]plot({\x},{\y+.32*sin(45*\n*\x)});
+\node[right]at(4.2,\y){$\sin(\n\pi x/L)$};}
+\node[below]at(0,-.5){$0$};\node[below]at(4,-.5){$L$};
+}{两端固定弦的前三个模态，内部零点数随阶数增加。}
+图\ref{h3:fig:t06}的具体问题为$-y''=\lambda y,\ y(0)=y(L)=0$。
+$\lambda\le0$时只有零解，$\lambda>0$时正弦解给
+$\lambda_n=(n\pi/L)^2$、$e_n=\sqrt{2/L}\sin(n\pi x/L)$，$n\ge1$。
+谱由方程与边界共同确定，而不是只解出任意频率的正弦就结束。
+正规自伴问题的完备性是谱定理的结论；
+端点项用来确定相应的自伴条件。
+
+
+\begin{statementwithdiagram}
+\begin{example}[一般二阶方程怎样化为自伴形式]\hypertarget{edq-46}{}
+设$P,Q,R_0,R_1$为实函数，考虑
+$Py''+Qy'+(R_0+\lambda R_1)y=0$。
+在$P\ne0$的区间将它写为$-(py')'+qy=\lambda wy$，并说明何时可以据此建立正权内积。
+\Mfig{e06q}{
+\draw[->](0,0)--(6,0)node[right]{$x$};
+\draw[physMain,DeepBlue,very thick](1,0)--(5,0);
+\foreach \x/\t in {1/a,5/b}{\draw[physMain](\x,-.12)--(\x,.12)node[above]{$\t$};}
+\node[below]at(3,-.2){区间内$P(x)\ne0$};
+}{先选定没有主系数零点的区间，再作等价变形。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-46}{}
+图\ref{h3:fig:e06q}中先除以$P$，再取
+\[
+ p(x)=\exp\!\left(\int_{x_0}^x\frac{Q(s)}{P(s)}\dd s\right)>0.
+\]
+因为$p'=pQ/P$，乘以$p$后前两项为$(py')'$。移项得到
+\[
+ -(py')'-\frac{pR_0}{P}y=\lambda\frac{pR_1}{P}y,
+ \qquad q=-\frac{pR_0}{P},\quad w=\frac{pR_1}{P}.
+\]
+\Mfig{e06s}{
+\node[draw,fill=PaleBlue](a)at(0,0){$py''+p'y'$};
+\node[draw](b)at(3,0){$(py')'$};
+\draw[->](a)--(b);
+\node[below]at(1.5,-.6){$p'/p=Q/P$};
+\node[right,align=left]at(4,0){$p>0$\\还需$w>0$};
+}{积分因子把二阶项和一阶项合为同一个通量的导数。}
+图\ref{h3:fig:e06s}中的乘积求导验证了等价性；积分下限只改变一个正常数倍。
+当 $R_1/P>0$ 时，权函数为正，可用
+$\langle f,g\rangle_w=\int w\bar f g$作正定内积。
+例如$P=1,Q=R_0=0,R_1=-1$会给 $w=-1$，此时所写二次型为负。
+若端点有限，$p,p',q,w$适当连续，且$p,w$在闭区间正而不退化，
+再加使拉格朗日边界型消失的自伴边界条件，才是常规正则问题。
+$P$或权在端点退化时，应从可积性和端点条件确定允许解。
+\end{solution}
+
+
+
+\begin{statementwithdiagram}
+\begin{example}[贝塞尔方程的权与本征函数]\hypertarget{edq-47}{}
+把$x^2y''+xy'+(x^2-\alpha^2)y=0$化为自伴形式。
+它是否产生通常意义上的正交多项式族？若用于圆盘的径向分离变量，怎样得到正交本征函数？
+\Mfig{e07q}{
+\draw[physMain](0,0)circle(1); \fill(0,0)circle(1.3pt);
+\draw[->,DeepBlue](0,0)--(1,0)node[midway,above]{$R$};
+\node[below]at(0,-1.2){圆盘内的径向坐标$x$};
+\draw[->](2.2,0)--(5.4,0)node[right]{$x$};
+\node[below]at(2.2,0){$0$};\node[below]at(5,0){$R$};
+\node[above]at(3.6,.3){原点正则，外边界固定};
+}{圆盘径向面积元含$x\dd x$，这也预示了正交权。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-47}{}
+在$x>0$除以$x$，并把常数$1$推广为谱参数$\lambda$，得
+\[
+ -(xy')'+\frac{\alpha^2}{x}y=\lambda xy.
+\]
+因此$p=x,q=\alpha^2/x,w=x$，原方程是$\lambda=1$。
+令 $\nu=|\alpha|$。圆膜上的振动绕轴一周应当回到同一位移，角函数 $\ee^{\ii m\theta}$ 的阶数 $m$ 因而是整数，这时径向方程取 $\nu=|m|$。图\ref{h3:fig:e07q}中固定膜边半径为 $R$，圆心取有界的正则分支，选$J_\nu(kx)$，$\lambda=k^2$；外边界$y(R)=0$给
+$k_n=j_{\nu,n}/R$，其中$j_{\nu,n}$是$J_\nu$的第$n$个正零点。
+\Mfig{e07s}{
+\draw[->](0,0)--(4.6,0)node[right]{$x/R$};
+\draw[->](0,-.72)--(0,1.56)node[above]{$y/y(0)$};
+\editiontablecurve{thick}{curves/membrane1.dat}
+\editiontablecurve{thick,dashed}{curves/membrane2.dat}
+\draw[physMain](4,-.04)--(4,.04);\node[below]at(4,-.03){$1$};
+\fill(1.7426,0)circle(1.1pt);\node[above right]at(1.73,0){节点};
+\draw[physMain,thick](.55,1.42)--(1.05,1.42)node[right]{$n=1$};
+\draw[auxLine,thick,dashed](2.3,1.42)--(2.8,1.42)node[right]{$n=2$};
+}{圆膜的前两个轴对称振型，按同一圆心位移归一。第二模在膜内有一条节圆。}
+对图\ref{h3:fig:e07s}所代表的两个不同模态，用拉格朗日恒等式有
+\[
+ (k_n^2-k_m^2)\int_0^R x\,y_m y_n\dd x
+ =[x(y'_m y_n-y_m y'_n)]_0^R=0.
+\]
+具体地，将$n$方程乘$y_m$、$m$方程乘$y_n$后相减，
+$qy_my_n$抵消，导数项合成$[x(y'_my_n-y_my'_n)]'$，积分即得上式。
+外端因$y_m=y_n=0$消失；
+$\nu>0$时$y_n=O(x^\nu),y_n'=O(x^{\nu-1})$，
+边界型为$O(x^{2\nu})\to0$。
+$\nu=0$时$J_0(kx)=1-k^2x^2/4+O(x^4)$，$y_n'=O(x)$，端点项也趋零。图\ref{h3:fig:e07s}中，两条曲线的乘积在第二模的节圆处变号。半径 $x$、宽 $\dd x$ 的圆环面积是 $2\pi x\dd x$，均匀膜的质量内积因而给出权 $x$。第二模节圆位于 $x/R=j_{0,1}/j_{0,2}\simeq0.4357$，两模的频率比为 $j_{0,2}/j_{0,1}\simeq2.2954$。
+一般地，$0$ 是奇端点。
+尤其$0\le\nu<1$时，仅要求平方可积可能仍容许另一个分支，须明确正则性或自伴端点条件。
+
+对$\lambda>0$，若$y$是非零有限次多项式，方程
+$x^2y''+xy'+(\lambda x^2-\alpha^2)y=0$的最高次项来自$\lambda x^2y$，
+无法与低两次的导数项抵消。因此贝塞尔本征函数一般不是多项式。
+其正则级数
+\[
+ J_\nu(z)=\sum_{r=0}^{\infty}
+ \frac{(-1)^r(z/2)^{2r+\nu}}{r!\Gamma(r+\nu+1)}
+\]
+不终止；“具有正交本征函数”与“具有正交多项式族”是两个不同判断。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+若模态函数取无量纲，位移展开系数仍是长度。初形与某模态加权正交时，该模态的位移系数为零。若把整条弦的初位移同时放大，各个模态的位移系数同比放大；居中初形对中点反射保持对称，因此所有反对称振型的投影恰好消失。
+\end{limitcheck}
+\begin{olympiadext}
+固定端均匀弦的初形为两端归零的对称三角形，初速为零，求第三模态与第一模态的有符号振幅比。（提示：在半弦上积分，使用中点反射对称性，保留正弦基函数在中点的符号，见图~\ref{edition:variant:4-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.25,0)--(3.9,0)node[right]{$x$};\draw[physMain](0,0)--(1.75,1.2)--(3.5,0);
+\draw[auxLine](1.75,0)--(1.75,1.2);
+\node[below]at(0,0){$0$};\node[below]at(1.75,0){$L/2$};\node[below]at(3.5,0){$L$};\node[above]at(1.75,1.2){$A$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+
+\section{正交多项式的生成与归一化}
+\label{edition:sec:4-2}
+\begin{problem}
+轴对称角分布中哪些多极项能够出现？
+\end{problem}
+\begin{solution}[推导]
+\subsection{权函数、微分方程与罗德里格斯公式}
+设$n$次多项式$P_n$与所有低于$n$次的多项式正交，且权函数在区间内为正。
+若它在区间内只有$m<n$个变号零点，令$Q_m$为这些不同零点的线性因子乘积，
+则$P_nQ_m$在区间内不变号且不恒零，
+$\int wP_nQ_m\dd x\ne0$，与正交性矛盾。
+因此恰有$n$个互异的内部实零点，均为单根。
+这段证明用到正权，以及有关乘积的可积性。
+
+经典情形具有$\deg\sigma\le2,\deg\tau\le1$及皮尔逊关系
+$(w\sigma)'=w\tau$。
+令$p=w\sigma$，则
+\[
+ \sigma y''+\tau y'+\lambda y=0
+ \quad\Longleftrightarrow\quad -(py')'=\lambda wy.
+\]
+构造
+\[
+ \boxed{Q_n(x)=\frac1{w(x)}\frac{\dd^n}{\dd x^n}[w(x)\sigma^n(x)]}.
+\]
+若$w\sigma^n$及所需前$n-1$阶导数在积分端点给出零边界项，
+对任意$\deg r<n$的$r$分部积分$n$次即得
+$\int wQ_n r\,\dd x=(-1)^n\int w\sigma^n r^{(n)}\dd x=0$。
+
+它为何仍是多项式？记
+$R_{n,k}=(w\sigma^n)^{(k)}/(w\sigma^{n-k})$，
+皮尔逊关系给
+$R_{n,k+1}=\sigma R'_{n,k}+[\tau+(n-k-1)\sigma']R_{n,k}$。
+从$R_{n,0}=1$逐次可知$\deg R_{n,k}\le k$。
+当最高系数非零，$Q_n=R_{n,n}$就是$n$次正交多项式。
+算符$\mathcal L=-\sigma D^2-\tau D$保持多项式次数，
+对低次多项式的正交性又由分部积分保持，
+因此$\mathcal LQ_n$只能是$Q_n$的倍数。
+比较最高次项，若$\sigma=\sigma_2x^2+\cdots,\tau=\tau_1x+\cdots$，便得
+\[
+ \lambda_n=-n[(n-1)\sigma_2+\tau_1].
+\]
+一般二阶方程可以形式自伴化，却不一定具有这些多项式与端点条件。
+弦模态和贝塞尔函数给出多项式族以外的两类本征函数。
+
+若$w,\sigma$在$x$附近解析且$w(x)\ne0$，
+上述未经标准化的$Q_n$还具有局部母函数。
+取围住$x$的小正向复圆周，利用柯西微分公式求和：
+\[
+ \sum_{n\ge0}\frac{Q_n(x)}{n!}t^n
+ =\frac1{2\pi\ii w(x)}
+ \oint\frac{w(z)}{z-x-t\sigma(z)}\dd z
+ =\frac{w(\zeta)}{w(x)[1-t\sigma'(\zeta)]},
+ \quad \zeta=x+t\sigma(\zeta).
+\]
+这里选$\zeta\to x$的分支；$t$足够小，使圆周上
+$|t\sigma(z)|<|z-x|$，几何级数与留数运算才合法。
+其他根在圆周外。这是局部收敛或形式级数的生成法，
+不是对任意实$t$都成立的无条件等式。
+
+\subsection{勒让德族：从母函数到三对角耦合}
+在$[-1,1]$取$w=1,\sigma=1-x^2,\tau=-2x$，
+得到$\lambda_n=n(n+1)$。
+标准化取$P_n(1)=1$，罗德里格斯公式成为
+\[
+ P_n(x)=\frac1{2^n n!}D^n(x^2-1)^n,\qquad
+ (1-2xt+t^2)^{-1/2}=\sum_{n=0}^\infty P_n(x)t^n.
+\]
+母函数对$t$求导，整理
+$(1-2xt+t^2)F_t=(x-t)F$后比较系数，得到
+$(2n+1)xP_n=(n+1)P_{n+1}+nP_{n-1}$。
+另由$x\mapsto-x,t\mapsto-t$可知
+$P_n(-x)=(-1)^nP_n(x)$，故$P_n(-1)=(-1)^n$。
+
+范数也可以从罗德里格斯式求出。
+$P_n$的最高系数为$c_n=(2n)!/[2^n(n!)^2]$，于是
+\[
+ \int_{-1}^1P_n^2\dd x
+ =\frac{c_n}{2^n}\int_{-1}^1(1-x^2)^n\dd x
+ =\frac2{2n+1}.
+\]
+为计算$I_n=\int_{-1}^1(1-x^2)^n\,\dd x$，
+对$x(1-x^2)^n$积分求导：端点项为零，故
+$0=I_n-2n\int x^2(1-x^2)^{n-1}\,\dd x$。
+又有$I_{n-1}=I_n+\int x^2(1-x^2)^{n-1}\,\dd x$，
+消去后得到$I_n=2nI_{n-1}/(2n+1)$，从$I_0=2$逐阶求出上式。
+这里范数前的$c_n/2^n$来自把Rodrigues式分部积分$n$次，
+用$P_n^{(n)}=n!c_n$，并以$(x^2-1)^n=(-1)^n(1-x^2)^n$抵消符号。
+因此归一基为$\sqrt{(2n+1)/2}P_n$。
+前六个标准多项式是
+\[
+ 1,\ x,\ \frac{3x^2-1}{2},\ \frac{5x^3-3x}{2},\
+ \frac{35x^4-30x^2+3}{8},\
+ \frac{63x^5-70x^3+15x}{8}.
+\]
+\Mfig{t07}{
+\begin{axis}[width=10cm,height=5cm,xmin=-1,xmax=1,ymin=-1.1,ymax=1.1,
+ xlabel={$x$},ylabel={$P_n(x)$},legend style={at={(1.02,1)},anchor=north west,font=\small},samples=100,domain=-1:1]
+\addplot[TextGray]{1};\addlegendentry{$n=0$}
+\addplot[DeepBlue,dashed]{x};\addlegendentry{$n=1$}
+\addplot[DeepBlue]{(3*x^2-1)/2};\addlegendentry{$n=2$}
+\addplot[TextGray,densely dotted]{(5*x^3-3*x)/2};\addlegendentry{$n=3$}
+\addplot[DeepBlue,dashdotted]{(35*x^4-30*x^2+3)/8};\addlegendentry{$n=4$}
+\addplot[TextGray,dashed]{(63*x^5-70*x^3+15*x)/8};\addlegendentry{$n=5$}
+\end{axis}
+}{前六个勒让德多项式，共同满足$P_n(1)=1$。}
+图\ref{h3:fig:t07}中的内部零点和奇偶性与前面的证明一致。
+乘$x$只把$n$阶耦合到$n\pm1$阶，
+偶极矩含一次坐标因子；对应的矩阵元只保留相邻阶的贡献。
+
+\begin{statementwithdiagram}
+\begin{example}[勒让德基底中的偶极矩阵]\hypertarget{edq-48}{}
+计算$i,j\ge0$时
+$M_{ij}=\int_{-1}^1xP_i(x)P_j(x)\dd x$，
+并给出归一化基底中的相应矩阵元。
+\Mfig{e08q}{
+\foreach \x/\n in {0/0,2/1,4/2,6/3}{
+\node[draw,circle](p\n)at(\x,0){$P_{\n}$};}
+\draw[<->,DeepBlue](p0)--(p1);\draw[<->,DeepBlue](p1)--(p2);\draw[<->,DeepBlue](p2)--(p3);
+\node[below]at(3,-.6){乘以$x$只连接相邻次数};
+}{次数链把递推关系转化为矩阵中的非零位置。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-48}{}
+由图\ref{h3:fig:e08q}对应的三项递推，
+\[
+ xP_j=\frac{j+1}{2j+1}P_{j+1}+\frac{j}{2j+1}P_{j-1}.
+\]
+$j=0$时第二项直接省去。乘$P_i$积分，利用
+$\int P_iP_k=2\delta_{ik}/(2k+1)$，得到
+\[
+ M_{ij}=\frac{2(j+1)\delta_{i,j+1}}{(2j+1)(2j+3)}
+       +\frac{2j\delta_{i,j-1}}{(2j+1)(2j-1)}.
+\]
+第二项在$j=0$按零处理。矩阵实对称，主对角线为零。
+\Mfig{e08s}{
+\node at(0,0){$\displaystyle M=
+\begin{pmatrix}0&2/3&0&0&\cdots\\
+2/3&0&4/15&0&\cdots\\
+0&4/15&0&6/35&\cdots\\
+0&0&6/35&0&\ddots\\
+\vdots&\vdots&\vdots&\ddots&\ddots
+\end{pmatrix}$};
+\node[right,align=left]at(3.3,0){行标$i$，列标$j$\\仅$|i-j|=1$非零};
+}{相邻次数的耦合成为对称三对角矩阵。}
+图\ref{h3:fig:e08s}的零元也可用奇偶性部分检查：
+$i+j$为偶数时$xP_iP_j$为奇函数。奇偶性仍允许次数相隔三次；
+递推关系和正交性进一步排除这一项。
+取$e_n=\sqrt{(2n+1)/2}\,P_n$后，
+\[
+ \langle e_{n+1},xe_n\rangle
+ =\frac{n+1}{\sqrt{(2n+1)(2n+3)}}.
+\]
+两个归一化系数乘上原矩阵元，具体为
+\[
+ \sqrt{\frac{2n+3}{2}}\sqrt{\frac{2n+1}{2}}\,
+ \frac{2(n+1)}{(2n+1)(2n+3)}
+ =\frac{n+1}{\sqrt{(2n+1)(2n+3)}}.
+\]
+归一化改变数值而不改变相邻选择规则。用$i=0,j=1$直接计算
+$\int_{-1}^1x^2\dd x=2/3$，可检查首个矩阵元。
+\end{solution}
+
+
+
+\subsection{厄米族：高斯权与升降阶}
+取$w=\e^{-x^2},\sigma=1,\tau=-2x$，得到$\lambda_n=2n$。
+采用物理学家规范
+\[
+ H_n=(-1)^n\e^{x^2}D^n\e^{-x^2},\qquad
+ \e^{2xt-t^2}=\sum_{n\ge0}\frac{H_n(x)}{n!}t^n.
+\]
+母函数分别对$x,t$求导可得
+$H_n'=2nH_{n-1}$、$H_{n+1}=2xH_n-2nH_{n-1}$，
+因此$H_{n+1}=(2x-D)H_n$。
+最高系数为$2^n$，对范数分部积分$n$次，边界项被高斯衰减消去：
+$\int H_n^2\e^{-x^2}\dd x=2^n n!\sqrt\pi$。
+前六个是
+\[
+ 1,\quad2x,\quad4x^2-2,\quad8x^3-12x,\quad
+ 16x^4-48x^2+12,\quad32x^5-160x^3+120x.
+\]
+\Mfig{t08}{
+\begin{axis}[width=10cm,height=5cm,xmin=-1.6,xmax=1.6,ymin=-2.5,ymax=2.5,
+ xlabel={$x$},ylabel={$\widetilde H_n$},legend style={at={(1.02,1)},anchor=north west,font=\small},samples=100,domain=-1.6:1.6]
+\addplot[TextGray]{1/sqrt(sqrt(pi))};\addlegendentry{$n=0$}
+\addplot[DeepBlue,dashed]{2*x/sqrt(2*sqrt(pi))};\addlegendentry{$n=1$}
+\addplot[DeepBlue]{(4*x^2-2)/sqrt(8*sqrt(pi))};\addlegendentry{$n=2$}
+\addplot[TextGray,densely dotted]{(8*x^3-12*x)/sqrt(48*sqrt(pi))};\addlegendentry{$n=3$}
+\addplot[DeepBlue,dashdotted]{(16*x^4-48*x^2+12)/sqrt(384*sqrt(pi))};\addlegendentry{$n=4$}
+\addplot[TextGray,dashed]{(32*x^5-160*x^3+120*x)/sqrt(3840*sqrt(pi))};\addlegendentry{$n=5$}
+\end{axis}
+}{前六个厄米多项式按加权范数归一：$\widetilde H_n=H_n/\sqrt{2^n n!\sqrt\pi}$。}
+图\ref{h3:fig:t08}改变的是各条曲线的纵向尺度，未乘高斯因子；
+它们在权$\e^{-x^2}$下归一，而不是在普通无权$L^2(\mathbb R)$中归一。
+量子谐振子的可归一波函数还要乘$\e^{-x^2/2}$，
+使用时由权函数和归一化因子区分两种写法。
+
+\subsection{广义拉盖尔族：半轴上的正交结构}
+对$x>0$取$w=x^\alpha\e^{-x},\ \alpha>-1$，
+$\sigma=x,\tau=\alpha+1-x$，得到$\lambda_n=n$。
+标准规范及母函数为
+\[
+ L_n^\alpha(x)=\frac{x^{-\alpha}\e^x}{n!}
+ D^n(\e^{-x}x^{n+\alpha}),\qquad
+ \frac{\exp[-xt/(1-t)]}{(1-t)^{\alpha+1}}
+ =\sum_{n\ge0}L_n^\alpha(x)t^n.
+\]
+其最高项为$(-1)^nx^n/n!$，用同样的$n$次分部积分得到
+$h_n=\int_0^\infty(L_n^\alpha)^2x^\alpha\e^{-x}\dd x
+=\Gamma(n+\alpha+1)/n!$。
+直接展开罗德里格斯式也给出有限和
+\[
+ L_n^\alpha(x)=\sum_{j=0}^n
+ \frac{(-1)^j}{j!}\binom{n+\alpha}{n-j}x^j.
+\]
+因此前四个为
+\[
+\begin{aligned}
+ L_0^\alpha&=1,\qquad L_1^\alpha=\alpha+1-x,\\
+ L_2^\alpha&=\tfrac12[x^2-2(\alpha+2)x+(\alpha+1)(\alpha+2)],\\
+ L_3^\alpha&=-\tfrac16x^3+\tfrac12(\alpha+3)x^2
+ -\tfrac12(\alpha+2)(\alpha+3)x+\tfrac16(\alpha+1)(\alpha+2)(\alpha+3).
+\end{aligned}
+\]
+$\alpha=0$时还有
+$L_4=(x^4-16x^3+72x^2-96x+24)/24$，且所有$h_n=1$。
+对母函数求导、比较系数，得到
+\[
+\begin{aligned}
+ xL_n^\alpha&=(2n+\alpha+1)L_n^\alpha
+ -(n+1)L_{n+1}^\alpha-(n+\alpha)L_{n-1}^\alpha,\\
+ D^jL_n^\alpha&=(-1)^j L_{n-j}^{\alpha+j},\qquad j\le n .
+\end{aligned}
+\]
+$j>n$时导数为零。倒写升阶也可用
+$L_n^\alpha=(-1)^jD^jL_{n+j}^{\alpha-j}$；
+若$\alpha-j\le-1$，这是多项式恒等式的延拓，
+不再表示同一个正权正交问题。
+
+\Mfig{t09}{
+\foreach \a/\xx/\yy in{0/0/0,1/5/0,2/0/-3.8,3/5/-3.8}{
+\begin{scope}[shift={(\xx,\yy)}]
+\begin{axis}[width=4.7cm,height=3.4cm,xmin=0,xmax=5,ymin=-3,ymax=11,
+ title={$\alpha=\a$},xlabel={$x$},ylabel={$L_n^\alpha$},samples=100,domain=0:5]
+\addplot[TextGray]{1};
+\addplot[DeepBlue,dashed]{\a+1-x};
+\addplot[DeepBlue]{(x^2-2*(\a+2)*x+(\a+1)*(\a+2))/2};
+\end{axis}
+\end{scope}}
+}{广义拉盖尔多项式的四个参数切片：灰线$n=0$，蓝虚线$n=1$，蓝实线$n=2$。}
+图\ref{h3:fig:t09}用分面保留参数变化，避免九条以上曲线与图例相互遮挡。
+坐标算符矩阵同样只连接相邻阶：
+\[
+ \int_0^\infty wL_i^\alpha\,xL_j^\alpha\dd x
+ =(2j+\alpha+1)h_j\delta_{ij}
+ -(j+1)h_{j+1}\delta_{i,j+1}
+ -(j+\alpha)h_{j-1}\delta_{i,j-1}.
+\]
+$j=0$时最后一项按零处理。这一表达式在交换$i,j$后不变，
+因为$(j+1)h_{j+1}=(j+\alpha+1)h_j$，
+可用来检查递推系数及归一化是否一致。
+\end{solution}
+\begin{limitcheck}
+勒让德多项式的自变量 $\cos\theta$ 无量纲。南北对称的分布对所有奇阶投影为零。球温一齐提高同一常量时，只有零阶的角向均值改变，高阶系数保持不变；若各点温度完全一致，所有非常数角模的温差系数均趋于零。
+\end{limitcheck}
+\begin{olympiadext}
+球面给定温度扰动 $T_0\cos^4\theta$，求其四阶勒让德系数。（提示：按四次、二次、常数逐项比较，或对 $P_4$ 投影，先写出最高四次幂所在的标准四阶多项式，再决定其系数及有无奇阶项，见图~\ref{edition:variant:4-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-1.65,0)--(1.8,0)node[right]{$\cos\theta$};\draw[axis](0,-.12)--(0,1.35)node[above]{$T/T_0$};\draw[physMain,domain=-1:1,samples=100]plot({1.35*\x},{\x^4});\node[below]at(-1.35,0){$-1$};\node[below]at(1.35,0){$1$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{练习}
+\label{edition:sec:4-3}
+\begin{problem}
+怎样把含端点权重的角振动改为普通投影？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[带权复内积的柯西—施瓦茨不等式]\label{mp:h3:p4}\hypertarget{edq-49}{}
+
+设$w>0$，
+$\langle f,g\rangle_w=\int w\bar f g$。证明
+$|\langle f,g\rangle_w|^2\le\|f\|_w^2\|g\|_w^2$，并给出等号条件。
+\Mfig{p04q}{
+\draw[->,thick](0,0)--(3,0)node[right]{$f$方向};
+\draw[->,DeepBlue](0,0)--(2,1.4)node[above]{$g$};
+\draw[auxLine,dashed](2,1.4)--(2,0)node[below]{$\lambda f$};
+}{投影示意：将$g$分解为沿$f$的分量与正交余项。}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[切比雪夫谱与归一化]\label{mp:h3:p5}\hypertarget{edq-50}{}
+
+考虑
+$(1-x^2)y''-xy'+\lambda y=0$，$-1<x<1$。
+取端点自然条件$\sqrt{1-x^2}\,y'\to0$，
+求本征值及次数$0$至$4$的标准正交多项式。
+\Mfig{p05q}{
+\draw[->](0,0)--(5,0)node[right]{$\theta$};
+\draw[physMain,DeepBlue,thick](.2,0)--(4.5,0);
+\node[below]at(.2,0){$0\ (x=1)$};\node[below]at(4.5,0){$\pi\ (x=-1)$};
+\node[above]at(2.4,.5){$x=\cos\theta$};
+}{变量代换把奇端点区间变成余弦模态区间。}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[勒让德导数递推]\label{mp:h3:p6}\hypertarget{edq-51}{}
+
+证明$P'_{n+1}(x)-xP'_n(x)=(n+1)P_n(x)$，$n\ge0$。
+\Mfig{p06q}{
+\node[draw](a)at(0,0){$P'_{n+1}$};\node[draw](b)at(4,0){$xP'_n+(n+1)P_n$};
+\draw[<->,DeepBlue](a)--(b);\node[below]at(2,-.6){比较母函数同次幂系数};
+}{把次数平移和求导同时放入母函数，避免逐阶猜测。}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[勒让德导数的无权范数]\label{mp:h3:p7}\hypertarget{edq-52}{}
+
+证明
+$\int_{-1}^1[P'_n(x)]^2\dd x=n(n+1)$，并说明单位权在这个积分中的作用。
+\Mfig{p07q}{
+\draw[->](-2,0)--(2,0)node[right]{$x$};
+\draw[physMain,DeepBlue,thick](-1.5,-.9)--(1.5,.9);
+\node[below]at(-1.5,-.9){$P'_2(-1)=-3$};\node[above]at(1.5,.9){$P'_2(1)=3$};
+\node[right]at(2,-.6){$P'_2=3x$};
+}{低阶导数图像可直接检查积分结果及权的选择。}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+在 $x=\cos\theta$ 下，$dx/\sqrt{1-x^2}$ 化为角度微元。常数模的归一化积分与非零余弦模相差一倍。两端的权重在原坐标中越来越大，但变到角坐标后总权重仍为有限的半周角度；对奇函数作展开时，所有偶数阶多项式的系数都消失。
+\end{limitcheck}
+\begin{olympiadext}
+在切比雪夫权下，把 $x^3$ 展成归一化前的 $T_n(x)$，求两项非零系数。（提示：把 $\cos^3\theta$ 展成整数倍角余弦，检查被积函数关于区间中点的奇偶性，并用端点处的总值核实各项系数，见图~\ref{edition:variant:4-3}，原图~\ref{h3:fig:p05q}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+
+\draw[->](0,0)--(5,0)node[right]{$\theta$};
+\draw[physMain,DeepBlue,thick](.2,0)--(4.5,0);
+\node[below]at(.2,0){$0\ (x=1)$};\node[below]at(4.5,0){$\pi\ (x=-1)$};
+\node[above]at(2.4,.5){$x=\cos\theta$};
+
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-3}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:4-4}
+\begin{problem}
+怎样用导数范数判断角向变化的强弱？
+\end{problem}
+\begin{solution}[]
+\par\medskip\noindent\textbf{练习\ref{mp:h3:p4}}
+\begin{solution}\hypertarget{eda-49}{}
+若$\|f\|_w=0$，则$f=0$几乎处处，不等式两端均为零。
+否则按图\ref{h3:fig:p04q}取$\lambda=\langle f,g\rangle_w/\|f\|_w^2$，
+$r=g-\lambda f$，有$\langle f,r\rangle_w=0$。
+完整展开四项：
+\[
+ \|g-\lambda f\|_w^2=\|g\|_w^2-\lambda\langle g,f\rangle_w
+ -\lambda^*\langle f,g\rangle_w+|\lambda|^2\|f\|_w^2.
+\]
+代入$\lambda$，两个交叉项各减去一份
+$|\langle f,g\rangle_w|^2/\|f\|_w^2$，最后一项补回一份，故
+\[
+ 0\le\|r\|_w^2
+ =\|g\|_w^2-\frac{|\langle f,g\rangle_w|^2}{\|f\|_w^2}.
+\]
+乘以正数$\|f\|_w^2$即得。
+\Mfig{p04s}{
+\draw[physMain,thick](0,0)--(3,0)--(3,1.5)--cycle;
+\node[below]at(1.5,0){$\|\lambda f\|_w$};
+\node[right]at(3,.75){$\|r\|_w$};
+\node[above left]at(1.6,.9){$\|g\|_w$};
+\draw[physMain](2.8,0)--(2.8,.2)--(3,.2);
+}{正交分解的勾股关系直接给出不等式。}
+图\ref{h3:fig:p04s}的垂直边为零时取等号，
+即$r=0$几乎处处、$g=\lambda f$。把$f=0$的情况一并写入，
+等号条件是$f,g$在带权$L^2$空间中线性相关；对复函数，比例常数允许为复数。
+\end{solution}
+\par\medskip\noindent\textbf{练习\ref{mp:h3:p5}}
+\begin{solution}\hypertarget{eda-50}{}
+令$U(\theta)=y(\cos\theta)$。图\ref{h3:fig:p05q}中
+$y'=-U'/\sin\theta$，再求导得
+$y''=U''/\sin^2\theta-U'\cos\theta/\sin^3\theta$。
+于是$(1-x^2)y''-xy'=U''$，方程成为$U''+\lambda U=0$，
+自然边界变为$U'(0)=U'(\pi)=0$。
+$\lambda<0$的双曲函数解在两端导数同时为零只能是零解；
+$\lambda=0$给常数；$\lambda>0$给$U=A\cos(\sqrt\lambda\theta)$且
+$\sin(\sqrt\lambda\pi)=0$。所以$\lambda_n=n^2$，
+$T_n(x)=\cos(n\arccos x)$。
+权函数为$w=(1-x^2)^{-1/2}$，因为$w\dd x=-\dd\theta$。
+\Mfig{p05s}{
+\draw[->](0,0)--(4.6,0)node[right]{$\theta$};
+\draw[physMain,DeepBlue,thick,domain=0:4,samples=100]plot({\x},{.7*cos(90*\x)});
+\node[below]at(0,-.8){$0$};\node[below]at(4,-.8){$\pi$};
+\node[above]at(2,1){$T_2(\cos\theta)=\cos2\theta$};
+}{整数余弦在端点有零斜率，确定离散本征值。}
+由图\ref{h3:fig:p05s}对应的余弦正交性，
+$\|T_0\|_w^2=\pi$，$\|T_n\|_w^2=\pi/2\ (n\ge1)$。
+所求为
+\[
+ e_0=\frac1{\sqrt\pi},\quad
+ (e_1,e_2,e_3,e_4)=\sqrt{\frac2\pi}
+ (x,\ 2x^2-1,\ 4x^3-3x,\ 8x^4-8x^2+1).
+\]
+$\sin(\nu\theta)$ 在端点同样有界，故还需要指定端点支。
+真正排除它的是题中的端点条件；奇端点选取的允许解决定本征谱。
+\end{solution}
+\par\medskip\noindent\textbf{练习\ref{mp:h3:p6}}
+\begin{solution}\hypertarget{eda-51}{}
+令$F(x,t)=\sum_{n\ge0}P_n(x)t^n=(1-2xt+t^2)^{-1/2}$。
+将图\ref{h3:fig:p06q}的各项乘$t^n$求和，
+$\sum_{n\ge0}P'_{n+1}t^n=(F_x-P'_0)/t=F_x/t$，
+$\sum_{n\ge0}xP'_nt^n=xF_x$，所以左侧为$F_x/t-xF_x$，
+右侧为$F+tF_t$；$P'_0=0$保证移位无常数遗漏。
+记$D=1-2xt+t^2$，则
+\[
+ (t^{-1}-x)F_x=(1-xt)D^{-3/2},
+ \quad F+tF_t=[D+t(x-t)]D^{-3/2}=(1-xt)D^{-3/2}.
+\]
+\Mfig{p06s}{
+\node[draw,fill=PaleBlue]at(0,0){同一函数$(1-xt)D^{-3/2}$};
+\draw[->](3,0)--(4.2,0); \node[right]at(4.2,0){逐次比较$t^n$};
+}{两个级数在收敛圆内相等，因此每一阶系数相等。}
+由图\ref{h3:fig:p06s}比较系数即得。取$n=0$得$P'_1=1$，
+取$n=1$得$3x-x=2x$，检查低阶与平移下标均一致。
+母函数的求导在足够小的$|t|$内合法，也可按形式幂级数证明。
+\end{solution}
+\par\medskip\noindent\textbf{练习\ref{mp:h3:p7}}
+\begin{solution}\hypertarget{eda-52}{}
+$P_0=1$，故 $n=0$ 时被积函数为零。$n\ge1$时分部积分：
+\[
+ \int_{-1}^1(P_n')^2\dd x=[P_nP_n']_{-1}^1-\int_{-1}^1P_nP_n''\dd x.
+\]
+$P_n''$次数小于$n$（$n=1$时为零），故最后积分由正交性为零。
+勒让德方程在$x=1$取极限给
+$-2P_n'(1)+n(n+1)P_n(1)=0$，故$P_n'(1)=n(n+1)/2$；
+宇称给$P_n'(-1)=(-1)^{n+1}n(n+1)/2$。
+上、下端的乘积分别为$n(n+1)/2$与$-n(n+1)/2$，
+故上端减下端给出$n(n+1)$。
+\Mfig{p07s}{
+\node[draw](a)at(0,0){$[P_nP_n']_{-1}^1=n(n+1)$};
+\node[draw,fill=PaleBlue](b)at(0,-1){$\int P_nP_n''=0$};
+\draw[->](3,-.5)--(4,-.5); \node[right]at(4,-.5){无权导数范数};
+}{积分值由两个端点的乘积决定，内部低次项因正交性消失。}
+图\ref{h3:fig:p07s}保留了本题真正的边界贡献。
+图\ref{h3:fig:p07q}给$n=2$时$\int9x^2\dd x=6$，吻合。
+另一个公式$\int(1-x^2)(P_n')^2\dd x=2n(n+1)/(2n+1)$来自自伴能量式，
+与本题权不同，数值也不同。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+以 $x=\cos\theta$ 作变量时，$P_n$ 与 $dP_n/dx$ 均无量纲。常数角模的导数处处为零。若还原到量纲为米的空间坐标，求一次导数会多出特征长度的倒数；若归一化坐标与模态阶数均保持固定，这里比较的两个积分都是纯数，与长度单位的选择无关。
+\end{limitcheck}
+\begin{olympiadext}
+比较 $P_2$ 与 $P_3$ 在 $[-1,1]$ 上各自导数的无权平方积分。（提示：写出两个低阶多项式，逐项积分后与阶数作比较，先考察导数的奇偶性，确认平方在区间两半的贡献是否相等，见图~\ref{edition:variant:4-4}，原图~\ref{h3:fig:p07s}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+
+\node[draw](a)at(0,0){$[P_nP_n']_{-1}^1=n(n+1)$};
+\node[draw,fill=PaleBlue](b)at(0,-1){$\int P_nP_n''=0$};
+\draw[->](3,-.5)--(4,-.5); \node[right]at(4,-.5){无权导数范数};
+
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-4}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}

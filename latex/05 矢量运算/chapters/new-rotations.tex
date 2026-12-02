@@ -1,0 +1,410 @@
+\chapter{互易基、并矢与有限转动}
+\section{斜基底中的分量怎样读}
+\label{edition:sec:4-1}
+\begin{problem}
+斜导轨上的分量和传感器沿斜轴读到的投影怎样换算？
+\end{problem}
+\begin{solution}[推导]
+已知一个速度在东西、南北方向上的投影，就能用两个垂直基矢把速度拼回去。如果改用两条斜交的导轨方向作为基底，再把沿导轨的投影直接当成展开系数，所得速度一般会改变。原因可以从基底本身看出。若 $\vct v=q^1\vct e_1+q^2\vct e_2$，则 $\vct v\cdot\vct e_1=q^1|\vct e_1|^2+q^2\vct e_2\cdot\vct e_1$，斜角使第二项也进入第一项读数。
+
+取三个线性无关的空间基矢 $\vct e_i$，记有向体积 $V=\vct e_1\cdot(\vct e_2\times\vct e_3)$。与它们配对的互易基定义为
+\[
+ \vct e^1=\frac{\vct e_2\times\vct e_3}{V},\qquad
+ \vct e^2=\frac{\vct e_3\times\vct e_1}{V},\qquad
+ \vct e^3=\frac{\vct e_1\times\vct e_2}{V}.
+\]
+由混合积的循环对称性以及有两个相同因子时混合积为零，直接得到 $\vct e^i\cdot\vct e_j=\delta^i{}_j$。于是
+\[
+ \vct v=\sum_i v^i\vct e_i=\sum_i v_i\vct e^i,\qquad
+ v^i=\vct e^i\cdot\vct v,\quad v_i=\vct e_i\cdot\vct v .
+\]
+上下标标明用哪一组基矢取点积。度量矩阵 $g_{ij}=\vct e_i\cdot\vct e_j$ 连接两组分量，$v_i=\sum_jg_{ij}v^j$，长度平方为 $\sum_i v^iv_i$。在正交单位基下，$g$ 为单位阵，任意矢量的两种分量逐项相等。若把两条基矢取为两段有长度量纲的平移，互易基的量纲就是长度的倒数。
+
+\begin{statementwithdiagram}
+\begin{example}[斜交滑台的两个推进速度]\hypertarget{edq-38}{}
+上层滑块沿装在下层滑台上的导轨移动，下层滑台则沿水平固定导轨移动。两导轨的单位正向 $\vct e_1,\vct e_2$ 夹角为 $60^\circ$。顶端工具头需要沿竖直方向以速度 $v$ 运动。求两级驱动的有符号速度。
+\ExpansionDiagram{lv:v:stage-q}{下层导轨为水平，第二根导轨朝右上。工具头的指定速度指向上方}{
+ \draw[axis,thick](0,0)--(3.6,0)node[right]{$\vct e_1$};
+ \draw[axis,thick](0,0)--(60:2.4)node[above]{$\vct e_2$};
+ \draw[axis](2.9,.2)--(2.9,1.75)node[right]{$\vct v$};
+ \draw[physMain](.7,0)arc(0:60:.7);\node at(29:1.2){$60^\circ$};\node[below left]at(0,0){$O$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-38}{}
+在图\ref{lv:v:stage-q}的纸面上取 $x$ 向右、$y$ 向上，两个单位向量为 $(1,0)$ 和 $(1/2,\sqrt3/2)$。由 $\vct e^1\cdot\vct e_1=1$、$\vct e^1\cdot\vct e_2=0$，以及交换指标后的两式，得到
+\[
+ \vct e^1=(1,-1/\sqrt3),\qquad \vct e^2=(0,2/\sqrt3).
+\]
+将目标速度 $(0,v)$ 分别点乘互易基，便有 $v^1=-v/\sqrt3$，$v^2=2v/\sqrt3$。下层滑台向左，上层沿斜轨正向运行。图\ref{lv:v:stage-s}按这两个结果首尾接续，端点落在竖直轴上。
+\ExpansionDiagram{lv:v:stage-s}{从 $O$ 到 $A$ 画下层速度，从 $A$ 到 $P$ 画上层相对速度，$OP$ 是地面系速度}{
+ \coordinate(O)at(0,0);\coordinate(A)at(-1.17,0);\coordinate(P)at(0,2.0265);
+ \draw[axis,thick](O)--(A)node[midway,below]{$v^1\vct e_1$};
+ \draw[axis,thick](A)--(P)node[midway,left]{$v^2\vct e_2$};
+ \draw[axis](O)--(P)node[midway,right]{$\vct v$};
+ \node[below right]at(O){$O$};\node[below left]at(A){$A$};\node[above]at(P){$P$};}
+对两根导轨方向直接点乘会得到 $0$ 与 $\sqrt3v/2$，它们是速度在导轨上的正交投影。工具头沿竖直线运动的同时，下层驱动确实在向左补偿上层位移的水平分量。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+两条基轴都取单位矢量时，度量矩阵的各元是无量纲方向余弦，位移的点积读数和沿各轴展开的系数都以米计。夹角趋于直角时，互易基趋于原基，坐标与两只表的读数分别相等；夹角趋零时，两只表所取的投影渐趋相同。
+\end{limitcheck}
+\begin{olympiadext}
+两条基轴夹角 $60^\circ$，某位移在两轴上的点积读数为 $s,0$。求其沿斜基展开的两个系数。（提示：把读数列等于含 $\cos60^\circ$ 的度量矩阵乘坐标列，以两根斜轴的单位长度约定来定义所求坐标，见图~\ref{edition:variant:4-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[vecKin](0,0)--(2,0)node[right]{$\boldsymbol e_1$};\draw[vecKin](0,0)--(1,1.732)node[above]{$\boldsymbol e_2$};\draw[auxLine](2,0)--(3,1.732)--(1,1.732);\draw[physMain,->](0,0)--(3,1.732);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{并矢怎样作用在一个矢量上}
+\label{edition:sec:4-2}
+\begin{problem}
+如何用一次并矢作用把光线改成平面镜反射方向？
+\end{problem}
+\begin{solution}[推导]
+给定两个矢量，定义并矢 $(\vct a\otimes\vct b)\vct x=\vct a(\vct b\cdot\vct x)$。先由 $\vct b$ 从输入 $\vct x$ 里读出一个标量，再沿 $\vct a$ 送出结果。由定义可以逐步算得
+\[
+ (\vct a\otimes\vct b)^{\mathsf{T}}=\vct b\otimes\vct a,\qquad
+ (\vct a\otimes\vct b)(\vct c\otimes\vct d)=(\vct b\cdot\vct c)\vct a\otimes\vct d.
+\]
+利用前一节的互易关系，恒等算符在斜基底中写为 $I=\sum_i\vct e_i\otimes\vct e^i$。若 $\vct n$ 为单位法向，则
+\[
+ P_n=\vct n\otimes\vct n,\qquad P_t=I-P_n .
+\]
+它们分别取法向和切向分量，满足 $P_n^2=P_n$、$P_t^2=P_t$、$P_nP_t=0$。两次向同一平面投影与一次相同，切向投影后再取法向分量得到零。
+
+当小球与平直光滑大质量壁正碰法向恢复系数为 $e$ 时，相对于静止壁面的切向速度保持，法向速度反向并乘 $e$，碰撞映射为
+\[
+ D_e=P_t-eP_n=I-(1+e)\vct n\otimes\vct n .
+\]
+在壁面固连的瞬时惯性系使用这一式子，随后再加回壁速；壁速的法向分量可以改变小球在实验室中的动能，光滑壁沿自身切线平移时碰撞规律与静壁相同。对于完全弹性的静止壁，$D_1^2=I$、$D_1^{\mathsf{T}}D_1=I$，前者说明两次同一反射复原，后者说明速率保持。
+
+\begin{statementwithdiagram}
+\begin{example}[两次弹性反射的合成]\hypertarget{edq-39}{}
+小球在同一平面内运动，两条固定的光滑直壁在这个平面内相交成锐角 $\gamma$，小球在其内侧先碰第一壁，再碰第二壁，两次均为光滑完全弹性碰撞。求速度方向的总偏转。设第一壁有向切线方位角为零，第二壁方位角为 $\gamma$，两次接触位置避开交点。
+\ExpansionDiagram{lv:v:mirror-q}{两面壁的有向切线由 $O$ 出发，碰撞依次发生在壁 1、壁 2}{
+ \draw[physMain,thick](0,0)--(5,0)node[right]{1};\draw[physMain,thick](0,0)--(30:5)node[above]{2};
+ \draw[physMain](.9,0)arc(0:30:.9);\node at(15:1.25){$\gamma$};
+ \draw[axis](4.3,.65)--(3.4,0);\draw[axis](3.4,0)--(1.889,1.091);\draw[axis](1.889,1.091)--+(276:.78);
+ \node[below]at(3.4,0){$A$};\node[above]at(1.89,1.091){$B$};\node[below left]at(0,0){$O$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-39}{}
+图\ref{lv:v:mirror-q}中入射速度与第一壁切线的有向角是 $\beta$。第一次碰撞后变为 $-\beta$，第二次反射绕方位 $\gamma$ 对称，故出射方位为 $2\gamma+\beta$，总偏转是 $2\gamma$（模 $2\pi$）。
+\ExpansionDiagram{lv:v:mirror-s}{速度箭头的三次方位取同一原点作图。两次反射合成从 $\vct v_0$ 到 $\vct v_2$ 的转动}{
+ \draw[guide](-2.4,0)--(2.4,0);\draw[guide](210:2.3)--(30:2.3);
+ \foreach \an/\v/\pos in {216/0/below left,144/1/above left,276/2/below right}{
+ \draw[axis,thick](0,0)--(\an:1.7)node[\pos]{$\vct v_{\v}$};}
+ \draw[->](216:.75)arc(216:276:.75);\node at(245:1.07){$2\gamma$};}
+图\ref{lv:v:mirror-s}把箭头放在同一原点，保留长度和方位。若用并矢计算，第二壁单位法向为 $(-\sin\gamma,\cos\gamma)$，第一次反射矩阵为 $D_1=\diag(1,-1)$，则
+\[
+ D_2D_1=
+ \begin{pmatrix}\cos 2\gamma&\sin 2\gamma\\\sin 2\gamma&-\cos 2\gamma\end{pmatrix}
+ \begin{pmatrix}1&0\\0&-1\end{pmatrix}
+ =\begin{pmatrix}\cos 2\gamma&-\sin 2\gamma\\\sin 2\gamma&\cos 2\gamma\end{pmatrix}.
+\]
+先经历的碰撞作用在最右端。若把两次接触的顺序互换，矩阵转置，结果为反方向旋转 $2\gamma$。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+单位法向的并矢 $\boldsymbol n\boldsymbol n^{\mathsf{T}}$ 无量纲。光线与镜面平行时，反射算符保持该方向。若入射方向严格垂直于一个镜面，出射单位矢量便整体反转；对于互相垂直的两镜，沿交线传播的那一分量同时平行于两个镜面，两次反射都保持它。
+\end{limitcheck}
+\begin{olympiadext}
+两面平面镜互相垂直，法向分别沿 $x,y$。入射方向 $(1,2,3)/\sqrt{14}$ 连续反射各一次，求出射方向。（提示：分别反转两个法向分量，保留两镜交线方向的分量，用同一个固定的实验室坐标系记下两次反射，见图~\ref{edition:variant:4-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,2.1)--(0,0)--(3,0);\draw[vecKin](1.9,1.7)--(.6,0)--(0,.78)--(.94,2);\node[right]at(1.9,1.7){投影};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{从叉乘算符到罗德里格公式}
+\label{edition:sec:4-3}
+\begin{problem}
+绕一条倾斜轴作有限转动时，矢量的哪部分保持不动？
+\end{problem}
+\begin{solution}[推导]
+圆盘绕固定单位轴 $\vct n$ 主动转过有向角 $\theta$。引入叉乘算符 $K\vct x=\vct n\times\vct x$，它满足 $K^{\mathsf{T}}=-K$。由矢量三重积，
+\[
+ K^2\vct x=\vct n(\vct n\cdot\vct x)-\vct x=-P_t\vct x,\qquad K^3=-K .
+\]
+对附着在转盘上的矢量，绕轴转动一小角 $\dd\theta$ 使其变化 $\dd\vct x=(\vct n\times\vct x)\dd\theta$。初始矢量为 $\vct x_0$ 时，常系数微分方程的解为 $\vct x(\theta)=\exp(\theta K)\vct x_0$。把奇次幂和偶次幂分开，分别汇总为正弦、余弦，
+\[
+ R(\vct n,\theta)=I+\sin\theta\,K+(1-\cos\theta)K^2
+ =P_n+\cos\theta\,P_t+\sin\theta\,K.
+\]
+平行于轴的分量保持，垂直于轴的部分与其叉乘方向一起构成平面转动。写作用于具体矢量的形式就是
+\[
+ \boxed{R\vct x=\vct x\cos\theta+(\vct n\times\vct x)\sin\theta
+ +\vct n(\vct n\cdot\vct x)(1-\cos\theta)}.
+\]
+轴向分量不为零时，末项补回第一项中被余弦缩小的轴向分量。改变观察坐标系时，若新坐标基由旧基主动旋转 $R$ 得到，同一物理矢量的分量须乘 $R^{\mathsf{T}}$。例如坐标轴围绕 $z$ 轴逆时针转过 $90^\circ$，原来朝东的箭头在新坐标中沿负的第二轴。
+
+\begin{statementwithdiagram}
+\begin{example}[立方体绕体对角线转过三分之一周]\hypertarget{edq-40}{}
+正方体以一个顶点为原点，三条棱沿右手系的 $+x,+y,+z$ 轴。它绕指向对顶点的体对角线正向转过 $120^\circ$。跟随其中的 $x$ 棱确定其末方向，再求这条棱上距 $O$ 为 $a$ 的标记点 $A$ 所走的弧长。
+\ExpansionDiagram{lv:v:cube-q}{三棱在 $O$ 相交，$A$ 标在 $x$ 棱上，转轴由 $O$ 指向对顶点 $D$}{
+ \begin{scope}[x={(1.5cm,0cm)},y={(-.7cm,.55cm)},z={(0cm,1.3cm)}]
+ \foreach \x in {0,1}{\foreach \y in {0,1}{\draw[physMain](\x,\y,0)--(\x,\y,1);}}
+ \foreach \z in {0,1}{\draw[physMain](0,0,\z)--(1,0,\z)--(1,1,\z)--(0,1,\z)--cycle;}
+ \draw[axis,thick](0,0,0)--(1,1,1);\node[below]at(0,0,0){$O$};\node[above]at(1,1,1){$D$};
+ \fill(.70,0,0)circle(1.7pt)node[below]{$A$};
+ \node[right]at(1,0,0){$x$};\node[left]at(0,1,0){$y$};\node[left]at(0,0,1){$z$};
+ \end{scope}}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-40}{}
+图\ref{lv:v:cube-q}给出单位轴 $\vct n=(1,1,1)/\sqrt3$，$\vct n\times\vct e_x=(0,1,-1)/\sqrt3$。代入转动式，三个贡献分别为
+\[
+ -\tfrac12(1,0,0),\qquad \tfrac12(0,1,-1),\qquad \tfrac12(1,1,1).
+\]
+相加得到 $(0,1,0)$，因而 $x$ 棱到达 $+y$ 棱。把三个坐标循环置换，得到 $y$ 棱到 $+z$ 棱，$z$ 棱到 $+x$ 棱。这条循环也明确了题给角度的正向。
+\ExpansionDiagram{lv:v:cube-s}{从 $D$ 向 $O$ 看，正转为逆时针，$H$ 为 $A$ 到轴的垂足。真实路径是半径 $AH$ 的 $120^\circ$ 圆弧}{
+ \draw[guide](0,0)circle(1.5);\coordinate(H)at(0,0);\coordinate(A)at(1.5,0);\coordinate(B)at(120:1.5);
+ \draw[physMain](H)--(A)node[midway,below]{$r$};\draw[physMain](H)--(B);\draw[->,thick](A)arc(0:120:1.5);
+ \node[below left]at(H){$H$};\node[right]at(A){$A$};\node[above left]at(B){$B$};\node at(57:.65){$120^\circ$};}
+由轴向投影得 $OH=a/\sqrt3$。图\ref{lv:v:cube-s}中的轨道半径 $r=\sqrt{a^2-OH^2}=a\sqrt{2/3}$，故弧长 $s=(2\pi/3)a\sqrt{2/3}$。标记点从 $(a,0,0)$ 转至 $(0,a,0)$，两位置的直线距离为 $\sqrt2a$；这相当于同一圆上所张的弦。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+转动矩阵无量纲，保持长度。转角趋零时，垂直增量的一阶项为轴向单位矢量与原矢量的叉积乘转角。当转角为整周，垂直轴的分量绕回原方向，平行轴的分量始终保持原值；若方向原来就沿轴，它在任何转角下都保持，端点扫出的弧长为零。
+\end{limitcheck}
+\begin{olympiadext}
+围绕 $(1,1,1)/\sqrt3$ 按右手定则转 $120^\circ$，求 $\boldsymbol e_y$ 的新方向，并推断三次相同转动的合成。（提示：先保留轴向投影，再转动垂直投影；也可跟踪立方体的三个相邻顶点，右手拇指取题中指定的体对角线正方向，见图~\ref{edition:variant:4-3}，原图~\ref{lv:v:cube-q}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+
+ \begin{scope}[x={(1.5cm,0cm)},y={(-.7cm,.55cm)},z={(0cm,1.3cm)}]
+ \foreach \x in {0,1}{\foreach \y in {0,1}{\draw[physMain](\x,\y,0)--(\x,\y,1);}}
+ \foreach \z in {0,1}{\draw[physMain](0,0,\z)--(1,0,\z)--(1,1,\z)--(0,1,\z)--cycle;}
+ \draw[axis,thick](0,0,0)--(1,1,1);\node[below]at(0,0,0){$O$};\node[above]at(1,1,1){$D$};
+ \fill(.70,0,0)circle(1.7pt)node[below]{$A$};
+ \node[right]at(1,0,0){$x$};\node[left]at(0,1,0){$y$};\node[left]at(0,0,1){$z$};
+ \end{scope}
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-3}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{转动次序怎样进入二阶小量}
+\label{edition:sec:4-4}
+\begin{problem}
+两个小转角互换次序，最终姿态的差首先出现在什么量级？
+\end{problem}
+\begin{solution}[推导]
+设 $K_a\vct x=\vct a\times\vct x$，$K_b\vct x=\vct b\times\vct x$，$\vct a,\vct b$ 为两个固定单位轴。先绕 $\vct a$ 转 $\alpha$ 再绕 $\vct b$ 转 $\beta$，对刚体上矢量的作用为 $R_b(\beta)R_a(\alpha)$。两次都很小时，
+\[
+ R_bR_a-R_aR_b=\alpha\beta(K_bK_a-K_aK_b)
+ +O\!\left((|\alpha|+|\beta|)^3\right).
+\]
+对试探矢量 $\vct x$ 使用三重积展开，
+\begin{align*}
+ (K_bK_a-K_aK_b)\vct x
+ &=\vct a(\vct b\cdot\vct x)-\vct b(\vct a\cdot\vct x)\\
+ &=(\vct b\times\vct a)\times\vct x .
+\end{align*}
+所以两个次序共享相同的一阶合成小转角 $\alpha\vct a+\beta\vct b$，差异来自沿 $\vct b\times\vct a$ 的二阶转角 $\alpha\beta$。真实转台若是第二轴跟随第一轴一起转动，第二次在地面系的轴也要随第一次转过；以上式子以两次转轴均固定在地面为前提。
+\end{solution}
+\begin{limitcheck}
+弧度角的乘积无量纲。固定其中一转角为零时，两种次序重合。若两个角同时减半，两种次序的方向差在首项近似中降为四分之一；若两转轴平行，所有转动发生在同一垂直平面，次序之差对任意转角都严格为零。
+\end{limitcheck}
+\begin{olympiadext}
+矢量初始沿 $+x$，绕固定 $x,y$ 轴各正转小角 $\alpha,\beta$。比较先 $x$ 后 $y$ 与反序，求两结果之差的最低非零项。（提示：保留迭代叉乘的 $\alpha\beta$ 项，用所选次序决定符号，先后作用各自围绕固定轴，保留与两个小角都成正比的一项，见图~\ref{edition:variant:4-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.2,0)node[right]{$x$};\draw[axis](0,0)--(-1.3,-.7)node[left]{$y$};\draw[axis](0,0)--(0,1.6)node[above]{$z$};\draw[vecKin](0,0)--(1.45,0)node[below]{$\boldsymbol v_0$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{瞬时螺旋轴}
+\label{edition:sec:4-5}
+\begin{problem}
+一个瞬时运动由平动和转动合成，怎样找出只沿轴运动的点？
+\end{problem}
+\begin{solution}[推导]
+刚体上任一点 $P$ 的瞬时速度可以写成
+\[
+ \vct v_P=\vct v_O+\vct\omega\times\vct r_{OP}.
+\]
+在 $\omega\ne0$ 时寻找速度平行于 $\vct\omega$ 的点。先把 $\vct v_O$ 分成与 $\vct\omega$ 平行、垂直两部分。转动项始终垂直于 $\vct\omega$，于是全体点的轴向速度都是 $\vct v_\parallel=\vct\omega(\vct\omega\cdot\vct v_O)/\omega^2$。取离 $O$ 最近的轴点 $H$，令
+\[
+ \vct r_{OH}=\frac{\vct\omega\times\vct v_O}{\omega^2}.
+\]
+再叉乘一次即得 $\vct\omega\times\vct r_{OH}=-\vct v_\perp$。沿 $\vct\omega$ 给 $\vct r_{OH}$ 加上任意一段，所得点仍有同样的速度 $\vct v_\parallel$。这些点形成瞬时螺旋轴，其他点速度为相对这条直线的绕转与共同轴向滑移的矢量和。
+
+比值 $h=(\vct\omega\cdot\vct v_O)/\omega^2$ 具有长度量纲，每转一弧度对应的瞬时轴向位移为 $h$。若运动期间螺旋轴固定、且 $h$ 恒定，则一整周的轴向位移就是 $2\pi h$。把参考点换成刚体上的 $O'$ 时，$\vct v_{O'}-\vct v_O=\vct\omega\times\vct r_{OO'}$ 垂直于 $\vct\omega$，因此 $h$ 与所选参考点无关。平面运动 $h=0$，瞬时轴与运动平面的交点就是瞬时速度中心。
+\end{solution}
+\begin{limitcheck}
+$\boldsymbol\omega\times\boldsymbol v/|\boldsymbol\omega|^2$ 有长度量纲。沿轴方向的平移速度趋零时，瞬时螺旋成为瞬时纯转动。在同一瞬时把平动速度的垂轴分量增大一倍而角速度固定，螺旋轴到原点的距离也增为两倍；若只增加沿轴速度，轴的位置保持不变，每转一周的推进距离随之增长。
+\end{limitcheck}
+\begin{olympiadext}
+取 $\boldsymbol\omega=\Omega\boldsymbol e_z$、$\boldsymbol v_O=u\boldsymbol e_x+w\boldsymbol e_z$。求螺旋轴经过水平面的点和绕一周的螺距，假定这些量恒定。（提示：在水平面取点使 $\boldsymbol\omega\times\boldsymbol r$ 抵消 $u\boldsymbol e_x$，固定右手轴向，以每周所需的时间乘沿轴速度给出带符号的推进距离，见图~\ref{edition:variant:4-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.3,0)--(2.5,0)node[right]{$x$};\draw[axis](0,-.3)--(0,1.85)node[above]{$y$};\draw[vecKin](0,0)--(1.45,0)node[below]{$u$};\draw[auxLine](0,0)--(0,1.1);\fill(0,1.1)circle(2pt)node[right]{轴与水平面交点};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{界面上的波矢投影}
+\label{edition:sec:4-6}
+\begin{problem}
+界面两侧波矢的哪个投影由相位连续决定？
+\end{problem}
+\begin{solution}[推导]
+一束单色平面波照到静止的平面分界面。沿同一条界面平移距离 $\vct d$，两侧波的相位在两端均应接续，故 $(\vct k_2-\vct k_1)\cdot\vct d=0$ 对任一切向位移成立。于是 $P_t\vct k_2=P_t\vct k_1$。各向同性介质中令 $k_j=n_j\omega/c$，从介质1指向介质2的单位法向为 $\vct n$，入射单位方向为 $\vct s_1$。令 $\eta=n_1/n_2$，折射方向的切向投影为 $P_t\vct s_2=\eta P_t\vct s_1$。由于 $\vct s_2$ 是单位矢量，法向分量取进入介质2的正根，
+\[
+ \vct s_2=\eta P_t\vct s_1
+ +\sqrt{1-\eta^2|P_t\vct s_1|^2}\,\vct n .
+\]
+对导向介质1的反射波，切向波数保持，法向波数变号。几何上，它正是前节的反射算符 $I-2\vct n\otimes\vct n$。若根号中为负，介质2中法向波数为虚数，对应沿法向衰减的场。对两种介质折射率为正且均匀的传播波，折射光线与波矢同向。
+
+\begin{statementwithdiagram}
+\begin{example}[空间斜入射的光束落点]\hypertarget{edq-41}{}
+空气与折射率 $3/2$ 的透明玻璃以 $z=0$ 为分界面，玻璃位于 $z>0$。空气中一束光沿 $\vct s_1=(2,1,2)/3$ 在原点 $O$ 入射。平行于界面的感光层位于玻璃内 $z=d$，忽略内部反射。求落点和从 $O$ 到感光层的光程。
+\ExpansionDiagram{lv:v:ray-q}{玻璃内感光层平行于界面，图的纵截面包含界面法向和入射光线}{
+ \draw[physMain,thick](-2,0)--(3,0)node[right]{$z=0$};\draw[guide](-2,1.6)--(3,1.6)node[right]{$z=d$};
+ \draw[axis,thick](-1.1,-.99)--(0,0);\draw[axis](0,0)--(0,2.15)node[above]{$\vct n$};
+ \node[below right]at(0,0){$O$};\node[left]at(-.8,-.55){$\vct s_1$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-41}{}
+图\ref{lv:v:ray-q}中的法向 $\vct n=\vct e_z$。第一介质中的切向方向余弦为 $(2/3,1/3,0)$；乘 $n_1/n_2=2/3$ 后变成 $(4/9,2/9,0)$，折射光在 $z$ 方向的方向余弦即 $\sqrt{1-20/81}=\sqrt{61}/9$。令折射线路程为 $s$，沿线写 $\vct r=s\vct s_2$。当 $s\sqrt{61}/9=d$ 时到达感光层，因此
+\[
+ (x,y,z)=\left(\frac{4d}{\sqrt{61}},\frac{2d}{\sqrt{61}},d\right),\qquad
+ n_2s=\frac{27d}{2\sqrt{61}} .
+\]
+\ExpansionDiagram{lv:v:ray-s}{在感光层上沿法向俯视，落点 $P$ 与正投影原点 $H$ 的连线沿 $(2,1,0)$}{
+ \draw[axis](0,0)--(4.2,0)node[right]{$x$};\draw[axis](0,0)--(0,2.3)node[above]{$y$};
+ \draw[axis,thick](0,0)--(3,1.5);\draw[guide](0,1.5)--(3,1.5)--(3,0);
+ \node[below left]at(0,0){$H$};\fill(3,1.5)circle(1.7pt)node[above right]{$P$};
+ \node[below]at(3,0){$4d/\sqrt{61}$};\node[left]at(0,1.5){$2d/\sqrt{61}$};}
+图\ref{lv:v:ray-s}中横向位移比是 $2:1$，与入射切向波矢的分量比一致。进入玻璃后近法线折射，使到层面同一深度 $d$ 的横向位移比沿入射线直接延长所得更短。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+切向波矢以倒米计。两介质折射率相等时，传输波的法向、切向分量都与入射波一致。固定入射角时，真空波长加倍会使两介质的波数与衰减常数都缩为一半；若切向波数从大值降到第二介质总波数，法向衰减常数趋零，场在法向伸得更远。
+\end{limitcheck}
+\begin{olympiadext}
+从折射率 $3/2$ 的介质射入空气，入射单位矢量在界面平行方向的分量为 $0.8$。求空气侧切向波数和法向衰减常数，以真空波数 $k_0$ 表示。（提示：连续切向波数后，求 $k_0^2-k_\parallel^2$，对法向根使用指向空气侧且振幅衰减的分支，见图~\ref{edition:variant:4-6}，原图~\ref{lv:v:ray-q}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+
+ \draw[physMain,thick](-2,0)--(3,0)node[right]{$z=0$};\draw[guide](-2,1.6)--(3,1.6)node[right]{$z=d$};
+ \draw[axis,thick](-1.1,-.99)--(0,0);\draw[axis](0,0)--(0,2.15)node[above]{$\vct n$};
+ \node[below right]at(0,0){$O$};\node[left]at(-.8,-.55){$\vct s_1$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-6}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section*{练习}\addcontentsline{toc}{section}{练习}
+\label{edition:sec:4-s52515}
+\begin{problem}
+由互易基重建物理位移时，哪个线性组合保持不随标尺选择改变？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[在斜晶格上标记等相位面]\label{lv:v:p1}\hypertarget{edq-42}{}
+某平面晶格的平移基矢取 $\vct a=a(1,0)$ 与 $\vct b=a(1/2,\sqrt3/2)$。一组等相位直线满足相位沿 $\vct a$ 增加 $2\pi$，沿 $\vct b$ 增加 $4\pi$。求波矢以及相差一个周期的两相邻直线的距离。
+\ExpansionDiagram{lv:v:p1q}{格点由整数步 $\vct a,\vct b$ 得到，每个点表示一个单元的等价位置}{
+ \foreach \i in {0,...,3}{\foreach \j in {0,...,2}{\fill({\i+.5*\j},{.866*\j})circle(1.3pt);}}
+ \draw[axis,thick](0,0)--(1,0)node[midway,below]{$\vct a$};
+ \draw[axis,thick](0,0)--(.5,.866)node[midway,left]{$\vct b$};}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[速度场中的螺旋轴]\label{lv:v:p2}\hypertarget{edq-43}{}
+刚体上点 $O$ 的瞬时速度为 $(u,0,w)$，刚体角速度为 $(0,0,\Omega)$，其中 $u,\Omega>0$。求瞬时螺旋轴的位置和该轴上点的速度。另取点 $A=(u/\Omega,0,0)$，给出其速度。
+\ExpansionDiagram{lv:v:p2q}{固定直角基中，$A$ 在 $+x$ 轴，转向绕 $+z$ 轴依右手定则}{
+ \draw[axis](0,0)--(3,0)node[right]{$x$};\draw[axis](0,0)--(-1.3,-.7)node[left]{$y$};
+ \draw[axis](0,0)--(0,2.1)node[above]{$z,\,\vct\omega$};
+ \fill(0,0)circle(1.4pt)node[below]{$O$};\fill(1.85,0)circle(1.5pt)node[below]{$A$};}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[两次小角转动的顺序]\label{lv:v:p3}\hypertarget{edq-44}{}
+一根沿 $+x$ 的单位方向杆，先绕地面 $+x$ 轴主动转小角 $\alpha$，再绕地面 $+y$ 轴转小角 $\beta$。另一次操作交换顺序。取两次最终杆方向之差“先 $x$ 后 $y$ 减去先 $y$ 后 $x$”，保留总次数最低的非零项。
+\ExpansionDiagram{lv:v:p3q}{两根转轴固定在实验室，杆的初始方向沿第一根轴}{
+ \draw[axis](0,0)--(2.8,0)node[right]{$x$};\draw[axis](0,0)--(-1.45,-.77)node[left]{$y$};
+ \draw[axis](0,0)--(0,1.7)node[above]{$z$};
+ \draw[line width=2pt](.2,0)--(2.1,0);\node[above]at(1.3,0){杆};}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+以无量纲的单位基矢展开物理位移，展开系数具有长度量纲。将一根基矢加倍，其坐标减半，二者的乘积仍表示同一段有向位移；当两根基轴的夹角逐渐减为零时，给定横向位移所需的两个展开系数可同时变得很大而方向相反。
+\end{limitcheck}
+\begin{olympiadext}
+已知 $\boldsymbol d=2\boldsymbol e_1-\boldsymbol e_2$，两单位轴夹角 $60^\circ$。现以 $2\boldsymbol e_1,\boldsymbol e_2$ 作基，求新坐标与实际长度。（提示：先改坐标，再用原单位基的度量算长度，核算长度时使用新旧度量各自对应的基矢内积，比较同一位移的数值，见图~\ref{edition:variant:4-s52515}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[vecKin](0,0)--(2,0)node[right]{$\boldsymbol e_1$};\draw[vecKin](0,0)--(1,1.732)node[above]{$\boldsymbol e_2$};\draw[auxLine](2,0)--(3,1.732)--(1,1.732);\draw[physMain,->](0,0)--(3,1.732);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-s52515}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section*{练习解答}\addcontentsline{toc}{section}{练习解答}
+\label{edition:sec:4-s119386}
+\begin{problem}
+怎样用两个相互垂直的分量确认反射变换保持光线长度？
+\end{problem}
+\begin{solution}[]
+\subsection*{练习\ref{lv:v:p1}}
+\begin{solution}\hypertarget{eda-42}{}
+波面写成 $\vct k\cdot\vct r=\text{常量}$。图\ref{lv:v:p1q}中沿两根箭头移动一次，写出 $\vct k\cdot\vct a=2\pi$ 与 $\vct k\cdot\vct b=4\pi$。由前式得 $k_x=2\pi/a$，代入后式，
+\[
+ \frac{a}2\frac{2\pi}{a}+\frac{\sqrt3a}2k_y=4\pi,
+ \qquad k_y=\frac{2\sqrt3\pi}{a},\qquad |\vct k|=\frac{4\pi}{a}.
+\]
+\ExpansionDiagram{lv:v:p1s}{两条等相位线的法向为 $\vct k$，最短连线 $AB$ 取这条法向}{
+ \draw[physMain,thick](-1.5,.866)--(1.5,-.866);\draw[physMain,thick](-.9,1.905)--(2.1,.173);
+ \coordinate(A)at(0,0);\coordinate(B)at(.6,1.039);\draw[axis,thick](A)--(B);
+ \node[below]at(A){$A$};\node[right]at(B){$B$};\node[left]at(.23,.62){$\vct k$};}
+图\ref{lv:v:p1s}中的垂线沿 $\vct k$，沿它走过间距 $d$ 产生相位差 $|\vct k|d=2\pi$，故 $d=a/2$。若改沿水平方向移动，同样相位差对应距离 $a$，是晶格平移基矢的长度。
+\end{solution}
+\subsection*{练习\ref{lv:v:p2}}
+\begin{solution}\hypertarget{eda-43}{}
+图\ref{lv:v:p2q}给出 $\vct\omega$ 与轴向，可以先直接写任一点速度，
+\[
+ \vct v(x,y,z)=(u,0,w)+(0,0,\Omega)\times(x,y,z)
+ =(u-\Omega y,\Omega x,w).
+\]
+令前两项为零，所得轴为 $x=0,y=u/\Omega$，沿轴的共同速度为 $w\vct e_z$。代入 $A$ 的位置得 $\vct v_A=(u,u,w)$。
+\ExpansionDiagram{lv:v:p2s}{从 $+z$ 向原点看，螺旋轴与 $xy$ 平面的交点为 $H$，$H$ 处的水平转动分量抵消 $O$ 的平动}{
+ \draw[axis](-.4,0)--(3.2,0)node[right]{$x$};\draw[axis](0,-.4)--(0,2.55)node[above]{$y$};
+ \coordinate(H)at(0,1.55);\coordinate(A)at(1.55,0);
+ \draw[guide](H)--(A);\draw[axis,thick](A)--(2.42,.87)node[right]{$\vct v_{A,xy}$};
+ \node[below left]at(0,0){$O$};\fill(H)circle(1.5pt)node[left]{$H$};\fill(A)circle(1.5pt)node[below]{$A$};}
+图\ref{lv:v:p2s}中 $\overrightarrow{HA}$ 在纸面内具有相等的正 $x$ 和负 $y$ 分量。绕 $H$ 逆时针转动 $90^\circ$ 后，速度的两个水平分量便都为正，大小均是 $u$。轴向分量另由平移 $w\vct e_z$ 给出。
+\end{solution}
+\subsection*{练习\ref{lv:v:p3}}
+\begin{solution}\hypertarget{eda-44}{}
+图\ref{lv:v:p3q}中的初始杆与 $x$ 轴重合。先绕 $x$ 时，杆仍沿 $x$；接着绕 $y$ 转动，末方向是 $(\cos\beta,0,-\sin\beta)$。若先绕 $y$，此时再绕 $x$，末方向为 $(\cos\beta,\sin\alpha\sin\beta,-\cos\alpha\sin\beta)$。
+\[
+ \Delta\vct e=(0,-\sin\alpha\sin\beta,(\cos\alpha-1)\sin\beta)
+ =-\alpha\beta\,\vct e_y+O\!\left((|\alpha|+|\beta|)^3\right).
+\]
+\ExpansionDiagram{lv:v:p3s}{在垂直初始杆的 $yz$ 平面内，第一次操作终点 $P$ 与第二次 $Q$ 的主要差异沿负 $y$ 方向}{
+ \draw[axis](-.75,0)--(2.7,0)node[right]{$y$};\draw[axis](0,-1.85)--(0,.6)node[above]{$z$};
+ \coordinate(P)at(0,-1.5);\coordinate(Q)at(1.4,-1.28);
+ \fill(P)circle(1.6pt)node[left]{$P$};\fill(Q)circle(1.6pt)node[right]{$Q$};
+ \draw[axis,thick](Q)--(P);\draw[guide](Q)--(1.4,-1.5)--(P);}
+图\ref{lv:v:p3s}将 $Q$ 到 $P$ 的位移放大绘出。正 $\alpha,\beta$ 时，$P$ 的 $z$ 分量略小，差为 $-\alpha^2\beta/2$ 的量级；保留总次数二的近似时，只有横向差留下。它等于转角矢量 $-\alpha\beta\vct e_z$ 作用在初始杆 $\vct e_x$ 上产生的变化。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+入射和反射的单位方向矢量均无量纲，它们的点积等于两方向夹角的余弦；若改用波矢，点积还带波数平方的量纲。入射光沿镜面法线时，两单位方向的点积为负一；入射方向趋于擦着镜面前进时，该点积从下方趋近正一。
+\end{limitcheck}
+\begin{olympiadext}
+一束单位方向矢量与镜面法线夹角 $30^\circ$，求入射、反射方向的点积和转折角。（提示：两矢量切向分量相同、法向分量相反，先比较两矢量的一对法向分量，再由方向余弦求转折角的主值，见图~\ref{edition:variant:4-s119386}，原图~\ref{lv:v:mirror-q}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+
+ \draw[physMain,thick](0,0)--(5,0)node[right]{1};\draw[physMain,thick](0,0)--(30:5)node[above]{2};
+ \draw[physMain](.9,0)arc(0:30:.9);\node at(15:1.25){$\gamma$};
+ \draw[axis](4.3,.65)--(3.4,0);\draw[axis](3.4,0)--(1.889,1.091);\draw[axis](1.889,1.091)--+(276:.78);
+ \node[below]at(3.4,0){$A$};\node[above]at(1.89,1.091){$B$};\node[below left]at(0,0){$O$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-s119386}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}

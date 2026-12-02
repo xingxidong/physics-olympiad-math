@@ -1,0 +1,1156 @@
+\chapter{从方向取样到探测面上的分布}
+点光源向各个方向发射，平面屏上的光斑密度为何在中心最大？换一组坐标描述同一批光子，单位立体角中的概率要乘上从面积到立体角的雅可比。硬球散射也用这个想法，把入射圆环上的计数换成出射方向和出射动能的计数。
+\section{角分布、立体角与靶面密度}
+\label{edition:sec:5-1}
+\begin{problem}
+各向同性粒子打到球面时，应让哪个角变量均匀？
+\end{problem}
+\begin{solution}[推导]
+二维方向用平面角描述，三维方向用立体角描述。方向映到靶面后，距离与入射角共同决定面密度，靶面轮廓则限定接收范围。
+
+\subsection{二维方向与三维方向}
+平面中的方向用一个角 $\theta$ 表示。若全方向均匀，任一角区间的概率为
+\[
+\dd P=\frac{\dd\theta}{2\pi}.
+\]
+空间方向则需两个角。\textbf{取极角 $0\le\theta\le\pi$、方位角 $0\le\phi<2\pi$，极角从正 $z$ 轴量起}。单位球面上两条小边的长度为 $\dd\theta$ 与 $\sin\theta\dd\phi$，故立体角微元为
+\begin{equation}\label{mp1:eq:solid-angle}
+\dd\Omega=\sin\theta\dd\theta\dd\phi.
+\end{equation}
+图\ref{mp1:fig:solid}表明，相同的 $\dd\theta$ 在赤道附近覆盖的方向比在极点附近更多。对半顶角 $\alpha$ 的圆锥，先对方位角、再对极角积分：
+\[
+\Omega(\alpha)=[\phi]_0^{2\pi}\int_0^\alpha\sin\theta\dd\theta
+=2\pi[-\cos\theta]_0^\alpha=2\pi(1-\cos\alpha).
+\]
+取 $\alpha=\pi$，全空间立体角为 $4\pi$。空间各向同性指每单位立体角的密度相同，因此
+\[
+\dd P=\frac{\dd\Omega}{4\pi}.
+\]
+对方位角积分后，极角密度为 $p_\theta=\tfrac12\sin\theta$。令 $\mu=\cos\theta$，纬圈带的宽度满足 $|\dd\mu|=\sin\theta\,|\dd\theta|$，所以 $\mu$ 在 $[-1,1]$ 上均匀。轴对称分布也可在每条纬圈上按方位角均匀，同时对不同纬圈给出不同的单位面积权重。
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.1]
+\pgfmathsetmacro{\sr}{1.6}
+\pgfmathsetmacro{\viewangle}{12}
+\pgfmathsetmacro{\tupper}{45}
+\pgfmathsetmacro{\tlower}{55}
+\pgfmathsetmacro{\ru}{\sr*sin(\tupper)}
+\pgfmathsetmacro{\rl}{\sr*sin(\tlower)}
+\pgfmathsetmacro{\cu}{\sr*cos(\tupper)*cos(\viewangle)}
+\pgfmathsetmacro{\cl}{\sr*cos(\tlower)*cos(\viewangle)}
+\pgfmathsetmacro{\eu}{\ru*sin(\viewangle)}
+\pgfmathsetmacro{\el}{\rl*sin(\viewangle)}
+\fill[highlightFill](-\ru,\cu)arc[start angle=180,end angle=360,x radius=\ru,y radius=\eu]--(\rl,\cl)arc[start angle=0,end angle=-180,x radius=\rl,y radius=\el]--cycle;
+\fill[highlightFill](-\ru,\cu)arc[start angle=180,end angle=0,x radius=\ru,y radius=\eu]--(\rl,\cl)arc[start angle=0,end angle=180,x radius=\rl,y radius=\el]--cycle;
+\draw[physMain](0,0)circle(\sr);
+\draw[guide](-\sr,0)arc[start angle=180,end angle=0,x radius=\sr,y radius=.333];
+\draw[physMain](-\sr,0)arc[start angle=180,end angle=360,x radius=\sr,y radius=.333];
+\draw[axis](0,-1.9)--(0,2.05)node[above]{$z$};
+\draw[axis](0,0)--(2.05,0)node[right]{$x$};
+\draw[physMain](-\ru,\cu)arc[start angle=180,end angle=360,x radius=\ru,y radius=\eu];
+\draw[guide](-\ru,\cu)arc[start angle=180,end angle=0,x radius=\ru,y radius=\eu];
+\draw[physMain](-\rl,\cl)arc[start angle=180,end angle=360,x radius=\rl,y radius=\el];
+\draw[guide](-\rl,\cl)arc[start angle=180,end angle=0,x radius=\rl,y radius=\el];
+\draw[physMain](0,0)--(\ru,\cu);
+\draw[guide](0,0)--(\rl,\cl);
+\pgfmathsetmacro{\angleu}{atan2(\cu,\ru)}
+\pgfmathsetmacro{\anglel}{atan2(\cl,\rl)}
+\draw[physMain,domain=0:\tupper,samples=100]plot({.5*sin(\x)},{.5*cos(\x)*cos(\viewangle)});
+\node at(.22,.61){$\theta$};
+\draw[physMain,domain=\tupper:\tlower,samples=100]plot({.91*sin(\x)},{.91*cos(\x)*cos(\viewangle)});
+\node[anchor=west,fill=white,inner sep=1pt]at(.9,.63){$\dd\theta$};
+\node[anchor=east]at(-1.42,1.1){方向带};
+\node[below left]at(0,0){$O$};
+\node[anchor=west]at(2.7,.65){$\dd\Omega=\sin\theta\dd\theta\dd\phi$};
+\node[anchor=west]at(2.7,-.1){$\dd\Omega_{\rm ring}=2\pi\sin\theta\dd\theta$};
+\end{tikzpicture}
+\caption{单位球面上的方向带。极角为 $\theta$ 的整圈周长为 $2\pi\sin\theta$，带宽为 $\dd\theta$。}\label{mp1:fig:solid}
+\end{figure}
+
+当 $\alpha\ll1$ 时，$\Omega\simeq\pi\alpha^2$。圆锥很窄时，覆盖方向数随角宽的平方增加。
+
+\subsection{从一个点看面积微元}
+设源点为 $O$，面积微元位于 $\vct R$，其单位法线为 $\vct n$。微元在垂直射线方向上的投影面积为 $|\vct n\cdot\widehat{\vct R}|\dd S$。将投影除以距离平方，就得到张开的立体角：
+\begin{equation}\label{mp1:eq:projected-solid}
+\boxed{\dd\Omega=\frac{|\vct n\cdot\widehat{\vct R}|}{R^2}\dd S
+=\frac{|\vct n\cdot\vct R|}{R^3}\dd S}.
+\end{equation}
+图\ref{mp1:fig:project}中，距离增大使同一立体角覆盖的球面面积按$R^2$增加，面元倾斜则使其垂直投影缩小，两个几何关系共同给出上式。
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.05]
+\coordinate(O)at(0,0);\coordinate(P)at(3.6,0);
+\coordinate(A)at(2.95,-.9);\coordinate(C)at(4.25,.9);
+\draw[axis](O)--(5.25,0)node[right]{$\widehat{\vct R}$};
+\draw[line width=1pt](A)--(C);
+\draw[line width=1pt](3.6,-.9)--(3.6,.9);
+\draw[guide](A)--(3.6,-.9) (C)--(3.6,.9);
+\draw[axis](P)--(4.6,-.7222)node[right]{$\vct n$};
+\draw[physMain](4.15,0)arc(0:-35.84:.55);
+\node at(4.42,-.22){$\gamma$};
+\fill(O)circle(1.3pt)node[below left]{$O$};
+\fill(P)circle(1.3pt)node[below left]{$P$};
+\node[above right=2pt]at(C){$\dd S$};
+\node[above left=2pt]at(3.6,.9){$\dd S_\perp$};
+\draw[guide](O)--(0,-1.4) (P)--(3.6,-1.4);
+\draw[<->](0,-1.3)--(3.6,-1.3)node[midway,fill=white]{$R$};
+\node[anchor=west]at(5.9,.6){$\dd S_\perp=|\cos\gamma|\dd S$};
+\node[anchor=west]at(5.9,-.2){$\dd\Omega=\dd S_\perp/R^2$};
+\end{tikzpicture}
+\caption{包含射线与法线的截面。两条粗线表示面元和投影面的截线，垂直纸面方向的宽度不变。投影沿 $\widehat{\vct R}$ 平行进行，$R=OP$，$\gamma$ 为法线与射线的夹角。}\label{mp1:fig:project}
+\end{figure}
+
+若源点的角分布写为 $\dd P=f_\Omega\dd\Omega$，则对应的面密度为
+\[
+g_S=f_\Omega\frac{|\vct n\cdot\vct R|}{R^3}.
+\]
+这个公式按射线到达微元的同一条分支使用。若表面遮挡了自身，或射线先被别处截获，须先确定可见区域。
+
+对正对源点、位于 $z=h>0$ 的平面，有 $R^2=h^2+x^2+y^2$，$|\vct n\cdot\vct R|=h$。因此
+\[
+\dd\Omega=\frac{h\dd x\dd y}{(h^2+x^2+y^2)^{3/2}}.
+\]
+若只讨论朝向该平面的半空间，仍需说明密度是对全部发射事件定义，还是以射线朝向平面为条件定义。两者相差的常数由条件事件的概率确定。
+
+\subsection{无条件密度与命中后的条件密度}
+对全空间发射，朝后的射线离开前方靶面，朝前的射线才产生靶面坐标。先对全部发射定义密度，它在靶面上的积分给出到达概率；再以到达为条件，密度除以该概率后归一化到1。
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[平面随机射线与无限长靶线]\label{mp1:ex:e4}\hypertarget{edq-22}{}
+在平面内从 $O$ 向全方向均匀发射射线，忽略重力。靶线位于 $x=h>0$，其坐标为 $y$，见图\ref{mp1:fig:e4-q}。求对全部发射事件定义的靶线密度、已知到达靶线后的条件密度，以及击中有限靶段 $|y|\le b$ 的概率。
+\end{example}
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.05]
+\draw[axis](-1.3,0)--(4.2,0)node[right]{$x$};\draw[physMain,thick](3,-1.5)--(3,2.3)node[above]{$x=h$};\fill(0,0)circle(1.5pt)node[below]{$O$};\draw[axis](0,0)--(3,1.5)node[right]{$P(h,y)$};
+\draw[guide](0,0)circle(.8);\draw[physMain](0.55,0)arc(0:26.565:.55);\node[right]at(.68,.18){$\theta$};\draw[<->](0,-1)--(3,-1)node[midway,fill=white]{$h$};\node[right]at(3,-1.5){靶线};
+\end{tikzpicture}
+\caption{例~\ref{mp1:ex:e4}题设：平面内全方向发射。只有朝向靶线的半圆方向能到达 $x=h$。}\label{mp1:fig:e4-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+
+\begin{solution}\hypertarget{eda-22}{}
+朝向靶线的方向为 $-\pi/2<\theta<\pi/2$，占全圆的一半。对这一区域，$y=h\tan\theta$ 单调增加，有
+\[
+\frac{\dd y}{\dd\theta}=h\sec^2\theta,
+\qquad \frac{\dd\theta}{\dd y}=\frac h{h^2+y^2}.
+\]
+图\ref{mp1:fig:e4-s}中同一个细角区间与靶线段相对应，故
+\[
+g(y)\dd y=\frac{\dd\theta}{2\pi},\qquad
+g(y)=\frac h{2\pi(h^2+y^2)}.
+\]
+整条靶线的到达概率可由下述有限区间积分取 $b\to\infty$ 求出。
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.1]
+\fill(0,0)circle(1.5pt)node[below]{$O$};\draw[guide](0,0)--(3.2,0);\draw[physMain,thick](3,-1.9)--(3,1.9);
+\draw[physMain](0,0)--(3,.65);\draw[physMain](0,0)--(3,.95);\draw[line width=2pt](3,.65)--(3,.95)node[midway,right]{$\dd y$};\node[left]at(3,.65){$y$};\draw[physMain](1.27,.275)arc(12.23:17.57:1.3);\node[above,fill=white,inner sep=1pt]at(1.4,.44){$\dd\theta$};
+\draw[guide](0,0)--(3,-1.6) (0,0)--(3,1.6);\fill(3,-1.6)circle(1.5pt)node[right]{$-b$};\fill(3,1.6)circle(1.5pt)node[right]{$b$};\node[below]at(1.5,0){$h$};
+\end{tikzpicture}
+\caption{例~\ref{mp1:ex:e4}靶上线段 $\dd y$ 与发射点处的角区间 $\dd\theta$ 对应。有限靶段由连接两个端点的射线限定。}\label{mp1:fig:e4-s}
+\end{figure}
+
+连接有限靶段端点的射线满足 $\theta=\pm\arctan(b/h)$，所以对全部发射，
+\[
+\Prob(|y|\le b,\text{到达})=\int_{-b}^b g(y)\dd y
+=\frac1{2\pi}\left[\arctan\frac yh\right]_{-b}^b
+=\frac1\pi\arctan\frac bh.
+\]
+当 $b\to\infty$，$\arctan(b/h)\to\pi/2$，故整条靶线的到达概率为 $1/2$。于是条件密度为
+\[
+g(y\mid\text{到达})=\frac{g(y)}{1/2}
+=\frac h{\pi(h^2+y^2)}.
+\]
+若已知到达前方，有限靶段的条件命中率也是无条件概率的两倍，其 $b\to\infty$ 极限为1。
+\end{solution}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[空间各向同性点源与圆靶]\label{mp1:ex:e5}\hypertarget{edq-23}{}
+点源向全空间各向同性发射直线粒子，忽略重力。圆靶位于 $z=h>0$，圆心在 $z$ 轴上，半径为 $a$，见图\ref{mp1:fig:e5-q}。求靶面单位面积密度、靶上径向密度及命中圆靶的概率。比较两种密度的最大位置。
+\end{example}
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.1]
+\draw[axis](-.2,0)--(5,0)node[right]{$z$};\fill(0,0)circle(1.6pt)node[below]{$O$};\draw[physMain](3.5,0)ellipse(.45 and 1.6);\draw[physMain](0,0)--(3.5,1.6) (0,0)--(3.5,-1.6);
+\draw[physMain,thick](3.5,0)--(3.5,1)node[midway,right]{$r$};\fill(3.5,1)circle(1.3pt)node[right]{$P$};\draw[guide](0,0)--(3.5,1);\draw[physMain](.8,0)arc(0:15.945:.8);\node at(1.05,.19){$\theta$};\node[below]at(1.8,0){$h$};\node[right]at(3.7,-1.6){半径 $a$};
+\end{tikzpicture}
+\caption{例~\ref{mp1:ex:e5}题设：空间各向同性点源与正对点源的圆靶。靶面上的径向坐标为 $r$。}\label{mp1:fig:e5-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+
+\begin{solution}\hypertarget{eda-23}{}
+先考虑圆靶所在的整平面。对全空间各向同性源，$f_\Omega=1/(4\pi)$。在这个平面上，以圆心为原点，$r^2=x^2+y^2$，射线距离为 $\sqrt{h^2+r^2}$。由投影立体角公式，
+\begin{equation}\label{mp1:eq:isotropic-plane}
+g_S(r)=\frac h{4\pi(h^2+r^2)^{3/2}}.
+\end{equation}
+这表示每单位面积的概率。实际圆靶只保留 $0\le r\le a$，靶外不计命中。图\ref{mp1:fig:e5-s}左图中的整圈环带面积为 $2\pi r\dd r$，对整平面的径向密度为
+\[
+p_r(r)=2\pi r g_S(r)=\frac{hr}{2(h^2+r^2)^{3/2}},\qquad r>0.
+\]
+积分到半径 $a$ 时，令 $u=h^2+r^2$，$\dd u=2r\dd r$，上下限变为 $h^2,h^2+a^2$，得到
+\begin{align*}
+P_a&=\int_0^a p_r(r)\dd r
+=\frac h4\int_{h^2}^{h^2+a^2}u^{-3/2}\dd u\\
+&=\frac h4\left[-2u^{-1/2}\right]_{h^2}^{h^2+a^2}
+=\frac12\left(1-\frac h{\sqrt{h^2+a^2}}\right).
+\end{align*}
+圆靶的半张角满足 $\cos\alpha=h/\sqrt{h^2+a^2}$，这也就是 $\Omega(\alpha)/(4\pi)$。
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=.95]
+\fill[even odd rule,black!12](0,0)circle(1.1) (0,0)circle(.9);
+\draw[physMain](0,0)circle(1.6);\draw[physMain](0,0)circle(.9);\draw[physMain](0,0)circle(1.1);
+\fill(0,0)circle(1pt);
+\draw[physMain](0,0)--(-35:.9)node[midway,below left=1pt]{$r$};
+\draw[|-|](45:.9)--(45:1.1)node[midway,above right=3pt]{$\dd r$};
+\node[below]at(0,-2){$\dd S=2\pi r\dd r$};
+\begin{scope}[shift={(4,-1)},x=1.4cm,y=4cm]
+\draw[axis](0,0)--(3.1,0)node[right]{$r/h$};
+\draw[axis](0,0)--(0,.5)node[above]{$2hp_r$};
+\draw[curve,domain=0:3,samples=100]plot(\x,{\x/(1+(\x)^2)^1.5});
+\draw[guide](.707107,0)--(.707107,.3849);
+\node[below]at(.707107,0){$1/\sqrt2$};
+\end{scope}
+\end{tikzpicture}
+\caption{例~\ref{mp1:ex:e5}左图按环带积分，面积为 $2\pi r\dd r$；右图是整平面的径向密度，在 $r/h=1/\sqrt2$ 达到最大。}\label{mp1:fig:e5-s}
+\end{figure}
+
+面密度 $g_S$ 随 $r$ 增大而下降，在圆心最大；径向密度则含有环带周长因子。对它求导：
+\[
+\begin{aligned}
+p_r'(r)&=\frac h2\left[(h^2+r^2)^{-3/2}
+-3r^2(h^2+r^2)^{-5/2}\right]\\
+&=\frac h2\frac{h^2-2r^2}{(h^2+r^2)^{5/2}},
+\end{aligned}
+\]
+所以在无限靶面上，径向密度于 $r=h/\sqrt2$ 达到最大，如图\ref{mp1:fig:e5-s}右图。若圆靶半径小于该值，靶内径向密度一直增加，到边缘最大。
+
+整平面的到达概率为 $1/2$。已知朝向平面时，上述密度均乘2；若已知击中有限圆靶，则在 $0\le r\le a$ 内除以 $P_a$。半径 $r$ 的量纲是长度，$p_r$ 的量纲为长度的倒数，$g_S$ 则为面积的倒数。
+\end{solution}
+
+\subsection{轴对称角分布的三种密度}
+对绕 $z$ 轴对称的分布，按单位立体角的密度 $f_\Omega(\theta)$、按极角的密度 $p_\theta(\theta)$ 与按平面面积的密度 $g_S(r)$ 满足
+\begin{align*}
+p_\theta(\theta)&=2\pi\sin\theta\,f_\Omega(\theta),\\
+g_S(r)&=f_\Omega(\theta)\frac h{(h^2+r^2)^{3/2}},
+\qquad r=h\tan\theta.
+\end{align*}
+第一式合并同一极角处的一整圈方向，第二式把方向微元投影到靶面。三种密度采用不同的微元，最大值的位置也可能不同。
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[上半空间的余弦分布]\label{mp1:ex:e6}\hypertarget{edq-24}{}
+一个定向源只向上半空间发射，其每单位立体角的密度为 $f_\Omega(\theta)=C\cos\theta$，$0\le\theta\le\pi/2$。图\ref{mp1:fig:e6-q}中的圆靶半径为 $a$、距离为 $h$。求 $C$、极角密度、靶面密度和命中概率。
+\end{example}
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.05]
+\draw[physMain,thick](-1.5,0)--(1.5,0);\draw[axis](0,-.15)--(0,3.5)node[above]{$z$};\fill(0,0)circle(1.5pt)node[below]{$O$};\draw[physMain](0,2.6)ellipse(1.65 and .3);\draw[physMain](0,0)--(1.65,2.6) (0,0)--(-1.65,2.6);\draw[guide](0,2.6)--(1.65,2.6)node[midway,above]{$a$};
+\draw[physMain](0,.7)arc(90:57.6:.7);\node at(.3,1){$\alpha$};\node[left]at(0,1.9){$h$};\node[right]at(2,.7){$f_\Omega=C\cos\theta$};
+\end{tikzpicture}
+\caption{例~\ref{mp1:ex:e6}题设：只向上半空间发射的余弦分布模型。极角从法线 $z$ 轴量起。}\label{mp1:fig:e6-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+
+\begin{solution}\hypertarget{eda-24}{}
+将整个上半空间的概率积分到1，
+\[
+1=2\pi C\int_0^{\pi/2}\cos\theta\sin\theta\dd\theta
+=2\pi C\left[\frac12\sin^2\theta\right]_0^{\pi/2}=\pi C,
+\]
+故 $C=1/\pi$。合并方位角后的极角密度为
+\[
+p_\theta(\theta)=2\sin\theta\cos\theta=\sin2\theta.
+\]
+图\ref{mp1:fig:e6-s}左图中，该密度在 $\theta=\pi/4$ 最大，虽然每单位立体角的密度在轴线上最大。
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=.95]
+\begin{scope}[x=1.6cm,y=1.6cm]
+\draw[axis](0,0)--(1.86,0)node[right]{$\theta$};
+\draw[axis](0,0)--(0,1.3)node[above]{$p_\theta$};
+\draw[curve,domain=0:90,samples=100]plot({pi*\x/180},{sin(2*\x)});
+\draw[guide](0,1)--(.785398,1)--(.785398,0);
+\node[below]at(.785398,0){$\pi/4$};
+\node[below]at(1.570796,0){$\pi/2$};
+\node[left]at(0,1){$1$};
+\end{scope}
+\begin{scope}[shift={(4.5,0)},x=1.2cm,y=2cm]
+\draw[axis](0,0)--(3.3,0)node[right]{$a/h$};
+\draw[axis](0,0)--(0,1.2)node[above]{$P$};
+\draw[curve,domain=0:3,samples=100]plot(\x,{(\x)^2/(1+(\x)^2)});
+\draw[guide](0,1)--(3,1);
+\draw[guide](0,.5)--(1,.5)--(1,0);
+\fill(1,.5)circle(.8pt);
+\node[left]at(0,1){$1$};\node[left]at(0,.5){$1/2$};\node[below]at(1,0){$1$};
+\end{scope}
+\end{tikzpicture}
+\caption{例~\ref{mp1:ex:e6}方向环带的概率为 $2\sin\theta\cos\theta\dd\theta$。右图给出圆靶截获比例随 $a/h$ 的变化。}\label{mp1:fig:e6-s}
+\end{figure}
+
+\textbf{图\ref{mp1:fig:e6-q}中，靶面法线与射线的夹角也是$\theta$}。记射线长度为$L=\sqrt{h^2+r^2}$，由$f_\Omega=\cos\theta/\pi$及$\dd\Omega=(\cos\theta/L^2)\dd S$，
+\[
+g_S(r)\dd S=f_\Omega\dd\Omega
+=\frac{\cos^2\theta}{\pi L^2}\dd S,
+\qquad g_S(r)=\frac{h^2}{\pi(h^2+r^2)^2}.
+\]
+两个余弦分别来自源的角分布和靶面的投影。
+圆靶的命中率为
+\begin{align*}
+P_a&=\int_0^a g_S(r)2\pi r\dd r
+=\int_0^a\frac{2h^2r}{(h^2+r^2)^2}\dd r\\
+&=h^2\int_{h^2}^{h^2+a^2}u^{-2}\dd u
+=h^2\left[-\frac1u\right]_{h^2}^{h^2+a^2}\\
+&=1-\frac{h^2}{h^2+a^2}
+=\frac{a^2}{h^2+a^2}=\sin^2\alpha.
+\end{align*}
+这里仍取 $u=h^2+r^2$、$\dd u=2r\dd r$。图\ref{mp1:fig:e6-s}右图中 $a=h$ 对应截获一半粒子。$a\to\infty$ 时概率趋于1，因为本题的源本就只向靶所在的上半空间发射。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+立体角无量纲，球冠份额为 $(1-\cos\alpha)/2$。小孔半角趋零时接受率从角度的平方起步。方向概率除以单位立体角得到角密度；以轴向的余弦代替极角后，两个相同余弦宽度的环带会有相同的面积，半角逐渐增加到半个平角时球冠占半球。
+\end{limitcheck}
+\begin{olympiadext}
+将一束各向同性发射的粒子从球心放出，接收器只对事先选定的轴线附近开门，保持源总强度不变。半角由 $\alpha$ 缩到 $\alpha/2$，小角接受率变为几分之几？（提示：对球冠面积展开到最低非零阶，见图~\ref{edition:variant:5-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\alpha$};\draw[axis](0,0)--(0,1.65)node[above]{$P_{\rm cap}$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1-cos(90*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:5-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+
+
+
+
+
+
+
+
+
+
+\section{碰撞几何与散射分布}
+\label{edition:sec:5-2}
+\begin{problem}
+散射截面中的冲量参数为什么带环形权？
+\end{problem}
+\begin{solution}[推导]
+\subsection{入射截面与散射方向}
+一束平行粒子入射时，用瞄准距离（碰撞参数）$b$ 表示粒子初始轨迹到靶心的垂直距离。若通量密度为 $j$，单位为 $\mathrm{m^{-2}s^{-1}}$，则面积 $\dd\sigma$ 内在时间 $\tau$ 中入射的粒子数为
+\[
+\dd N=j\tau\dd\sigma.
+\]
+对轴对称碰撞几何，$b$ 到 $b+\dd b$ 的整圈入射环带面积为 $2\pi b\dd b$。相应事件的截面微元就是这块入射面积。
+
+若 $b$ 与出射极角 $\theta$ 一一对应，微元在变换中满足
+\[
+\dd\sigma=2\pi b\left|\frac{\dd b}{\dd\theta}\right|\dd\theta,
+\qquad \dd\Omega=2\pi\sin\theta\dd\theta.
+\]
+从而微分截面为
+\begin{equation}\label{mp1:eq:differential-cross-section}
+\boxed{\frac{\dd\sigma}{\dd\Omega}
+=\frac b{\sin\theta}\left|\frac{\dd b}{\dd\theta}\right|}.
+\end{equation}
+同一方向来自多个瞄准距离分支时，各支的截面相加。在轴线附近，$b|\dd b/\dd\theta|$与$\sin\theta$的共同变化决定微分截面的极限。
+
+当入射通量在碰撞截面内均匀时，以已经发生碰撞为条件，方向概率为
+\[
+\dd P=\frac{\dd\sigma}{\sigma_{\rm tot}},\qquad
+f_\Omega=\frac1{\sigma_{\rm tot}}\frac{\dd\sigma}{\dd\Omega}.
+\]
+截面以面积为单位，归一化后的概率密度则按指定的方向微元定义。
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[固定光滑硬球的散射与束流推力]\label{mp1:ex:e8}\hypertarget{edq-25}{}
+半径为 $r_A$、质量为 $m$ 的入射球以速率 $v$ 撞向固定靶球，靶球半径为 $r_B$。碰撞光滑且完全弹性，忽略重力，令 $R=r_A+r_B$，均匀入射通量为 $j$。图\ref{mp1:fig:e8-q}定义瞄准距离 $b$ 和接触角 $\varphi$。求总碰撞截面、微分截面、碰撞后的极角密度、时间 $\tau$ 内整圈角带的计数，以及靶受到的平均轴向推力。
+\end{example}
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.05]
+\draw[axis](-.3,0)--(5.2,0)node[right]{$z$};\draw[physMain,thick](3,0)circle(.95);\fill(3,0)circle(1.3pt)node[below]{$B$};\draw[physMain](1.7876,.7)circle(.45);\fill(1.7876,.7)circle(1.2pt)node[above left]{$A$};
+\draw[axis,thick](-.7,.7)--(1.3,.7)node[midway,above]{$v$};\draw[guide](1.7876,.7)--(3,0);\draw[<->](-.8,0)--(-.8,.7)node[midway,left]{$b$};\draw[guide](1.7876,.7)--(3.4,.7);
+\draw[physMain](2.1876,.7)arc(0:-30:.4);\node[right]at(2.3,.55){$\varphi$};
+
+\draw[axis,thick](1.7876,.7)--(.7876,2.43205)node[above]{$\vct v'$};\draw[physMain](2.4876,.7)arc(0:120:.7);\node at(2.15,1.5){$\theta$};\node at(3,-1.35){靶球固定};
+\end{tikzpicture}
+\caption{例~\ref{mp1:ex:e8}题设：$R=r_A+r_B$ 是两球相切时的球心距，$b$ 是入射轨迹到固定靶球心的距离。}\label{mp1:fig:e8-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+
+\begin{solution}\hypertarget{eda-25}{}
+两球相切时球心距为 $R$，能碰撞的轨迹满足 $0\le b\le R$，故总截面为 $\sigma_{\rm tot}=\pi R^2$。固定、光滑、完全弹性的碰撞使法向分速度反向，切向分速度不变。取$\vct n$沿入射球心指向靶球心，$\vct t$沿入射速度的切向分量；$\varphi$为$\vct n$与入射方向的夹角。碰前、碰后速度分别为
+\[
+\vct v_{\rm in}=v\cos\varphi\vct n+v\sin\varphi\vct t,
+\qquad
+\vct v_{\rm out}=-v\cos\varphi\vct n+v\sin\varphi\vct t.
+\]
+两速度的模均为$v$。用点积求它们之间的夹角，
+\[
+\cos\theta=\frac{\vct v_{\rm in}\cdot\vct v_{\rm out}}{v^2}
+=-\cos^2\varphi+\sin^2\varphi=-\cos2\varphi.
+\]
+由$0\le\varphi\le\pi/2$、$0\le\theta\le\pi$确定$\theta=\pi-2\varphi$。图\ref{mp1:fig:e8-q}的球心连线又给出$b=R\sin\varphi$，合并后
+\[
+b=R\sin\varphi,
+\qquad \theta=\pi-2\varphi,
+\qquad b=R\cos\frac\theta2.
+\]
+这在正碰 $b=0,\theta=\pi$ 与擦边 $b=R,\theta=0$ 两端都符合几何关系。图\ref{mp1:fig:e8-s}左图的入射环带映射到右图整圈方向带，得到
+\begin{align*}
+\frac{\dd\sigma}{\dd\Omega}
+&=\frac{b}{\sin\theta}\left|\frac{\dd b}{\dd\theta}\right|
+=\frac{R\cos(\theta/2)}{\sin\theta}
+\frac R2\sin\frac\theta2
+=\frac{R^2}{4},\qquad 0<\theta<\pi.
+\end{align*}
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.05]
+\fill[even odd rule,black!12](0,0)circle(.99) (0,0)circle(.82);
+\draw[physMain](0,0)circle(1.45);\draw[physMain](0,0)circle(.82);\draw[physMain](0,0)circle(.99);
+\fill(0,0)circle(1pt);
+\draw[physMain](0,0)--(-35:.82)node[midway,below left=1pt]{$b$};
+\draw[|-|](45:.82)--(45:.99)node[midway,above right=3pt]{$|\dd b|$};
+\node[below]at(0,-1.9){$\dd\sigma=2\pi b|\dd b|$};
+\begin{scope}[shift={(5,0)}]
+\pgfmathsetmacro{\sr}{1.45}
+\pgfmathsetmacro{\tilt}{10}
+\pgfmathsetmacro{\ta}{2*acos(.99/\sr)}
+\pgfmathsetmacro{\tb}{2*acos(.82/\sr)}
+\pgfmathsetmacro{\ca}{\sr*cos(\ta)*cos(\tilt)}
+\pgfmathsetmacro{\cb}{\sr*cos(\tb)*cos(\tilt)}
+\pgfmathsetmacro{\ra}{\sr*sin(\ta)}
+\pgfmathsetmacro{\rb}{\sr*sin(\tb)}
+\pgfmathsetmacro{\ea}{\ra*sin(\tilt)}
+\pgfmathsetmacro{\eb}{\rb*sin(\tilt)}
+\fill[black!12]plot[domain=-90:90,samples=100]({\ca+\ea*cos(\x)},{\ra*sin(\x)})
+--plot[domain=90:-90,samples=100]({\cb+\eb*cos(\x)},{\rb*sin(\x)})--cycle;
+\draw[physMain](0,0)circle(\sr);
+\draw[guide](\ca,0)ellipse[x radius=\ea,y radius=\ra];
+\draw[guide](\cb,0)ellipse[x radius=\eb,y radius=\rb];
+\draw[physMain](\ca,-\ra)arc[start angle=-90,end angle=90,x radius=\ea,y radius=\ra];
+\draw[physMain](\cb,-\rb)arc[start angle=-90,end angle=90,x radius=\eb,y radius=\rb];
+\draw[axis](-1.75,0)--(1.9,0)node[right]{$z$};
+\draw[physMain](0,0)--(\ca,\ra);
+\draw[guide](0,0)--(\cb,\rb);
+\pgfmathsetmacro{\aa}{atan2(\ra,\ca)}
+\pgfmathsetmacro{\ab}{atan2(\rb,\cb)}
+\draw[physMain,domain=0:\ta,samples=100]plot({.48*cos(\x)*cos(\tilt)},{.48*sin(\x)});
+\node at(.36,.42){$\theta$};
+\draw[physMain,domain=\ta:\tb,samples=100]plot({.8*cos(\x)*cos(\tilt)},{.8*sin(\x)});
+\node[fill=white,inner sep=1pt]at(-.19,.98){$\dd\theta$};
+\node[below]at(0,-1.9){$\dd\Omega=2\pi\sin\theta\dd\theta$};
+\end{scope}
+\end{tikzpicture}
+\caption{例~\ref{mp1:ex:e8}左图中入射环带的截面积是 $2\pi b\dd b$；右图把它映射为散射方向的整圈角带。}\label{mp1:fig:e8-s}
+\end{figure}
+
+以发生碰撞为条件，每单位立体角密度为 $f_\Omega=1/(4\pi)$，而按极角的密度为
+\[
+p_\theta(\theta)=2\pi\sin\theta f_\Omega=\frac12\sin\theta.
+\]
+时间 $\tau$ 内，整圈角带 $[\theta,\theta+\dd\theta]$ 的计数为
+\[
+\dd N=j\tau\frac{R^2}{4}\,2\pi\sin\theta\dd\theta
+=\frac{\pi j\tau R^2}{2}\sin\theta\dd\theta.
+\]
+每个粒子的出射速率仍为 $v$，交给靶的轴向动量为 $mv(1-\cos\theta)$。横向动量因轴对称而相互抵消，所以平均推力为
+\begin{align*}
+F_z&=jmv\int(1-\cos\theta)\dd\sigma\\
+&=jmv\frac{R^2}{4}\,2\pi\int_0^\pi(1-\cos\theta)\sin\theta\dd\theta\\
+&=\frac{\pi jmvR^2}{2}\left[-\cos\theta+\frac12\cos^2\theta\right]_0^\pi\\
+&=\frac{\pi jmvR^2}{2}\left(\frac32+\frac12\right)\\
+&=jmv\pi R^2.
+\end{align*}
+固定靶的支承装置须提供大小相同、方向相反的力。推力中每秒碰撞数 $j\pi R^2$ 与平均单次轴向动量转移 $mv$ 相乘，单位为力。
+\end{solution}
+
+\subsection{等质量自由靶的角分布与能量分布}
+靶球可以运动时，碰撞运动学会改变 $b$ 与 $\theta$ 的对应。先求单次碰撞的速度，再变换微元，顺序与固定靶相同。以下每次碰撞都使用一颗初始静止的同质量靶球；统计结果针对同一初始条件下重复的独立碰撞。
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[等质量自由靶与出射能量]\label{mp1:ex:e9}\hypertarget{edq-26}{}
+将上例靶球改为可自由运动，且与入射球等质量。每次碰撞前靶球均静止，碰撞仍光滑且完全弹性；瞄准距离在半径 $R=r_A+r_B$ 的圆截面内按面积均匀分布。见图\ref{mp1:fig:e9-q}。求入射球的出射角密度、微分截面，以及出射动能占初动能的比例 $\varepsilon$ 的分布和平均值。
+\end{example}
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.05]
+\draw[axis](-.3,0)--(5.2,0)node[right]{$z$};\draw[physMain,thick](3,0)circle(.95);\fill(3,0)circle(1.3pt)node[below]{$B$};\draw[physMain](1.7876,.7)circle(.45);\fill(1.7876,.7)circle(1.2pt)node[above left]{$A$};
+\draw[axis,thick](-.7,.7)--(1.3,.7)node[midway,above]{$v$};\draw[guide](1.7876,.7)--(3,0);\draw[<->](-.8,0)--(-.8,.7)node[midway,left]{$b$};\draw[guide](1.7876,.7)--(3.4,.7);
+\draw[physMain](2.1876,.7)arc(0:-30:.4);\node[right]at(2.3,.55){$\varphi$};
+
+\draw[axis,thick](1.7876,.7)--(2.2876,1.566)node[above]{$\vct v_A$};\draw[axis,thick](3,0)--(4.5,-.866)node[right]{$\vct v_B$};\draw[physMain](2.3876,.7)arc(0:60:.6);\node at(2.45,1.1){$\theta$};\node at(3,-1.55){$m_A=m_B=m$，$B$ 可自由运动};
+\end{tikzpicture}
+\caption{例~\ref{mp1:ex:e9}题设：等质量自由靶的碰撞。小球 $A$ 的出射速度沿接触切线，$B$ 的速度沿两球心连线。}\label{mp1:fig:e9-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+
+\begin{solution}\hypertarget{eda-26}{}
+取接触法线为 $\vct n$，切线为 $\vct t$。入射速度分解为 $v\cos\varphi\,\vct n+v\sin\varphi\,\vct t$。光滑碰撞不改变切向速度。记入射法向速度为 $u=v\cos\varphi$，两球碰后法向速度为 $u_A,u_B$，由动量和动能守恒，
+\[
+u_A+u_B=u,\qquad u_A^2+u_B^2=u^2.
+\]
+将动量式平方，再减去动能式，有
+\[
+(u_A+u_B)^2-(u_A^2+u_B^2)=u^2-u^2,
+\qquad 2u_Au_B=0.
+\]
+由此得到原有速度组合$(u,0)$与碰后组合$(0,u)$。实际碰撞后两球沿法线分离，取$u_A=0,u_B=u$，即两球交换法向速度。因此
+\[
+\vct v_A=v\sin\varphi\,\vct t,\qquad
+\vct v_B=v\cos\varphi\,\vct n.
+\]
+两出射速度垂直，矢量和等于入射速度。图\ref{mp1:fig:e9-s}左图的直角三角形给出
+\[
+\theta=\frac\pi2-\varphi,\qquad
+v_A=v\cos\theta,\qquad b=R\cos\theta,
+\quad 0<\theta<\frac\pi2.
+\]
+因此
+\[
+\frac{\dd\sigma}{\dd\Omega}
+=\frac{b}{\sin\theta}\left|\frac{\dd b}{\dd\theta}\right|
+=\frac{R\cos\theta}{\sin\theta}R\sin\theta
+=R^2\cos\theta.
+\]
+总截面仍为 $\pi R^2$。每单位立体角密度和极角密度分别为
+\[
+f_\Omega=\frac{\cos\theta}{\pi},\qquad
+p_\theta=2\sin\theta\cos\theta=\sin2\theta.
+\]
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.1]
+\draw[axis,thick](0,0)--(3,0)node[midway,below]{$\vct v$};\draw[axis](0,0)--(.75,1.299)node[midway,left]{$\vct v_A$};\draw[axis](.75,1.299)--(3,0)node[midway,above right]{$\vct v_B$};\draw[physMain](.6,0)arc(0:60:.6);\node at(.65,.4){$\theta$};
+\begin{scope}[shift={(5,0)},x=2.6cm,y=1.7cm]
+\draw[axis](0,0)--(1.25,0)node[right]{$\varepsilon$};\draw[axis](0,0)--(0,1.4)node[above]{$p_\varepsilon$};\draw[curve](0,1)--(1,1);\draw[guide](1,0)--(1,1);\node[left]at(0,1){$1$};\node[below]at(1,0){$1$};
+\end{scope}
+\end{tikzpicture}
+\caption{例~\ref{mp1:ex:e9}速度直角三角形给出 $v_A=v\cos\theta$。右图表示动能比 $\varepsilon=E_A/E_0$ 的均匀分布。}\label{mp1:fig:e9-s}
+\end{figure}
+
+记初动能为 $E_0=mv^2/2$。由 $v_A=v\cos\theta$，
+\[
+\varepsilon=\frac{E_A}{E_0}=\cos^2\theta=\frac{b^2}{R^2}.
+\]
+在入射截面中，$\dd P=2b\dd b/R^2$。而 $\dd\varepsilon=2b\dd b/R^2$，所以图\ref{mp1:fig:e9-s}右图中的密度为
+\[
+p_\varepsilon(\varepsilon)=1,\qquad 0<\varepsilon<1.
+\]
+其平均值为
+\[
+\avg\varepsilon=\int_0^1\varepsilon p_\varepsilon(\varepsilon)\dd\varepsilon
+=\left[\frac{\varepsilon^2}{2}\right]_0^1=\frac12.
+\]
+平均有一半初动能留在入射球中，另一半转给靶球。正碰使入射球停下，此时它没有出射方向；这一单独事件在连续截面分布中概率为零。自由靶的角分布与前述余弦源模型相同，来源则是碰撞几何与速度交换。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+$2\pi b\,db$ 的量纲为面积。若靶截面均匀照明，瞄准中心极小圆盘的概率随半径平方下降。环带宽度与半径相乘给面积，因此靠近对称轴时同样宽的环带所截取的粒子数较少；最大瞄准距离整体扩大且入射通量不变时，总命中数随其平方增长。
+\end{limitcheck}
+\begin{olympiadext}
+有一束足够宽的平行粒子均匀入射在圆形有效靶面，每颗命中的粒子都能测出其原轨迹到靶心的最近距离。在最大有效冲量参数 $B$ 内，入射轨迹有一半落在哪个 $b$ 以下？（提示：令 $\pi b^2/(\pi B^2)=1/2$，见图~\ref{edition:variant:5-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$b/B$};\draw[axis](0,0)--(0,1.65)node[above]{$P(b'<b)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x*\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:5-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+
+
+
+
+
+
+
+
+
+
+\section{有限探测器的角度筛选}
+\label{edition:sec:5-3}
+\begin{problem}
+有限圆孔的立体角随靶距怎样变化？
+\end{problem}
+\begin{solution}[推导]
+\subsection{探测器的形状决定所收集的方向微元}
+按整圈极角带计数时，收集了同一极角处的全部方位角。探测器沿大圆窄带布置时，只接收这圈方向中的一部分。设探测器位于以靶心为中心、半径为 $D$ 的远处球面上，沿包含入射轴的大圆布置，宽度为 $w\ll D$。
+
+图\ref{mp1:fig:belt}中，远离两个极点的一支弧段在极角区间 $\dd\theta$ 内的面积约为 $wD\dd\theta$，所以
+\[
+\dd\Omega_{\rm one}\simeq\frac wD\dd\theta.
+\]
+这一区域的立体角不含整圈环带的因子 $2\pi\sin\theta$。若对同一极角把大圆两侧的两支弧段都计入，结果乘2。
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.05]
+\draw[physMain](0,0)circle(1.6);
+\draw[axis](-1.9,0)--(2,0)node[right]{$z$};
+\fill(0,0)circle(1.3pt)node[below]{$B$};
+\draw[physMain](0,0)--(60:1.6)node[midway,above left]{$D$};
+\draw[guide](0,0)--(74:1.6);
+\draw[line width=2pt](60:1.6)arc(60:74:1.6);
+\draw[physMain](.55,0)arc(0:60:.55);\node at(.68,.32){$\theta$};
+\draw[physMain](60:1.02)arc(60:74:1.02);
+\node[above left]at(.43,1.02){$\dd\theta$};
+\node[below]at(0,-1.9){大圆所在平面内的方向};
+\begin{scope}[shift={(4.4,.4)}]
+\fill[highlightFill](0,0)rectangle(3,.6);\draw[physMain](0,0)rectangle(3,.6);
+\draw[<->](0,-.5)--(3,-.5)node[midway,fill=white]{$D\dd\theta$};
+\draw[<->](3.4,0)--(3.4,.6)node[midway,right]{$w$};
+\node at(1.5,1.2){单支局部微元};
+\node at(1.5,-1.2){$\dd\Omega\simeq(w/D)\dd\theta$};
+\end{scope}
+\end{tikzpicture}
+\caption{大圆窄带探测器的一支弧段。左图为大圆所在平面内的方向，粗弧长为 $D\dd\theta$；横向宽度 $w$ 垂直于该平面，在右侧局部展开图中标出。展开近似用于远离极点的位置。}\label{mp1:fig:belt}
+\end{figure}
+
+对固定硬球，一支窄带弧段的计数因此为
+\[
+\dd N_{\rm one}\simeq j\tau\frac{R^2}{4}\frac wD\dd\theta.
+\]
+按 $\theta$ 看它近似为常量，而全方位角环带的计数正比于 $\sin\theta$。两者描述同一个散射规律，差别来自探测器覆盖的面积。窄带展开式用于$\sin\theta\gg w/D$的位置。极点附近，两支极角弧段的近似覆盖区相交，可直接在实际探测面上积分；下面的有符号大圆角会将每个方向只计一次。
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[窄环带探测器的固定靶与自由靶计数]\label{mp1:rev:detector}\hypertarget{edq-27}{}
+半径$r_A$的入射球与半径$r_B$的靶球质量均为$m$，入射通量密度为$j$，碰撞光滑且完全弹性。令$a_c=r_A+r_B$。以靶心为中心，在包含入射轴的大圆上布置半径$D$、窄宽度$w$的环带探测器，$D\gg a_c,w$，见图\ref{mp1:fig:rev:detector-q}。令$\chi\in(-\pi,\pi]$为沿该大圆从入射正向量起的有符号角。求时间$T$内每段$\dd\chi$的入射球计数：(1)靶固定；(2)靶自由，每次碰撞前恢复到原位并静止。
+\end{example}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[physMain](0,0)circle(1.7);\draw[axis](-2.3,0)--(2.3,0)node[right]{入射轴};\fill(0,0)circle(1.5pt)node[below]{$B$};\draw[axis](0,0)--(1.3,1.1);\draw[physMain](.55,0)arc(0:40.24:.55);\node at(.8,.25){$\chi$};\node[left]at(-1.7,.7){$D$};\node[right,align=left]at(2.7,1){环带宽度$w$\\垂直于图面};
+\end{tikzpicture}
+\caption{环带沿包含入射轴的整条大圆布置；$\chi$逐段标记位置}\label{mp1:fig:rev:detector-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+
+\begin{solution}\hypertarget{eda-27}{}
+用球面上相对探测器平面的纬度$\psi$和大圆角$\chi$描述方向，立体角微元为$\dd\Omega=\cos\psi\dd\psi\dd\chi$。窄带满足$|\psi|\lesssim w/(2D)$，积分后
+\[
+ \dd\Omega\simeq\int_{-w/(2D)}^{w/(2D)}\cos\psi\dd\psi\dd\chi
+ =[\sin\psi]_{-w/(2D)}^{w/(2D)}\dd\chi
+ =2\sin\frac w{2D}\dd\chi
+ \simeq\frac wD\dd\chi.
+\]
+这里的$\chi$按整圈的有符号位置逐段计数，每个方向只出现一次，无须再乘两支弧段的因子2。
+
+例\ref{mp1:ex:e8}的固定靶散射结果给出$\dd\sigma/\dd\Omega=a_c^2/4$，因此
+\[
+ \boxed{\frac{\dd N_1}{\dd\chi}\simeq\frac{jTa_c^2w}{4D},
+ \quad -\pi<\chi\le\pi.}
+\]
+由例\ref{mp1:ex:e9}的自由等质量靶结果，$\dd\sigma/\dd\Omega=a_c^2\cos\theta$，且入射球只向前半空间出射。窄带中$\cos\theta\simeq\cos\chi$，故
+\[
+ \boxed{\frac{\dd N_2}{\dd\chi}\simeq
+ \begin{cases}jTa_c^2(w/D)\cos\chi,&|\chi|<\pi/2,\\0,&|\chi|\ge\pi/2.\end{cases}}
+\]
+图\ref{mp1:fig:rev:detector-s}将两种计数除以$jTa_c^2w/D$后画在同一纵轴上。固定靶整圈近似均匀，自由靶只在前半圈有计数。总计数须分别对各自的支持区间积分：
+\[
+\begin{aligned}
+N_1&\simeq\frac{jTa_c^2w}{4D}\int_{-\pi}^{\pi}\dd\chi
+=\frac{jTa_c^2w}{4D}[\chi]_{-\pi}^{\pi}
+=\frac{\pi jTa_c^2w}{2D},\\
+N_2&\simeq\frac{jTa_c^2w}{D}\int_{-\pi/2}^{\pi/2}\cos\chi\dd\chi
+=\frac{jTa_c^2w}{D}[\sin\chi]_{-\pi/2}^{\pi/2}
+=\frac{2jTa_c^2w}{D}.
+\end{aligned}
+\]
+它们与整圈极角带的$\sin\theta$、$\sin2\theta$分布不同，原因是探测器覆盖的方向微元不同。上述式子取窄带与远场的最低阶，有限宽度时可在$\psi$方向保留积分。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+\draw[axis](-3.5,0)--(3.5,0)node[right]{$\chi$};\draw[axis](0,0)--(0,2.5)node[above]{归一化计数};\draw[curve](-3.14,.5)--(3.14,.5);\draw[curve,domain=-1.5708:1.5708,samples=100]plot(\x,{2*cos(\x r)});\draw[guide](-1.5708,0)--(-1.5708,2.15);\draw[guide](1.5708,0)--(1.5708,2.15);\node[below]at(-1.5708,0){$-\pi/2$};\node[below]at(1.5708,0){$\pi/2$};\node[left]at(0,.5){$1/4$};\node[left]at(0,2){$1$};\node at(2.4,.85){固定靶};\node at(1.3,1.65){自由靶};
+\end{tikzpicture}
+\caption{固定靶计数为常量，自由靶计数在前半圈按余弦变化}\label{mp1:fig:rev:detector-s}
+\end{figure}
+
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+$a/d$ 决定正对点源的圆孔接受率。远处趋于 $\pi a^2/(4\pi d^2)$，紧贴孔中心趋于半球。圆孔接受的比例没有单位，有限孔径在点源附近仍只截获向前发射的部分；远距离极限中增大孔的半径一倍，接受比例在其余量不变时约增为四倍。
+\end{limitcheck}
+\begin{olympiadext}
+比较两套圆孔装置，点源的总发射率和每个透过粒子的登记效率都相同，两孔法线均对准点源。把半径和距离同时加倍，点源照射的相对计数率改变吗？（提示：写出 $\cos\alpha=d/\sqrt{d^2+a^2}$，见图~\ref{edition:variant:5-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$a/d$};\draw[axis](0,0)--(0,1.65)node[above]{$P$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1-1/sqrt(1+9*\x*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:5-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:5-4}
+\begin{problem}
+半球面均匀发射与余弦权的壁面发射如何区分？
+\end{problem}
+\begin{solution}[]
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[均匀圆盘的横坐标分布]\label{mp1:pr:p4}\hypertarget{edq-28}{}
+在半径 $R$ 的圆盘内按面积均匀取一点，求其横坐标 $X$ 的密度及 $\Prob(X>R/2)$。图\ref{mp1:fig:p4-q}中的竖直条带含有相近的横坐标。
+\end{exercise}
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.1]
+\pgfmathsetmacro{\bandleft}{.85}
+\pgfmathsetmacro{\bandright}{1.03}
+\pgfmathsetmacro{\yleft}{sqrt(1.7^2-\bandleft^2)}
+\pgfmathsetmacro{\yright}{sqrt(1.7^2-\bandright^2)}
+\begin{scope}\clip(0,0)circle(1.7);
+\fill[highlightFill](\bandleft,-1.7)rectangle(\bandright,1.7);
+\end{scope}
+\draw[physMain](0,0)circle(1.7);
+\draw[axis](-2,0)--(2.2,0)node[right]{$x$};
+\draw[axis](0,-1.9)--(0,2)node[above]{$y$};
+\draw[physMain,thick](\bandleft,-\yleft)--(\bandleft,\yleft);
+\draw[guide](\bandright,-\yright)--(\bandright,1.85);
+\draw[guide](\bandleft,\yleft)--(\bandleft,1.85);
+\draw[|-|](\bandleft,1.8)--(\bandright,1.8)node[midway,above=2pt]{$\dd x$};
+\node[below,fill=white,inner sep=1pt]at(\bandleft,-.08){$x$};
+\node[below right]at(1.7,0){$R$};
+\end{tikzpicture}
+\caption{练习~\ref{mp1:pr:p4}题设：均匀圆盘上的点按面积取样。竖直弦带内所有点有相近的横坐标。}\label{mp1:fig:p4-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[按极角均匀取样的方向分布]\label{mp1:pr:p5}\hypertarget{edq-29}{}
+一种空间方向取样方式令 $\theta$ 在 $[0,\pi]$ 上均匀、$\phi$ 在 $[0,2\pi)$ 上均匀，二者独立。求每单位立体角的密度、半顶角 $\alpha$ 的正向圆锥概率及 $\avg{\cos^2\theta}$，与各向同性分布比较。见图\ref{mp1:fig:p5-q}。
+\end{exercise}
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.1]
+\pgfmathsetmacro{\sr}{1.6}
+\pgfmathsetmacro{\tilt}{12}
+\foreach\base in{30,75}{
+  \pgfmathsetmacro{\ru}{\sr*sin(\base)}
+  \pgfmathsetmacro{\rl}{\sr*sin(\base+8)}
+  \pgfmathsetmacro{\cu}{\sr*cos(\base)*cos(\tilt)}
+  \pgfmathsetmacro{\cl}{\sr*cos(\base+8)*cos(\tilt)}
+  \pgfmathsetmacro{\eu}{\ru*sin(\tilt)}
+  \pgfmathsetmacro{\el}{\rl*sin(\tilt)}
+  \fill[highlightFill](-\ru,\cu)arc[start angle=180,end angle=360,x radius=\ru,y radius=\eu]--(\rl,\cl)arc[start angle=0,end angle=-180,x radius=\rl,y radius=\el]--cycle;
+  \fill[highlightFill](-\ru,\cu)arc[start angle=180,end angle=0,x radius=\ru,y radius=\eu]--(\rl,\cl)arc[start angle=0,end angle=180,x radius=\rl,y radius=\el]--cycle;
+  \draw[physMain](-\ru,\cu)arc[start angle=180,end angle=360,x radius=\ru,y radius=\eu];
+  \draw[guide](-\ru,\cu)arc[start angle=180,end angle=0,x radius=\ru,y radius=\eu];
+  \draw[physMain](-\rl,\cl)arc[start angle=180,end angle=360,x radius=\rl,y radius=\el];
+  \draw[guide](-\rl,\cl)arc[start angle=180,end angle=0,x radius=\rl,y radius=\el];
+}
+\draw[physMain](0,0)circle(\sr);
+\draw[axis](0,-1.9)--(0,2.05)node[above]{$z$};
+\node[anchor=west]at(1.2,1.32){极区方向带};
+\node[anchor=west]at(1.85,.2){赤道附近方向带};
+\node[below]at(0,-2.05){两带的极角宽度均为 $\dd\theta$};
+\end{tikzpicture}
+\caption{练习~\ref{mp1:pr:p5}题设：本题按极角等间隔取样。两个方向带的极角宽度相同，覆盖的立体角不同。}\label{mp1:fig:p5-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[无限长条靶]\label{mp1:pr:p7}\hypertarget{edq-30}{}
+全空间各向同性点源位于原点，靶面为 $z=h>0$ 上的无限长条 $|x|\le a$，$y$ 不限，见图\ref{mp1:fig:p7-q}。求命中长条的无条件概率，并与二维随机射线命中有限线段的结果比较。
+\end{exercise}
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.05]
+\fill[highlightFill](-.8,-1.8)rectangle(.8,1.8);
+\draw[physMain,thick](-.8,-1.8)--(-.8,1.8) (.8,-1.8)--(.8,1.8);
+\draw[axis](-2.3,0)--(2.4,0)node[right]{$x$};
+\draw[axis](0,-2)--(0,2.2)node[above]{$y$};
+\node[below]at(-.8,0){$-a$};\node[below]at(.8,0){$a$};
+\draw[axis](-.45,1.35)--(-.45,1.85);
+\draw[axis](-.45,-1.35)--(-.45,-1.85);
+\node[anchor=west]at(3,.8){靶面 $z=h$};
+\end{tikzpicture}
+\caption{练习~\ref{mp1:pr:p7}题设：无限长条靶仅限制 $x$；$y$ 方向延伸到无穷远。}\label{mp1:fig:p7-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[矩形靶的立体角（选做）]\label{mp1:pr:p8}\hypertarget{edq-31}{}
+全空间各向同性点源位于原点，矩形靶在 $z=h>0$ 平面内，占据 $|x|\le a,|y|\le b$，见图\ref{mp1:fig:p8-q}。求其立体角与命中概率，并求小靶、无限长条和源点趋近靶面的极限。
+\end{exercise}
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.1]
+\draw[physMain](-1.8,1.9)--(1.4,2.5)--(2.4,1.4)--(-.8,.8)--cycle;\fill(0,-1)circle(1.6pt)node[below]{$O$};\foreach\p in{(-1.8,1.9),(1.4,2.5),(2.4,1.4),(-.8,.8)}{\draw[guide](0,-1)--\p;}
+\draw[guide](0,-1)--(.3,1.65)node[midway,right]{$h$};
+\fill(.3,1.65)circle(1.2pt)node[above right]{$C$};\node[above]at(-.2,2.25){$2a$};\node[right]at(2,2){$2b$};\node[left]at(-1.9,1.2){$z=h$};
+\end{tikzpicture}
+\caption{练习~\ref{mp1:pr:p8}题设：$C$ 为位于 $z=h$ 平面内的矩形中心，$OC=h$。矩形的两条全边长分别为 $2a$ 和 $2b$。}\label{mp1:fig:p8-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[非均匀束流对固定球的推力]\label{mp1:pr:p11}\hypertarget{edq-32}{}
+固定硬球的碰撞条件同例\ref{mp1:ex:e8}，但轴对称入射通量随瞄准距离改变：$j(b)=j_0(1+\eta b^2/R^2)$，$0\le b\le R$，$\eta>-1$。图\ref{mp1:fig:p11-q}表示入射截面。求单位时间碰撞数、每单位立体角的出射速率密度及平均轴向推力。
+\end{exercise}
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.1]
+\draw[physMain](0,0)circle(1.5);
+\foreach\r in{.4,.8,1.2}{\draw[guide](0,0)circle(\r);}
+\fill(0,0)circle(1.2pt)node[below left]{$B$};
+\draw[physMain](0,0)--(.95,0)node[midway,above]{$b$};
+\fill(.95,0)circle(1.2pt)node[right=2pt]{$P$};
+\draw[physMain](0,0)--(-65:1.5)node[midway,left=3pt,fill=white,inner sep=1pt]{$R$};
+\node[anchor=west]at(2.5,.8){$j(b)=j_0(1+\eta b^2/R^2)$};
+\node[anchor=west]at(2.5,.1){$\eta>-1$};
+\end{tikzpicture}
+\caption{练习~\ref{mp1:pr:p11}题设：入射截面上的轴对称束流。$B$ 为靶心投影，$BP=b$；同一虚线圆周上的束流密度相同。}\label{mp1:fig:p11-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[角度筛选与出射动能]\label{mp1:pr:p12}\hypertarget{edq-33}{}
+重复例\ref{mp1:ex:e9}的等质量自由靶实验，每次靶球初始静止。以碰撞点为近似原点，在前方距离 $D\gg R$ 处放置半径 $a$ 的圆形探测器，圆心位于入射轴上，见图\ref{mp1:fig:p12-q}。忽略有限球径和飞行过程中的外力。求入射球被收集的比例，以及被收集粒子的平均出射动能。
+\end{exercise}
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.05]
+\draw[axis](0,0)--(5,0)node[right]{$z$};\fill(0,0)circle(2pt)node[below]{$B$};\draw[physMain](3.8,0)ellipse(.35 and 1.4);\draw[physMain](0,0)--(3.8,1.4) (0,0)--(3.8,-1.4);\draw[guide](3.8,0)--(3.8,1.4)node[midway,right]{$a$};\draw[physMain](.8,0)arc(0:20.225:.8);\node at(1.2,.24){$\alpha$};\node[below]at(2,0){$D$};
+\end{tikzpicture}
+\caption{练习~\ref{mp1:pr:p12}题设：探测器只收集前向锥 $\theta\le\alpha$ 内的入射球。探测器足够远，可忽略碰撞位置的偏移。}\label{mp1:fig:p12-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+\end{solution}
+\begin{limitcheck}
+方向概率是无量纲量。窄轴锥的余弦发射累计率为 $\sin^2\alpha$。在小角极限中，法向投影接近一，轴锥内的累计计数仍按角宽平方而非一次方下降。把锥面扩展到整个出射半球时，按余弦律归一的接受份额达到一。
+\end{limitcheck}
+\begin{olympiadext}
+让平面发射源只向上半空间出射，以表面法线为轴设置可调圆锥光阑，统一以全部出射粒子为分母。按余弦律发射，法线 $45^\circ$ 内的轨迹是否正占一半？（提示：将 $\cos\theta$ 乘立体角元后积分，见图~\ref{edition:variant:5-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\alpha$};\draw[axis](0,0)--(0,1.65)node[above]{$P_{\rm cone}$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(sin(90*\x)^2)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:5-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习解答}
+\label{edition:sec:5-5}
+\begin{problem}
+怎样把一条散射角曲线转成实验直方图？
+\end{problem}
+\begin{solution}[]
+\noindent\textbf{练习\ref{mp1:pr:p4}}
+
+\begin{solution}\hypertarget{eda-28}{}
+横坐标为 $x$ 的弦长为 $2\sqrt{R^2-x^2}$，宽为 $\dd x$ 的条带面积就是弦长乘宽。圆盘上面积密度为 $1/(\pi R^2)$，故
+\[
+f_X(x)=\frac{2\sqrt{R^2-x^2}}{\pi R^2},\qquad -R<x<R.
+\]
+图\ref{mp1:fig:p4-s}的曲线在中心最高，在两边降为零，正好对应竖直弦长的变化。
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[x=2.4cm,y=2.6cm]
+\fill[highlightFill](.5,0)--plot[domain=.5:1,samples=100](\x,{2*sqrt(1-(\x)^2)/pi})--(1,0)--cycle;
+\draw[axis](-1.25,0)--(1.3,0)node[right]{$x/R$};\draw[axis](0,0)--(0,.9)node[above]{$R f_X$};\draw[curve,domain=-1:1,samples=160]plot(\x,{2*sqrt(1-(\x)^2)/pi});\node[below]at(-1,0){$-1$};\node[below]at(1,0){$1$};\node[below]at(.5,0){$1/2$};
+\end{tikzpicture}
+\caption{练习~\ref{mp1:pr:p4}横坐标密度正比于弦长。右侧阴影的面积给出 $X>R/2$ 的概率。}\label{mp1:fig:p4-s}
+\end{figure}
+
+令 $x=R\sin t$，则 $\dd x=R\cos t\dd t$、$\sqrt{R^2-x^2}=R\cos t$；$x=R/2,R$ 分别对应 $t=\pi/6,\pi/2$。所求概率为
+\begin{align*}
+\Prob(X>R/2)&=\frac2\pi\int_{\pi/6}^{\pi/2}\cos^2t\dd t\\
+&=\frac1\pi\left[t+\frac12\sin2t\right]_{\pi/6}^{\pi/2}
+=\frac13-\frac{\sqrt3}{4\pi}.
+\end{align*}
+它等于图\ref{mp1:fig:p4-s}右侧阴影面积，也等于圆盘右侧弓形面积占全圆的比例。均匀面积分布在横坐标上并不均匀。
+\end{solution}
+
+\noindent\textbf{练习\ref{mp1:pr:p5}}
+
+\begin{solution}\hypertarget{eda-29}{}
+对两个角坐标的联合密度为 $1/(2\pi^2)$，即
+\[
+\dd P=\frac{\dd\theta\dd\phi}{2\pi^2}
+=\frac1{2\pi^2\sin\theta}\dd\Omega.
+\]
+故 $f_\Omega=1/(2\pi^2\sin\theta)$，在极区较大。极点处的发散由立体角微元的 $\sin\theta$ 抵消，并无集中概率。
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.15]
+\draw[axis](0,-.2)--(0,2.7)node[above]{$z$};\draw[physMain](-1.2,2)arc(180:360:1.2 and .28);\draw[guide](-1.2,2)arc(180:0:1.2 and .28);\draw[physMain](0,0)--(-1.2,2) (0,0)--(1.2,2);\draw[physMain](0,.7)arc(90:59:.7);\node at(.28,.85){$\alpha$};\node[right]at(2,1.5){$P_1=\alpha/\pi$};\node[right]at(2,.7){$P_2=(1-\cos\alpha)/2$};
+\end{tikzpicture}
+\caption{练习~\ref{mp1:pr:p5}取半顶角 $\alpha$ 的圆锥。按极角均匀与按立体角均匀，对这个圆锥赋予不同概率。}\label{mp1:fig:p5-s}
+\end{figure}
+
+图\ref{mp1:fig:p5-s}的圆锥对应 $0\le\theta\le\alpha$，两种取样的概率分别为
+\[
+\begin{aligned}
+P_1&=\frac1\pi\int_0^\alpha\dd\theta
+=\frac1\pi[\theta]_0^\alpha=\frac\alpha\pi,\\
+P_2&=\frac12\int_0^\alpha\sin\theta\dd\theta
+=\frac12[-\cos\theta]_0^\alpha=\frac{1-\cos\alpha}{2}.
+\end{aligned}
+\]
+窄圆锥的两概率分别按 $\alpha$ 和 $\alpha^2$ 变化，因此差别在小角度处尤其明显。
+
+本题的二阶平均值为
+\[
+\avg{\cos^2\theta}_1=\frac1\pi\int_0^\pi\cos^2\theta\dd\theta
+=\frac1\pi\left[\frac\theta2+\frac{\sin2\theta}{4}\right]_0^\pi=\frac12.
+\]
+各向同性时，令 $u=\cos\theta$，$\dd u=-\sin\theta\dd\theta$；$\theta=0,\pi$ 对应 $u=1,-1$。倒转上下限后，有
+\[
+\avg{\cos^2\theta}_2=\frac12\int_0^\pi\cos^2\theta\sin\theta\dd\theta
+=\frac12\int_{-1}^1u^2\dd u
+=\frac12\left[\frac{u^3}{3}\right]_{-1}^1=\frac13.
+\]
+两种取样都具有绕轴对称性，但只有后一种在任意旋转下保持方向分布不变。
+\end{solution}
+
+\noindent\textbf{练习\ref{mp1:pr:p7}}
+
+\begin{solution}\hypertarget{eda-30}{}
+在靶面上，面积密度为 $h/[4\pi(h^2+x^2+y^2)^{3/2}]$。固定 $x$，令 $A=h^2+x^2>0$，先对 $y$ 积分。作换元 $y=\sqrt A\tan t$，其中 $-\pi/2<t<\pi/2$，有
+\begin{align*}
+\frac{\dd y}{(A+y^2)^{3/2}}&=\frac{\cos t}{A}\dd t,\\
+\int_{-\infty}^{\infty}\frac{\dd y}{(A+y^2)^{3/2}}
+&=\frac1A\int_{-\pi/2}^{\pi/2}\cos t\dd t\\
+&=\frac1A[\sin t]_{-\pi/2}^{\pi/2}=\frac2A.
+\end{align*}
+因此，按横坐标的边缘密度为
+\[
+g_x(x)=\frac h{2\pi(h^2+x^2)}.
+\]
+图\ref{mp1:fig:p7-s}所取横坐标区间对应整个长条。
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[x=1.5cm,y=8cm]
+\fill[highlightFill](-1,0)--plot[domain=-1:1,samples=100](\x,{1/(2*pi*(1+(\x)^2))})--(1,0)--cycle;
+\draw[axis](-2.8,0)--(3,0)node[right]{$x/h$};
+\draw[axis](0,0)--(0,.24)node[above]{$hg_x$};
+\draw[curve,domain=-2.6:2.6,samples=100]plot(\x,{1/(2*pi*(1+(\x)^2))});
+\draw[guide](-1,0)--(-1,.0795775) (1,0)--(1,.0795775);
+\node[left]at(0,.159155){$1/(2\pi)$};
+\node[below]at(-1,0){$-a/h$};\node[below]at(1,0){$a/h$};
+\end{tikzpicture}
+\caption{练习~\ref{mp1:pr:p7}先沿长条方向积分，得到横坐标的边缘密度，再对 $[-a,a]$ 积分。}\label{mp1:fig:p7-s}
+\end{figure}
+
+因此
+\[
+P=\int_{-a}^a g_x(x)\dd x
+=\frac1{2\pi}\left[\arctan\frac xh\right]_{-a}^a
+=\frac1\pi\arctan\frac ah.
+\]
+结果与二维射线命中 $|y|\le a$ 的无条件概率相同。三维情形是先把长条方向上的所有落点合并，其方向区域也等效为一个有限角宽的二面角。半径$a$的圆靶则同时限制两个坐标，其积分区域为$x^2+y^2\le a^2$。
+在上式中令$a\to\infty$，有$\arctan(a/h)\to\pi/2$，所以整平面的到达概率为$1/2$，对应朝向靶面的那一半发射方向。图\ref{mp1:fig:p7-s}中阴影面积是无条件概率；若以已经命中平面为条件，须将结果除以$1/2$，密度和命中长条的比例都加倍。
+\end{solution}
+
+\noindent\textbf{练习\ref{mp1:pr:p8}}
+
+\begin{solution}\hypertarget{eda-31}{}
+图\ref{mp1:fig:p8-s}中的第一象限与其余三象限对称，故
+\[
+\Omega=4\int_0^a\int_0^b\frac{h\dd y\dd x}{(h^2+x^2+y^2)^{3/2}}.
+\]
+先对 $y$ 积分，令 $A=h^2+x^2$，有
+\[
+\int_0^b\frac{h\dd y}{(A+y^2)^{3/2}}
+=\frac hA\left[\frac y{\sqrt{A+y^2}}\right]_0^b
+=\frac{hb}{(h^2+x^2)\sqrt{h^2+x^2+b^2}}.
+\]
+剩下的积分取原函数 $F(x)=\arctan u(x)$，其中 $B=h^2+b^2$、$u=bx/[h\sqrt{B+x^2}]$。对这个复合函数逐项求导：
+\[
+\begin{aligned}
+u'&=\frac bh\left[(B+x^2)^{-1/2}-x^2(B+x^2)^{-3/2}\right]
+=\frac{bB}{h(B+x^2)^{3/2}},\\
+1+u^2&=\frac{h^2(B+x^2)+b^2x^2}{h^2(B+x^2)}
+=\frac{B(h^2+x^2)}{h^2(B+x^2)},\\
+F'&=\frac{u'}{1+u^2}
+=\frac{hb}{(h^2+x^2)\sqrt{B+x^2}}.
+\end{aligned}
+\]
+故可用
+\[
+F(x)=\arctan\frac{bx}{h\sqrt{h^2+x^2+b^2}}.
+\]
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.2]
+\fill[highlightFill](0,0)rectangle(1.6,1.1);
+\draw[axis](-2,0)--(2.2,0)node[right]{$x$};\draw[axis](0,-1.5)--(0,1.8)node[above]{$y$};\draw[physMain](-1.6,-1.1)rectangle(1.6,1.1);\node[below]at(1.6,0){$a$};\node[left]at(0,1.1){$b$};\draw[guide](1,0)--(1,1.1);\draw[physMain,thick](1.02,.5)rectangle(1.22,.7);\node[right]at(1.25,.6){$\dd x\dd y$};
+\end{tikzpicture}
+\caption{练习~\ref{mp1:pr:p8}阴影为第一象限的积分区域，面积微元为 $\dd x\dd y$。四个象限对称，总立体角等于阴影区域积分的4倍。}\label{mp1:fig:p8-s}
+\end{figure}
+
+代入 $F(a)-F(0)$，得到
+\[
+\Omega=4\arctan\frac{ab}{h\sqrt{h^2+a^2+b^2}},\qquad
+P=\frac1\pi\arctan\frac{ab}{h\sqrt{h^2+a^2+b^2}}.
+\]
+当 $a,b\ll h$，$P\simeq ab/(\pi h^2)$，等于靶面积 $4ab$ 除以球面积 $4\pi h^2$。当 $b\to\infty$，$P\to\arctan(a/h)/\pi$，回到长条靶结果。固定 $a,b>0$ 而令 $h\to0^+$，$P\to1/2$；正前方矩形张开的立体角趋于整个前半空间。
+\end{solution}
+
+\noindent\textbf{练习\ref{mp1:pr:p11}}
+
+\begin{solution}\hypertarget{eda-32}{}
+先在入射截面相加，单位时间碰撞数为
+\[
+\Gamma=\int_0^Rj(b)2\pi b\dd b
+=2\pi j_0\left[\frac{b^2}{2}+\frac{\eta b^4}{4R^2}\right]_0^R
+=\pi j_0R^2\left(1+\frac\eta2\right).
+\]
+几何映射仍为 $b=R\cos(\theta/2)$。因此单位立体角、单位时间的出射粒子数为
+\[
+\frac{\dd\Gamma}{\dd\Omega}
+=j(b)\frac{\dd\sigma}{\dd\Omega}
+=\frac{j_0R^2}{4}\left(1+\eta\cos^2\frac\theta2\right).
+\]
+除以 $\Gamma$ 才得到以发生碰撞为条件的方向概率密度。
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.05]
+\pgfmathsetmacro{\plen}{1.8}
+\pgfmathsetmacro{\scatterangle}{55}
+\coordinate(B)at(0,0);
+\coordinate(Q)at({\plen*cos(\scatterangle)},{\plen*sin(\scatterangle)});
+\draw[axis](-2.2,0)--(-.4,0)node[midway,above]{$mv$};
+\draw[axis](B)--(2.35,0)node[right]{$z$};
+\draw[axis,thick](B)--(Q)node[above]{$mv$};
+\draw[guide](Q)--({\plen*cos(\scatterangle)},0);
+\fill(B)circle(1.3pt)node[below left]{$B$};
+\draw[physMain](.55,0)arc(0:\scatterangle:.55);
+\node at(.65,.35){$\theta$};
+\node[below]at(.7,-.2){$mv\cos\theta$};
+\node[anchor=west]at(3,.8){$\Delta p_z=mv(1-\cos\theta)$};
+\end{tikzpicture}
+\caption{练习~\ref{mp1:pr:p11}固定靶弹性碰撞的动量示意。粒子碰撞前后的动量大小均为 $mv$，出射轴向分量为 $mv\cos\theta$；靶获得的轴向动量为二者之差。}\label{mp1:fig:p11-s}
+\end{figure}
+
+图\ref{mp1:fig:p11-s}中单次轴向动量转移为 $mv(1-\cos\theta)$。用 $u=b^2/R^2$，有 $\dd u=2b\dd b/R^2$、$\cos\theta=2u-1$，而 $b=0,R$ 对应 $u=0,1$，故
+\begin{align*}
+F_z&=\int_0^R mv(1-\cos\theta)j(b)2\pi b\dd b\\
+&=\pi j_0R^2mv\int_0^1 2(1-u)(1+\eta u)\dd u\\
+&=\pi j_0R^2mv\left[2u+(\eta-1)u^2-\frac{2\eta}{3}u^3\right]_0^1\\
+&=\pi j_0R^2mv\left(1+\frac\eta3\right).
+\end{align*}
+若 $\eta>0$，额外通量偏向碰撞截面的外缘，那里多为小角散射，单次动量转移较小。因此碰撞数的增量系数为 $\eta/2$，推力的增量系数为 $\eta/3$。
+\end{solution}
+
+\noindent\textbf{练习\ref{mp1:pr:p12}}
+
+\begin{solution}\hypertarget{eda-33}{}
+探测器对应半顶角 $\alpha=\arctan(a/D)$ 的前向圆锥。入射球的极角密度为 $p_\theta=2\sin\theta\cos\theta$，故在已经碰撞的事件中，收集比例为
+\[
+P_{\rm det}=\int_0^\alpha2\sin\theta\cos\theta\dd\theta
+=\left[\sin^2\theta\right]_0^\alpha
+=\sin^2\alpha=\frac{a^2}{D^2+a^2}.
+\]
+图\ref{mp1:fig:p12-s}给出垂直于入射轴的截面。$B$ 为靶心投影，$P$ 为入射球心轨迹与截面的交点，$BP=b$。由 $b=R\cos\theta$，接收范围 $0\le\theta\le\alpha$ 对应阴影外环 $R\cos\alpha\le b\le R$，其面积占比为 $[\pi R^2-\pi(R\cos\alpha)^2]/(\pi R^2)=\sin^2\alpha$。
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[scale=1.1]
+% The same illustrative acceptance angle is used in the preceding detector diagram.
+\pgfmathsetmacro{\outerradius}{1.5}
+\pgfmathsetmacro{\accepthalfangle}{atan(1.4/3.8)}
+\pgfmathsetmacro{\innerradius}{\outerradius*cos(\accepthalfangle)}
+\pgfmathsetmacro{\sampleradius}{(\outerradius+\innerradius)/2}
+\coordinate(B)at(0,0);
+\coordinate(P)at(\sampleradius,0);
+\fill[even odd rule,black!15](B)circle(\outerradius) (B)circle(\innerradius);
+\draw[physMain](B)circle(\outerradius);
+\draw[physMain](B)circle(\innerradius);
+\draw[guide](B)--(135:\innerradius);
+\node[above left=5pt]at(135:\innerradius){$R\cos\alpha$};
+\draw[physMain](B)--(-50:\outerradius)node[midway,below left=2pt]{$R$};
+\draw[physMain](B)--(P)node[midway,above=2pt]{$b$};
+\fill(B)circle(1.3pt)node[below left=2pt]{$B$};
+\fill(P)circle(.8pt)node[right=5pt]{$P$};
+\node[anchor=west]at(2.5,.55){$\varepsilon=E_A/E_0=b^2/R^2$};
+\node[anchor=west]at(2.5,-.25){$\cos^2\alpha\le\varepsilon\le1$};
+\end{tikzpicture}
+\caption{练习~\ref{mp1:pr:p12}入射截面内的接收环带，$BP=b$。内、外半径分别为 $R\cos\alpha$ 和 $R$，阴影区内的轨迹对应出射角 $\theta\le\alpha$。}\label{mp1:fig:p12-s}
+\end{figure}
+
+由 $\varepsilon=E_A/E_0=b^2/R^2$，原本均匀的动能比分布被截取为
+\[
+\cos^2\alpha\le\varepsilon\le1.
+\]
+在这个区间内条件密度为 $1/\sin^2\alpha$，平均动能为
+\begin{align*}
+\avg{E_A\mid\text{收集}}
+&=\frac{E_0}{\sin^2\alpha}\int_{\cos^2\alpha}^1\varepsilon\dd\varepsilon\\
+&=\frac{E_0}{\sin^2\alpha}\left[\frac{\varepsilon^2}{2}\right]_{\cos^2\alpha}^1
+=\frac{E_0(1-\cos^4\alpha)}{2\sin^2\alpha}\\
+&=\frac{E_0}{2}(1+\cos^2\alpha)
+=\frac{E_0}{2}\left(1+\frac{D^2}{D^2+a^2}\right).
+\end{align*}
+窄接收锥主要保留擦边、小偏转的粒子，条件平均动能较高。接收半角从0增至 $\pi/2$ 时，条件平均从 $E_0$ 降至全体出射粒子的平均值 $E_0/2$。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+微分截面乘立体角得到面积。常微分截面下，等角宽的小箱仍因 $\sin\theta$ 不同而有不同统计量。等立体角小箱的计数在均匀角密度下相等，等极角宽的小箱在靠近极点时张开的立体角却趋零；在赤道附近，同样的极角跨度覆盖的方向最多。
+\end{limitcheck}
+\begin{olympiadext}
+各角箱都覆盖完整方位角与相同的窄极角宽度，探测效率与方向无关，忽略球面边缘遮挡。在 $30^\circ$ 与 $90^\circ$ 各取同样窄的角箱，各向同性散射的计数比为何？（提示：比较两处环带的周长，见图~\ref{edition:variant:5-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\theta$};\draw[axis](0,0)--(0,1.65)node[above]{$dN/\dd \theta$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(sin(180*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:5-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

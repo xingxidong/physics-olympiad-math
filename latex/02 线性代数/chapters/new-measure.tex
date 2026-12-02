@@ -1,0 +1,369 @@
+\chapter{从测量值反求物理参数}
+\section{把传感器的方向排成矩阵}
+\label{edition:sec:4-1}
+\begin{problem}
+多一只测力计能否察觉某一路读数不符合平面合力？
+\end{problem}
+\begin{solution}[推导]
+
+实验台上有两个单轴传感器。每个传感器只读出合力沿自身方向的分量。已知一个传感器的读数，只能把力矢量的端点限制在一条直线上；增加一个方向不同的传感器，两个读数便共同确定力。传感器方向越接近平行，这两条直线的交角越小，相同的读数误差会造成更大的交点偏移。
+
+令待求平面力为 $\vct f=(F_x,F_y)^{\mathsf{T}}$，第 $i$ 个传感器的单位方向为 $\vct n_i=(\cos\theta_i,\sin\theta_i)^{\mathsf{T}}$。读数 $y_i$ 满足
+\[
+ y_i=\vct n_i^{\mathsf{T}}\vct f+\epsilon_i,\qquad
+ A=\begin{pmatrix}\cos\theta_1&\sin\theta_1\\[-2pt]\vdots&\vdots\\\cos\theta_m&\sin\theta_m\end{pmatrix}.
+\]
+传感器的方向给出 $A$ 的行，实验者猜测的力给出列 $\vct f$，仪器应显示的读数为 $A\vct f$。对两维未知力，$A$ 的两列分别是沿 $x,y$ 方向施加单位力所得的全组读数。两列线性无关时，它们在 $m$ 维读数空间中张成一个平面 $\mathcal R(A)$。若所有传感器的轴平行，可能的读数只占一条直线。
+
+假定各次读数的独立误差具有相同标准差。使读数残差平方和最小，相当于在该平面内寻找距实测点 $\vct y$ 最近的点。对任一试探修正 $\delta\vct f$，
+\begin{align*}
+ \|\vct y-A(\vct f+\delta\vct f)\|^2
+ &=\|\vct y-A\vct f\|^2-2(\delta\vct f)^{\mathsf{T}}A^{\mathsf{T}}(\vct y-A\vct f)
+ +\|A\delta\vct f\|^2 .
+\end{align*}
+一次项对每个试探方向都为零，于是最佳拟合解满足
+\[
+ \boxed{A^{\mathsf{T}}A\hat{\vct f}=A^{\mathsf{T}}\vct y}.
+\]
+几何上，残差垂直于每一列。若 $A$ 具有满列秩，则 $\|A\delta\vct f\|^2>0$ 对每个非零修正成立，极小值唯一。
+
+\begin{statementwithdiagram}
+\begin{example}[第三个投影怎样参与测力]\hypertarget{edq-36}{}
+三个传感器在平面内分别朝向 $0^\circ,120^\circ,240^\circ$，量程和精度相同，读数依次为 $4.2,-0.9,-3.0\,\mathrm N$。求最小二乘意义下的力，并求每个传感器的拟合残差。
+\ExpansionDiagram{lv:l:force-q}{三个有向传感器共用力的作用点 $O$，正读数沿箭头方向}{
+ \foreach \ang/\lab in {0/1,120/2,240/3}{\draw[axis,thick](0,0)--(\ang:2.25)node[pos=1.14]{$\vct n_{\lab}$};}
+ \fill(0,0)circle(1.4pt)node[below right]{$O$};
+ \draw[physMain](.64,0)arc(0:120:.64);\node at(57:1.12){$120^\circ$};
+}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-36}{}
+图\ref{lv:l:force-q}给每个传感器规定了正向，故第二、第三行均有负的 $x$ 系数。按图排成测量方程，
+\[
+ A=\begin{pmatrix}1&0\\-1/2&\sqrt3/2\\-1/2&-\sqrt3/2\end{pmatrix},\qquad
+ A^{\mathsf{T}}A=\tfrac32 I .
+\]
+两列的内积为零，它们的长度又相等，力平面中各方向的微小变化在读数空间中被同样放大。将数据投到两列上，
+\[
+ \hat F_x=\tfrac23[4.2+0.45+1.50]=4.10\,\mathrm N,
+ \qquad \hat F_y=\tfrac{\sqrt3}3(3.0-0.9)=0.70\sqrt3\,\mathrm N .
+\]
+图\ref{lv:l:force-s}的斜面代表全部可能的无误差读数。由于 $\vct n_1+\vct n_2+\vct n_3=0$，平面的法向是 $(1,1,1)^{\mathsf{T}}$。三个原始读数之和为 $0.3\,\mathrm N$；从每个原始读数中减去 $0.10\,\mathrm N$，正好沿法向落回平面。
+\ExpansionDiagram{lv:l:force-s}{读数空间中的 $P$ 为实测点，垂足 $H$ 为拟合读数，$PH$ 沿公共偏差的方向}{
+ \draw[fill=black!5](-2,-.65)--(1.8,-.65)--(3,.45)--(-.8,.45)--cycle;
+ \coordinate(H)at(.28,-.1);\coordinate(P)at(.28,1.65);
+ \draw[axis](H)--(P);\node[left]at(.28,.83){$\vct y-A\hat{\vct f}$};
+ \fill(H)circle(1.4pt)node[below]{$H$};\fill(P)circle(1.4pt)node[above]{$P$};
+ \node at(1.85,-.28){$\mathcal R(A)$};
+}
+所以拟合读数为 $(4.10,-1.00,-3.10)\,\mathrm N$，三个残差各为 $+0.10\,\mathrm N$。若每次测量均出现相同正残差，三个通道共有的零点偏移也是一个可以用后续空载实验分辨的来源。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+方向余弦是纯数，直角坐标的两个力分量各乘相应的方向余弦再相加，所得预测读数与测力计的实际读数都以牛顿计。第三只表渐渐转到第一只表的方向时，两表对同一合力的真实读数趋于相同，差值只余测量误差。
+\end{limitcheck}
+\begin{olympiadext}
+三只表沿 $0^\circ,90^\circ,45^\circ$，依次读 $3,4,5\,\mathrm N$。以前两读数为准，求第三表的预测值及残差。（提示：沿角平分线的分量是两个正交分量之和除以 $\sqrt2$，比较时以实测值减预测值为残差的正方向，见图~\ref{edition:variant:4-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.9,0)node[right]{$x$};\draw[axis](0,0)--(0,2.4)node[above]{$y$};\draw[vecForce](0,0)--(1.35,1.8)node[above]{$\boldsymbol F$};\draw[auxLine](0,0)--(2.5,1.875);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{不同精度、未知零点与参数相关}
+\label{edition:sec:4-2}
+\begin{problem}
+每台探头都有同一个未知零点时，还能从读数识别哪些组合？
+\end{problem}
+\begin{solution}[推导]
+设 $\epsilon_i$ 的标准差是已知的 $\sigma_i>0$，各通道误差相互独立。用自身标准差衡量各通道的偏差，便有
+\[
+ S(\vct f)=\sum_i\frac{(y_i-\vct n_i^{\mathsf{T}}\vct f)^2}{\sigma_i^2}
+ =\|W^{1/2}(\vct y-A\vct f)\|^2,\quad W=\diag(\sigma_1^{-2},\ldots,\sigma_m^{-2}).
+\]
+这正是在缩放后的读数空间做普通正交投影。当 $A$ 满列秩时，$A^{\mathsf{T}}WA$ 正定。将上节的 $A,\vct y$ 换为 $W^{1/2}A,W^{1/2}\vct y$ 便得
+\[
+ \boxed{\hat{\vct f}=(A^{\mathsf{T}}WA)^{-1}A^{\mathsf{T}}W\vct y} .
+\]
+若误差均值为零，协方差为 $W^{-1}$，记线性估计矩阵为 $D$，有 $DA=I$。于是
+\[
+ \langle\hat{\vct f}\rangle=\vct f,\qquad
+ \operatorname{Cov}(\hat{\vct f})=DW^{-1}D^{\mathsf{T}}=(A^{\mathsf{T}}WA)^{-1}.
+\]
+这个矩阵的对角元是两个力分量的方差，非对角元描述两个估计误差的相关性，正值对应同向变化，负值对应反向变化。若测量含有共有零点 $b$，则 $y_i=\vct n_i^{\mathsf{T}}\vct f+b+\epsilon_i$。在 $A$ 末尾添一列全为 1 的数，就把零点也纳入未知量。上例三个方向满足 $\sum\vct n_i=0$，在各通道精度相同的情形，这列与原来两列正交，因而估计公共零点不改变力的估计值，$\hat b=(y_1+y_2+y_3)/3$。
+
+\begin{statementwithdiagram}
+\begin{example}[遮光片的长度和计时器的固定延迟]\hypertarget{edq-37}{}
+遮光片以近似恒定速率 $v_i$ 掠过光电门。电路每次由于阈值不同而多记录相同的时间 $b$。用 $x_i=1/v_i$ 作横坐标，表中 $x_i$ 依次为 $1,2,3\,\mathrm{s/m}$，记录时间为 $12,21,33\,\mathrm{ms}$，三个时间读数精度相同，速度误差可忽略。求遮光片长度与固定延迟。
+\ExpansionDiagram{lv:l:flag-q}{两条竖线是遮光片前后缘；光电门在固定平面 $G$ 记录遮光时间}{
+ \draw[fill=black!12](0,.3)rectangle(2.7,1.55);\draw[<->](0,-.05)--(2.7,-.05)node[midway,below]{$\ell$};
+ \draw[axis](.55,1.85)--(1.9,1.85)node[midway,above]{$v_i$};
+ \draw[guide](3.6,-.4)--(3.6,2)node[above]{$G$};
+}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-37}{}
+图\ref{lv:l:flag-q}中前后缘依次穿过同一平面，经过的时间是 $\ell/v_i$，故 $t_i=b+\ell x_i$。取时间单位 ms，长度单位 mm，则 $x=1\,\mathrm{s/m}$ 与 $\ell=1\,\mathrm{mm}$ 的乘积恰为 $1\,\mathrm{ms}$。把横坐标平移到均值 $\bar x=2$，令 $c=b+2\ell$，数据矩阵变为
+\[
+ A=\begin{pmatrix}1&-1\\1&0\\1&1\end{pmatrix},\qquad
+ A^{\mathsf{T}} A=\begin{pmatrix}3&0\\0&2\end{pmatrix}.
+\]
+第一列测时长的平均值，第二列提取左右两端时间差，所得
+\[
+ \hat c=22\,\mathrm{ms},\qquad
+ \hat\ell=\frac{33-12}{2}=10.5\,\mathrm{mm},\qquad
+ \hat b=22-2\times10.5=1.0\,\mathrm{ms}.
+\]
+图\ref{lv:l:flag-s}将纵向偏差放大绘出。中心化横坐标让两列垂直，直线经过数据重心，三个残差为 $(0.5,-1,0.5)\,\mathrm{ms}$；它们之和及它们对中心横坐标的一阶矩均为零。
+\ExpansionDiagram{lv:l:flag-s}{在拟合直线上方画正残差，下方画负残差；三根短线为 $+0.5,-1,+0.5$ 毫秒}{
+ \draw[axis](-.6,0)--(5.3,0)node[right]{$x-\bar x$};
+ \foreach \x/\e/\l in {0.45/.48/{-1},2.45/-.96/0,4.45/.48/1}{
+ \draw[physMain,thick](\x,0)--(\x,\e);\fill(\x,\e)circle(1.7pt);
+ \node[below]at(\x,-1.08){$\l$};}
+ \node[above]at(2.3,.8){$t-\hat t$};
+}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+仪器零点、真实信号及单次读数使用同一刻度，两个读数的和与差除以二后仍保留原单位。将探头翻转前后的读数同时加上相同的刻度偏移，半差保持而平均值随偏移移动；把真实信号逐渐减至零，两次读数都趋于零点。
+\end{limitcheck}
+\begin{olympiadext}
+可翻转的一轴传感器正、反向分别读 $7$ 和 $-3\,\mathrm N$；共用零点 $b$。求实际分量和零点。（提示：用半差提取随方向翻转的项，用半和提取零点，约定正向安装的一次测量对实际分量取正号，见图~\ref{edition:variant:4-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](-.3,0)--(3.5,0);\draw[vecKin](.45,.45)--(2.7,.45)node[right]{正装};\draw[vecKin](2.7,-.45)--(.45,-.45)node[left]{反装};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{奇异值给出哪一方向最难测}
+\label{edition:sec:4-3}
+\begin{problem}
+两只探头接近平行时，横向测量的误差会放大多少？
+\end{problem}
+\begin{solution}[推导]
+矩形测量矩阵 $A$ 的输入与输出通常属于不同的空间。要找出测量对哪些输入方向最敏感，可以考察单位输入引起的平方响应
+\[
+ R(\vct f)=\|A\vct f\|^2=\vct f^{\mathsf{T}}A^{\mathsf{T}}A\vct f,\qquad \|\vct f\|=1 .
+\]
+实对称矩阵 $A^{\mathsf{T}}A$ 拥有正交本征基 $\vct v_j$，且所有本征值非负。设正本征值为 $s_j^2$，定义 $\vct u_j=A\vct v_j/s_j$，有
+\[
+ \vct u_i^{\mathsf{T}}\vct u_j=
+ \frac{\vct v_i^{\mathsf{T}}A^{\mathsf{T}}A\vct v_j}{s_i s_j}
+ =\delta_{ij},\qquad
+ A=\sum_{s_j>0}s_j\vct u_j\vct v_j^{\mathsf{T}}.
+\]
+右奇异矢量 $\vct v_j$ 指出输入方向，$s_j$ 是该方向的放大倍数，左奇异矢量 $\vct u_j$ 指出相应读数组合的方向。解出一个可观测输入分量时，需要用 $s_j$ 去除读数投影。$s_j$ 很小时，测量噪声沿 $\vct u_j$ 的部分也被 $1/s_j$ 放大。
+
+在不同参数单位混用的实验中，应先用典型尺度把输入和输出无量纲化，再比较奇异值。例如拟合长度与延时时，长度用参考长度 $L_0$ 缩放，时间用参考时间 $t_0$ 缩放，这约定了“两个输入变化同样大”的含义。对所有通道具有相同物理单位的测力装置，可以直接比较输入平面不同方位。
+
+\begin{statementwithdiagram}
+\begin{example}[双轴传感器的最佳夹角]\hypertarget{edq-38}{}
+两个精度相同的传感器对称安装在 $x$ 轴两侧，夹角为 $2\alpha$，其中 $0<\alpha<\pi/2$。两个读数各有方差 $\sigma^2$ 的独立随机误差。选择哪个夹角可以使最难测方向的力分量最准确？
+\ExpansionDiagram{lv:l:angle-q}{两个读出方向关于 $x$ 轴对称。标为 $+$ 的上通道与 $x$ 轴的夹角为 $\alpha$}{
+ \draw[axis](-.3,0)--(3.3,0)node[right]{$x$};\draw[axis,thick](0,0)--(2.3,1.35)node[right]{$+$};
+ \draw[axis,thick](0,0)--(2.3,-1.35)node[right]{$-$};
+ \draw[physMain](.78,0)arc(0:30.4:.78);\node at(16:1.12){$\alpha$};\fill(0,0)circle(1.2pt)node[left]{$O$};
+}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-38}{}
+图\ref{lv:l:angle-q}中两个方向的 $x$ 分量相等，$y$ 分量反号。求和与求差直接给出
+\[
+ F_x=\frac{y_++y_-}{2\cos\alpha},\qquad
+ F_y=\frac{y_+-y_-}{2\sin\alpha}.
+\]
+独立误差的和、差均有方差 $2\sigma^2$，因此
+\[
+ \operatorname{Var}\hat F_x=\frac{\sigma^2}{2\cos^2\alpha},\qquad
+ \operatorname{Var}\hat F_y=\frac{\sigma^2}{2\sin^2\alpha}.
+\]
+任意方位 $\vct e$ 的估计方差是这两个量的加权平均，两权重为其方向余弦的平方。最差方位的方差取两者中较大者。两个奇异值 $\sqrt2\cos\alpha$ 和 $\sqrt2\sin\alpha$ 在 $\alpha=\pi/4$ 处相等且较小者最大，于是最佳夹角为 $90^\circ$，所有方向上的方差均为 $\sigma^2$。
+\ExpansionDiagram{lv:l:angle-s}{两条响应曲线在 $45^\circ$ 相遇，它们的较低值决定最小奇异值}{
+ \draw[axis](0,0)--(4.55,0)node[right]{$\alpha$};\draw[axis](0,0)--(0,2.7)node[above]{$s$};
+ \draw[curve,domain=0:4,samples=100]plot(\x,{2.1*sin(22.5*\x)});
+ \draw[curve,dashed,domain=0:4,samples=100]plot(\x,{2.1*cos(22.5*\x)});
+ \draw[guide](2,0)--(2,1.485);\fill(2,1.485)circle(1.6pt);
+ \node[below]at(2,0){$45^\circ$};\node[below]at(4,0){$90^\circ$};
+ \node[left]at(0,2.1){$\sqrt2$};\node[right]at(4,2.1){$s_y$};\node[above]at(3.55,.52){$s_x$};
+}
+沿图\ref{lv:l:angle-s}的左端移动，两个敏感轴都靠近 $x$ 轴。此时两个通道的差把共同的 $x$ 分量抵消，也把真实的 $y$ 信号压得很小。读数差仍接收两个独立噪声的贡献，这给出了图中 $s_y$ 变小的实验含义。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+探头方向组成的矩阵无量纲，故输出与输入误差同单位。夹角趋零时小奇异值趋零。两轴趋于互相垂直的对称配置时，对角方向的误差放大恢复为普通正交读数尺度；当夹角很小，两个本来接近的读数相减留下微弱横向信号。
+\end{limitcheck}
+\begin{olympiadext}
+两等精度探头关于 $x$ 轴成 $\pm\alpha$，各读数的独立标准差为 $\sigma$。求 $F_y$ 的标准差随 $\alpha$ 的关系。（提示：两读数之差只保留 $2F_y\sin\alpha$，相减时两个独立方差相加，求差后再除以方向余弦差，并对方差取平方根，见图~\ref{edition:variant:4-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$\alpha/(1^\circ)$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$\sigma_y/\sigma$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((1/(sqrt(2)*sin((12+(80-(12))*\x/4.4))))-(0))/((4)-(0))});
+\node[below] at (0,0) {$12$};\node[below] at (4.4,0) {$80$};\node[left] at (0,2) {$4$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{有些参数只在内部出现}
+\label{edition:sec:4-4}
+\begin{problem}
+看不到中间节点时，可从端点测量得到什么刚度？
+\end{problem}
+\begin{solution}[推导]
+电网络中实际接出的端口才能直接供电流、读电势。内部节点的电位也是方程中的未知量，却可以先消去。设节点矩阵为 $L$，它的非对角元 $L_{ab}=-g_{ab}$ 是节点 $a,b$ 间总电导的负值，对角元是连到该点的各支路电导之和。这样的行正好将通过各支路流出的电流相加。已选定参考节点后，问题就是在保留端口的条件下消去其余电位。
+
+把端口电位放在向量 $\vct u_p$，无外源的内部节点放在 $\vct u_i$。逐块写出方程并从第二行解内部电位：
+\begin{align*}
+ L_{pp}\vct u_p+L_{pi}\vct u_i&=\vct j_p,\qquad L_{ip}\vct u_p+L_{ii}\vct u_i=0,\\
+ \vct u_i&=-L_{ii}^{-1}L_{ip}\vct u_p,\qquad
+ \vct j_p=(L_{pp}-L_{pi}L_{ii}^{-1}L_{ip})\vct u_p .
+\end{align*}
+只要每个内部连通分量至少连到一个端口，就能在给定端口电位后唯一确定内部电位，$L_{ii}$ 可逆。括号中的矩阵叫作舒尔补，它保存全部端口的电流和电压关系。后面的星形与三角形变换，就是只有一个内部节点时的这一消元过程。
+\end{solution}
+\begin{limitcheck}
+力除以端点位移给出等效劲度。串联中一根弹簧无限硬时，端口只读到另一根弹簧的劲度。当两弹簧的劲度相等时，端口位移平分到两段，端口劲度只有单根的一半；若一段极软，大部分伸长落到这段，端口近似只测到软段的劲度。
+\end{limitcheck}
+\begin{olympiadext}
+劲度 $k,2k$ 的两根弹簧串联，内节点无外力。消去内节点位移，求自由端的力与位移关系。（提示：用相同的内力表示两段伸长，再叠加，选未受力时为零位移并写出内部节点的平衡，见图~\ref{edition:variant:4-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)--(4,0);\foreach \x/\n in {0/A,2/B,4/C}{\fill[physMain](\x,0)circle(2pt)node[below]{$\n$};}\node[above]at(1,0){$k$};\node[above]at(3,0){$2k$};\draw[vecForce](4.12,0)--(5,0)node[above]{$F$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section*{练习}\addcontentsline{toc}{section}{练习}
+\label{edition:sec:4-s52515}
+\begin{problem}
+测量同一信号的两路仪器，应怎样分配权重？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[何时能从测距读数中分离偏差]\label{lv:l:p1}\hypertarget{edq-39}{}
+两个测距头从左右同时测量小车到两端挡板的距离。挡板之间的距离 $D$ 已准确量得，小车位置为距左端 $x$。两测距头共有未知延迟折算的同一距离偏差 $b$。若读数为 $l,r$，求 $x,b$。再讨论把右侧测距头移到左端，两个测距头都朝右时能得到什么量。
+\ExpansionDiagram{lv:l:p1q}{左、右测量方向分别由 $L,R$ 指向小车 $P$；真实两段长度和为 $D$}{
+ \draw[physMain,thick](0,-.4)--(0,.7) (5,-.4)--(5,.7);\draw[physMain,thick](1.7,-.3)--(1.7,.4);
+ \draw[axis](.15,.14)--(1.6,.14);\draw[axis](4.85,.14)--(1.8,.14);
+ \node[above]at(0,.7){$L$};\node[above]at(5,.7){$R$};\node[above]at(1.7,.4){$P$};
+ \draw[<->](0,-.65)--(5,-.65)node[midway,below]{$D$};}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[星形支路消元后的一条边]\label{lv:l:p2}\hypertarget{edq-40}{}
+端口 $A,B,C$ 通过电导 $a,b,c$ 的三根支路连接到公共节点 $O$。求去掉节点 $O$ 后，在三个端口之间应连接的三条等效电导；再令 $C$ 对外开路，求 $A,B$ 间电阻。
+\ExpansionDiagram{lv:l:p2q}{三根支路分别含有电导 $a,b,c$，中心 $O$ 无外部注流}{
+ \foreach \ang/\lab/\g in {155/A/a,25/B/b,270/C/c}{
+ \draw[physMain,thick](0,0)--(\ang:2.1)node[pos=.56,fill=white]{$\g$};
+ \fill(\ang:2.1)circle(1.4pt)node[pos=1,shift={(\ang:.28)}]{$\lab$};}
+ \fill(0,0)circle(1.5pt)node[above]{$O$};}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[旋转样品台上的正交解调]\label{lv:l:p3}\hypertarget{edq-41}{}
+未知平面场有分量 $B_x,B_y$。单轴探头转至有向角 $\theta_j=2\pi j/N$ 时测得 $s_j=B_x\cos\theta_j+B_y\sin\theta_j+b+\epsilon_j$。以 $N\ge3$ 个等分方位作一次扫描，求最小二乘估计及三参数的方差。各次误差独立，同具方差 $\sigma^2$。
+\ExpansionDiagram{lv:l:p3q}{图示 $N=6$。同一个探头依次转到标出的六个方位，角度从固定 $x$ 轴量起}{
+ \draw[axis](-2.2,0)--(2.6,0)node[right]{$x$};\draw[axis](0,-1.8)--(0,2.1)node[above]{$y$};
+ \draw[guide](0,0)circle(1.5);\foreach \an in {0,60,...,300}{\fill(\an:1.5)circle(1.6pt);}
+ \draw[axis,thick](0,0)--(60:1.45)node[midway,right]{$\vct n_j$};\draw[physMain](.62,0)arc(0:60:.62);\node at(30:.98){$\theta_j$};}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+无量纲权重之和为一时，平均数保留原信号单位。一台仪器方差远大于另一台时，它的最优权重趋零。两只表精度相同时各占一半权重，方差降至单次的一半；若两只表单位由摄氏度差改为开尔文差，标准差的数值与最优分配均保持原值。
+\end{limitcheck}
+\begin{olympiadext}
+两独立无偏温度计的标准差分别为 $1$ 和 $2$ 摄氏度，写出最小方差估计及其标准差。（提示：令第一只的权重为 $w$，对合成方差求极小，求极值时利用两个权重之和等于一，见图~\ref{edition:variant:4-s52515}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$w$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$\sigma_T^2/(1\,\mathrm K)^2$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*(((0+(1-(0))*\x/4.4)*(0+(1-(0))*\x/4.4)+4*(1-(0+(1-(0))*\x/4.4))^2)-(0))/((4.5)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$1$};\node[left] at (0,2) {$4.5$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-s52515}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section*{练习解答}\addcontentsline{toc}{section}{练习解答}
+\label{edition:sec:4-s119386}
+\begin{problem}
+同一基准产生的漂移怎样穿过数据平均？
+\end{problem}
+\begin{solution}[]
+\subsection*{练习\ref{lv:l:p1}}
+\begin{solution}\hypertarget{eda-39}{}
+图\ref{lv:l:p1q}中的小车右移时，左读数增大，右读数等量减小。减去已知的全长，写成中心化方程，
+\[
+ \begin{pmatrix}l\\r-D\end{pmatrix}
+ =\begin{pmatrix}1&1\\-1&1\end{pmatrix}\begin{pmatrix}x\\b\end{pmatrix}.
+\]
+图\ref{lv:l:p1s}中，位移方向 $(1,-1)$ 与偏差方向 $(1,1)$ 垂直。一次求差给位移，一次求和给偏差，
+\[
+ x=\frac{l-r+D}{2},\qquad b=\frac{l+r-D}{2}.
+\]
+\ExpansionDiagram{lv:l:p1s}{在 $(l,r-D)$ 读数平面上，位移输入和共有偏差输入分别沿两条对角线}{
+ \draw[axis](-1.6,0)--(2.7,0)node[right]{$l$};\draw[axis](0,-1.6)--(0,2.1)node[above]{$r-D$};
+ \draw[axis,thick](0,0)--(1.45,1.45)node[right]{$b$};\draw[axis,thick](0,0)--(1.45,-1.45)node[right]{$x$};}
+把两头并排装在左端后，两行都成了 $(1,1)$，两次观测均给 $x+b$。可观测的是总和，参数平面上的 $(1,-1)$ 成为零空间方向。即使每台仪器重复实验任意多次，也只会增加同一方向读数的精度。
+\end{solution}
+\subsection*{练习\ref{lv:l:p2}}
+\begin{solution}\hypertarget{eda-40}{}
+由图\ref{lv:l:p2q}的三条连接，$O$ 点满足
+\[
+ (a+b+c)u_O=au_A+bu_B+cu_C .
+\]
+令 $s=a+b+c$。将 $u_O$ 代入端口电流 $j_A=a(u_A-u_O)$ 并按电位差整理，
+\[
+ j_A=\frac{ab}{s}(u_A-u_B)+\frac{ac}{s}(u_A-u_C).
+\]
+循环交换三个端口便得到图\ref{lv:l:p2s}的三个电导。
+\ExpansionDiagram{lv:l:p2s}{消去中心后，每条边的电导正比于原来相邻两根支路电导之积}{
+ \coordinate(A)at(-2,1);\coordinate(B)at(2,1);\coordinate(C)at(0,-1.2);
+ \draw[physMain,thick](A)--(B)node[midway,above]{$ab/s$};
+ \draw[physMain,thick](B)--(C)node[midway,right]{$bc/s$};
+ \draw[physMain,thick](C)--(A)node[midway,left]{$ca/s$};
+ \foreach \p/\pos in {A/left,B/right,C/below}{\fill(\p)circle(1.8pt)node[\pos]{$\p$};}}
+当 $C$ 对外开路时，原星形图中 $C$ 支路电流为零，端口电阻就是 $1/a+1/b$。三角形图中 $AC,CB$ 串联所得电导为 $abc/[s(a+b)]$，再与 $ab/s$ 并联得 $ab/(a+b)$。两种图在给定端口上给出相同电流。
+\end{solution}
+\subsection*{练习\ref{lv:l:p3}}
+\begin{solution}\hypertarget{eda-41}{}
+图\ref{lv:l:p3q}的方位构成正 $N$ 边形。令 $z_j=\exp(2\pi\ii j/N)$。求和
+\[
+ \sum_{j=0}^{N-1}z_j^k=\frac{1-\exp(2\pi\ii k)}{1-\exp(2\pi\ii k/N)}=0
+ \qquad(k=1,2; N\ge3).
+\]
+分别取实部、虚部，再借助二倍角公式，得到 $\sum\cos\theta_j=\sum\sin\theta_j=\sum\sin\theta_j\cos\theta_j=0$，而 $\sum\cos^2\theta_j=\sum\sin^2\theta_j=N/2$。故测量矩阵三列彼此正交。
+\[
+ \hat B_x=\tfrac2N\sum_j s_j\cos\theta_j,\quad
+ \hat B_y=\tfrac2N\sum_j s_j\sin\theta_j,\quad
+ \hat b=\tfrac1N\sum_j s_j .
+\]
+\ExpansionDiagram{lv:l:p3s}{余弦、正弦和恒定权重分别选取两个场分量和零点，图示一周内的连续权重}{
+ \draw[axis](0,0)--(5,0)node[right]{$\theta$};\draw[axis](0,-1.35)--(0,1.55)node[above]{权重};
+ \draw[curve,domain=0:4.55,samples=100]plot(\x,{cos(360*\x/4.55)});
+ \draw[curve,dashed,domain=0:4.55,samples=100]plot(\x,{sin(360*\x/4.55)});
+ \draw[auxLine,dotted,thick](0,1)--(4.55,1);\node[below]at(4.55,-.12){$2\pi$};}
+图\ref{lv:l:p3s}的三条曲线在等分角上采样，权重平方和给出噪声方差。于是 $\operatorname{Var}\hat B_x=\operatorname{Var}\hat B_y=2\sigma^2/N$，$\operatorname{Var}\hat b=\sigma^2/N$，三项间协方差为零。角度若全部聚集在一个窄区间，恒定列与余弦列将接近共线；沿整个圆周取样直接消除了这种参数相关。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+协方差有读数量纲的平方。共同漂移占主导时，重复读数能降低的只是独立噪声。共同漂移与独立噪声的方差可以在同一单位下相加；若独立噪声降到零，两次记录的差也为零，而平均读数仍完整保留共同起伏的幅度。
+\end{limitcheck}
+\begin{olympiadext}
+两次实验读数均带零均值共同漂移 $c$，其方差为 $s_c^2$，各另有方差 $s^2$ 的独立噪声，均与 $c$ 无关。求两读数平均值的方差。（提示：先写出平均数中的 $c$，再分别累计独立项的方差，见图~\ref{edition:variant:4-s119386}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$s_c/s$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$\operatorname{Var}(\bar X)/s^2$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((0.5+(0+(2-(0))*\x/4.4)*(0+(2-(0))*\x/4.4))-(0))/((5)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$2$};\node[left] at (0,2) {$5$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:4-s119386}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

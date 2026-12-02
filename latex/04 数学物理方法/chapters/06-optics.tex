@@ -1,0 +1,1303 @@
+\chapter{孔径的傅里叶积分与衍射}
+\section{电磁波、复数平均与光强}\label{th:o3wave}
+\label{edition:sec:8-1}
+\begin{problem}
+电场矢量的平方怎样给出干涉强度？
+\end{problem}
+\begin{solution}[推导]
+在均匀、线性、各向同性的无损无色散介质中，取 $\varepsilon,\mu$ 为正常数；若无自由电荷和电流，$\vct D=\varepsilon\vct E$、$\vct B=\mu\vct H$，麦克斯韦方程给$\nabla\cdot\vct E=0$。对法拉第定律取旋度，利用$\nabla\times\nabla\times\vct E=\nabla(\nabla\cdot\vct E)-\nabla^2\vct E$，得到
+\[
+ \boxed{\nabla^2\vct E-\varepsilon\mu\partial_t^2\vct E=0}.
+\]
+代入$\vct E=\vct E_0\ee^{i(\vct k\cdot\vct r-\omega t)}$，得到$\vct k\cdot\vct E_0=0$、$k^2=\varepsilon\mu\omega^2$。相速度$v=1/\sqrt{\varepsilon\mu}=c/n$，磁场$\vct B_0=\vct k\times\vct E_0/\omega$，所以$\vct E,\vct H,\vct k$构成定向正交关系。若介质吸收或各向异性，这些实数和共线关系需重新讨论。
+
+\subsection{时间平均中的共轭}\label{th:o3intensity}
+同频复振幅$A,B$的实部乘积平均为$\langle\operatorname{Re}(A\ee^{-\mathrm{i}\omega t})\operatorname{Re}(B\ee^{-\mathrm{i}\omega t})\rangle=\tfrac12\operatorname{Re}(AB^*)$。可把每个实部写成两个指数之和，乘积中的$\ee^{\pm2\mathrm{i}\omega t}$在整周期平均中消失，只留下互为共轭的两项。
+
+因而平均坡印廷矢量$\langle\vct S\rangle=\tfrac12\operatorname{Re}(\vct E_0\times\vct H_0^*)$。记 $|\vct E_0|^2=\vct E_0\!\cdot\!\vct E_0^*$，则无损平面波的光强为 $I=|\vct E_0|^2/(2\mu v)$。圆偏振或椭圆偏振时，要把两个正交分量各自的模平方相加。非磁性介质 $\mu=\mu_0$ 时，$I=n\varepsilon_0c|\vct E_0|^2/2$。这个强度沿传播方向定义；穿过倾斜表面的法向能流还要乘余弦。
+
+设两束同频同偏振光在同一点的复振幅为 $A_1\ee^{i\phi_1}$、$A_2\ee^{i\phi_2}$。写 $\delta=\phi_2-\phi_1$、$\phi_c=(\phi_1+\phi_2)/2$，则合振幅为
+\[
+ \mathcal E=\ee^{i\phi_c}\left[(A_1+A_2)\cos\frac\delta2+i(A_2-A_1)\sin\frac\delta2\right].
+\]
+括号内的实部、虚部分别乘 $\cos(\omega t-\phi_c)$、$\sin(\omega t-\phi_c)$，便给出合场随时间的两个正交项。模平方为
+\[
+ |\mathcal E|^2=(A_1+A_2)^2\cos^2\frac\delta2+(A_2-A_1)^2\sin^2\frac\delta2
+ =A_1^2+A_2^2+2A_1A_2\cos\delta.
+\]
+当合场非零时，用括号内的虚部、实部作 $\operatorname{atan2}$，再加 $\phi_c$，得到合相位。等振幅且 $|\delta|<\pi$ 时，合相量沿角平分线。
+\end{solution}
+\begin{limitcheck}
+同一均匀介质内，光强以瓦每平方米计，与电场复振幅的模平方成正比。保持两束光的单束强度不变，使线偏振方向逐渐趋于正交，干涉项和条纹可见度一同趋零；若对完整一周期的相对相位作平均，平均强度等于两单束强度之和。
+\end{limitcheck}
+\begin{olympiadext}
+两束等强同频平面波的线偏振夹角为 $60^\circ$，相位差可调，求可见度。（提示：在复振幅点积中保留偏振单位矢量的内积，把两束光各自的强度保持不变，分别写相长与相消时的读数，见图~\ref{edition:variant:8-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[auxLine,->](-.15,0)--(3.05,0)node[right]{$x$};\draw[auxLine,->](0,-.1)--(0,1.85)node[above]{$y$};
+\draw[vecKin](0,0)--(2.35,0)node[below]{$\boldsymbol e_1$};\draw[vecKin](0,0)--(60:1.8)node[right]{$\boldsymbol e_2$};
+\draw[physMain](0:.56)arc(0:60:.56);\node at(30:1.1){$60^\circ$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{从惠更斯积分到远场傅里叶积分}\label{th:o3integral}
+\label{edition:sec:8-2}
+\begin{problem}
+多远的屏才能把孔面二次相位忽略？
+\end{problem}
+\begin{solution}[推导]
+设孔径面为$z=0$，孔内复振幅为$U(Q)$。标量近似下，观察点$P$的场可写为
+\[
+ U(P)\simeq\frac1{i\lambda}\iint_\Sigma
+ U(Q)\frac{\ee^{ikr}}r\frac{\cos\theta+\cos\theta_0}2\dd S,
+\]
+\textbf{其中$r=|P-Q|$，$\theta,\theta_0$分别描述出射和入射方向与孔面法向的夹角}。该式忽略孔边附近的严格矢量边界场，适于孔径远大于波长、观察方向非极端掠射的情形。
+
+观察屏在$z=L$，孔径坐标$(\xi,\eta)$、观察坐标$(x,y)$。近轴距离展开
+\[
+ \boxed{r\simeq L+\frac{(x-\xi)^2+(y-\eta)^2}{2L}}.
+\]
+幅度因子$1/r$可近似$1/L$，但指数中的小距离会乘大波数，要保留足以影响相位的光程项。于是
+\begin{align}\label{eq:o3fresnel}
+ U(x,y)&\simeq\frac{\ee^{ikL}}{i\lambda L}
+ \ee^{ik(x^2+y^2)/(2L)}\\
+ &\quad\times\iint U(\xi,\eta)
+ \ee^{ik(\xi^2+\eta^2)/(2L)}
+ \ee^{-ik(x\xi+y\eta)/L}\dd\xi\dd\eta.\notag
+\end{align}
+保留孔径二次相位是菲涅耳衍射。若孔径特征半宽$a$满足$a^2/(\lambda L)\ll1$，二次相位变化小，可略去，得到夫琅禾费积分。薄透镜后焦面在近轴模型中也可给出孔径的傅里叶分布，无须真的把屏移到无限远；其相位补偿已纳入透镜传播。
+
+\Diagram{fig:o3integral}{孔径点$Q$到屏上点$P$的路径及坐标}{\draw[curve](0,-1.6)--(0,1.7);\draw[curve](5,-1.6)--(5,2.2);\draw[guide](0,0)--(5,0);\fill(0,.6)circle(1.4pt)node[left]{$Q(\xi,\eta)$};\fill(5,1.4)circle(1.4pt)node[right]{$P(x,y)$};\draw[curve](0,.6)--(5,1.4)node[midway,above]{$r$};\node[below]at(2.5,0){$L$};}
+\end{solution}
+\begin{limitcheck}
+孔缘二次相位由无量纲组合 $a^2/(\lambda L)$ 控制。照明波长、孔宽固定时，屏向远处移，二次相位误差减小。若在同一传播距离下缩小整个圆孔，孔缘与孔心的光程差按半径平方减小；以波长度量该光程差，所得相位误差才可与给定容限比较。
+\end{limitcheck}
+\begin{olympiadext}
+圆孔半径为 $a$，轴上照明，要求孔缘到孔心的传播相位差小于 $\pi/8$，在近轴近似下求最小距离。（提示：展开 $\sqrt{L^2+a^2}-L$ 的首项，保留展开中最先依赖孔径半径的项，再把相位条件写成关于屏距的下界，见图~\ref{edition:variant:8-2}，原图~\ref{fig:o3integral}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[curve](0,-1.6)--(0,1.7);\draw[curve](5,-1.6)--(5,2.2);\draw[guide](0,0)--(5,0);\fill(0,.6)circle(1.4pt)node[left]{$Q(\xi,\eta)$};\fill(5,1.4)circle(1.4pt)node[right]{$P(x,y)$};\draw[curve](0,.6)--(5,1.4)node[midway,above]{$r$};\node[below]at(2.5,0){$L$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-2}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{单缝的积分与相量圆弧}\label{th:o3slit}
+\label{edition:sec:8-3}
+\begin{problem}
+矩形孔两条边分别决定哪个方向的条纹宽度？
+\end{problem}
+\begin{solution}[推导]
+均匀照亮宽度$a$的长直缝，先只处理宽度方向。沿$x$方向观察角为$\theta$，孔内坐标$\xi\in[-a/2,a/2]$，忽略共同相位因子，
+\[
+ U(\theta)=C\int_{-a/2}^{a/2}\ee^{-ik\xi\sin\theta}\dd\xi
+ =C\left[\frac{\ee^{-ik\xi\sin\theta}}{-ik\sin\theta}\right]_{-a/2}^{a/2}
+ =Ca\frac{\sin\beta}{\beta},\quad \beta=\frac{\pi a\sin\theta}\lambda.
+\]
+因此$\boxed{I(\theta)=I(0)(\sin\beta/\beta)^2}$。轴上 $\beta=0$ 时取 $\sin\beta/\beta$ 的极限1，强度为 $I(0)$。暗纹$a\sin\theta_m=m\lambda$，$m=\pm1,\pm2,\ldots$。中央主瓣首零全角宽近轴为$2\lambda/a$。
+
+若用缝左缘作坐标原点，令 $q=k\sin\theta$、$s=\xi-a/2$，则
+\[
+ C\int_0^a\ee^{-iq\xi}\dd\xi=C\ee^{-iqa/2}\int_{-a/2}^{a/2}\ee^{-iqs}\dd s
+ =Ca\ee^{-i\beta}\operatorname{sinc}\beta .
+\]
+相位因子 $\ee^{-i\beta}$ 记录缝中心相对原点的位置。单缝强度取模平方时它消失，两缝相干叠加时缝中心的相对位置进入条纹相位。以缝中心为原点的实场 $\operatorname{sinc}\beta$ 在相邻旁瓣间交替变号，强度是它的平方。
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o3phasor}\hypertarget{edq-70}{}
+把单缝分为无穷多个等宽小元，以相量首尾相接求合场，解释第一个暗纹和第一旁瓣场的反号。
+\Diagram{fig:o3phasorq}{缝内坐标从中心量起，虚线是孔面法线方向}{
+\draw[curve](0,-1.35)--(0,1.35);
+\draw[<->](-.9,-1.35)--(-.9,1.35)node[midway,left]{$a$};
+\draw[guide](0,0)--(3.7,0);
+\foreach\y in{-1.35,-.675,0,.675,1.35}{\draw[->](0,\y)--(3,{\y+1.25});}
+\draw[physMain](1.05,0)arc(0:22.62:1.05);\node at(1.42,.23){$\theta$};
+\node[above left]at(0,1.35){$\xi=a/2$};\node[below left]at(0,-1.35){$\xi=-a/2$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-70}{}
+取 $C$ 为正实数并先考察 $\theta>0$。沿图\ref{fig:o3phasorq}由 $\xi=a/2$ 走到 $-a/2$，小元的相位 $-k\xi\sin\theta$ 由 $-\beta$ 连续增至 $+\beta$。这些小相量依次首尾相接，构成弧长为 $Ca$ 的圆弧。圆心角为 $2\beta$，故相量圆半径 $R_p=Ca/(2\beta)$。两端等距离分布在竖直直径两侧，合场沿实轴的有向分量为 $2R_p\sin\beta=Ca\sin\beta/\beta$。
+\Diagram{fig:o3phasora}{由弧的起点指向终点的有向弦给出合场，图取 $0<\beta<\pi$}{
+\draw[guide](0,0)circle(1.35);
+\draw[guide](0,0)--(-155:1.35) (0,0)--(-25:1.35);
+\draw[very thick,->](-155:1.35)arc(-155:-25:1.35);
+\draw[->,very thick](-155:1.35)--(-25:1.35)node[midway,below]{$U$};
+\draw[physMain](-155:.32)arc(-155:-25:.32);\node[right]at(.68,-.05){$2\beta$};
+\node[left]at(-155:1.35){起点};\node[right]at(-25:1.35){终点};}
+图\ref{fig:o3phasora}的一整圆对应$2\beta=2\pi$，相量闭合为零。超过整圆后，合弦相对原公共相位反号，故第一旁瓣的实场sinc为负；模平方仍为正。上下半缝的面元配对可解释首零，圆弧构造还能给出任意角度的振幅与相位。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o3rectangle}\hypertarget{edq-71}{}
+矩形孔径宽$a$、高$H$，均匀平面波正入射。求远场二维强度，并讨论长缝近似的适用方向。
+\Diagram{fig:o3rectangleq}{以孔中心为坐标原点的矩形孔径}{
+\draw[axis](-1.8,0)--(2,0)node[right]{$\xi$};
+\draw[axis](0,-2.1)--(0,2.3)node[above]{$\eta$};
+\draw[curve](-1.1,-1.6)rectangle(1.1,1.6);
+\draw[<->](-1.1,-1.9)--(1.1,-1.9)node[midway,below]{$a$};
+\draw[<->](1.5,-1.6)--(1.5,1.6);\node[right]at(1.5,.7){$H$};
+\node[below left]at(0,0){$O$};
+}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-71}{}
+图\ref{fig:o3rectangleq}中取孔中心为原点，$-a/2<\xi<a/2$、$-H/2<\eta<H/2$。观察方向余弦为$l_x,l_y$，令$q_x=kl_x$、$q_y=kl_y$，场积分为
+\[
+ U=C\int_{-a/2}^{a/2}\ee^{-iq_x\xi}\dd\xi
+ \int_{-H/2}^{H/2}\ee^{-iq_y\eta}\dd\eta.
+\]
+两个积分分别取原函数$\ee^{-iq_x\xi}/(-iq_x)$、$\ee^{-iq_y\eta}/(-iq_y)$，在$\pm a/2$和$\pm H/2$代入，得到$2\sin(q_xa/2)/q_x$和$2\sin(q_yH/2)/q_y$；零横向波矢处直接积分为$a,H$。于是
+\[
+ U=CaH\operatorname{sinc}(\pi a l_x/\lambda)
+ \operatorname{sinc}(\pi H l_y/\lambda),
+\]
+其中$\operatorname{sinc}q=\sin q/q$，零点取连续极限1。
+\Diagram{fig:o3rectanglea}{孔径越长的方向，首零边界越靠近中心}{\draw[axis](-2.4,0)--(2.6,0)node[right]{$l_x$};\draw[axis](0,-1.5)--(0,1.7)node[above]{$l_y$};\draw[curve](-1.8,-.45)rectangle(1.8,.45);\node[above]at(0,1){首零边界};\node[below]at(1.8,-.5){$\lambda/a$};\node[left]at(0,.6){$\lambda/H$};}
+图\ref{fig:o3rectanglea}中$H>a$，所以沿$y$的角分布更窄：首零方向余弦分别为$|l_x|=\lambda/a$和$|l_y|=\lambda/H$。强度为两个sinc平方之积，中央矩形亮斑在宽孔对应方向上较窄。取$l_y=0$切面，第二因子等于1，才恢复一维长缝结果。
+
+轴上场正比孔面积$aH$，轴上强度正比$(aH)^2$；但两方向角尺度分别含$1/a$和$1/H$，对整个远场积分后总功率仍只正比$aH$。若仅增大$H$，$x$切面的归一化形状不变，绝对峰强和$y$方向宽度却都改变。二维孔径的振幅含孔高方向的积分。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+方向余弦无量纲，第一零点由波长与对应孔宽之比决定。某一孔边加长时，该方向主瓣收窄。把两边同时加长而保持波长和屏距固定，两个正交方向的角宽都缩小，中心峰保持同一长宽比；沿某条边变窄的孔会使相应方向的亮斑变宽。
+\end{limitcheck}
+\begin{olympiadext}
+将宽为 $a$、高为 $2a$ 的矩形孔绕光轴转 $90^\circ$，比较转动前后水平首零的方向余弦。（提示：将两个一维傅里叶积分中的宽度互换，在旋转后的实验室坐标中重新给孔边命名，见图~\ref{edition:variant:8-3}，原图~\ref{fig:o3rectanglea}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-2.4,0)--(2.6,0)node[right]{$l_x$};\draw[axis](0,-1.5)--(0,1.7)node[above]{$l_y$};\draw[curve](-1.8,-.45)rectangle(1.8,.45);\node[above]at(0,1){首零边界};\node[below]at(1.8,-.5){$\lambda/a$};\node[left]at(0,.6){$\lambda/H$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-3}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{双缝包络与有限宽光栅}\label{th:o3grating}
+\label{edition:sec:8-4}
+\begin{problem}
+有限缝宽怎样使光栅的特定级次消失？
+\end{problem}
+\begin{solution}[推导]
+两条宽$a$的缝，其中心相隔$b$。利用平移对应相位因子，合场为$U=U_a[1+\ee^{-ikb\sin\theta}]$，所以
+\[
+ \boxed{I=4I_a(0)\operatorname{sinc}^2\beta\cos^2\alpha},
+ \quad\beta=\pi a\sin\theta/\lambda,\quad
+ \alpha=\pi b\sin\theta/\lambda.
+\]
+对$N$条等宽等间距缝，同理
+\begin{equation}\label{eq:o3grating}
+ I=I_a(0)\operatorname{sinc}^2\beta
+ \left[\frac{\sin N\alpha}{\sin\alpha}\right]^2.
+\end{equation}
+单缝包络决定每一级主峰获得多少光能，多缝因子决定主峰宽度和细结构。改变$a/b$会改变缺级和效率，改变被照亮缝数$N$才直接改变同级主峰宽度。这里所有缝照明振幅相同、相位线性递增；照明不均匀时须改成带权和。
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o3missing}\hypertarget{edq-72}{}
+双缝或光栅的周期$b=3a$。按干涉因子的主极大条件，求单缝中央包络内的级次，指出缺级，并画出主极大与包络的对应位置。另讨论传播条件$|\sin\theta|\le1$对这些级次的限制。
+\Diagram{fig:o3missingq}{有限缝宽$a$和中心周期$b=3a$}{\draw[curve](0,-.5)rectangle(.5,1);\draw[curve](1.5,-.5)rectangle(2,1);\draw[<->](0,-.9)--(.5,-.9)node[midway,below]{$a$};\draw[<->](.25,1.4)--(1.75,1.4)node[midway,above]{$b$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-72}{}
+干涉因子的主极大满足$b\sin\theta=m\lambda$，单缝零点满足$a\sin\theta=p\lambda$，$p\ne0$。图\ref{fig:o3missingq}取$b=3a$，两条件重合时$m=3p$，故在能够传播的级次中，$\pm3,\pm6,\ldots$缺级。
+\Diagram{fig:o3missinga}{以$b\sin\theta/\lambda$为横轴，包络首零在$\pm3$}{\draw[axis](-3.7,0)--(3.9,0)node[right]{$b\sin\theta/\lambda$};\draw[axis](0,0)--(0,2.7)node[above]{强度};\draw[curve,domain=.01:3.5,samples=100]plot(\x,{2.2*(sin(60*\x)/(pi*\x/3))^2});\draw[curve,domain=-3.5:-.01,samples=100]plot(\x,{2.2*(sin(60*\x)/(pi*\x/3))^2});\foreach\x in{-2,-1,1,2}{\draw[physMain,very thick](\x,0)--(\x,{2.2*(sin(60*\x)/(pi*\x/3))^2});}\draw[physMain,very thick](0,0)--(0,2.2);\node[below]at(3,0){$3$};\node[below]at(-3,0){$-3$};}
+单缝中央包络严格内部为$|a\sin\theta/\lambda|<1$，代入主极大条件得到$|m|<3$，候选级次为$m=0,\pm1,\pm2$。还须逐个考察传播条件
+\[
+ |\sin\theta_m|=\frac{|m|\lambda}{b}\le1.
+\]
+当$b>2\lambda$时，五个候选级次都在非掠射方向传播；当$\lambda<b<2\lambda$时只剩$0,\pm1$；当$0<b<\lambda$时只剩零级。$b=\lambda$或$2\lambda$时，相应一级或二级位于掠射方向，是否被接收还取决于观察几何。一般应取整数集合$\{m:|m|<3,\ |m|\lambda/b\le1\}$。
+
+图\ref{fig:o3missinga}的横轴是无量纲方向变量$b\sin\theta/\lambda$；两侧首零在非掠射方向出现需要 $b>3\lambda$。曲线延伸到 $|b\sin\theta/\lambda|=3.5$，这段全可见时有 $b\ge3.5\lambda$。竖线标干涉因子的主极大位置，平滑线标单缝包络；实际有限$N$的峰有有限宽。总强度是两因子的乘积，除对称中心等特殊位置外，其局部峰还可能因包络斜率而略有偏移。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+光栅周期与缝宽的比值没有量纲。缝变得很窄时，单缝包络的第一零点远离中心。若照亮的缝数逐渐增加，主峰变窄，而单缝包络的零点保持原位；当两者的方向余弦相等，原会相长的许多小缝在该方向各自给出的振幅为零。
+\end{limitcheck}
+\begin{olympiadext}
+光栅周期与缝宽之比为 $5/2$，正入射时求最先缺失的正级次及相应的单缝暗纹级次。（提示：将双重条件写成两个整数的比例，把光栅周期和缝宽的比先约成互素整数之比，见图~\ref{edition:variant:8-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(4,0)node[right]{$x$};\foreach \x in {.3,1.55,2.8}{\draw[physMain](\x,0)rectangle({\x+.50},.7);}\draw[<->](.3,-.36)--(1.55,-.36)node[midway,below]{$b$};\draw[<->](1.55,.98)--(2.05,.98)node[midway,above]{$a$};\node[right]at(3.65,.75){$b/a=5/2$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{分辨判据与孔径宽度}
+\label{edition:sec:8-5}
+\begin{problem}
+只照亮一段光栅会怎样影响分辨本领？
+\end{problem}
+\begin{solution}[推导]
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o3sodium}\hypertarget{edq-73}{}
+要在第$m$级分辨波长589.0 nm和589.6 nm两线，按瑞利判据至少需照亮多少条缝？若只照亮200条缝，最低可用级次为何？
+\Diagram{fig:o3sodiumq}{两条谱线在同一级产生相邻主峰}{\draw[axis](0,0)--(5.5,0)node[right]{$\theta$};\draw[curve](1,0)..controls(1.5,2.5)and(1.8,2.5)..(2.4,0);\draw[curve](2,0)..controls(2.5,2.5)and(2.8,2.5)..(3.4,0);\node[above]at(1.7,2){589.0};\node[above]at(2.7,2.7){589.6};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-73}{}
+取平均波长$\bar\lambda=589.3$ nm、差$\Delta\lambda=.6$ nm，所需分辨本领约982.17。图\ref{fig:o3sodiumq}按瑞利比较要求$mN\geq982.17$，因此$\boxed{N_{\min}=\lceil982.17/m\rceil}$。
+\Diagram{fig:o3sodiuma}{提高级次缩小所需缝数，所选级次还需具有实传播角}{\draw[axis](0,0)--(4.8,0)node[right]{$m$};\draw[axis](0,0)--(0,3.2)node[above]{$N_{\min}$};\foreach\x/\y/\t in{1/2.95/983,2/1.476/492,3/.984/328,4/.738/246}{\fill(\x,\y)circle(1.5pt);\node[right]at(\x,\y){$\t$};}}
+一级至少983条，二级492条。若$N=200$，则$m\geq\lceil982.17/200\rceil=5$。图\ref{fig:o3sodiuma}的提高级次并非无条件可行，还须$|m\lambda/b|\leq1$、该级不缺级且效率足够。可用于分辨的级次同时满足传播角条件和 $mN$ 条件。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o3sparrow}\hypertarget{edq-74}{}
+两条等强、互不相干谱线产生相同的窄主峰，单线近似$F(x)=(\sin x/x)^2$。两峰中心为$\pm a$。以总曲线中点由极大转为极小作为双峰边界，推导所需间距，并与瑞利间距比较。
+\Diagram{fig:o3sparrowq}{两条单线的强度相加，峰中心相距 $2a$}{
+ \draw[axis](-3.6,0)--(4,0)node[right]{$x$};\draw[axis](0,0)--(0,2.1)node[above]{单线强度};
+ \begin{scope}\clip(-3.6,0)rectangle(3.65,1.75);
+ \foreach \a/\st in{-1.2/guide,1.2/curve}{
+  \draw[physMain,\st,domain=-4.6:4.6,samples=100]plot({.75*\x+\a},{1.55*(sin(max(.002,abs(\x)) r)/max(.002,abs(\x)))^2});
+  \draw[guide](\a,0)--(\a,1.55);
+ }
+ \end{scope}
+ \node[below]at(-1.2,0){$-a$};\node[below]at(1.2,0){$a$};
+}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-74}{}
+图~\ref{fig:o3sparrowq}中，两条单线曲线分别以 $x=-a$ 和 $x=a$ 为中心，每条都取 $F(x)$ 的平移。总强度$G(x)=F(x-a)+F(x+a)$为偶函数，$G'(0)=0$、$G''(0)=2F''(a)$。中点从峰顶变为凹陷时，临界条件是 $F''(a)=0$。对 $\sin^2 x\,x^{-2}$ 逐次求导，得
+\[
+ F'(x)=\frac{\sin2x}{x^2}-\frac{2\sin^2x}{x^3},
+\]
+\[
+ F''(x)=\frac{2\cos2x}{x^2}-\frac{4\sin2x}{x^3}
+ +\frac{6\sin^2x}{x^4}.
+\]
+在$x=a$处通分并用$2\sin^2a=1-\cos2a$，得
+\[
+ F''(a)=\frac{(2a^2-3)\cos2a-4a\sin2a+3}{a^4}.
+\]
+取第一非零正根，数值$a\simeq1.30308171$，所以两中心间距$2a\simeq2.60616$。
+\Diagram{fig:o3sparrowa}{临界间距的合强度中点变平，间距再增大时出现凹陷}{
+ \draw[axis](-3.4,0)--(3.62,0)node[right]{$x$};\draw[axis](0,0)--(0,2.35)node[above]{$G(x)$};
+ \foreach \a/\sty in{1.3030817/curve,1.65/guide}{
+  \draw[physMain,\sty,domain=-3.22:3.22,samples=141]plot(\x,{1.4*((sin(max(.012,abs(\x-\a)) r)/max(.012,abs(\x-\a)))^2+(sin(max(.012,abs(\x+\a)) r)/max(.012,abs(\x+\a)))^2)});
+ }
+ \fill(0,{2.8*(sin(1.3030817 r)/1.3030817)^2})circle(1.25pt);\fill(0,{2.8*(sin(1.65 r)/1.65)^2})circle(1.25pt);
+ \draw[curve](-3.15,2.06)--(-2.67,2.06)node[right]{$a=a_c$};
+ \draw[guide](1.13,2.06)--(1.61,2.06)node[right]{$a=1.65$};
+}
+瑞利判据的中心间距是单峰中心到首零的 $\pi$。图~\ref{fig:o3sparrowa}的实线取临界半间距 $a_c\simeq1.30308$，虚线取 $a=1.65$，其中点出现凹陷。临界间距约为瑞利间距的 $2.60616/\pi\simeq0.82957$。这个间距适用于等强且线形相同的两条谱线，所用曲率来自它们的强度叠加。
+
+若缝数有限，可以保留原阵列因子，直接计算中点曲率。令 $u$ 为相邻缝相位差的一半，两线中心取 $\pm b_0$。当单缝包络在两条窄主峰内近似为常数时，归一化的单线强度为
+\begin{align*}
+ F_N(u)&=\frac1{N^2}\sum_{j=0}^{N-1}\sum_{l=0}^{N-1}\ee^{2i(j-l)u}\\
+ &=\frac1{N^2}\left[N+2\sum_{m=1}^{N-1}(N-m)\cos(2mu)\right].
+\end{align*}
+第二行把 $j-l=m$ 与 $j-l=-m$ 配对，每组有 $N-m$ 项。对每个余弦求两次导数，合强度的中点曲率为
+\[
+ 2F_N''(b_0)=-\frac{16}{N^2}\sum_{m=1}^{N-1}(N-m)m^2\cos(2mb_0).
+\]
+例如 $N=5$ 时，令上式为零，即 $4\cos(2b_0)+12\cos(4b_0)+18\cos(6b_0)+16\cos(8b_0)=0$，在首个主瓣内得到 $b_0\simeq0.26736$。间距 $2b_0$ 与瑞利间距 $\pi/5$ 的比约为 $0.85104$。大 $N$ 时令 $x=Nu$，$N\sin(x/N)\to x$，恢复前面的 sinc 平方模型。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o3width}\hypertarget{edq-75}{}
+光栅照明总宽度$W$，周期$b$，正常入射。证明任意可传播级次的瑞利分辨本领受$W/\lambda$限制，并说明减小周期时最高传播级次怎样变化。
+\Diagram{fig:o3widthq}{照明宽度决定实际参与的缝数}{\draw[curve](0,-.5)rectangle(5,.7);\foreach\x in{.2,.6,1,1.4,1.8,2.2,2.6,3,3.4,3.8,4.2,4.6}{\draw[curve](\x,-.5)--(\x,.7);}\draw[<->](0,-1)--(5,-1)node[midway,below]{$W\simeq Nb$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-75}{}
+图\ref{fig:o3widthq}中$N\simeq W/b$。主极大$b\sin\theta=m\lambda$要求$|m|\leq b/\lambda$。相乘得到$|m|N\lesssim W/\lambda$。
+\Diagram{fig:o3widtha}{周期越小虽增加缝数，却降低最高可用级次}{\draw[axis](0,0)--(4.6,0)node[right]{$b/\lambda$};\draw[axis](0,0)--(0,3)node[above]{最高$|m|$};\draw[physMain,very thick](0,0)--(1,0)--(1,.7)--(2,.7)--(2,1.4)--(3,1.4)--(3,2.1)--(4,2.1);\draw[guide](0,0)--(4,2.8);}
+图\ref{fig:o3widtha}中的级次是整数，实际最大值为$\lfloor b/\lambda\rfloor$。当$b<\lambda$只剩零级，所有波长沿同一方向传播。上限在掠射方向逼近，近轴角宽公式及实际效率此时需要更细处理；这一上限由实际参与相干叠加的孔径宽度确定。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+理论分辨本领 $mN$ 为无量纲数。照亮缝数加倍且级次不变时，可分辨的最小波长差减半。若波长差趋零而固定观察的级次，需要的受光缝数随之增大；实际照亮宽度除以周期等于参与的缝数，与光栅上刻出的总数可分别计量。
+\end{limitcheck}
+\begin{olympiadext}
+同一光栅一级照亮 $N$ 条，二级只照亮 $0.6N$ 条，两种方式哪一种能分开更近的双谱线？（提示：同时比较级次和有效缝数，以两种受光范围各自实际参与叠加的缝为准，见图~\ref{edition:variant:8-5}，原图~\ref{fig:o3widthq}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[curve](0,-.5)rectangle(5,.7);\foreach\x in{.2,.6,1,1.4,1.8,2.2,2.6,3,3.4,3.8,4.2,4.6}{\draw[curve](\x,-.5)--(\x,.7);}\draw[<->](0,-1)--(5,-1)node[midway,below]{$W\simeq Nb$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-5}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{闪耀反射光栅}\label{th:o3blaze}
+\label{edition:sec:8-6}
+\begin{problem}
+改变小镜面的倾角会把能量送到哪一级？
+\end{problem}
+\begin{solution}[推导]
+反射光栅每周期的小面可视为有限平面镜。设宏观法线沿$+z$，入射光沿$-z$，小面法线向$+x$倾斜$\alpha$，出射方向相对$+z$成$\theta$。小面切向单位矢量为$(\cos\alpha,-\sin\alpha)$，其上坐标$s$的相位梯度为
+\[
+ (\vct k_i-\vct k_o)\cdot\vct t
+ =k[\sin\alpha-\sin(\theta-\alpha)].
+\]
+单小面包络在梯度为零时最强，即$\theta=2\alpha$，正是镜面反射方向。周期阵列的主峰仍由$b\sin\theta_m=m\lambda$确定；使某级落在包络峰上，闪耀波长为$\boxed{\lambda_B=b\sin2\alpha/m}$。阴影遮挡、偏振及真实沟槽形状会影响效率，简单标量面元积分只描述主要相位匹配。
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o3blaze}\hypertarget{edq-76}{}
+正常入射的闪耀光栅周期$b=2\,\mu\mathrm m$，小面倾角$\alpha=15^\circ$。求二级闪耀波长，并比较此处相邻周期相位和单小面内相位各自的作用。
+\Diagram{fig:o3blazeq}{倾斜小面使镜面包络偏向某一衍射级}{\foreach\x in{0,1.5,3,4.5}{\draw[curve](\x,0)--({\x+1.1},-.3)--({\x+1.5},0);}\draw[->](2,2)--(2,-.14);\draw[->](2,-.14)--(3.3,2.11);\node[above]at(2,2){入射};\node[right]at(3.3,2.11){$2\alpha$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-76}{}
+图\ref{fig:o3blazeq}的包络中心$\theta=30^\circ$，二级光栅条件$2\lambda_B=b\sin30^\circ$，所以$\lambda_B=.5\,\mu\mathrm m=500$ nm。
+\Diagram{fig:o3blazea}{相同多缝窄峰乘以偏移包络，强度集中在选定级次}{\draw[axis](0,0)--(5.8,0)node[right]{衍射级次};\draw[curve,domain=0:5,samples=100]plot(\x,{2.5*exp(-1.1*(\x-2)^2)});\foreach\x in{0,1,2,3,4,5}{\draw[physMain,very thick](\x,0)--(\x,{2.5*exp(-1.1*(\x-2)^2)});}\node[below]at(2,0){$m=2$};}
+小面内同相叠加使该角度单缝包络大，周期之间相差$4\pi$使二级主峰相长，图\ref{fig:o3blazea}表示两条件同时满足。闪耀主要提高选定级的能量效率；固定$N,m$下，瑞利分辨本领仍是$mN$，不会因包络更高而自动变成更窄的几何峰。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+角度与级次都是无量纲数。刻槽倾角趋零时，正入射的镜面方向回到零级。当同一小面在指定方向反射时相位斜率趋零，有限小面本身的包络在此方向较强；周期越长，同一反射方向允许的指定级次波长越长。
+\end{limitcheck}
+\begin{olympiadext}
+正入射反射光栅周期为 $d$，刻面法线倾角为 $\alpha$。若想使一级主峰恰处包络峰，求波长。（提示：先由镜面反射求出射方向，再代入光栅方程，让反射方向和同一衍射级的主峰方向取同一数值，见图~\ref{edition:variant:8-6}，原图~\ref{fig:o3blazeq}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\foreach\x in{0,1.5,3,4.5}{\draw[curve](\x,0)--({\x+1.1},-.3)--({\x+1.5},0);}\draw[->](2,2)--(2,-.14);\draw[->](2,-.14)--(3.3,2.11);\node[above]at(2,2){入射};\node[right]at(3.3,2.11){$2\alpha$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-6}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+\section{衍射积分中的尺度与归一化}
+\label{edition:sec:8-7}
+\begin{problem}
+相似孔径缩放后为何峰高和峰宽同时改变？
+\end{problem}
+\begin{solution}[推导]
+\subsection{由光程误差估算相位误差}
+传播距离可展开为$\sqrt{L^2+\rho^2}=L+\rho^2/(2L)-\rho^4/(8L^3)+\cdots$。在幅度因子$1/r$中，只要$\rho/L\ll1$就可近似$r=L$；在相位$kr$中，误差还乘$k=2\pi/\lambda$，要求$k\rho^4/(8L^3)$足够小才能只保留二次项。把三角近轴条件与相位截断条件分开，才能判断菲涅耳近似在特定尺寸下的精度。
+
+夫琅禾费近似还要求孔面二次相位$k(\xi^2+\eta^2)/(2L)$的变化足够小，或已由透镜补偿。增大屏距、缩小孔径都可减小该项；仅让观察角很小还不够。高斯束、直边及大孔径近场计算通常仍须保留二次相位。
+
+在孔径前还有有限距离点光源时，入射到孔面已带一个二次球面相位。传播到屏的二次相位与它相加，等效距离由两段波前曲率共同决定。远场条件还包含孔径和波长；若点光源很近，入射曲率项可能仍很大。理想透镜可用反号二次相位补偿相应曲率，形成清楚的傅里叶变换面。
+
+\subsection{远场坐标的量纲}
+一维远场场可写$U(x)=C F(q)$，其中$\boxed{F(q)=\int U_0(\xi)\ee^{-iq\xi}\dd\xi}$，$q=kx/L$。$q$量纲为长度倒数，$x$是屏幕长度。若使用空间频率$f_x=x/(\lambda L)$，指数应写$\ee^{-i2\pi f_x\xi}$。这两套约定只差$2\pi$，单缝零点和高斯宽度中的系数随约定一起转换。
+
+\Diagram{fig:o3scales}{孔面长度尺度与远场空间频率尺度互为倒数}{\draw[axis](0,1.4)--(5,1.4)node[right]{$\xi$};\draw[physMain,very thick](1.5,1.4)--(3.5,1.4);\node[above]at(2.5,1.4){宽$a$};\draw[axis](0,0)--(5,0)node[right]{$q$};\draw[physMain,very thick](2,0)--(3,0);\node[below]at(2.5,0){宽度尺度$1/a$};}
+图\ref{fig:o3scales}说明孔越宽、角谱越窄，但比较绝对亮度还要保留孔面照明归一化。均匀单缝振幅正比$a$，所以中央强度随$a^2$增长。把每条曲线都除以各自峰值后只剩形状，绝对功率的比较还需各曲线原有的峰高。
+\end{solution}
+\begin{limitcheck}
+横向波数的单位为每米，它与孔宽之积给出无量纲的远场位置。孔面场振幅保持不变时，均匀长缝逐渐加宽，轴上强度按宽度平方升高，主瓣的波数宽度按孔宽的倒数减小；若同时降低照明振幅使轴上场不变，积分总强度便随主瓣收窄而下降。
+\end{limitcheck}
+\begin{olympiadext}
+把均匀长缝宽度加倍，同时把孔面场振幅减半，比较轴上强度及角向总强度积分。（提示：在傅里叶积分中对孔面坐标换元，区分原点处的一个强度读数和对全部方向积分的强度，见图~\ref{edition:variant:8-7}，原图~\ref{fig:o3scales}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,1.4)--(5,1.4)node[right]{$\xi$};\draw[physMain,very thick](1.5,1.4)--(3.5,1.4);\node[above]at(2.5,1.4){宽$a$};\draw[axis](0,0)--(5,0)node[right]{$q$};\draw[physMain,very thick](2,0)--(3,0);\node[below]at(2.5,0){宽度尺度$1/a$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-7}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{傅里叶积分中的能量守恒}
+\label{edition:sec:8-8}
+\begin{problem}
+用能量守恒怎样联系孔面与远场？
+\end{problem}
+\begin{solution}[推导]
+对平方可积孔场，采用上述无$2\pi$的傅里叶约定，帕塞瓦尔关系为
+\[
+ \boxed{\int_{-\infty}^{\infty}|F(q)|^2\dd q
+ =2\pi\int_{-\infty}^{\infty}|U_0(\xi)|^2\dd\xi}.
+\]
+它可从双重积分展开$|F|^2$后，使用$\int\ee^{-iq(\xi-\eta)}\dd q=2\pi\delta(\xi-\eta)$得到。自由传播核的系数与屏面变量$\dd x=L\dd q/k$相配合，使积分能流等于孔面透过能流。二维情况沿两个方向各用一次同样关系。
+
+以孔面振幅恒定的单缝为例，$F(q)=aU_0\operatorname{sinc}(qa/2)$。换元$u=qa/2$，得$\int|F|^2\dd q=2a|U_0|^2\int\operatorname{sinc}^2u\dd u$，积分正比于$a$。孔宽增大使中央强度升高、角分布变窄，二者共同满足总功率守恒。
+
+\subsection{相位孔与振幅孔}
+若孔面仅乘单位模相位$\ee^{\mathrm{i}\phi(\xi)}$，总透过功率不变，但远场分布可明显改变。线性相位整体转向，二次相位改变聚焦或观察面，周期相位形成多个衍射级。若孔面乘振幅透过率$|t(\xi)|<1$，则总功率减少；它仍可通过压低边缘权重改善旁瓣，代价是峰宽或通光量。
+
+多束加权的二项式系数和连续高斯照明都是这种思想的离散、连续例子。比较不同孔径时应固定哪一个条件：总输入功率、最大照明强度、有效孔径宽度，还是透过总能量。若约束未说明，峰高、旁瓣与“效率”的比较往往没有唯一答案。
+\end{solution}
+\begin{limitcheck}
+对一维孔径，孔面场的傅里叶振幅多一个长度量纲，波数微元则有倒长度量纲，所以两侧的平方积分都具有场强平方乘长度的单位。两半孔相差半周时，轴上的等长相量完全相消；相位片无吸收，原有总透射功率在其他出射方向重新分布。
+\end{limitcheck}
+\begin{olympiadext}
+分成等宽两半的缝，一半加入相移 $\pi$。比较相移前后的全角谱强度积分以及轴上值。（提示：总功率用帕塞瓦尔关系，轴上值用孔面场直接积分，注意中央方向的复场正好等于孔面复振幅的带符号总和，见图~\ref{edition:variant:8-8}，原图~\ref{fig:o3halvesq}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[curve](0,-1.5)rectangle(.7,1.5);\draw[curve](0,0)--(.7,0);\node[right]at(1,.8){$+U_0$};\node[right]at(1,-.8){$-U_0$};\node[left]at(0,0){$a$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-8}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{点像、物像与分辨判据}
+\label{edition:sec:8-9}
+\begin{problem}
+同样两个像点为何可呈现不同中心亮度？
+\end{problem}
+\begin{solution}[推导]
+\subsection{单点响应怎样组合成像}
+理想无像差透镜的几何像点在波动理论中仍有有限衍射斑。孔函数的傅里叶变换给出点源的复振幅响应$h(x)$，其强度响应为$|h(x)|^2$。多个彼此不相干物点成像时，各点像强度相加；若物点相干，则应先把复振幅相加。因此在一个共同的观察位置，两个非相干点源各自产生 $I_1,I_2$ 时，
+\[\boxed{I_{\rm inc}=I_1+I_2}.\]
+相干照明下还保留交叉项，其正负随相对相位改变。
+
+\Diagram{fig:o3pointimages}{不相干物点的点像相加强度，相干物点则先加场}{\fill(0,.7)circle(1.5pt)node[left]{$O_1$};\fill(0,-.7)circle(1.5pt)node[left]{$O_2$};\draw[<->](2,-1.5)--(2,1.5);\draw[curve](4.5,.7)circle(.45);\draw[curve](4.5,-.7)circle(.45);\draw[guide](0,.7)--(4.5,-.7);\draw[guide](0,-.7)--(4.5,.7);}
+图\ref{fig:o3pointimages}只标出点像中心与宽度。对两个等强不相干谱线或星点，瑞利判据使用主峰与首暗环重合；对两相干点，交叉项会使中间强度取决于相位，此时应在振幅相加后取模方。
+
+\subsection{瑞利、曲率和测量误差}
+瑞利判据以主峰与首零点重合作为分离尺度。曲率判据则考察中央由峰变谷的边界，在对称等强模型中令二阶导数为零。对sinc平方线形，后者间距约为瑞利尺度的.8296倍；高斯、圆孔等线形须另求这个系数。
+
+实际谱线很弱时，另一个强峰的翼部与背景噪声可能比中心曲率更重要。高信噪比、已知线形的拟合有时能估计小于传统瑞利间隔的峰位，此时光学点像宽度仍由孔径决定；估计不确定度取决于光子数、噪声、模型先验和参数相关。竞赛题若指定某种判据，应按该定义计算，不把不同定义混作唯一“最小可分辨距离”。
+
+\subsection{光栅参数中的三个长度}
+缝宽$a$、周期$b$、照明总宽$W\simeq Nb$决定不同结构。$a$给单缝包络和缺级；$b$给各级中心角和最高可传播级次；$W$给同级窄峰的宽度。若固定$W$而缩小$b$，虽然$N$增大，可用级次却下降；若固定$b$而增加$N$，主峰中心不动，宽度变窄。
+
+闪耀小面的倾角把单元包络峰移向选定级次，是效率设计；增加总照明宽度才真正增加可参与的相干横向范围。真实光栅还受表面误差、局部周期误差和照明相位不均影响，实际窄峰可能比理想$mN$更宽。这些误差应按具体分布进入孔面场，再求实际线形。
+
+\subsection{孔径、相干照明和点像强度}
+夫琅禾费场是孔面复场的傅里叶变换，而非孔面强度的傅里叶变换。若孔面透过率为$t(\xi)$、照明复场为$A(\xi)$，实际参与积分的是$A(\xi)t(\xi)$。均匀照明、振幅加权和附加相位因而改变不同对象：加权改变面元振幅，相位片改变面元方向，遮挡则同时改变通光范围。
+
+对若干点源成像，还要在像面区分相干与不相干叠加。若两个点源经同一系统形成复振幅点响应$h(x-x_1)$、$h(x-x_2)$，完全相干时强度为
+\[
+ |a_1h(x-x_1)+a_2\ee^{\mathrm{i}\phi}h(x-x_2)|^2.
+\]
+互不相干时交叉项长期平均为零，才得到$|a_1|^2|h(x-x_1)|^2+|a_2|^2|h(x-x_2)|^2$。瑞利判据和本讲等强双峰曲率判据采用后一种模型；在孔径和点源间距固定时，相干性仍会改变中央峰谷。
+\Diagram{fig:o3coherentpairs}{实线为同相合场，曲线虚线为反相合场；竖直虚线标出点像中心}{\draw[axis](-.3,0)--(5.7,0)node[right]{$x$};\draw[axis](0,-1)--(0,2.7)node[above]{场};\draw[guide](2,-.4)--(2,2.3);\draw[guide](3.2,-.4)--(3.2,2.3);\draw[curve,domain=.2:5.2,samples=100]plot(\x,{exp(-2*(\x-2)^2)+exp(-2*(\x-3.2)^2)});\draw[auxLine,dashed,domain=.2:5.2,samples=100]plot(\x,{exp(-2*(\x-2)^2)-exp(-2*(\x-3.2)^2)});\node at(4.7,2){同相};\node at(4.7,-.7){反相};}
+图\ref{fig:o3coherentpairs}为平滑实场的示意，实线同相相加，虚线反相相加；它不代替具体圆孔或单缝积分。使用测得的强度曲线讨论分辨时，应先明确各点响应、光源统计和探测平均方式，再选择判据。
+
+远场强度还能考察算式归一化：对完整角域或相应近轴傅里叶平面积分，应与孔面透过功率相符。若只截取主瓣，则所得只是该区域功率；主瓣积分给出落入该角区间的功率；总功率还包含旁瓣。若孔径尺寸接近波长、观察角接近掠射或介质边界引入明显矢量效应，标量近轴模型的适用性也须重新判断。
+\end{solution}
+\begin{limitcheck}
+场的强度与复振幅模平方成正比。两个重合、反相且等幅的相干像在同一位置相消。当两路光的相对相位在曝光中均匀转过整周时，干涉项的时间平均趋零；单路的场振幅与另一路相加后才可平方，所得强度以瓦每平方米计。
+\end{limitcheck}
+\begin{olympiadext}
+两个等强相干点像关于原点对称，两点在中点单独产生的复振幅模均为 $A$，相位差为 $2\pi/3$。求中点强度与非相干情形之比。（提示：在中点先作复振幅矢量和，再取模平方，见图~\ref{edition:variant:8-9}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-1.7,0)--(2,0)node[right]{$x$};\foreach \x/\s in {-1/{S_1},1/{S_2}}{\fill(\x,0)circle(2pt)node[above]{$\s$};}\fill(0,0)circle(1.6pt)node[below]{$O$};\node at(0,.82){$\Delta\varphi(O)=2\pi/3$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-9}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{近场边缘与孔径的空间频率}
+\label{edition:sec:8-10}
+\begin{problem}
+改变屏距时直边衍射图样怎样移动？
+\end{problem}
+\begin{solution}[推导]
+\subsection{高斯积分的归一化与带相位形式}
+光束传播与相干平均都会用到
+\[
+ \mathcal G(a,b)=\int_{-\infty}^{\infty}\exp(-ax^2+bx)\dd x,
+ \qquad \operatorname{Re}a>0.
+\]
+先取实数$a>0,b=0$。将积分平方写成二维积分，再取极坐标，
+\[
+ \mathcal G(a,0)^2=\int_0^{2\pi}\dd\varphi\int_0^\infty
+ r\ee^{-ar^2}\dd r
+ =2\pi\left[-\frac{\ee^{-ar^2}}{2a}\right]_0^\infty=\frac\pi a.
+\]
+原积分为正，故$\mathcal G(a,0)=\sqrt{\pi/a}$。对$b$求导并分部积分，
+\begin{align*}
+ \partial_b\mathcal G
+ &=\int_{-\infty}^{\infty}x\ee^{-ax^2+bx}\dd x\\
+ &=-\frac1{2a}[\ee^{-ax^2+bx}]_{-\infty}^{\infty}
+ +\frac b{2a}\int_{-\infty}^{\infty}\ee^{-ax^2+bx}\dd x
+ =\frac b{2a}\mathcal G.
+\end{align*}
+边界项由$\operatorname{Re}a>0$保证为零。乘积分因子$\exp[-b^2/(4a)]$，有$\partial_b\{\ee^{-b^2/(4a)}\mathcal G\}=0$，以$b=0$的值确定常数，得到
+\begin{equation}\label{eq:o1gaussintegral}
+ \mathcal G(a,b)=\sqrt{\frac\pi a}\exp\frac{b^2}{4a}.
+\end{equation}
+对复数$a$取在正实轴上为正的连续平方根。积分与右侧在$\operatorname{Re}a>0$均解析，上式由实正$a$连续延拓到该半平面；它适用于后面含二次相位的收敛积分。
+
+
+夫琅禾费近似把孔面场变为空间频率的傅里叶变换；菲涅耳近似则保留每个孔元的二次相位。二者使用同一传播积分，区别在于可省略哪些相位。近场中衍射使几何阴影附近的强度连续变化。
+
+直边衍射需要的振荡积分也可由上述复高斯积分确定。先乘收敛因子$\ee^{-\epsilon t^2}$，$\epsilon>0$，在式\eqref{eq:o1gaussintegral}中取$a=\epsilon-i\pi/2$、$b=0$，
+\[
+ \int_{-\infty}^{\infty}\ee^{-\epsilon t^2+i\pi t^2/2}\dd t
+ =\sqrt{\frac{\pi}{\epsilon-i\pi/2}}
+ \xrightarrow{\epsilon\to0^+}\sqrt2\ee^{\mathrm{i}\pi/4}=1+i.
+\]
+平方根沿$\operatorname{Re}a>0$连续取支。该收敛极限给出菲涅耳振荡积分；被积函数为偶函数，所以$\int_0^\infty\ee^{\mathrm{i}\pi t^2/2}\dd t=(1+i)/2$。实、虚部分别给$C(\infty)=S(\infty)=1/2$，用于下面的无遮挡场归一化。
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o3edge}\hypertarget{edq-77}{}
+平面波照射遮住$x<0$的直边，光沿$+z$传播。距边$L$的屏上坐标为$x$，定义$v=x\sqrt{2/(\lambda L)}$。用菲涅耳积分表示归一化强度，求几何边界$x=0$的强度。
+\Diagram{fig:o3edgeq}{半平面边缘及几何阴影线}{\draw[curve](0,-1.5)--(0,0);\foreach\y in{-1.4,-1.1,-.8,-.5,-.2}{\draw[physMain](0,\y)--(-.3,{\y-.2});}\draw[curve](5,-1.8)--(5,2);\draw[guide](0,0)--(5,0);\draw[->](-1,1)--(1,1);\node[right]at(5,-1){几何阴影};\node[right]at(5,1){照明区};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-77}{}
+图\ref{fig:o3edgeq}的透光半平面为$\xi\geq0$。对沿边方向的积分提出共同因子后，垂直边方向场正比$\int_0^\infty\exp[i\pi(x-\xi)^2/(\lambda L)]\dd\xi$。令$t=(x-\xi)\sqrt{2/(\lambda L)}$，$\xi=0$对应$t=v$，$\xi\to\infty$对应$t\to-\infty$，负的微分将上下限反转，故积分正比$\int_{-\infty}^v\ee^{\mathrm{i}\pi t^2/2}\dd t$。
+\[
+ C(v)=\int_0^v\cos(\pi t^2/2)\dd t,\quad
+ S(v)=\int_0^v\sin(\pi t^2/2)\dd t.
+\]
+用$C(\infty)=S(\infty)=1/2$和奇函数性质，分子为$(1/2+C)+i(1/2+S)$。
+\Diagram{fig:o3edgea}{按菲涅耳积分计算的直边衍射强度，几何边界处为四分之一}{\draw[axis](-3.2,0)--(3.7,0)node[right]{$v$};\draw[axis](0,0)--(0,3.2)node[above]{$I/I_0$};\editiontablecurve{curve}{curves/fresnel.dat}\fill(0,.55)circle(1.5pt)node[left]{$1/4$};\draw[guide](-3,2.2)--(3.4,2.2);\node[right]at(3.4,2.2){$1$};}
+无遮挡平面对应积分$-\infty<t<\infty$，值为$1+i$。因此图\ref{fig:o3edgea}使用的准确归一化为
+\[
+ \frac{U}{U_0}=\frac{(1/2+C)+i(1/2+S)}{1+i},\quad
+ \boxed{\frac I{I_0}=\frac{(1/2+C)^2+(1/2+S)^2}{2}}.
+\]
+在$v=0$，分子为$(1+i)/2$，所以场为一半、强度为四分之一。$v\to-\infty$时$C,S\to-1/2$，深阴影强度趋零；$v\to+\infty$时均趋$1/2$，强度趋1。边界附近的空间尺度由$|v|\sim1$给出，即$|x|\sim\sqrt{\lambda L/2}$，所以屏越远，几何边缘被衍射展开的范围越大。正照、直边及均匀平面波是本归一化的条件。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o3shiftproperty}\hypertarget{edq-78}{}
+孔面场$U_0(\xi)$整体横移$\xi_0$。求夫琅禾费场的变化；若孔未移动而给孔面加线性相位$\exp(iq_0\xi)$，又怎样改变远场？
+\Diagram{fig:o3shiftq}{孔的位置平移与孔内相位斜坡是两种不同操作}{\draw[axis](-1,0)--(5,0)node[right]{$\xi$};\draw[curve](0,0)rectangle(1.2,1);\draw[guide](2.5,0)rectangle(3.7,1);\draw[->](.6,1.5)--(3.1,1.5)node[midway,above]{$\xi_0$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-78}{}
+取远场变量$q=k\sin\theta$，$F(q)=\int U_0(\xi)\ee^{-iq\xi}\dd\xi$。图\ref{fig:o3shiftq}平移孔为$U_0(\xi-\xi_0)$，令$s=\xi-\xi_0$，得$F_{\rm shift}(q)=\ee^{-iq\xi_0}F(q)$。单孔强度分布不变，只改变方向相关相位。
+\Diagram{fig:o3shifta}{线性孔面相位使远场分布平移，而整体孔位置只加远场相位}{\draw[axis](-2.3,0)--(3.4,0)node[right]{$q$};\draw[curve,domain=-2:3,samples=100]plot(\x,{2*exp(-2*\x*\x)});\draw[guide,domain=-2:3,samples=100]plot(\x,{2*exp(-2*(\x-1.3)^2)});\node[above]at(1.3,2.1){$q_0$};}
+若孔内乘$\ee^{iq_0\xi}$，积分变为$F(q-q_0)$，强度图样向$q_0$平移，如图\ref{fig:o3shifta}。斜入射照明的切向波矢或相位片的线性相位均按此式改变远场中心。孔整体平移在有另一参考孔相干叠加时会改变条纹，相干叠加保留这项平移相位。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o3twowidths}\hypertarget{edq-79}{}
+两条中心相隔$b$的缝宽分别为$a_1,a_2$，单位面积照明场相同且无初始相差。求远场强度，说明可见度为何随角度变化。
+\Diagram{fig:o3twowidthq}{不等缝宽带来不同角度包络和轴上振幅}{\draw[curve](0,-.6)rectangle(.6,1);\draw[curve](2,-.6)rectangle(3.2,1);\node[below]at(.3,-.6){$a_1$};\node[below]at(2.6,-.6){$a_2$};\draw[<->](.3,1.4)--(2.6,1.4)node[midway,above]{$b$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-79}{}
+图\ref{fig:o3twowidthq}中每缝中心对称积分给实包络$F_j=a_j\operatorname{sinc}(\pi a_j\sin\theta/\lambda)$。合场$C[F_1+F_2\ee^{-ikb\sin\theta}]$，故$I=|C|^2[F_1^2+F_2^2+2F_1F_2\cos(kb\sin\theta)]$。
+\Diagram{fig:o3twowidtha}{取$a_2=2a_1$时的有符号场包络，$\beta=\pi a_1\sin\theta/\lambda$}{
+\draw[axis](-3.2,0)--(3.4,0)node[right]{$\beta$};
+\draw[axis](0,-.65)--(0,2.7)node[above]{$F_j/a_1$};
+\draw[curve,domain=-6.7:6.7,samples=181]plot({\x/2.3},{abs(\x)<.001 ? 1 : sin(deg(\x))/\x});
+\draw[guide,domain=-6.7:6.7,samples=181]plot({\x/2.3},{abs(\x)<.001 ? 2 : sin(deg(2*\x))/\x});
+\node[left]at(0,1){$1$};\node[left]at(0,2){$2$};
+\node[below]at(1.366,0){$\pi$};\node[below]at(2.732,0){$2\pi$};
+\draw[curve](1.6,2.2)--(2.2,2.2)node[right]{$F_1$};
+\draw[guide](1.6,1.65)--(2.2,1.65)node[right]{$F_2$};}
+在包络随一个纹距缓变的局部区域，$\mathcal V=2|F_1F_2|/(F_1^2+F_2^2)$。图\ref{fig:o3twowidtha}中两包络的零点不同：某一包络过零而另一不为零时，可见度降至0；过零后的$F_j$反号又使干涉纹相位翻转。若两者同时为零，该方向无光，不定义可见度。宽度比只给出轴上振幅比，离轴计算须保留各自的sinc因子。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+离开几何影线的距离与 $\sqrt{\lambda L}$ 之比决定归一化强度。屏距增大四倍时，同一条纹距影线增为两倍。在几何影线的两侧任选对应的相似位置，以长度度量时条纹的宽度随波长和距离乘积的平方根变化；以菲涅耳尺度度量时，这些位置无量纲。
+\end{limitcheck}
+\begin{olympiadext}
+波长减半、屏距增为三倍，求直边亮纹到几何影线距离的变化倍数。（提示：保持菲涅耳积分的无量纲上限不变，指出所取的是同一条亮纹并保留原有的明暗次序，见图~\ref{edition:variant:8-10}，原图~\ref{fig:o3edgea}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-3.2,0)--(3.7,0)node[right]{$v$};\draw[axis](0,0)--(0,3.2)node[above]{$I/I_0$};\editiontablecurve{curve}{curves/fresnel.dat}\fill(0,.55)circle(1.5pt)node[left]{$1/4$};\draw[guide](-3,2.2)--(3.4,2.2);\node[right]at(3.4,2.2){$1$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-10}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{连续孔径、二维光栅与采样}
+\label{edition:sec:8-11}
+\begin{problem}
+二维光栅可见多少个衍射主峰？
+\end{problem}
+\begin{solution}[推导]
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o3circular}\hypertarget{edq-80}{}
+半径$a$的均匀圆孔正入射。将远场场写成一维贝塞尔积分并求归一化形式，说明第一暗环如何决定角分辨尺度。
+\Diagram{fig:o3circleq}{圆孔的径向对称性使远场只依赖离轴角}{\draw[curve](0,0)circle(1.6);\draw[axis](0,0)--(2.6,0)node[right]{$\xi$};\draw[axis](0,0)--(0,2.3)node[above]{$\eta$};\draw[->](0,0)--(1.1,1.1)node[right]{$r$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-80}{}
+图\ref{fig:o3circleq}中，取观察方向的横向投影为极角零方向，$q=k\sin\theta$。孔面点的远场相位为$-qr\cos\varphi$，故
+\[
+ U=C\int_0^a r\dd r\int_0^{2\pi}\ee^{-iqr\cos\varphi}\dd\varphi
+ =2\pi C\int_0^a rJ_0(qr)\dd r.
+\]
+这里用角积分定义$J_0(z)=(2\pi)^{-1}\int_0^{2\pi}\ee^{-iz\cos\varphi}\dd\varphi$。为求径向原函数，将指数展开；奇次余弦积分为零，偶次积分记为$C_{2j}=\int_0^{2\pi}\cos^{2j}\varphi\dd\varphi$。取$u=\cos^{2j-1}\varphi$、$\dd v=\cos\varphi\dd\varphi$，分部积分为
+\begin{align*}
+ C_{2j}&=[\cos^{2j-1}\varphi\sin\varphi]_0^{2\pi}
+ +(2j-1)\int_0^{2\pi}\cos^{2j-2}\varphi\sin^2\varphi\dd\varphi\\
+ &=(2j-1)(C_{2j-2}-C_{2j}),\qquad j\geq1.
+\end{align*}
+移项得$C_{2j}=(2j-1)C_{2j-2}/(2j)$，从$C_0=2\pi$递推，得$C_{2j}=2\pi(2j)!/[2^{2j}(j!)^2]$。于是
+\[
+ J_0(z)=\sum_{j=0}^{\infty}\frac{(-1)^j(z/2)^{2j}}{(j!)^2},
+ \qquad
+ J_1(z)=\sum_{j=0}^{\infty}
+ \frac{(-1)^j(z/2)^{2j+1}}{j!(j+1)!}.
+\]
+第二式定义此处所需的一阶贝塞尔函数。逐项求导时，$zJ_1(z)$的第$j$项乘出$2j+2$，约去$(j+1)!$，便得到$\dd[zJ_1(z)]/\dd z=zJ_0(z)$。令$z=qr$、$r\dd r=z\dd z/q^2$，上下限由$0,a$变为$0,qa$，得到
+\[
+ U=\frac{2\pi C}{q^2}[zJ_1(z)]_0^{qa}
+ =\frac{2\pi Ca}{q}J_1(qa).
+\]
+\Diagram{fig:o3circlea}{圆孔归一化远场强度；首零由贝塞尔函数确定}{
+\draw[axis](0,0)--(5.1,0)node[right]{$qa$};
+\draw[axis](0,0)--(0,2.9)node[above]{$I/I(0)$};
+\editiontablecurve{curve}{curves/airy-disc.dat}
+\node[left]at(0,2.45){$1$};
+\draw[guide](1.915853,0)--(1.915853,.55);
+\node[below]at(1.915853,0){$3.8317$};
+\node[right]at(2.15,.45){首暗环};
+}
+轴上直接积分为$U(0)=C\pi a^2$，因此图\ref{fig:o3circlea}的归一化场和强度为
+\[
+ \boxed{\frac{U}{U(0)}=\frac{2J_1(qa)}{qa},\qquad
+ \frac I{I(0)}=\left[\frac{2J_1(qa)}{qa}\right]^2}.
+\]
+$J_1(z)=z/2+O(z^3)$使轴上极限为1，不存在奇点。首个非零根$qa=3.8317$给
+\[
+ \sin\theta_0=\frac{3.8317}{2\pi}\frac\lambda a
+ =1.2197\frac\lambda D,\quad D=2a.
+\]
+在小角度下这也是瑞利角间隔。两个互不相干点源的像应把两套强度相加；若相干，交叉项依相位而变，相干点源需要按复振幅叠加计算。系数1.22由均匀圆孔的贝塞尔首零决定，矩形孔和高斯孔径需重新计算。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o3gaussian}\hypertarget{edq-81}{}
+孔面场振幅为$U(\xi)=U_0\ee^{-\xi^2/w^2}$，孔径足够大不截断高斯尾部。求远场强度及其$1/\ee^2$角半宽，与均匀硬边孔径比较。
+\Diagram{fig:o3gaussq}{高斯振幅没有硬边界}{\draw[axis](-2.5,0)--(2.8,0)node[right]{$\xi/w$};\draw[axis](0,0)--(0,2.7)node[above]{$U/U_0$};\draw[curve,domain=-2.3:2.3,samples=100]plot(\x,{2.2*exp(-\x*\x)});\node[left]at(0,2.2){$1$};\draw[physMain](1,0)--(1,-.08)node[below]{$1$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-81}{}
+图\ref{fig:o3gaussq}的远场积分为$F(q)=U_0\int_{-\infty}^{\infty}\ee^{-\xi^2/w^2-iq\xi}\dd\xi$。它正是由分部积分得到的式\eqref{eq:o1gaussintegral}。代入该式的$a=w^{-2}>0$、$b=-iq$，有$\sqrt{\pi/a}=w\sqrt\pi$、$b^2/(4a)=-q^2w^2/4$，因此
+\[
+ F(q)=U_0w\sqrt\pi\ee^{-q^2w^2/4}.
+\]
+轴上$q=0$时恢复孔面场的积分$U_0w\sqrt\pi$；方向相关的衰减完全由指数中的$q^2w^2$决定。
+\Diagram{fig:o3gaussa}{高斯远场无旁瓣，角宽与孔面场宽成反比}{\draw[axis](-2.6,0)--(2.8,0)node[right]{$\theta/\theta_d$};\draw[axis](0,0)--(0,2.7)node[above]{$I/I(0)$};\draw[curve,domain=-2.4:2.4,samples=100]plot(\x,{2.3*exp(-2*\x*\x)});\draw[guide](-2.4,.3113)--(2.4,.3113);\node[left]at(0,.3113){$\ee^{-2}$};\node[left]at(0,2.3){$1$};\draw[guide](1,0)--(1,.3113);\draw[physMain](1,0)--(1,-.08)node[below]{$1$};}
+图\ref{fig:o3gaussa}中的强度比为$\exp(-q^2w^2/2)$。取$I/I(0)=\ee^{-2}$，则$|q|=2/w$；近轴$q\simeq k\theta$，所以$1/\ee^2$角半宽为
+\[
+ \theta_d=\frac2{kw}=\frac\lambda{\pi w}.
+\]
+题中的$w$是场下降至$1/\ee$、强度下降至$1/\ee^2$的孔面半宽。若给的是强度高斯式$\exp(-\xi^2/w_I^2)$，须先取场的平方根，由此确定振幅宽度 $w$。平滑高斯孔面对应无有限零点、无旁瓣的高斯远场，宽度须按约定强度比定义。$1/\ee^2$半宽与硬孔首零半宽采用不同的宽度标准。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o3twoDgrating}\hypertarget{edq-82}{}
+二维矩形周期阵列沿$x,y$周期为$b_x,b_y$，分别有$N_x,N_y$个相同小孔，正常入射。求主极大的方向条件及两方向首零宽度。
+\Diagram{fig:o3twoDq}{二维有限孔阵列，图只显示部分周期}{\foreach\x in{0,1,2,3}{\foreach\y in{0,1,2}{\draw[curve](\x,\y)circle(.13);}}\draw[axis](-.5,-.5)--(4,-.5)node[right]{$x$};\draw[axis](-.5,-.5)--(-.5,3)node[above]{$y$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-82}{}
+令$k_0=2\pi/\lambda$。图\ref{fig:o3twoDq}的平移相位可分离为
+\[
+ \sum_{j=0}^{N_x-1}\ee^{-ik_0b_xl_xj}
+ \sum_{\ell=0}^{N_y-1}\ee^{-ik_0b_yl_y\ell}.
+\]
+两方向同时相长要求$b_xl_x=m\lambda$、$b_yl_y=n\lambda$。
+\Diagram{fig:o3twoDa}{允许主峰位于方向余弦平面内的二维格点}{\draw[axis](-2,0)--(2.4,0)node[right]{$l_x$};\draw[axis](0,-1.8)--(0,2.2)node[above]{$l_y$};\draw[guide](0,0)circle(1.65);\foreach\x in{-1,0,1}{\foreach\y in{-1,0,1}{\fill(\x,\y)circle(1.5pt);}}}
+还须$l_x^2+l_y^2\leq1$，图\ref{fig:o3twoDa}圆外格点不对应传播波。固定另一方向，首零宽度为$\Delta l_x=\lambda/(N_xb_x)$、$\Delta l_y=\lambda/(N_yb_y)$。单孔包络再乘到阵列因子上，某格点可能因孔形而缺级。二维阵列在每个方向上的有效周期数分别决定该方向的主瓣宽度。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o3unequalresolution}\hypertarget{edq-83}{}
+两条互不相干谱线的单线分布为偶函数$F$，强度比为$1:r$，峰中心为$\pm a$。说明 $r\ne1$ 时中点的一阶导数怎样改变峰合并条件，写出真正峰合并边界的方程。
+\Diagram{fig:o3unequalq}{弱谱线可能被强谱线的旁瓣或翼部覆盖}{\draw[axis](-3,0)--(3.3,0)node[right]{$x$};\draw[curve,domain=-2.8:2.8,samples=100]plot(\x,{2.3*exp(-2*(\x+1)^2)});\draw[guide,domain=-2.8:2.8,samples=100]plot(\x,{.7*exp(-2*(\x-1)^2)});}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-83}{}
+图\ref{fig:o3unequalq}总强度$G(x)=F(x+a)+rF(x-a)$。当$r\ne1$时$G$不再关于0对称，$G'(0)=(1-r)F'(a)$一般不为零。因此即使$G''(0)=0$，中点仍然具有非零斜率，峰合并的位置需另外求出。
+\Diagram{fig:o3unequala}{不等强高斯线形在临界间距处的合强度，$r=0.3$}{\draw[axis](-3.6,0)--(3.7,0)node[right]{$x$};\draw[axis](0,0)--(0,2.9)node[above]{$G$};\draw[curve] plot[domain=-3.4:3.4,samples=121] ({\x},{2.5*(exp(-(\x+1.023881)^2)+.3*exp(-(\x-1.023881)^2))});\draw[guide](0.14049,0.803290)--(1.54049,0.803290);\fill(0.74049,0.803290)circle(1.5pt)node[above right]{$x_*$};}
+应联立$F'(x_*+a)+rF'(x_*-a)=0$和$F''(x_*+a)+rF''(x_*-a)=0$，解未知$x_*,a$。例如$F(x)=\ee^{-x^2}$，两次求导为$F'=-2x\ee^{-x^2}$、$F''=(-2+4x^2)\ee^{-x^2}$。记$u=x_*+a,v=x_*-a$，第一式给$r\ee^{-v^2}=-(u/v)\ee^{-u^2}$；代入第二式并乘$v$，得到
+\[
+ v(4u^2-2)-u(4v^2-2)=2(u-v)(2uv+1)=0.
+\]
+非零分离$a>0$对应$uv=-1/2$，即$a^2-x_*^2=1/2$。再代回第一式，
+\[
+ r=\frac{a+x_*}{a-x_*}\ee^{-4ax_*}.
+\]
+对$r=0.3$取弱峰一侧$x_*>0$，数值求这两个标量方程，得$a=1.023881$、$x_*=0.740495$。图\ref{fig:o3unequala}按该解画出峰、谷合并处的水平切线。等强$r=1$时对称性给$x_*=0$，才退回中点曲率条件。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+阵列的整数级次和出射方向余弦均无量纲，相邻级次的方向余弦之差等于波长与对应周期之比。波长固定时，两个周期一起增大使允许方向在单位圆内加密；保持周期而只增加照亮的孔数，原来的主峰位置保持，各主峰的角宽逐渐减小。
+\end{limitcheck}
+\begin{olympiadext}
+正入射方形阵列的周期为 $3\lambda/2$，数出所有可传播的整数级次。（提示：在方向余弦单位圆内枚举横纵两个整数，把正负级次和中央零级一同计入总数，同时计入每个对角方向上可能出现的主峰，见图~\ref{edition:variant:8-11}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)circle(1.18);\draw[axis](-1.5,0)--(1.56,0)node[right]{$l_x$};\draw[axis](0,-1.5)--(0,1.56)node[above]{$l_y$};\foreach \i in {-1,0,1}{\foreach \j in {-1,0,1}{\fill({.7867*\i},{.7867*\j})circle(1.65pt);}}\node[right]at(1.8,-.55){步长 $2/3$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-11}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{孔径自相关、成像传递与边缘加权}
+\label{edition:sec:8-12}
+\begin{problem}
+怎样从一维孔径重合长度读出传递函数？
+\end{problem}
+\begin{solution}[推导]
+\subsection{从点像积分得到强度传递函数}
+在一个方向上讨论无像差、空间平移不变的近轴成像。设像面点响应的场为
+\[
+ h(x)=C\int P(\xi)\exp\!\left(-\frac{2\pi\mathrm{i}\xi x}{\lambda f}\right)\dd\xi,
+\]
+其中$P$为有效光瞳函数，$f$为此式所用的有效焦距尺度。对互不相干物点，归一化强度点响应是$g(x)=|h(x)|^2/\int|h|^2\dd x$。物面强度先换算到几何像坐标，再与$g$作卷积：
+\[
+ \boxed{I(x)=\int I_{\rm geom}(x')g(x-x')\dd x'}.
+\]
+这一步使用了不同物点间的交叉项平均为零，激光相干照明下应保留交叉项。
+
+记未归一化强度的傅里叶变换为$N(\nu)$。将$|h|^2$展开，并对$x$积分，
+\begin{align*}
+ N(\nu)&=\int |h(x)|^2\ee^{-2\pi i\nu x}\dd x\\
+ &=|C|^2\iint P(\xi)P^*(\eta)
+ \left\{\int\ee^{-2\pi ix[(\xi-\eta)/(\lambda f)+\nu]}\dd x\right\}
+ \dd\xi\dd\eta\\
+ &=|C|^2\lambda f\int
+ P(\xi)P^*(\xi+\lambda f\nu)\dd\xi.
+\end{align*}
+最后一步在傅里叶分布意义下使用$\int\ee^{-2\pi ixt}\dd x=\delta(t)$；括号内的狄拉克函数为$\lambda f\,\delta(\eta-\xi-\lambda f\nu)$，其中的尺度因子来自线性换元。以$N(0)=|C|^2\lambda f\int|P|^2\dd\xi$归一化，得到
+\[
+ G(\nu)=\int g(x)\ee^{-2\pi\mathrm{i}\nu x}\dd x
+ =\frac{\int P(\xi)P^*(\xi+\lambda f\nu)\dd\xi}
+ {\int |P(\xi)|^2\dd\xi}.
+\]
+分母使$G(0)=1$。对于实对称光瞳，$G$为实偶函数；带像差的复光瞳还可能产生传递相位，复传递函数同时记录模和相位。
+
+宽$a$的均匀一维光瞳取$P=1$于$|\xi|<a/2$。分子是两段错开$\lambda f\nu$的区间重叠长度，故
+\[
+ G(\nu)=\begin{cases}1-|\nu|/\nu_c,&|\nu|\leq\nu_c,\\0,&|\nu|>\nu_c,
+ \end{cases}\qquad \nu_c=\frac a{\lambda f}.
+\]
+上式给出不相干强度成像的截止频率。相干成像传递的是复场，传递函数与光瞳本身对应，截止为$a/(2\lambda f)$。比较这两个数值时须保留各自的照明条件和被传递的量；仅凭截止频率的比值，还不足以比较实际物体的可分辨程度。
+\ExpansionDiagram{fig:dep-o3-overlap}{错位光瞳的重叠长度决定一维不相干传递函数}{
+\fill[highlightFill](2.5,.1)rectangle(5,1.5);\draw[physMain,very thick](1,.5)--(5,.5);\draw[physMain,very thick](2.5,1.2)--(6.5,1.2);\node[below]at(3,.1){重叠$a-|\lambda f\nu|$};\draw[<->](1,1.8)--(2.5,1.8)node[midway,above]{$\lambda f\nu$};}
+图\ref{fig:dep-o3-overlap}同时说明了截止的来由：光瞳错位超过整个宽度后，重叠积分为零，物体相应的强度频率分量不再出现在像中。
+
+\begin{statementwithdiagram}
+\begin{example}条纹能够成像但对比度已经降低\hypertarget{edq-84}{}
+某一维不相干成像系统的均匀有效光瞳宽$a=2.0\,\mathrm{mm}$，有效焦距$f=100\,\mathrm{mm}$，波长$\lambda=500\,\mathrm{nm}$。几何像的强度为$I_0[1+0.8\cos(2\pi\nu x)]$，其中$\nu=20\,\mathrm{mm}^{-1}$。求实际像的调制度，并求保持调制度不低于0.4所允许的最高频率。
+\ExpansionDiagram{fig:dep-o3-modulation-q}{平移不变成像使各正弦强度分量分别乘传递系数}{
+\draw[->](0,0)--(3.2,0)node[right]{$x$};\draw[vecForce,->](0,0)--(0,2.1)node[above]{$I/I_0$};\draw[auxLine,dotted](0,1)--(3,1);\draw[physMain,domain=0:3,samples=100]plot(\x,{1+.8*cos(360*\x)});\node[above]at(1.5,2.2){几何像};\draw[->](3.8,1)--(4.7,1);\draw[->](5,0)--(8.2,0)node[right]{$x$};\draw[vecForce,->](5,0)--(5,2.1)node[above]{$I/I_0$};\draw[auxLine,dotted](5,1)--(8,1);\draw[physMain,domain=5:8,samples=100]plot(\x,{1+.4*cos(360*\x)});\node[above]at(6.5,2.2){实际像};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-84}{}
+统一长度单位后，$\lambda=0.0005\,\mathrm{mm}$，所以$\nu_c=2/(0.0005\times100)=40\,\mathrm{mm}^{-1}$。常数分量乘$G(0)=1$，正弦分量乘$G(20)=1-20/40=1/2$，因此
+\[
+ I(x)=I_0[1+0.4\cos(2\pi\nu x)].
+\]
+图\ref{fig:dep-o3-modulation-q}中的周期不变，变化的是振幅相对平均强度的比例。由$I_{\max}=1.4I_0$、$I_{\min}=0.6I_0$，可见度也是0.4。
+\ExpansionDiagram{fig:dep-o3-modulation-a}{调制度要求选出比截止频率更低的可用频段}{
+\draw[->](0,0)--(5,0)node[right]{$\nu/\nu_c$};\draw[->](0,0)--(0,2.4)node[above]{$G$};\draw[physMain,thick](0,2)--(4,0);\draw[auxLine,dashed](0,1)--(2,1)--(2,0);\node[left]at(0,2){1};\node[left]at(0,1){$1/2$};\node[below]at(2,0){$1/2$};\node[below]at(4,0){1};}
+一般输出调制度为$0.8(1-\nu/\nu_c)$，要求不低于0.4给$\nu\leq\nu_c/2=20\,\mathrm{mm}^{-1}$。图\ref{fig:dep-o3-modulation-a}中截止前仍有一段低对比度区。因此“频率未超过截止”与“达到给定对比度”是两个不同条件。这里假设探测器能连续记录；有限像素还会另加像素孔径与采样限制。
+\end{solution}
+
+\subsection{连续加权为何能压低旁瓣}
+硬边孔径在边缘突然截止，其傅里叶场具有较慢的尾部衰减。让透过振幅在边缘连续降至零，可以改变尾部阶数。判断代价时须固定照明条件，峰值归一化曲线须恢复实际幅度后才能计算通光量。
+
+\begin{statementwithdiagram}
+\begin{example}三角振幅孔径与均匀孔径\hypertarget{edq-85}{}
+一维孔宽均为$a$、入射场振幅同为$U_0$。第一孔的振幅透过率为1，第二孔为$t(\xi)=1-2|\xi|/a$于$|\xi|\leq a/2$，外侧为零。求第二孔的远场场、第一零点及总透过功率，与第一孔比较。
+\ExpansionDiagram{fig:dep-o3-triangle-q}{相同外宽的硬边光瞳与三角振幅光瞳}{
+\draw[->](-2,0)--(2,0)node[right]{$\xi$};\draw[auxLine,dashed](-1.5,0)--(-1.5,1.5)--(1.5,1.5)--(1.5,0);\draw[physMain,thick](-1.5,0)--(0,1.5)--(1.5,0);\node[above]at(0,1.6){$t$};\node[below]at(-1.5,0){$-a/2$};\node[below]at(1.5,0){$a/2$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-85}{}
+图~\ref{fig:dep-o3-triangle-q}中的振幅透过率关于 $\xi=0$ 对称。远场核 $\ee^{-\mathrm{i} q\xi}$ 的正弦部分为奇函数，两侧积分相消。对 $q\ne0$，在正半轴取 $u=1-2\xi/a$、$\dd v=\cos(q\xi)\dd\xi$ 作分部积分，得到
+\begin{align*}
+ F_\triangle(q)&=2U_0\int_0^{a/2}(1-2\xi/a)\cos(q\xi)\dd\xi\\
+ &=2U_0\left[(1-2\xi/a)\frac{\sin(q\xi)}q\right]_0^{a/2}
+ +\frac{4U_0}{aq}\int_0^{a/2}\sin(q\xi)\dd\xi\\
+ &=\frac{4U_0}{aq}\left[-\frac{\cos(q\xi)}q\right]_0^{a/2}
+ =\frac{4U_0}{aq^2}[1-\cos(qa/2)].
+\end{align*}
+边界项在 $\xi=a/2$ 处因 $1-2\xi/a=0$ 消失，在 $\xi=0$ 处因 $\sin(q\xi)=0$ 消失。用 $1-\cos(qa/2)=2\sin^2(qa/4)$，令 $s=qa/4$，则
+\[
+ F_\triangle(q)=\frac{8U_0}{aq^2}\sin^2 s
+ =\frac{aU_0}{2}\operatorname{sinc}^2 s,\qquad
+ \frac{I_\triangle(q)}{I_\triangle(0)}=\operatorname{sinc}^4 s.
+\]
+在 $q=0$，孔面三角形的面积是 $a/2$，故 $F_\triangle(0)=aU_0/2$。三角透过率也可看成两个宽 $a/2$ 的单位矩形函数卷积后乘 $2/a$，频域中两个同形因子相乘，得到场的 $\operatorname{sinc}^2$ 因子。三角孔首零点为 $|q|=4\pi/a$，均匀孔首零点为 $2\pi/a$，所以三角加权使中央瓣展宽一倍。
+\ExpansionDiagram{fig:dep-o3-triangle-a}{归一化场的零点移动；实线为三角加权，虚线为均匀孔}{
+\draw[->](-.2,0)--(7.2,0)node[right]{$qa/(2\pi)$};\draw[->](0,0)--(0,2.3)node[above]{归一化场};
+\draw[physMain,thick,domain=.01:6.6,samples=180]plot(\x,{2*(sin(90*\x)/(pi*\x/2))^2});\draw[auxLine,dashed,domain=.01:6.6,samples=180]plot(\x,{2*sin(180*\x)/(pi*\x)});\node[below=12pt]at(1,0){1};\node[below=12pt]at(2,0){2};}
+图~\ref{fig:dep-o3-triangle-a}的纵轴为归一化场。均匀孔的场越过零点会反号，三角孔的场为平方形式，各瓣均为非负。相应强度的尾部包络分别按 $q^{-2}$、$q^{-4}$ 衰减。
+
+功率需在孔面算$|t|^2$：
+\[
+ P_\triangle\propto2|U_0|^2\int_0^{a/2}(1-2\xi/a)^2\dd\xi
+ =2|U_0|^2\left[\xi-\frac{2\xi^2}{a}+\frac{4\xi^3}{3a^2}\right]_0^{a/2}
+ =\frac{a|U_0|^2}{3}.
+\]
+均匀孔为$a|U_0|^2$，故总功率比为$1/3$，轴上强度比则由场比$1/2$得$1/4$。这两个比值不同，原因是整个角分布的宽度和旁瓣都发生了改变。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+归一化光学传递函数在零空间频率处等于一。两个移开的有限孔再无重合时，自相关为零。两个孔的重叠长度具有米的单位，除以零偏移重叠长度便是无量纲量；当平移距离刚达到孔宽时，重叠区缩为长度为零的端点。
+\end{limitcheck}
+\begin{olympiadext}
+将实均匀长缝的孔径函数与平移 $a/3$ 的副本叠放，求以零平移值归一的自相关；再平移到 $4a/3$。（提示：画出两段长度为 $a$ 的区间，寻找交集，将每次平移后的两端坐标放在原孔使用的同一条轴上，见图~\ref{edition:variant:8-12}，原图~\ref{fig:dep-o3-overlap}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+
+\fill[highlightFill](2.5,.1)rectangle(5,1.5);\draw[physMain,very thick](1,.5)--(5,.5);\draw[physMain,very thick](2.5,1.2)--(6.5,1.2);\node[below]at(3,.1){重叠$a-|\lambda f\nu|$};\draw[<->](1,1.8)--(2.5,1.8)node[midway,above]{$\lambda f\nu$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-12}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{孔面相位误差与相干峰的损失}
+\label{edition:sec:8-13}
+\begin{problem}
+相位误差怎样削弱轴上相干峰？
+\end{problem}
+\begin{solution}[推导]
+\subsection{误差的相关性先于误差的大小}
+有$N$个等振幅、等间距单元时，远场场为$A(\delta)=a\sum_{j=0}^{N-1}\ee^{\mathrm{i}(j\delta+\epsilon_j)}$。相位误差全相同时，只有一个共同相位因子，强度完全不变；误差为$\epsilon_j=j\epsilon$时，分布整体移到$\delta=-\epsilon$；独立随机误差才会把部分窄峰能量转成背景。只报“均方相位误差相同”，不足以确定实际图样。
+
+设各$\epsilon_j$均值为零，服从联合高斯分布，协方差为$C_{jk}=\langle\epsilon_j\epsilon_k\rangle$。场强平方含成对项，使用高斯特征函数有
+\[
+ \left\langle\ee^{\mathrm{i}(\epsilon_j-\epsilon_k)}\right\rangle
+ =\exp[-\tfrac12(C_{jj}+C_{kk}-2C_{jk})].
+\]
+因而平均强度直接由每一对单元的相位差方差决定。共同误差使这个方差为零；远距离误差不相关时，其交叉项受到抑制。此式把完全相干阵列与部分相干孔径联系起来，也说明局部加工误差、整体倾斜和共同振动的影响不同。
+
+若误差独立、方差同为$\sigma_\phi^2$，对角项始终为1，非对角项均为$\ee^{-\sigma_\phi^2}$，于是
+\[
+ \langle I(\delta)\rangle=|a|^2\left[
+ \ee^{-\sigma_\phi^2}\left|\sum_j\ee^{\mathrm ij\delta}\right|^2
+ +N(1-\ee^{-\sigma_\phi^2})\right].
+\]
+平均强度由等间距阵列的窄峰和角度均匀的背景组成，实际图样还要乘单元包络。在一个相位周期内积分，非对角指数项均为零，总积分仍是$2\pi N|a|^2$。这个纯相位模型没有吸收能量，峰值下降的同时，其他方向的强度增加。
+
+\begin{statementwithdiagram}
+\begin{example}相位误差对峰高和暗点的不同影响\hypertarget{edq-86}{}
+取$N=100$，各单元独立高斯相位误差标准差为$\sigma_\phi=0.5$弧度。求平均主峰强度相对理想峰的比例、理想暗点处的平均背景，并求保持主峰至少为理想峰90\%所允许的最大$\sigma_\phi$。若误差来自正常入射反射面的独立高度误差，波长为$500\,\mathrm{nm}$，换算高度标准差。
+\ExpansionDiagram{fig:dep-o3-phase-q}{单元位置不变，但各单元出射场的相位独立偏离}{
+\draw[->](0,0)--(7,0)node[right]{单元};\foreach\x/\a in{.5/80,1.5/105,2.5/60,3.5/95,4.5/115,5.5/70}{\fill(\x,0)circle(1.2pt);\draw[->](\x,.3)--++(\a:.8);}\node[above]at(3,1.7){$\epsilon_j$改变相量方向};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-86}{}
+图\ref{fig:dep-o3-phase-q}中主峰的理想相位差为零，故
+\[
+ \frac{\langle I_{\max}\rangle}{N^2|a|^2}
+ =\ee^{-\sigma_\phi^2}+
+ \frac{1-\ee^{-\sigma_\phi^2}}N.
+\]
+代入$\ee^{-0.25}\simeq0.778801$，得到主峰比例0.781013。理想零点处的相干和为零，但背景为$N(1-\ee^{-0.25})|a|^2\simeq22.1199|a|^2$，不再严格消光。
+\ExpansionDiagram{fig:dep-o3-phase-a}{独立相位误差降低平均主峰并填高理想零点；示意取10单元}{
+\draw[vecKin,->](0,0)--(6.8,0)node[right]{$\delta$};\draw[->](0,0)--(0,2.6)node[above]{强度};\draw[auxLine,dashed,domain=.003:6.28,samples=400]plot(\x,{.022*(sin(5*\x r)/sin(.5*\x r))^2});\draw[physMain,thick,domain=.003:6.28,samples=400]plot(\x,{.022*(exp(-.25)*(sin(5*\x r)/sin(.5*\x r))^2+10*(1-exp(-.25)))});}
+图\ref{fig:dep-o3-phase-a}用10单元显示曲线形状，本题数值计算使用100单元。要求主峰比例不低于0.9，等价于
+\[
+ \ee^{-\sigma_\phi^2}\geq\frac{0.9N-1}{N-1},\qquad
+ \sigma_\phi\leq\sqrt{-\ln(89/99)}\simeq0.3263.
+\]
+正常入射反射面高度差造成往返程差$2\delta h$，故$\sigma_\phi=4\pi\sigma_h/\lambda$，允许$\sigma_h\lesssim13.0\,\mathrm{nm}$。若表面误差在各单元间强相关，背景强度还依赖单元间误差的相关函数；例如整面同步平移只改变共同相位，相干峰不因此降低。
+\end{solution}
+
+\subsection{连续孔径的平均相位与相位方差}
+对均匀孔径，目标轴上场相对理想场为$\langle\ee^{\mathrm{i}\phi(\xi)}\rangle_P$，其中平均按孔径面积归一化。小相位误差展开至二阶：
+\[
+ \langle\ee^{\mathrm{i}\phi}\rangle_P
+ \simeq1+\mathrm{i}\langle\phi\rangle_P-\frac12\langle\phi^2\rangle_P,
+\]
+所以轴上强度比
+\[
+ \boxed{\mathcal S\simeq1-[\langle\phi^2\rangle_P-\langle\phi\rangle_P^2]}.
+\]
+共同相位从方差中抵消。这是围绕指定理想像点的二阶近似，须让去掉平均值后的相位足够小。若波前含线性倾斜，固定轴上点的强度会降低，但把观察点移到新峰中心后即可补偿；若含二次曲率，则需移动像面或改变聚焦条件。
+
+\begin{statementwithdiagram}
+\begin{example}一维光瞳的小离焦容许量\hypertarget{edq-87}{}
+宽$a$的均匀一维孔径经焦距$f$的理想透镜聚焦。观察平面偏离后焦面$\delta$，$|\delta|\ll f$，忽略振幅传播因子的相对小变化。求轴上峰强相对该面理想相位补偿后峰强的二阶损失，并给出损失不超过5\%的近似离焦范围。
+\ExpansionDiagram{fig:dep-o3-defocus-q}{同一孔径在偏离焦面的屏上留下二次相位}{
+\draw[->](0,0)--(6,0)node[right]{$z$};\draw[<->,thick](.5,-1.4)--(.5,1.4);\draw[physMain](.5,1.2)--(4,0)--(5,-.34);\draw[physMain](.5,-1.2)--(4,0)--(5,.34);\draw[auxLine,dashed](4,-1)--(4,1)node[above]{$f$};\draw[physMain,thick](5,-1)--(5,1)node[above]{$f+\delta$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-87}{}
+图\ref{fig:dep-o3-defocus-q}中孔面到屏的近轴传播保留$kx^2/[2(f+\delta)]$，透镜原有相位为$-kx^2/(2f)$，故残余$\phi(x)=bx^2$，其中$b\simeq-k\delta/(2f^2)$。均匀区间$[-a/2,a/2]$的矩为
+\[
+ \langle x^2\rangle=\frac1a\int_{-a/2}^{a/2}x^2\dd x
+ =\frac1a\left[\frac{x^3}{3}\right]_{-a/2}^{a/2}=\frac{a^2}{12},
+\]
+\[
+ \langle x^4\rangle=\frac1a\int_{-a/2}^{a/2}x^4\dd x
+ =\frac1a\left[\frac{x^5}{5}\right]_{-a/2}^{a/2}=\frac{a^4}{80},
+ \quad \operatorname{Var}(x^2)=a^4\left(\frac1{80}-\frac1{144}\right)=\frac{a^4}{180}.
+\]
+于是
+\[
+ 1-\mathcal S\simeq\frac{b^2a^4}{180}
+ =\frac{k^2\delta^2a^4}{720f^4}.
+\]
+\ExpansionDiagram{fig:dep-o3-defocus-a}{去掉平均相位后的孔面相位仍呈弯曲，弯曲部分形成轴向失焦}{
+\draw[->](-2.5,0)--(2.5,0)node[right]{$x$};\draw[->](0,-1.8)--(0,1.8)node[above]{$\phi-\langle\phi\rangle$};\draw[physMain,thick,domain=-2:2,samples=100]plot(\x,{-.5*((\x)^2-4/3)});\node[above]at(-2,0){$-a/2$};\node[above]at(2,0){$a/2$};}
+图\ref{fig:dep-o3-defocus-a}表明影响峰强的是相位离散程度。要求上式不超过0.05，给
+\[
+ |\delta|\lesssim\frac{6f^2}{ka^2}=
+ \frac{3\lambda f^2}{\pi a^2}
+\]
+（空气中$k=2\pi/\lambda$）。边界对应的均方根相位约$\sqrt{0.05}$弧度，仍属小误差估计；若要求更精确的阈值，应对完整菲涅耳积分求强度。几何弥散斑和轴上波动峰强是不同描述，剩余波前误差可直接从相位差分布求出。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+相位误差以弧度计。全孔共同的常相移只转动轴上相量，峰强保持。当两半孔的相对相位趋于半周时，轴上等长相量趋于抵消，强度趋零；若两者的相位偏差一同趋零，合场回到理想峰值，强度比趋于一。
+\end{limitcheck}
+\begin{olympiadext}
+孔径两半振幅相同，相位分别为 $+\phi$ 和 $-\phi$。求峰强降为无相差值一半时的最小正 $\phi$。（提示：将两半孔给出的等长相量关于实轴对称画出，先求中央方向的合场长度，相对于同相合场归一化，见图~\ref{edition:variant:8-13}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.1,0)--(2.5,0)node[right]{$\operatorname{Re}E$};
+\draw[vecKin](0,0)--(38:1.7)node[right]{$Ae^{\mathrm{i}\phi}$};\draw[vecKin](0,0)--(-38:1.7)node[right]{$Ae^{-i\phi}$};
+\draw[auxLine](0:.56)arc(0:38:.56);\node at(18:.89){$\phi$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-13}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{本讲小结}
+\label{edition:sec:8-14}
+\begin{problem}
+从光斑形状能反推出哪种孔径尺度？
+\end{problem}
+\begin{solution}[]
+衍射场按孔面复振幅积分。距离展开保留孔面二次相位时得到菲涅耳积分，二次相位变化足够小时可用夫琅禾费积分。振幅的共同相位在单束强度中消失，孔间相对相位进入干涉项。
+
+均匀有限宽光栅的强度由单缝包络与阵列因子相乘。主峰落在单缝零点时出现缺级。瑞利判据比较峰位与首零，曲率判据考察两条等强线合成后中点的二阶导数。
+
+成像中的相干照明叠加场，互不相干的物点叠加强度。孔径形状、相位误差和照明权重分别改变点像与传递函数。
+\end{solution}
+\begin{limitcheck}
+首零角乘孔宽与波长同量纲。孔面与远场在互为傅里叶变量的两个方向上分别缩放。同一波长下若把整个孔等比缩小，水平和竖直方向的主瓣都随之变宽；当孔变成正方形时，两个方向上的首零间距相等，宽度之比归于一。
+\end{limitcheck}
+\begin{olympiadext}
+一矩形孔的水平首零间距是竖直首零间距的三倍，求孔的宽高比；再求绕光轴转 $90^\circ$ 后的结果。（提示：分别写出两个方向的全主瓣宽度，在屏上选同一比例尺，再把孔面的长边和短边互换，见图~\ref{edition:variant:8-14}，原图~\ref{fig:o3rectanglea}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-2.4,0)--(2.6,0)node[right]{$l_x$};\draw[axis](0,-1.5)--(0,1.7)node[above]{$l_y$};\draw[curve](-1.8,-.45)rectangle(1.8,.45);\node[above]at(0,1){首零边界};\node[below]at(1.8,-.5){$\lambda/a$};\node[left]at(0,.6){$\lambda/H$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-14}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:8-15}
+\begin{problem}
+同一屏上两种级次何时落到同一方向？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:o3fresnelcircle}\hypertarget{edq-88}{}
+均匀平面波正照半径$a$的圆孔，求距孔$L$的轴上菲涅耳场和强度。说明轴上为何可随孔径大小交替增强、减弱，并求孔中心与孔边的光程差怎样确定亮、暗条件。
+\Diagram{fig:o3fresnelcircleq}{孔内同心环带到轴上点的二次相位不同}{\draw[curve](0,0)ellipse(.5 and 1.6);\draw[guide](0,0)ellipse(.25 and .8);\fill(5,0)circle(1.5pt)node[right]{$P$};\draw[curve](0,1.6)--(5,0);\draw[curve](0,-1.6)--(5,0);\draw[guide](0,0)--(5,0);\node[above]at(2.5,.2){$L$};\node[below left]at(0,0){$O$};\node[above]at(0,1.6){$A$};\draw[<->](-.8,0)--(-.8,1.6)node[midway,left]{$a$};}
+\end{exercise}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:o3poisson}\hypertarget{edq-89}{}
+把上一题圆孔换为同半径不透明圆盘，仍以平面波正照。用互补原理求圆盘后轴上菲涅耳场，解释几何阴影中心的亮点及其模型条件。
+\Diagram{fig:o3poissonq}{圆盘遮挡几何直达光，边缘绕射仍到达轴上}{\draw[curve](0,0)ellipse(.45 and 1.5);\draw[physMain,very thick](0,-1.5)--(0,1.5);\draw[guide](0,1.5)--(5,0);\draw[guide](0,-1.5)--(5,0);\fill(5,0)circle(1.5pt)node[right]{$P$};\node[above]at(2.5,1.2){几何阴影内};}
+\end{exercise}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:o3babinet}\hypertarget{edq-90}{}
+同一平面内两互补孔径的透过函数满足$t_1(\xi,\eta)+t_2(\xi,\eta)=1$。推导两者远场的关系，说明细丝与同宽狭缝何时具有相同衍射强度。
+\Diagram{fig:o3babinetq}{细丝遮挡与同宽狭缝互补}{\begin{scope}[xshift=-2cm]\draw[curve](-1,-1.2)rectangle(1,1.2);\draw[physMain,very thick](0,-1.2)--(0,1.2);\node[below]at(0,-1.5){细丝};\end{scope}\begin{scope}[xshift=2cm]\draw[curve](-1,-1.2)--(-.15,-1.2)--(-.15,1.2)--(-1,1.2);\draw[curve](1,-1.2)--(.15,-1.2)--(.15,1.2)--(1,1.2);\node[below]at(0,-1.5){狭缝};\end{scope}}
+\end{exercise}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:o3phasehalves}\hypertarget{edq-91}{}
+宽$a$狭缝的上、下半缝照明振幅相同，但相位相差$\pi$。以缝中心为原点，取场$+U_0$于$0<\xi<a/2$、$-U_0$于$-a/2<\xi<0$。求远场强度和零点。
+\Diagram{fig:o3halvesq}{同一孔径两半具有反号复振幅}{\draw[curve](0,-1.5)rectangle(.7,1.5);\draw[curve](0,0)--(.7,0);\node[right]at(1,.8){$+U_0$};\node[right]at(1,-.8){$-U_0$};\node[left]at(0,0){$a$};}
+\end{exercise}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:o3sinusoidalphase}\hypertarget{edq-92}{}
+在近轴薄元件的标量模型中，无限宽相位光栅透过率为$t(x)=\exp[i\phi\cos(2\pi x/b)]$。设正入射，$\lambda/b\ll1$，忽略反射及各低级衍射束方向余弦的差别。定义第$m$级的傅里叶系数$c_m$，在$|\phi|\ll1$时求零级、正负一级振幅到所需阶，并验证这一模型中的功率守恒到二阶。
+\Diagram{fig:o3sinephaseq}{正弦相位调制不改变孔面振幅}{\draw[axis](0,0)--(5,0)node[right]{$x$};\draw[axis](0,-1.4)--(0,1.7)node[above]{相位};\draw[curve,domain=0:4.5,samples=100]plot(\x,{cos(240*\x)});\node[below]at(2.7,-1.4){周期$b$};}
+\end{exercise}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:o3camera}\hypertarget{edq-93}{}
+直径$D=50$ mm、焦距$f=200$ mm的理想圆孔成像系统在550 nm工作。求后焦面点像首暗环半径与瑞利角间隔，并与宽度同为50 mm的长直缝比较。
+\Diagram{fig:o3cameraq}{圆孔点像落在后焦面}{\OptAxis\draw[<->](1,-1.3)--(1,1.3);\draw[curve](5,-1.6)--(5,1.6);\draw[curve](1,1.2)--(5,0);\draw[curve](1,-1.2)--(5,0);\node[above]at(1,1.3){$D$};\node[above]at(5,1.6){焦面};}
+\end{exercise}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:o3missinggeneral}\hypertarget{edq-94}{}
+光栅周期与缝宽之比$b/a=p/q$，其中$p,q$为互素正整数且$p>q$。求缺级的全部整数主极大级次。
+\Diagram{fig:o3missinggeneralq}{缺级要求光栅主峰和单缝暗纹重合}{\draw[axis](-.3,0)--(5,0)node[right]{级次};\foreach\x in{0,1,2,3,4}{\draw[curve](\x,0)--(\x,1);}\draw[guide](0,1.8)..controls(2,2.5)and(3,.1)..(4.5,0);\node[right]at(4.5,1.6){包络零点};}
+\end{exercise}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:o3exposure}\hypertarget{edq-95}{}
+双缝中一缝被振动镜调制相位$\phi(t)=\phi_a\cos\Omega t$。给出长曝光干涉可见度的积分表达式，并在$\phi_a\ll1$时求二阶近似。
+\Diagram{fig:o3exposureq}{一臂相位作周期调制}{\draw[->](0,.8)--(4.5,.8);\draw[->](0,-.3)--(4.5,-.3);\draw[physMain,very thick](2,-.8)--(2,.2);\draw[<->](1.7,-1.3)--(2.3,-1.3);\node[below]at(2,-1.5){振动元件};}
+\end{exercise}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:o3gratingorderoverlap}\hypertarget{edq-96}{}
+光栅中波长$\lambda_1$的$m$级与波长$\lambda_2$的$(m+1)$级方向重合。求两波长关系，说明增加$N$能否分开这种重级。
+\Diagram{fig:o3overlapq}{不同波长、不同级次可以具有同一出射角}{\draw[curve](0,-1.2)--(0,1.2);\draw[axis](0,0)--(3.7,1.6)node[right]{共同方向};\draw[guide](0,0)--(4,0);\node[above]at(1.9,1.8){$m\lambda_1=(m+1)\lambda_2$};}
+\end{exercise}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:o3illumination}\hypertarget{edq-97}{}
+总周期数$N$的光栅只有中间$N/2$条被均匀照亮，其余无光。求实际分辨率和主峰宽度相对全部照明的变化，讨论保持总入射功率与保持每缝照明两种条件。
+\Diagram{fig:o3illumq}{实体缝数与实际照明缝数不同}{\draw[curve](0,-.6)rectangle(5,.8);\foreach\x in{.25,.75,1.25,1.75,2.25,2.75,3.25,3.75,4.25,4.75}{\draw[curve](\x,-.6)--(\x,.8);}\draw[guide](1.25,-1)--(1.25,1.2);\draw[guide](3.75,-1)--(3.75,1.2);\node[above]at(2.5,1.2){照明区域};}
+\end{exercise}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:o3tiltblaze}\hypertarget{edq-98}{}
+反射闪耀光栅的入射方向相对宏观外法线与出射方向分居两侧，角度大小为$i,\theta$。小面法线相对宏观法线倾角$\alpha$。写出小面镜面条件和光栅相长条件，由入射与出射方向确定正负号。
+\Diagram{fig:o3tiltblazeq}{入射与出射分居法线两侧，采用角度大小约定}{\draw[curve](-2.5,0)--(2.5,0);\draw[guide](0,0)--(0,2.7);\draw[->](-1.5,2.1)--(0,0);\draw[->](0,0)--(2,1.7);\draw[guide](0,0)--(.6,2.6);\node[above]at(.6,2.6){小面法线};\node[left]at(-.7,1.3){$i$};\node[right]at(1,1){$\theta$};}
+\end{exercise}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:o3farfield}\hypertarget{edq-99}{}
+宽$a=0.2$ mm的缝受$\lambda=500$ nm平面波照射，屏距$L=1$ m。估计菲涅耳数，求首暗纹位置，并说明把宽度加倍对近似条件与主瓣宽度的影响。
+\Diagram{fig:o3farq}{有限宽缝到远屏的几何尺度}{\draw[curve](0,-1.2)--(0,-.2);\draw[curve](0,.2)--(0,1.2);\draw[curve](5,-1.5)--(5,1.8);\draw[guide](0,0)--(5,0);\node[above]at(2.5,0){$L$};\node[left]at(0,0){$a$};}
+\end{exercise}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:o3energy}\hypertarget{edq-100}{}
+均匀平面波照亮单缝，缝宽由$a$增到$2a$。为何轴上强度增为4倍，总透过功率却只增为2倍？用积分说明。
+\Diagram{fig:o3energyq}{缝宽变化，孔面单位面积照明保持不变}{\draw[curve](0,-1)rectangle(.6,1);\draw[curve](3,-1)rectangle(4.2,1);\node[below]at(.3,-1){$a$};\node[below]at(3.6,-1){$2a$};\draw[->](1,0)--(2.6,0);}
+\end{exercise}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:o3oblique}\hypertarget{edq-101}{}
+周期$b$的透射光栅受入射角$i$的平面波照射，入射和出射横向波矢分别为$k\sin i$、$k\sin\theta$。推导光栅方程和同级角色散，并讨论入射角是否直接改变$mN$。
+\Diagram{fig:o3obliqueq}{斜入射与出射的横向波矢投影}{\draw[curve](-2,0)--(2,0);\draw[guide](0,-1.7)--(0,2.2);\draw[->](-1.2,-1.7)--(0,0);\draw[->](0,0)--(1.7,2.1);\node[left]at(-.6,-1){$i$};\node[right]at(.9,1.1){$\theta$};}
+\end{exercise}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:o3defocus}\hypertarget{edq-102}{}
+在夫琅禾费装置中，观察屏偏离透镜后焦面。为什么衍射场重新出现孔径二次相位？以一维自由传播说明保留哪些项。
+\Diagram{fig:o3defocusq}{焦面前后不同观察平面}{\OptAxis\draw[<->](1.5,-1.5)--(1.5,1.5);\draw[guide](4,-1.7)--(4,1.7);\draw[curve](5,-1.7)--(5,1.7);\node[above]at(4,1.7){焦面};\node[above]at(5,2.2){偏移屏};}
+\end{exercise}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:o3aperturephase}\hypertarget{edq-103}{}
+两条相同狭缝中心间隔$b$，在一条缝前加入均匀相位片$\phi_0$。求衍射分布；若$\phi_0=\pi$，轴上是否仍有中央主极大？
+\Diagram{fig:o3phaseq}{相位片只改变一缝整体相位，不改变其宽度}{\begin{scope}[yscale=.75]\draw[curve](0,-1.2)rectangle(.4,-.4);\draw[curve](0,.4)rectangle(.4,1.2);\draw[physMain,very thick](-.2,.4)--(-.2,1.2);\node[left]at(-.2,.8){$\phi_0$};\draw[axis](.8,0)--(4,0)node[right]{远场};\end{scope}}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+给定级次乘相应的波长有长度量纲，除以光栅周期便是无量纲的出射方向余弦。两种波长若有各自的整数级次使这两个长度相等，主峰沿相同方向出射；将周期减小到与该长度相等时，两条谱线共同趋于掠射方向。
+\end{limitcheck}
+\begin{olympiadext}
+光栅受到 $450\,\mathrm{nm}$ 和 $600\,\mathrm{nm}$ 两种光照明，求第一个非零重合级次及能出现该方向的最小周期。（提示：先解两个整数的比例，然后应用方向余弦的范围，从最小的正整数对开始，并区别掠射方向与非掠射方向，见图~\ref{edition:variant:8-15}，原图~\ref{fig:o3overlapq}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[curve](0,-1.2)--(0,1.2);\draw[axis](0,0)--(3.7,1.6)node[right]{共同方向};\draw[guide](0,0)--(4,0);\node[above]at(1.9,1.8){$m\lambda_1=(m+1)\lambda_2$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-15}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习解答}
+\label{edition:sec:8-16}
+\begin{problem}
+互补孔的轴外衍射与中心光束有何关系？
+\end{problem}
+\begin{solution}[]
+
+\begin{solution}\hypertarget{eda-88}{}
+\textbf{练习\ref{ex:o3fresnelcircle}}\quad
+图\ref{fig:o3fresnelcircleq}中，平面波正入射使孔面各点同相。光从边点 $A$ 比从中心 $O$ 到观察点 $P$ 多走 $AP-OP=\sqrt{L^2+a^2}-L\simeq a^2/(2L)$。在半径 $r$ 处，这个附加光程为 $r^2/(2L)$，故轴上叠加应取
+\[
+ U(P)=\frac{U_0\ee^{ikL}}{i\lambda L}
+ 2\pi\int_0^a r\ee^{ikr^2/(2L)}\dd r.
+\]
+令$q=kr^2/(2L)$，$r\dd r=(L/k)\dd q$，上下限变为$0,\phi_a$，其中$\phi_a=\pi a^2/(\lambda L)$。因此
+\[
+ \int_0^a r\ee^{ikr^2/(2L)}\dd r
+ =\frac Lk\int_0^{\phi_a}\ee^{iq}\dd q
+ =\frac Lk\left[\frac{\ee^{iq}}i\right]_0^{\phi_a}
+ =\frac{L}{ik}(\ee^{i\phi_a}-1).
+\]
+代回传播前因子，并用$k\lambda=2\pi$，得$U(P)=U_0\ee^{ikL}[1-\ee^{i\phi_a}]$。所以相对无遮挡平面波强度
+\[
+ I(P)/I_0=4\sin^2(\phi_a/2).
+\]
+\Diagram{fig:o3fresnelcirclea}{轴上强度按边缘二次相位振荡}{\draw[axis](0,0)--(6.8,0)node[right]{$\phi_a$};\draw[axis](0,0)--(0,2.8)node[above]{$I/I_0$};\draw[curve,domain=0:6.283,samples=110]plot(\x,{2.3*sin((\x/2) r)^2});\node[left]at(0,2.3){$4$};\node[below]at(3.1416,0){$\pi$};\node[below]at(6.283,0){$2\pi$};}
+图\ref{fig:o3fresnelcirclea}在$\phi_a\ll1$时$I/I_0\simeq\phi_a^2\propto a^4$，恢复远场轴上强度正比面积平方。当边缘光程差为 $(2j+1)\lambda/2$ 时，$\phi_a=(2j+1)\pi$，轴上为亮极大；光程差为 $j\lambda$ 时，$\phi_a=2j\pi$，轴上为零。相邻半波带的 $r^2$ 增量相同，因而面积相同，在这一近似下它们对轴上场的贡献等大反向。积分仍要求近轴、孔径远大于波长；该近似适用于满足相位截断条件的有限孔径；令 $a$ 无界时应从完整传播积分重新取极限。
+\end{solution}
+
+\begin{solution}\hypertarget{eda-89}{}
+\textbf{练习\ref{ex:o3poisson}}\quad
+图\ref{fig:o3poissonq}圆盘与圆孔互补，标量场线性给$U_{\rm disk}+U_{\rm hole}=U_{\rm free}$。上一题$U_{\rm hole}=U_{\rm free}(1-\ee^{i\phi_a})$，所以$U_{\rm disk}=U_{\rm free}\ee^{i\phi_a}$，轴上强度$I_{\rm disk}=I_0$。
+\Diagram{fig:o3poissona}{轴上边缘环带的相位相同，形成阴影中央亮点}{\draw[curve](0,0)circle(1.5);\fill(0,0)circle(3pt);\foreach\a in{0,60,120,180,240,300}{\draw[guide]({1.5*cos(\a)},{1.5*sin(\a)})--(0,0);}\node[below]at(0,-1.9){观察屏中心示意};}
+图\ref{fig:o3poissona}的中心亮点由圆周边缘到轴上等相位的衍射波叠加形成。实际有限尺寸光源、盘边误差、非轴对准和有限照明会降低或展宽亮点；理想强度结论限于轴上；阴影区其余位置仍可很暗，总透过功率也因圆盘遮挡而减小。
+\end{solution}
+
+\begin{solution}\hypertarget{eda-90}{}
+\textbf{练习\ref{ex:o3babinet}}\quad
+图\ref{fig:o3babinetq}由衍射积分线性，$U_1+U_2=U_{\rm free}$。理想无限平面波的无遮挡远场只在前向方向有集中分量，因此离开前向时$U_2=-U_1$、$|U_2|^2=|U_1|^2$。
+\Diagram{fig:o3babineta}{轴外两复场等大反相，强度相同}{\draw[axis](0,0)--(2.4,0)node[right]{$U_1$};\draw[axis](0,0)--(-2.4,0)node[left]{$U_2$};\node[above]at(0,1){轴外$U_{\rm free}=0$};}
+所以细丝轴外暗纹可按同宽单缝公式测其宽度，如图\ref{fig:o3babineta}。但中央透过背景、有限照明包络和物体附近矢量边界场不相同，总透过功率应由各自孔面上的入射能流计算。原理适用于相同入射波和标量孔径模型。
+\end{solution}
+
+\begin{solution}\hypertarget{eda-91}{}
+\textbf{练习\ref{ex:o3phasehalves}}\quad
+图\ref{fig:o3halvesq}中上下半缝的场符号相反。以$q=k\sin\theta$，分别作两个定积分：
+\begin{align*}
+ F(q)/U_0&=\int_0^{a/2}\ee^{-iq\xi}\dd\xi
+ -\int_{-a/2}^0\ee^{-iq\xi}\dd\xi\\
+ &=\left[\frac{\ee^{-iq\xi}}{-iq}\right]_0^{a/2}
+ -\left[\frac{\ee^{-iq\xi}}{-iq}\right]_{-a/2}^0\\
+ &=\frac{1-\ee^{-iqa/2}}{iq}
+ -\frac{\ee^{iqa/2}-1}{iq}\\
+ &=\frac{2-2\cos(qa/2)}{iq}
+ =-\frac{2i}{q}[1-\cos(qa/2)].
+\end{align*}
+故$I\propto4U_0^2[1-\cos(qa/2)]^2/q^2$。由于孔面场是实奇函数，远场为纯虚奇函数，也可由积分对称性预先判断。
+\Diagram{fig:o3halvesa}{轴上因两半相消为暗，光能分到两侧瓣}{\draw[axis](-3.5,0)--(3.7,0)node[right]{$qa/2$};\draw[axis](0,0)--(0,2.7)node[above]{相对强度};\draw[curve,domain=-8:-.01,samples=180]plot({\x/2.5},{3.8*(1-cos(\x r))^2/(\x*\x)});\draw[curve,domain=.01:8,samples=180]plot({\x/2.5},{3.8*(1-cos(\x r))^2/(\x*\x)});\node[below]at(0,0){$0$};\node[below]at(2.51327,0){$2\pi$};\node[below]at(-2.51327,0){$-2\pi$};}
+图\ref{fig:o3halvesa}的轴上值由极限给出。展开$1-\cos(qa/2)=q^2a^2/8+O(q^4)$，得到$F\simeq-iU_0qa^2/4\to0$。对$q\ne0$，其他零点要求$qa/2=2m\pi$，即$a\sin\theta=2m\lambda$，$m\ne0$。
+
+令$u=qa/4$，可写成$F=-iU_0a\sin^2u/u$。首个正旁瓣在$0<u<\pi$内，场模正比$\sin^2u/u$。用商法则，
+\[
+ \frac{\dd}{\dd u}\frac{\sin^2u}{u}
+ =\frac{2u\sin u\cos u-\sin^2u}{u^2}.
+\]
+内点$\sin u\ne0$，驻值方程为$2u\cos u=\sin u$，即$\tan u=2u$；取该区间的非零根。相位片没有改变孔面强度，按帕塞瓦尔关系总远场功率保持不变，原中央能量转移到两侧。
+\end{solution}
+
+\begin{solution}\hypertarget{eda-92}{}
+\textbf{练习\ref{ex:o3sinusoidalphase}}\quad
+图\ref{fig:o3sinephaseq}的周期函数展开为$t=\sum_mc_m\ee^{i2\pi mx/b}$，系数为
+\[
+ c_m=\frac1b\int_0^bt(x)\ee^{-i2\pi mx/b}\dd x.
+\]
+令$u=2\pi x/b$，弱调制展开为$t\simeq1+i\phi\cos u-\phi^2\cos^2u/2$。
+\Diagram{fig:o3sinephasea}{弱相位光栅把少量零级功率转入两侧一级}{\draw[axis](-2.5,0)--(2.7,0)node[right]{$m$};\draw[physMain,very thick](0,0)--(0,2.4);\draw[physMain,very thick](-1.5,0)--(-1.5,.6);\draw[physMain,very thick](1.5,0)--(1.5,.6);\node[below]at(-1.5,0){$-1$};\node[below]at(1.5,0){$1$};}
+用$\cos u=(\ee^{iu}+\ee^{-iu})/2$和$\cos^2u=(1+\cos2u)/2$，逐项收集指数函数：
+\[
+ t=1-\frac{\phi^2}{4}
+ +\frac{\mathrm{i}\phi}{2}(\ee^{iu}+\ee^{-iu})
+ -\frac{\phi^2}{8}(\ee^{2iu}+\ee^{-2iu})+O(\phi^3).
+\]
+因此$c_0=1-\phi^2/4+O(\phi^4)$，$c_{\pm1}=i\phi/2+O(\phi^3)$；
+二级振幅虽为$O(\phi^2)$，其功率仅从四阶起算。在题设的近轴归一化下，图\ref{fig:o3sinephasea}中三束的功率份额分别为
+\[
+ \eta_0=|c_0|^2=1-\frac{\phi^2}{2}+O(\phi^4),\qquad
+ \eta_{\pm1}=|c_{\pm1}|^2=\frac{\phi^2}{4}+O(\phi^4).
+\]
+相加得到$\eta_0+\eta_{+1}+\eta_{-1}=1+O(\phi^4)$，即守恒到二阶。
+图中竖线只标示三束分配，不按小参数的真实比例绘制；弱调制时一级功率远小于零级。
+
+传播角满足$\sin\theta_m=m\lambda/b$，题设保证所保留的一级为近轴传播波。
+若衍射角较大，以电场幅值计量时法向能流还含方向余弦因子；求远场输出功率时对传播级次求和。
+大角度情形的能流分配应由实际边界条件和各级传播方向确定。孔面恒模条件$|t|=1$给出傅里叶系数的平方和，却不足以单独确定这些法向能流。相位调制较大时，还须保留更多衍射级。
+\end{solution}
+
+\begin{solution}\hypertarget{eda-93}{}
+\textbf{练习\ref{ex:o3camera}}\quad
+图\ref{fig:o3cameraq}圆孔首暗角$\theta_0\simeq1.22\lambda/D=1.342\times10^{-5}$弧度，焦面半径$\rho_0=f\theta_0\simeq2.684\,\mu\mathrm m$。
+\Diagram{fig:o3cameraa}{圆孔圆斑半径与长缝单方向宽度使用不同系数}{\draw[curve](-1.5,0)circle(.7);\draw[curve](1.5,-1)--(1.5,1);\draw[curve](2.1,-1)--(2.1,1);\node[below]at(-1.5,-1.3){圆孔};\node[below]at(1.8,-1.3){长缝};}
+同宽长缝首暗角$\lambda/a=1.10\times10^{-5}$弧度，焦面半宽为$2.20\,\mu\mathrm m$。图\ref{fig:o3cameraa}比较的都是中心到首零，圆孔有1.22因子，长缝没有。两者通光面积、二维像形和旁瓣分布不同，其主瓣、旁瓣与通光量可分别比较。
+\end{solution}
+
+\begin{solution}\hypertarget{eda-94}{}
+\textbf{练习\ref{ex:o3missinggeneral}}\quad
+图\ref{fig:o3missinggeneralq}重合条件$b\sin\theta=m\lambda$、$a\sin\theta=s\lambda$，$s\ne0$。相除$m/s=p/q$，所以$q m=p s$。由$p,q$互素，$m=kp,s=kq$，$k$为非零整数。
+\Diagram{fig:o3missinggenerala}{最先缺掉的正级次为$p$，随后为其整数倍}{\draw[axis](0,0)--(6.7,0)node[right]{$m$};\foreach\x in{1,2,3,4,5,6}{\draw[curve](\x,0)--(\x,.8);}\foreach\x in{3,6}{\draw[physMain,thick](\x-.2,.5)--(\x+.2,.9);\draw[physMain,thick](\x-.2,.9)--(\x+.2,.5);}\node[above]at(3,1.2){例$p=3$};}
+故缺级为$\pm p,\pm2p,\ldots$，前提这些级次本来可传播。图\ref{fig:o3missinggenerala}显示$p=3$例。若$b/a$为无理数，理想精确模型没有完全重合的非零级次，但可能有非常接近的弱主峰，实验上是否可见还取决于包络和动态范围。
+\end{solution}
+
+\begin{solution}\hypertarget{eda-95}{}
+\textbf{练习\ref{ex:o3exposure}}\quad
+图\ref{fig:o3exposureq}中两束等强，固定屏点的瞬时强度为$2I_1[1+\cos(\delta_0+\phi_a\cos\Omega t)]$。长曝光覆盖许多周期，可将时间平均改成对$u=\Omega t$的周期平均，
+\[
+ G=\frac1{2\pi}\int_0^{2\pi}\ee^{i\phi_a\cos u}\dd u=J_0(\phi_a).
+\]
+虚部为零，因为$u$与$u+\pi$的正弦项相反；实部保留。平均强度为$2I_1[1+J_0(\phi_a)\cos\delta_0]$，可见度是$|J_0(\phi_a)|$。
+\Diagram{fig:o3exposurea}{小幅调制的平均相量比单位长度缩短}{\draw[curve](0,0)circle(1.4);\draw[axis](0,0)--(1.4,0);\draw[guide](0,0)--(1.2,.72);\draw[guide](0,0)--(1.2,-.72);\draw[very thick,->](0,0)--(1.15,0);\node[below]at(0,-1.8){平均相量沿实轴};}
+图\ref{fig:o3exposurea}表示相量绕静态相位来回摆动后的平均。使用例\ref{ex:o3circular}已从角积分推导的$J_0$级数，分别取$j=0,1,2$项，得到
+\[
+ J_0(\phi_a)=1-\frac{\phi_a^2}{4}+\frac{\phi_a^4}{64}+\cdots.
+\]
+到二阶$\mathcal V\simeq1-\phi_a^2/4$。若振幅增大使$J_0$越过零点，条纹先消失再出现，且亮暗相位翻转$\pi$；大振幅时改用完整表达式求可见度。相位方差虽为$\phi_a^2/2$，其分布并非高斯，直接套高斯相位噪声公式只会在最低非平凡阶巧合一致。短曝光还应保留实际起始相位和曝光区间。
+\end{solution}
+
+\begin{solution}\hypertarget{eda-96}{}
+\textbf{练习\ref{ex:o3gratingorderoverlap}}\quad
+图\ref{fig:o3overlapq}同角要求$b\sin\theta=m\lambda_1=(m+1)\lambda_2$，所以$\lambda_2=m\lambda_1/(m+1)$。两个理想峰中心完全重合，即使$N$增大、各峰变窄，也不会产生角位置分离。
+\Diagram{fig:o3overlapa}{同中心的两峰变窄后仍重叠，需要级次筛选或额外色散}{\draw[axis](-2.3,0)--(2.5,0)node[right]{$\theta-\theta_0$};\draw[curve,domain=-2:2,samples=100]plot(\x,{2.2*exp(-4*\x*\x)});\draw[guide,domain=-2:2,samples=100]plot(\x,{1.5*exp(-8*\x*\x)});}
+图\ref{fig:o3overlapa}展示了不同级完全重叠时的角色散简并。可用滤光片限制输入谱段，或用棱镜等另一色散方向交叉分散。若两波长的单孔包络不同，强度可不同，分离两条未知谱线还需要另一个独立读数。
+\end{solution}
+
+\begin{solution}\hypertarget{eda-97}{}
+\textbf{练习\ref{ex:o3illumination}}\quad
+图\ref{fig:o3illumq}实际相干求和只有$N_{\rm eff}=N/2$项，首零角半宽变为原来2倍，瑞利分辨率$mN/2$。计算应采用实际受到相干照明的条数。
+\Diagram{fig:o3illuma}{缩小照明宽度加宽主峰；纵轴高度取决于功率约束}{\draw[axis](-2.5,0)--(2.7,0)node[right]{角偏移};\draw[curve,domain=-2.3:2.3,samples=100]plot(\x,{2.3*exp(-4*\x*\x)});\draw[guide,domain=-2.3:2.3,samples=100]plot(\x,{1.15*exp(-\x*\x)});}
+若每缝场不变，主峰强度按项数平方降为1/4，总透过功率降为1/2；若把原总功率集中到半数缝，每缝强度加倍，则主峰降为1/2，总功率不变。图\ref{fig:o3illuma}采用后一种归一化示意。角宽结论不受这两种整体振幅标定的影响。
+\end{solution}
+
+\begin{solution}\hypertarget{eda-98}{}
+\textbf{练习\ref{ex:o3tiltblaze}}\quad
+按图\ref{fig:o3tiltblazeq}，从表面指向光源的方向角为$-i$，出射为$+\theta$。镜面法线平分二者，故$\theta-i=2\alpha$。入射实际波矢沿向下向右，切向分量为$+k\sin i$；出射切向为$+k\sin\theta$，所以相长条件可取$b(\sin\theta-\sin i)=m\lambda$。
+\Diagram{fig:o3tiltblazea}{以实际波矢切向分量之差确定级次，法线平分反向入射与出射}{\draw[axis](-2.2,0)--(2.8,0)node[right]{切向};\draw[axis](0,0)--(1.4,2)node[right]{$\vct k_o$};\draw[axis](-1.6,2)--(0,0)node[midway,left]{$\vct k_i$};\draw[guide](0,0)--(.4,2.6);}
+联立$\theta=i+2\alpha$，得$\lambda_B=b[\sin(i+2\alpha)-\sin i]/m$。正常入射恢复$b\sin2\alpha/m$。图\ref{fig:o3tiltblazea}的角度约定不同于有些把入射与出射都按波矢同侧有向角定义的写法；公式应从图中切向波矢推得，两项的符号由有向切线确定。
+\end{solution}
+
+\begin{solution}\hypertarget{eda-99}{}
+\textbf{练习\ref{ex:o3farfield}}\quad
+用全宽定义估计数$F_a=a^2/(\lambda L)=.08$；若以半宽定义，数值为.02。图\ref{fig:o3farq}孔边相对中心的二次相位是$\pi a^2/(4\lambda L)=.0628$弧度，足够小，夫琅禾费近似合理。
+\Diagram{fig:o3fara}{宽缝使主瓣缩窄，同时加大被省略的二次相位}{\draw[axis](-2.7,0)--(2.9,0)node[right]{$x$};\draw[curve](-2,0)..controls(-.7,2.8)and(.7,2.8)..(2,0);\draw[guide](-1,0)..controls(-.4,2.8)and(.4,2.8)..(1,0);\node[above]at(0,2.4){$a$与$2a$示意};}
+首暗纹$\sin\theta=\lambda/a=.0025$，屏坐标$x=L\tan\theta\simeq2.5$ mm。宽度加倍后首暗纹约1.25 mm，但菲涅耳数增为4倍，二次相位.251弧度，远场近似精度下降。图\ref{fig:o3fara}只比较主瓣宽度；若孔面照明强度固定，轴上强度还会增加，绝对轴上光强由实际照明和孔径共同决定。
+\end{solution}
+
+\begin{solution}\hypertarget{eda-100}{}
+\textbf{练习\ref{ex:o3energy}}\quad
+图\ref{fig:o3energyq}中，孔面场强固定，轴上各点同相，所以$U(0)\propto a$、$I(0)\propto a^2$。设一维孔函数$g(\xi)=1$于$|\xi|<a/2$，其他为零，其傅里叶变换$F(q)=a\operatorname{sinc}(qa/2)$。帕塞瓦尔关系给
+\[
+ \int_{-\infty}^{\infty}|F(q)|^2\frac{\dd q}{2\pi}
+ =\int_{-\infty}^{\infty}|g(\xi)|^2\dd\xi=a.
+\]
+令$u=qa/2$，得到$\int_{-\infty}^{\infty}\operatorname{sinc}^2u\dd u=\pi$，也明确了所用积分常数。
+\Diagram{fig:o3energya}{同一照明下的准确单缝强度；宽度加倍使轴上峰高增为4倍}{
+\draw[axis](-3.1,0)--(3.3,0)node[right]{$u$};
+\draw[axis](0,0)--(0,2.65)node[above]{$I/I_a(0)$};
+\draw[curve] plot[domain=-2.8:2.8,samples=121] ({\x},{0.58*(abs(\x)<.0001 ? 1 : sin(deg(1*2.5*\x))/(1*2.5*\x))^2});
+\draw[physMain,very thick] plot[domain=-2.8:2.8,samples=121] ({\x},{2.32*(abs(\x)<.0001 ? 1 : sin(deg(2*2.5*\x))/(2*2.5*\x))^2});
+\node[left]at(0,.58){$1$};\node[left]at(0,2.32){$4$};
+\node[right]at(1.4,1.5){细线：$a$};\node[right]at(1.4,1.1){粗线：$2a$};
+\node[below]at(0,-.5){$u=\pi ax/(\lambda L)$};
+}
+图\ref{fig:o3energya}比较同一照明强度下的两个孔宽。屏上近轴强度写成$I(x)=Ca^2\operatorname{sinc}^2[\pi ax/(\lambda L)]$，于是
+\begin{align*}
+ \int I(x)\dd x
+ &=Ca^2\frac{\lambda L}{\pi a}
+ \int\operatorname{sinc}^2u\dd u\\
+ &=C\lambda La.
+\end{align*}
+因此$a\to2a$时峰高乘4、横向尺度减半、积分功率乘2。图中两条曲线按sinc平方绘制，旁瓣也参与上述全平面积分。对有限高度的矩形孔，还要沿另一屏坐标积分，最终功率正比真实孔面积。此守恒关系以同一入射场强、同一无损传播条件为前提；若固定的是总入射功率，孔面振幅就应随孔宽重新归一化。
+\end{solution}
+
+\begin{solution}\hypertarget{eda-101}{}
+\textbf{练习\ref{ex:o3oblique}}\quad
+图\ref{fig:o3obliqueq}沿孔径横坐标相邻周期的净相位差为$kb(\sin i-\sin\theta)$。相长条件取整数级次约定为$b(\sin\theta-\sin i)=m\lambda$。固定$i$，微分得到$\dd\theta/\dd\lambda=m/(b\cos\theta)$。
+\Diagram{fig:o3obliquea}{首零角宽与谱线位移共享同一投影因子}{\draw[axis](0,0)--(4.6,0)node[right]{$\theta$};\draw[curve](1,0)..controls(1.6,2.6)and(1.8,2.6)..(2.4,0);\draw[guide](2,0)..controls(2.6,2.6)and(2.8,2.6)..(3.4,0);\node[below]at(2.3,-.3){$\Delta\theta$};}
+首零半宽仍为$\lambda/(Nb\cos\theta)$，两式之比使投影因子消去，故按瑞利判据仍有$\lambda/\Delta\lambda=mN$。图\ref{fig:o3obliquea}表示在固定级次、固定实际被照亮缝数时的比较。斜入射会改变足迹宽度、可传播级次和效率，所以在固定入射束截面条件下，$N$本身可能改变。
+\end{solution}
+
+\begin{solution}\hypertarget{eda-102}{}
+\textbf{练习\ref{ex:o3defocus}}\quad
+图~\ref{fig:o3defocusq}中，令透镜前孔面场为 $U_A(\xi)$。薄透镜与从透镜到屏的传播分别给出相位因子
+\[
+ \exp\!\left(-\frac{ik\xi^2}{2f}\right),\qquad
+ \exp\!\left(\frac{ik(x-\xi)^2}{2L}\right).
+\]
+将两因子相乘，把平方项按 $x^2$、$x\xi$ 和 $\xi^2$ 分组，得到
+\[
+ U(x,L)=C_L\ee^{ikx^2/(2L)}\int U_A(\xi)
+ \ee^{\frac{ik\xi^2}{2}(1/L-1/f)}\ee^{-ikx\xi/L}\dd\xi.
+\]
+前因子中的 $\exp[ikx^2/(2L)]$ 在单点场取模平方时消失。积分内的二次相位随 $\xi$ 改变，决定各面元相加时的相对相位。
+\Diagram{fig:o3defocusa}{只有$L=f$时二次相位恰好抵消}{\begin{scope}[yscale=.85]\draw[axis](-2.2,0)--(2.4,0)node[right]{$\xi$};\draw[axis](0,-1.5)--(0,2)node[above]{残余相位};\draw[curve,domain=-1.8:1.8,samples=100]plot(\x,{.4*\x*\x});\draw[guide,domain=-1.8:1.8,samples=100]plot(\x,{-.3*\x*\x});\node[right]at(1.8,1.3){$L<f$};\node[right]at(1.8,-1){$L>f$};\end{scope}}
+图\ref{fig:o3defocusa}中$L=f$时二次项准确抵消，远场成为孔函数在$q=kx/f$处的傅里叶变换。若$L=f+\Delta L$，则$1/L-1/f=-\Delta L/[f(f+\Delta L)]\simeq-\Delta L/f^2$。以孔径全宽$a$、边缘$\xi=a/2$计，最大残余相位大小近似为
+\[
+ |\Delta\phi_{\rm edge}|\simeq\frac{k a^2|\Delta L|}{8f^2}.
+\]
+要求它远小于1，得到$|\Delta L|\ll8f^2/(ka^2)$。若改用半宽$a$记号，分母系数按全宽与半宽的换算改变。孔缘与孔心的相位差还含波长和相对孔径。仅有$|\Delta L|/f\ll1$只保证几何距离接近，并不保证孔内相位误差小。
+\end{solution}
+
+\begin{solution}\hypertarget{eda-103}{}
+\textbf{练习\ref{ex:o3aperturephase}}\quad
+取图\ref{fig:o3phaseq}两缝中心坐标为0和$b$，则$U=U_a[1+\ee^{i(\phi_0-kb\sin\theta)}]$，故$I=4I_a(0)\operatorname{sinc}^2\beta\cos^2[(\phi_0-kb\sin\theta)/2]$。
+\Diagram{fig:o3phasea}{附加$\pi$相位把轴上两缝相量变为反向}{\draw[->,thick](0,0)--(2,0)node[right]{$A$};\draw[->,thick](0,0)--(-2,0)node[left]{$-A$};\node[above]at(0,.35){$\theta=0$};}
+在$\phi_0=\pi$时，图\ref{fig:o3phasea}轴上相消，强度为零。单缝包络仍以轴为中心，但干涉细纹平移半个周期；总强度的峰位还要结合阵列因子确定。若相位片有吸收，振幅失配会留下轴上残光。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+孔与遮片的复透射率之和为一。有限照明宽度增大时，无遮拦照明的中心峰变窄。把入射场增大到原来的两倍，两种互补孔径以及无遮拦光束的复场都同比增大；在无遮拦复场为零的方向，两个补图样的复场恰好反向。
+\end{limitcheck}
+\begin{olympiadext}
+在有限宽度均匀照明下，将一条细丝与同宽细缝作比较。选无遮拦照明的一个暗纹方向，求两种远场的强度比。（提示：将互补装置的复场相加，所得是无遮拦光束的复场，见图~\ref{edition:variant:8-16}，原图~\ref{fig:o3babineta}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.4,0)node[right]{$U_1$};\draw[axis](0,0)--(-2.4,0)node[left]{$U_2$};\node[above]at(0,1){轴外$U_{\rm free}=0$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-16}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+

@@ -1,0 +1,894 @@
+\chapter{相空间中的计数与占据分布}
+\input{original/occupation}
+\section{相空间与三种系综}
+\label{edition:sec:10-2}
+\begin{problem}
+热库足够大时为什么子系统温度几乎固定？
+\end{problem}
+\begin{solution}[推导]
+\subsection{从哈密顿流理解概率守恒}
+对$f$个正则坐标$q_i$和动量$p_i$，哈密顿方程为
+$\dot q_i=H_{p_i},\dot p_i=-H_{q_i}$。
+令$\xi=(q_1,\ldots,q_f,p_1,\ldots,p_f)$，则
+$\dot\xi=J\nabla H$，其中$J=\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)$。
+相空间速度散度
+$\nabla_\xi\cdot\dot\xi=\sum_i(H_{p_iq_i}-H_{q_ip_i})=0$，
+所以随流体积元保持不变。由概率连续方程
+$\partial_t\rho+\nabla_\xi\cdot(\rho\dot\xi)=0$，便得到刘维尔定理
+$\dd\rho/\dd t=0$。
+
+\Kfig{t04}{
+\draw[->](0,0)--(3.4,0)node[right]{$q$};\draw[->](0,0)--(0,2.1)node[above]{$p$};
+\draw[fill=PaleBlue](.5,.5)rectangle(1.2,1.2);
+\draw[fill=PaleGold](1.7,.3)--(2.4,.6)--(2.75,1.45)--(2.05,1.15)--cycle;
+\draw[->,DeepBlue](1.2,1.4)..controls(1.55,1.8)..(2.15,1.6);
+\node[align=left]at(5.5,1){形状可变\\相体积不变\\沿轨道概率密度不变};
+}{哈密顿流搬运概率密度；细粒化的系综熵并不因此增加。}
+图\ref{h2:fig:t04}中的体积保持与概率守恒意味着
+$S_{\rm fine}=-k\int\rho\ln\rho\,\dd\Gamma$保持不变，
+这里$\int\rho\,\dd\Gamma=1$且$\dd\Gamma$已用适当相元无量纲化。
+它与宏观不可逆熵增并不矛盾：粗粒化丢弃细节，或在碰撞理论中采用分子混沌假设后，
+才会得到玻尔兹曼$H$定理的单向演化；不能由刘维尔定理直接推出$\dot H<0$。
+对$N$个无内禀简并的全同经典粒子，
+$\dd\Gamma=\dd^{3N}q\,\dd^{3N}p/(N!h^{3N})$。
+固定位置的独立振子则没有可任意交换的粒子标签，不能照搬$N!$。
+
+\subsection{环境允许交换什么，就使用什么权重}
+孤立体系只允许处在能量壳$E\le H<E+\delta E$内。
+将壳内态数记为$W(E,V,N)$，而把壳内概率密度归一化，等概率分布给出$S=k\ln W$。
+累计相体积$\Phi(E)=\int_{H<E}\dd\Gamma$与态密度$g(E)=\partial_E\Phi$不同；
+窄壳近似$W\simeq g(E)\delta E$，不要把这三个对象用一个符号替代。
+壳有有限宽度时平均能量只近似等于下边界$E$。
+\Kspace{10\baselineskip}
+\begin{statementwithdiagram}
+\begin{example}[能量壳内等概率为何使熵最大]\hypertarget{edq-85}{}
+孤立体系的允许能量壳内共有$W$个微观态。
+仅给定壳内可达性与归一化条件$\sum_iP_i=1$，证明$S=-k\sum_iP_i\ln P_i$
+在等概率分布处取全局最大。说明若继续要求某个不同的平均能量，结论为何需要改变。
+\Kfig{e07q}{
+\draw[->](0,0)--(4,0)node[right]{微观态$i$};
+\draw[->](0,0)--(0,2.1)node[above]{$P_i$};
+\foreach \x/\y in{.5/.4,1.2/1.7,1.9/.7,2.6/1.1,3.3/.6}{\draw[fill=PaleBlue](\x-.18,0)rectangle(\x+.18,\y);}
+\node[align=left]at(5.8,1.2){允许态都在同一能量壳\\只固定总概率};
+}{壳内态概率尚未确定，不把个别态的能量另作约束。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-85}{}
+图\ref{h2:fig:e07q}中的$P_i$是无量纲概率。
+先用乘子法令
+$\partial_{P_i}[-\sum_jP_j\ln P_j-\lambda(\sum_jP_j-1)]=0$，
+得$P_i=\e^{-1-\lambda}=1/W$。
+仅这一步只得到驻点，还应证明它是全局最大。
+令$q_i=1/W$，有
+\[
+ S=k\ln W-kD(P\|q),\qquad
+ D(P\|q)=\sum_iP_i\ln(P_i/q_i)\ge0.
+\]
+非负性可由$\ln x\le x-1$或凸性得到，等号仅当所有$P_i=q_i$。
+因此$S_{\max}=k\ln W$，包括某些$P_i=0$的边界分布在内都不能超过它。
+\Kfig{e07s}{
+\draw[->](0,0)--(4,0)node[right]{$i$};\draw[->](0,0)--(0,2.1)node[above]{$P_i$};
+\foreach \x in{.5,1.2,1.9,2.6,3.3}{\draw[fill=PaleBlue](\x-.18,0)rectangle(\x+.18,1.2);}
+\draw[auxLine,dashed](0,1.2)--(3.7,1.2);\node[left]at(0,1.2){$1/W$};
+\node[align=left]at(6,1.1){$S_{\max}-S=kD$\\等概率唯一达到最大值};
+}{等概率将允许壳内的所有态同等对待，并具有全局最大熵。}
+图\ref{h2:fig:e07s}在连续表述下对应壳内相元密度$\rho=1/W$，
+其中$W=\int_{\rm shell}\dd\Gamma$已使用统一计数尺度；
+相对熵的同一证明仍成立。
+若能量壳宽度不为零，又额外指定与均匀分布不一致的精确平均能量，
+乘子法多出$-\beta\sum_iP_iE_i$，概率会带$\e^{-\beta E_i}$权重，
+不能继续声称所有态等概率。
+把能量壳中的微观态用同一计数尺度等权处理，是微正则系综的统计假设。在这一计数尺度下，只施加归一化约束的最大熵计算给出同样的均匀权重。
+\end{solution}
+
+
+体系与大热库弱耦合，总能量固定。给定体系微观态$i$，热库态数正比
+$\exp[S_b(E_{\rm tot}-E_i)/k]$。
+展开到一阶得到权重$\e^{-\beta E_i}$，
+归一化后的$P_i=\e^{-\beta E_i}/Z$，$\beta=1/(kT)$。
+若还可以交换粒子，热库熵多出$+\mu N_i/T$，
+权重变成$\e^{-\beta(E_i-\mu N_i)}$。因此
+\[
+ Z(T,V,N)=\sum_i\e^{-\beta E_i},\qquad
+ \Xi(T,V,\mu)=\sum_{N=0}^\infty\e^{\beta\mu N}Z(T,V,N).
+\]
+这两个求和都包括相应的态简并度；使用经典积分时要保留刚才的相元。
+由归一化概率直接计算平均量，得
+\[
+ \boxed{U=-\left(\frac{\partial\ln Z}{\partial\beta}\right)_{V,N},
+ \quad F=-kT\ln Z} .\]
+\[ S=k(\ln Z+\beta U),\quad
+ C_V=k\beta^2\bigl(\langle E^2\rangle-\langle E\rangle^2\bigr).
+\]
+其中$\partial_\beta P_i=-(E_i-U)P_i$，
+故$\partial_\beta U=-\sum_i E_i(E_i-U)P_i
+=-(\langle E^2\rangle-U^2)$。
+再乘$\dd\beta/\dd T=-1/(kT^2)$，即得$C_V$公式。
+它解释正则热容非负：加热响应等于平衡能量涨落的尺度。
+巨正则下$\Omega=-kT\ln\Xi$，在固定逸度$z=\e^{\beta\mu}$时
+$U=-(\partial_\beta\ln\Xi)_{z,V}$；
+固定$\mu$求同一偏导则得到$U-\mu\langle N\rangle$。
+这一区别会在量子气体计算中反复出现。
+\end{solution}
+\begin{limitcheck}
+$\delta E/C_{\rm bath}$ 具有温度量纲。若热容按粒子数增长，固定交换能量引起的温变在大热库中趋零。以子系统获得的能量为固定尺度，热库温度改变量在热容增长的极限中按其质量倒数减小；能量涨落相对于热库的平均能量可以很小，同时仍可与子系统交换有限能量。
+\end{limitcheck}
+\begin{olympiadext}
+材料的比热在选定温区近似不变，两热库均充分绝热，热量输入结束后各自达到均匀温度。相同材料、等温的两热库质量比为四，分别接受同样微小热量，温升之比怎样？（提示：比较微分热容，见图~\ref{edition:variant:10-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$C_{\rm bath}$};\draw[axis](0,0)--(0,1.65)node[above]{$|\Delta T|$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1/(1+4*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:10-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{态密度与经典配分函数}
+\label{edition:sec:10-3}
+\begin{problem}
+把动量态变为能量态时，态密度的根号来自哪里？
+\end{problem}
+\begin{solution}[推导]
+\subsection{先数相空间中的态，再加玻尔兹曼权重}
+边长为 $L$ 的立方盒采用周期性条件时，各笛卡尔动量分量的间距为$2\pi\hbar/L$，每个单粒子态在动量空间占
+$(2\pi\hbar)^3/V$。球壳半径$p$、厚度$\dd p$，包含的态数与
+$4\pi p^2\dd p$成正比；把$p$换成能量$\epsilon$便得到态密度。
+它是“每单位能量有多少态”，不是粒子占据概率，
+二者相乘后才能计算粒子数和平均能量。
+\Kspace{11\baselineskip}
+\begin{statementwithdiagram}
+\begin{example}[一、二、三维自由粒子的六种态密度]\hypertarget{edq-86}{}
+无内禀简并的自由粒子分别在长度$L$、面积$A$、体积$V$中运动。
+用周期边界条件求$\epsilon=p^2/(2m)$与超相对论色散$\epsilon=pc$的态密度。
+说明计数中如何包括正、负动量，以及二维超相对论结果的系数。
+\Kfig{e08q}{
+\draw[->](-1.7,0)--(1.9,0)node[right]{$p_x$};
+\draw[->](0,-1.5)--(0,1.8)node[above]{$p_y$};
+\draw[fill=PaleBlue,even odd rule](0,0)circle(1.2)(0,0)circle(.95);
+\draw[->,DeepBlue](0,0)--(.75,.75)node[midway,above left]{$p$};
+\draw[<->](1,0)--(1.2,0);\node[right]at(1.22,.25){$\dd p$};
+\node[align=left]at(4.8,.8){动量格点间距$2\pi\hbar/L_i$\\$g(\epsilon)\dd\epsilon=$壳内态数};
+}{二维动量圆环示意；高维改为球壳，一维则包括左右两个端点。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-86}{}
+图\ref{h2:fig:e08q}中每个态占的动量空间体积是
+$(2\pi\hbar)^d/\mathcal V_d$，$\mathcal V_d=L,A,V$。
+单位$(d-1)$维球面的面积为$S_0=2,S_1=2\pi,S_2=4\pi$。
+于是统一公式为
+\[
+ \boxed{g_d(\epsilon)=\frac{\mathcal V_dS_{d-1}}{(2\pi\hbar)^d}
+ p^{d-1}\frac{\dd p}{\dd\epsilon}}.
+\]
+一维的$S_0=2$已经包括$p>0$和$p<0$，不能再次乘二。
+非相对论色散下$\dd p/\dd\epsilon=m/p$，得
+\[
+\begin{array}{c|ccc}
+ d&1&2&3\\ \hline
+g_d(\epsilon)&
+ \dfrac{L}{\pi\hbar}\sqrt{\dfrac m{2\epsilon}}&
+ \dfrac{mA}{2\pi\hbar^2}&
+ \dfrac{V(2m)^{3/2}}{4\pi^2\hbar^3}\sqrt\epsilon
+\end{array}
+\]
+超相对论下$p=\epsilon/c$，故
+\[
+\begin{array}{c|ccc}
+ d&1&2&3\\ \hline
+g_d(\epsilon)&
+ \dfrac{L}{\pi\hbar c}&
+ \dfrac{A\epsilon}{2\pi\hbar^2c^2}&
+ \dfrac{V\epsilon^2}{2\pi^2\hbar^3c^3}
+\end{array}
+\]
+\Kfig{e08s}{
+\draw[->](0,0)--(4.1,0)node[right]{$\epsilon$};
+\draw[->](0,0)--(0,2.2)node[above]{$g_2(\epsilon)$};
+\draw[physMain,DeepBlue,thick](0,1)--(3.5,1)node[right]{非相对论};
+\draw[physMain,TextGray,thick](0,0)--(3.4,1.9)node[right]{超相对论};
+\node[below]at(2,-.35){同为二维，色散改变幂次};
+}{二维非相对论态密度恒定，二维超相对论态密度正比于能量。}
+图\ref{h2:fig:e08s}中的二维系数也可以直接数圆盘：
+累计态数$\Phi(p)=A\pi p^2/(2\pi\hbar)^2=Ap^2/(4\pi\hbar^2)$，
+对$\epsilon=pc$求导就是$A\epsilon/(2\pi\hbar^2c^2)$。
+分母只有一个$\pi$。所有$g$的单位都是能量的倒数，
+积分$\int_0^E g(\epsilon)\dd\epsilon$应恢复动量球内的态数。
+若有$g_s$种内禀态，再把六个结果统一乘$g_s$。
+\end{solution}
+
+
+单粒子配分函数是$z_1=\int_0^\infty g(\epsilon)\e^{-\beta\epsilon}\dd\epsilon$。
+对于稀薄的全同粒子，$Z_N=z_1^N/N!$；
+斯特林展开$\ln N!\simeq N\ln N-N$使自由能和熵具有广延性。
+这个近似适用于单态平均占据数很小的麦克斯韦--玻尔兹曼区域，
+粒子的全同性仍由量子态的交换对称性描述。
+
+三维非相对论粒子的动量积分给
+$z_1=V/\lambda_T^3$，$\lambda_T=h/\sqrt{2\pi mkT}$。
+因此$F=NkT[\ln(n\lambda_T^3)-1]$，
+$U=3NkT/2$、$pV=NkT$，与从熵基本关系出发的结果一致。
+对超相对论色散$\epsilon=pc$，积分给$U=3NkT$且$pV=U/3$；
+这里$N$仍固定。光子数可变且$\mu=0$，不能直接套用这个固定粒子数模型。
+
+\subsection{配分函数的因子化、交换计数与高温近似}
+如果$H=\sum_a H_a$且各自由度的允许区域相互独立，配分函数可以因子化。
+独立振子、固定中心的偶极子和自由转子都属于这一思路，
+但它们的态空间、相元和是否需要对称数各不相同。
+转子用欧拉角和角动量积分，振子用坐标和动量积分或能级求和；
+把能量形式写出来，才知道哪一种简化成立。
+
+\Kfig{t05}{
+\draw[->](-2,0)--(2.3,0)node[right]{$q$};\draw[->](0,0)--(0,2.1)node[above]{$V(q)$};
+\draw[physMain,DeepBlue,domain=-1.7:1.7,smooth,variable=\x]plot({\x},{.6*\x*\x});
+\foreach \y/\s in{.35/{0},.85/{1},1.35/{2}}{
+\draw[TextGray](-.8,\y)--(.8,\y); \node[right]at(1.9,\y){$n=\s$};}
+\node[align=left]at(5.5,1){$E_n=\hbar\omega(n+\tfrac12)$\\$kT\gg\hbar\omega$时趋于经典};
+}{振子的离散能级位于势阱中；低温热容冻结不能由连续相空间积分得到。}
+图\ref{h2:fig:t05}说明经典能量均分是高温、二次自由度可连续取值时的结论。
+若温度不足以跨越相邻量子能级，热容会下降。
+零点能虽计入内能，却不直接贡献固定频率时的热容。
+\Kspace{11\baselineskip}
+\begin{statementwithdiagram}
+\begin{example}[固定位置的独立量子振子与经典极限]\hypertarget{edq-87}{}
+$N$个固定在不同位置、频率同为$\omega$的一维独立谐振子，
+能级$E_n=\hbar\omega(n+\tfrac12)$。
+求$Z,U,C_V$，再直接做经典相空间积分考察高温极限。
+是否需要除以$N!$？
+\Kfig{e09q}{
+\foreach \x in{0,2.4,4.8}{
+\draw[physMain,thick](\x,0)--(\x,.8);
+\draw[spring](\x,.4)--(\x+1,.4);
+\fill(\x+1.15,.4)circle(3pt);
+}
+\node[below]at(.6,-.2){位置1};\node[below]at(3,-.2){位置2};\node[below]at(5.4,-.2){位置$N$};
+\node[above]at(3,1.1){各振子能量可独立变化，中心不能交换};
+}{独立振子绑定在各自位置，不是同一势阱中可交换的自由粒子。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-87}{}
+图\ref{h2:fig:e09q}的微观态由每个位置的量子数$(n_1,\ldots,n_N)$指定。
+各位置标签是物理可区分的，因而直接乘积，不除$N!$。
+令$x=\beta\hbar\omega$，几何级数给
+\[
+ z_{\rm osc}=\frac{\e^{-x/2}}{1-\e^{-x}}
+ =\frac1{2\sinh(x/2)},\qquad Z=z_{\rm osc}^N.
+\]
+由$-\partial_\beta\ln Z$与固定$\omega$的温度偏导得到
+\[
+ U=N\hbar\omega\left(\frac12+\frac1{\e^x-1}\right),\qquad
+ C_V=Nk\,\frac{x^2\e^x}{(\e^x-1)^2}.
+\]
+低温时$U\to N\hbar\omega/2$，$C_V\sim Nkx^2\e^{-x}\to0$。
+\Kfig{e09s}{
+\Kaxes{kT/(\hbar\omega)}{C_V/(Nk)}
+\draw[auxLine,dashed](0,1.6)--(4,1.6);\node[left]at(0,1.6){$1$};
+\draw[physMain,DeepBlue,thick](0,0)..controls(.3,0)and(.5,.55)..(.9,1)
+..controls(1.5,1.45)and(2.8,1.55)..(4,1.58);
+\node[below]at(2,-.45){量子冻结逐渐解除};
+}{热容由零升向经典值$Nk$，零点能不贡献固定频率热容。}
+图\ref{h2:fig:e09s}的高温极限也可不依赖量子求和验证：
+\[
+ z_{\rm cl}=\frac1h\int_{-\infty}^\infty\dd p\,\dd q\,
+ \e^{-\beta[p^2/(2m)+m\omega^2q^2/2]}
+ =\frac{2\pi}{\beta h\omega}=\frac{kT}{\hbar\omega}.
+\]
+因此$U_{\rm cl}=NkT,C_{\rm cl}=Nk$，两项二次能量各贡献$NkT/2$。
+量子式在$x\ll1$时确实给出$z_{\rm osc}\sim1/x$。
+若改为$N$个全同玻色粒子共同占据一个谐振子势阱，
+微观态应按占据数计数，不能使用这里的独立格点振子模型。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+动量球壳的体积 $4\pi p^2\,\dd p$ 具有动量三次方的量纲，态密度乘能量间隔给出无量纲的态数。三维非相对论自由粒子的低能态密度随能量平方根趋零。在二维，圆周长中的动量因子与能量换元的雅可比相消，连续谱近似下低能态密度保持常量。
+\end{limitcheck}
+\begin{olympiadext}
+将相同粒子限制在一块足够大的薄膜内，只允许两个独立平动方向，在相同的能量区间宽度内比较可计入的态数。二维平面内自由运动时，能量态密度随能量如何变？（提示：用圆环 $2\pi p\,dp$ 和 $E=p^2/(2m)$，见图~\ref{edition:variant:10-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$E$};\draw[axis](0,0)--(0,1.65)node[above]{$g_{\rm 2D}(E)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(.62)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:10-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+
+\section{交换统计、简并与凝聚}
+\label{edition:sec:10-4}
+\begin{problem}
+量子简并在什么温度和密度下变得重要？
+\end{problem}
+\begin{solution}[推导]
+\subsection{把占据数作为求和变量}
+近独立量子气体的单粒子能级为$\epsilon_i$，多体能量和粒子数是
+$E=\sum_i n_i\epsilon_i,\ N=\sum_i n_i$。
+费米子的同一完整单粒子态只能有$n_i=0,1$；
+玻色子则允许$n_i=0,1,2,\ldots$。不同自旋态应分别计数，
+区分完整单粒子态时，还要给出自旋量子数。
+以$\eta=+1$表示费米、$\eta=-1$表示玻色，
+两种统计可以在保留同一个符号约定后统一书写。
+\Kspace{11\baselineskip}
+\begin{statementwithdiagram}
+\begin{example}[从单态巨配分函数推导费米、玻色分布]\hypertarget{edq-88}{}
+完整单粒子态$i$的能量为$\epsilon_i$，令
+$a_i=\e^{-\beta(\epsilon_i-\mu)}$。
+分别对$n_i=0,1$和$n_i=0,1,2,\ldots$求巨配分函数与平均占据数，
+推导均匀气体的$pV$，并说明玻色求和的收敛条件。
+\Kfig{e10q}{
+\draw[physMain](0,.5)--(2,.5)node[right]{$\epsilon_i$};
+\fill(.65,.5)circle(3pt);\node[above]at(1,1){费米：至多1个};
+\draw[physMain](4,.5)--(6,.5)node[right]{$\epsilon_i$};
+\foreach \x in{4.4,4.8,5.2,5.6}{\fill(\x,.5)circle(3pt);}
+\node[above]at(5,1){玻色：可重复占据};
+\node[below]at(3,0){每个点表示一个粒子，态已包括自旋等标签};
+}{两种统计的差别进入同一个能级的允许占据数。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-88}{}
+图\ref{h2:fig:e10q}左侧只有两个项，
+$\Xi_i^{\rm F}=1+a_i$；
+右侧是几何级数，
+$\Xi_i^{\rm B}=(1-a_i)^{-1}$，要求$a_i<1$。
+平均占据数可由加权求和，也可用$a_i\partial_{a_i}\ln\Xi_i$：
+\[
+ \bar n_i^{\rm F}=\frac{a_i}{1+a_i}
+ =\frac1{\e^{\beta(\epsilon_i-\mu)}+1},\qquad
+ \bar n_i^{\rm B}=\frac{a_i}{1-a_i}
+ =\frac1{\e^{\beta(\epsilon_i-\mu)}-1}.
+\]
+近独立态的$\Xi=\prod_i\Xi_i$。
+统一记$\eta=+1$为费米、$-1$为玻色，则
+\[
+ \ln\Xi=\eta\sum_i\ln(1+\eta a_i),\qquad
+ \Omega=-\eta kT\sum_i\ln(1+\eta a_i).
+\]
+均匀热力学极限中$\Omega=-pV$，所以
+$pV=\eta kT\sum_i\ln(1+\eta a_i)$。
+\Kfig{e10s}{
+\draw[->](0,0)--(4.2,0)node[right]{$u=(\epsilon-\mu)/(kT)$};
+\draw[->](0,0)--(0,2.4)node[above]{$\bar n$};
+\draw[physMain,DeepBlue,thick,domain=.4:3.7,samples=100]plot({\x},{1/(exp(\x)-1)});
+\draw[physMain,TextGray,thick,domain=0:3.7,samples=100]plot({\x},{1/(exp(\x)+1)});
+\node[right]at(4.5,1.8){蓝实线：玻色};
+\node[right]at(4.5,1.3){灰实线：费米};
+\draw[auxLine,dashed,domain=.1:3.7]plot({\x},{exp(-\x)});
+\node[right]at(4.5,.8){虚线：经典$\e^{-u}$};
+}{对$u>0$，玻色占据高于经典值，费米占据低于经典值。}
+图\ref{h2:fig:e10s}只画了$u>0$的比较区域；费米分布也允许$u<0$，
+此时占据趋于1。玻色气体必须有$\mu<\epsilon_0$才能逐态求和收敛。
+把基态能量选为零后，有限体系需$\mu<0$；
+凝聚极限$\mu\to0^-$应单独处理基态，连续积分用来合计其余激发态。
+在$a_i\ll1$时，两种分布都退化为$\bar n_i\simeq a_i$，
+经典极限由小占据得到，不是任意温度下把分母中的$\pm1$随意删去。
+\end{solution}
+
+
+
+\subsection{零温费米海与低温费米面}
+三维非相对论费米气体有内禀简并度$g_s$。
+零温时所有$\epsilon<\epsilon_F$的态占满，
+\[
+ N=\frac{g_sV}{6\pi^2}\left(\frac{2m\epsilon_F}{\hbar^2}\right)^{3/2},
+ \quad U_0=\frac35N\epsilon_F,\quad
+ p_0=\frac25n\epsilon_F.
+\]
+简并压来自占据限制和动量分布，即使没有粒子间排斥势也存在。
+升温时只有费米面附近宽度约$kT$的能层显著改变占据。
+可参与热激发的粒子约占$kT/\epsilon_F$，由此先预期
+$C_V$应与$T$成正比；求系数则必须同时保持总粒子数不变。
+\Kspace{11\baselineskip}
+\begin{statementwithdiagram}
+\begin{example}[固定粒子数的低温费米气体热容]\hypertarget{edq-89}{}
+三维非相对论理想费米气体的态密度$g(\epsilon)=C\sqrt\epsilon$，
+零温费米能量为$\epsilon_F$。在$kT\ll\epsilon_F$、$N,V$固定时，
+求$\mu(T)$与$U(T)$到$T^2$阶，并求$C_V$的首项。
+\Kfig{e11q}{
+\draw[->](0,0)--(4.4,0)node[right]{$\epsilon$};
+\draw[->](0,0)--(0,2)node[above]{$f(\epsilon)$};
+\draw[auxLine,dashed](0,1.5)--(2,1.5)--(2,0);
+\draw[physMain,DeepBlue,thick,domain=0:4,samples=100]plot({\x},{1.5/(1+exp(3.5*(\x-2)))});
+\draw[<->](1.6,1.85)--(2.4,1.85)node[midway,above]{$\sim kT$};
+\node[below]at(2,0){$\epsilon_F$};
+}{加热只显著改变费米面附近的占据，但化学势也随温度调整。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-89}{}
+图\ref{h2:fig:e11q}的台阶被宽度$kT$的平滑区替代。
+对在$\mu$附近光滑的函数$\varphi$，
+把$\epsilon=\mu+kTx$后，将费米分布减去零温台阶，得到
+\[
+ \int_0^\infty\varphi(\epsilon)f(\epsilon)\dd\epsilon
+ =\int_0^\mu\varphi(\epsilon)\dd\epsilon
+ +\frac{\pi^2}{6}(kT)^2\varphi'(\mu)+\order(T^4).
+\]
+具体地，在本段令$f(x)=1/(\e^x+1)$，则差分函数$f(x)-\Theta(-x)$是奇函数，
+$\varphi(\mu+kTx)=\varphi(\mu)+kTx\varphi'(\mu)+\cdots$中的常数项积分为零，
+一次项给$2(kT)^2\varphi'(\mu)\int_0^\infty x/(\e^x+1)\dd x$。
+展开$(\e^x+1)^{-1}=\sum_{\ell\ge1}(-1)^{\ell-1}\e^{-\ell x}$，
+该积分为$\sum_{\ell\ge1}(-1)^{\ell-1}/\ell^2
+=(1-2^{-1})\zeta(2)=\pi^2/12$，于是得到$\pi^2/6$；
+
+下边界改为负无穷的误差在$\mu/(kT)\gg1$时指数小。
+将$\varphi=g=C\sqrt\epsilon$用于粒子数，得到
+\[
+ N=\frac23C\mu^{3/2}+\frac{\pi^2}{12}C(kT)^2\mu^{-1/2},
+ \qquad
+ \mu=\epsilon_F\left[1-\frac{\pi^2}{12}
+ \left(\frac{kT}{\epsilon_F}\right)^2+\order(T^4)\right].
+\]
+这里余项中的$T$阶数以固定能标$\epsilon_F/k$无量纲化理解。
+\Kfig{e11s}{
+\draw[->](0,0)--(4.2,0)node[right]{$T$};
+\draw[->](0,0)--(0,2)node[above]{$C_V$};
+\draw[physMain,DeepBlue,thick](0,0)--(3.3,1.6);
+\node[above,rotate=25]at(2.2,1.15){$\frac{\pi^2Nk^2}{2\epsilon_F}T$};
+\node[below]at(2,-.35){仅在$T\ll T_F=\epsilon_F/k$适用};
+}{可激发能层的厚度正比于温度，使电子热容线性趋于零。}
+对能量改取$\varphi=\epsilon g=C\epsilon^{3/2}$：
+\[
+ U=\frac25C\mu^{5/2}+\frac{\pi^2}{4}C(kT)^2\mu^{1/2}.
+\]
+将刚求得的$\mu(T)$代入，保留化学势随温度产生的二阶修正。
+若记$\delta\mu=-\pi^2(kT)^2/(12\epsilon_F)$，
+第一项的变化为$C\epsilon_F^{3/2}\delta\mu
+=-\pi^2C(kT)^2\epsilon_F^{1/2}/12$；
+与第二项的$+\pi^2C(kT)^2\epsilon_F^{1/2}/4$相加，
+净值为$+\pi^2C(kT)^2\epsilon_F^{1/2}/6$。
+再用$C\epsilon_F^{3/2}=3N/2$，得到
+\[
+ U=\frac35N\epsilon_F+\frac{\pi^2}{4}
+ \frac{N(kT)^2}{\epsilon_F}+\order(T^4),\qquad
+ C_V=\frac{\pi^2}{2}Nk\,\frac{kT}{\epsilon_F}+\order(T^3).
+\]
+图\ref{h2:fig:e11s}的斜率因而确定。
+金属测得的总热容还包括晶格等贡献，这里只计算近独立电子部分。
+忽略固定粒子数引起的化学势移动，会把$T^2$能量系数算大。
+\end{solution}
+
+
+
+\subsection{玻色凝聚需要先检查激发态容量}
+以下专指三维均匀盒中的、单内态的非相对论理想玻色气体，
+在热力学极限下把基态能量选为零。令
+$g_\nu(z)=\sum_{\ell=1}^{\infty}z^\ell/\ell^\nu$，
+$z=\e^{\mu/(kT)}\le1$，则
+\[
+ N_{\rm ex}=\frac{V}{\lambda_T^3}g_{3/2}(z),\qquad
+ U=\frac32\frac{VkT}{\lambda_T^3}g_{5/2}(z).
+\]
+这两个积分结果来自例8的三维态密度。把玻色因子展开为
+\[
+ \frac1{z^{-1}\e^x-1}=\sum_{\ell\ge1}z^\ell\e^{-\ell x},\qquad
+ \int_0^\infty x^{\nu-1}\e^{-\ell x}\dd x=\frac{\Gamma(\nu)}{\ell^\nu}.
+\]
+逐项积分后，
+粒子数取$\nu=3/2$、能量取$\nu=5/2$，系数分别整理为上式。
+由于$z$最多趋于1，激发态容量有上限
+$N_{\rm ex,max}=V\zeta(3/2)/\lambda_T^3$。
+当$N$超过这个上限，多出的粒子进入基态：
+\[
+ \boxed{T_c=\frac{2\pi\hbar^2}{mk}
+ \left(\frac{n}{\zeta(3/2)}\right)^{2/3}},\qquad
+ \frac{N_0}{N}=1-(T/T_c)^{3/2}\quad(T<T_c).
+\]
+有限体系中$\mu<0$且
+$N_0=(\e^{-\mu/kT}-1)^{-1}$，
+大量凝聚时$\mu\simeq-kT/N_0$；
+只有在热力学极限的凝聚区才能把$\mu$取为零。
+激发态按连续态密度积分，积分权重仍为玻色分布。
+
+\Kfig{t06}{
+\draw[->](0,0)--(4.3,0)node[right]{$T/T_c$};\draw[vecForce,->](0,0)--(0,2.1)node[above]{$N_0/N$};
+\draw[physMain,DeepBlue,thick,domain=0:2.7,samples=100]plot({\x},{1.7*(1-(\x/2.7)^1.5)});
+\draw[physMain,DeepBlue,thick](2.7,0)--(4,0);
+\draw[auxLine,dashed](2.7,0)--(2.7,1.8);\node[below]at(2.7,0){$1$};\node[left]at(0,1.7){$1$};
+\node[align=left]at(6,1.2){激发态达到容量上限\\基态容纳宏观粒子数};
+}{均匀三维理想玻色气体的凝聚比例，曲线只在指定模型下成立。}
+图\ref{h2:fig:t06}中的基态粒子不携带这里选取的激发能，
+但激发态随温度变化，热容并非零。练习将推导$T_c$两侧的热容，
+并区分均匀盒气体的有限尖点与其他陷阱模型的行为。
+最后回到高温稀薄区域，比较量子统计怎样逐渐接近经典气体。
+\Kspace{12\baselineskip}
+\begin{statementwithdiagram}
+\begin{example}[弱简并气体的第一量子修正]\hypertarget{edq-90}{}
+取$c=\hbar=k=1$，考虑三维、质量$m$、单内态的非相对论理想气体，
+数密度$n=N/V$。（1）由麦克斯韦--玻尔兹曼分布求$\mu,U,p$。
+（2）给出弱简并条件。（3）求费米和玻色气体的首个量子修正。
+（4）与$(p+a_{\rm eff}n^2)=nT$比较，讨论所得“吸引”和“排斥”的意义。
+用$\eta=+1$表示费米、$-1$表示玻色。
+\Kfig{e12q}{
+\Kbox \foreach \x/\y in{.4/.4,1.4/1.2,2.5/.6}{\fill(\x,\y)circle(2pt);\draw[auxLine,dashed](\x,\y)circle(.3);}
+\node[above]at(1.5,2){平均间距$n^{-1/3}$};
+\node[align=left]at(5.5,1){热波长$\lambda_T=\sqrt{2\pi/(mT)}$\\比较$\lambda_T$与粒子间距};
+}{热波长与平均间距的比较决定量子交换修正是否小。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-90}{}
+（1）图\ref{h2:fig:e12q}使用标准热波长。
+动量积分为
+$\int\dd^3p/(2\pi)^3\,\e^{-p^2/(2mT)}=\lambda_T^{-3}$，
+故$n=\e^{\mu/T}/\lambda_T^3$，
+\[
+ \mu_{\rm MB}=T\ln(n\lambda_T^3),\qquad
+ U_{\rm MB}=\frac32NT,\qquad p_{\rm MB}=nT.
+\]
+（2）令$y=n\lambda_T^3$，弱简并要求$y\ll1$，
+同时采用非相对论色散要求$T\ll m$（恢复单位后为$kT\ll mc^2$）。
+这是低密度或足够高温的条件，不等于只说$n$“数值小”。
+
+（3）逸度$z=\e^{\mu/T}\ll1$时，逐态展开
+\[
+ f(\epsilon)=z\e^{-\epsilon/T}
+ -\eta z^2\e^{-2\epsilon/T}+\order(z^3).
+\]
+利用第二项动量积分缩小为$2^{-3/2}$倍，有
+\[
+ y=z-\frac{\eta z^2}{2^{3/2}}+\order(z^3),\qquad
+ \frac{p\lambda_T^3}{T}
+ =z-\frac{\eta z^2}{2^{5/2}}+\order(z^3).
+\]
+第二式也可由$\ln\Xi$展开得到。
+先反解$z=y+\eta y^2/2^{3/2}+\order(y^3)$，再消去逸度：
+\[
+ \mu=T\left[\ln y+\frac{\eta y}{2^{3/2}}+\order(y^2)\right],
+ \quad
+ p=nT\left[1+\frac{\eta y}{2^{5/2}}+\order(y^2)\right],
+\]
+\[
+ U=\frac32pV=\frac32NT
+ \left[1+\frac{\eta y}{2^{5/2}}+\order(y^2)\right].
+\]
+能量关系$U=3pV/2$来自二次色散，量子修正后仍成立。
+\Kfig{e12s}{
+\draw[->](0,0)--(4.3,0)node[right]{$y=n\lambda_T^3$};
+\draw[->](0,0)--(0,2.2)node[above]{$p/(nT)$};
+\draw[auxLine,dashed](0,1)--(3.7,1)node[right]{MB};
+\draw[physMain,DeepBlue,thick](0,1)--(3.5,1.7)node[right]{费米};
+\draw[physMain,TextGray,thick](0,1)--(3.5,.3)node[right]{玻色};
+\node[left]at(0,1){$1$};\node[below]at(2,-.35){仅示$y\ll1$的首阶趋势};
+}{交换效应使费米压强上移，玻色压强下移。}
+（4）按图\ref{h2:fig:e12s}的压强变化比较到$n^2$阶，得到
+\[
+ a_{\rm eff}=-\eta\frac{T\lambda_T^3}{2^{5/2}}
+ =-\eta\frac{\pi^{3/2}}{2m^{3/2}\sqrt T}.
+\]
+在质量给定时它随温度变化，费米为负、玻色为正。
+这仅表示在指定阶数与指定物态方程形式下，
+费米交换类似压强增大的有效排斥，玻色交换类似压强减小的有效吸引。
+哈密顿量中并没有增加真实两体势；
+更不能用这个近似范德瓦耳斯形式预言真实气液凝聚。
+若把它当作随温度变化的真实势能参数再使用普通定参量内能公式，
+会破坏已经由分布算出的$U=3pV/2$。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+$n\lambda_T^3$ 无量纲，热波长随 $T^{-1/2}$ 缩短。固定密度且升温时趋向经典稀薄极限。固定温度时每立方热波长包含的平均粒子数随实际密度增加，温度很高时波长缩短，交换效应逐渐消失；若密度与温度共同改变，二者的尺度可以恰好抵消。
+\end{limitcheck}
+\begin{olympiadext}
+两份气体由同种粒子组成，均匀制备且处在相同的相态，从第一份的温度和密度出发调节第二份的参数。将三维气体密度提高八倍，若保持简并程度，温度应提高几倍？（提示：保持 $nT^{-3/2}$ 不变，见图~\ref{edition:variant:10-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$n$};\draw[axis](0,0)--(0,1.65)node[above]{$T$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x^.6666667)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:10-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+
+
+\section{练习}
+\label{edition:sec:10-5}
+\begin{problem}
+怎样将能级简并度计入低温占比？
+\end{problem}
+\begin{solution}[]
+\Kspace{10\baselineskip}
+\begin{statementwithdiagram}
+\begin{exercise}[巨配分函数的三个直接偏导]\label{h2-p10}\hypertarget{edq-91}{}
+给定巨配分函数\[\Xi(T,V,\mu)=\sum_{N,i}\e^{-[E_{N,i}(V)-\mu N]/(kT)},\]
+推导$\langle N\rangle,p,S$的直接表达式。
+同时写出$U$，并说明$pV=kT\ln\Xi$需要的附加条件。
+\Kfig{p10q}{\draw[physMain](0,0)rectangle(2.5,1.6);\node at(1.25,.8){体系$(T,V,\mu)$};
+\draw[->,DeepBlue](3.2,1.2)--(2.6,1.2)node[midway,above]{$E$};
+\draw[vecForce,->](3.2,.4)--(2.6,.4)node[midway,below]{$N$};
+\node[draw,align=center]at(4.5,.8){热库\\粒子库};}{巨正则体系同时与环境交换能量和粒子。}
+\end{exercise}
+\end{statementwithdiagram}
+
+\Kspace{10\baselineskip}
+\begin{statementwithdiagram}
+\begin{exercise}[经典与超相对论气体的能量和压强]\label{h2-p11}\hypertarget{edq-92}{}
+固定$N$的三维稀薄全同粒子气体，无内禀自由度。
+分别用$\epsilon=p^2/(2m)$和$\epsilon=pc$求单粒子及总配分函数，
+证明$U=3NkT/2,\ pV=2U/3$与$U=3NkT,\ pV=U/3$。
+\Kfig{p11q}{\draw[->](0,0)--(3.8,0)node[right]{$p$};\draw[->](0,0)--(0,2.1)node[above]{$\epsilon$};
+\draw[physMain,DeepBlue,thick,domain=0:3]plot({\x},{.18*\x*\x});
+\draw[physMain,TextGray,thick](0,0)--(3,1.7);
+\node[right]at(2.1,.5){$p^2/(2m)$};\node[above]at(1.6,1.4){$pc$};}{相同动量空间计数配上不同色散关系，改变平均能量。}
+\end{exercise}
+\end{statementwithdiagram}
+
+\Kspace{10\baselineskip}
+\begin{statementwithdiagram}
+\begin{exercise}[从正则配分函数重建理想气体熵]\label{h2-p12}\hypertarget{edq-93}{}
+对三维单原子稀薄理想气体，取配分函数
+\[
+ Z_N=\frac{(V/\lambda_T^3)^N}{N!}.
+\]
+在大$N$极限证明熵为
+\[
+ S=Nk\left[\ln\frac{V}{N\lambda_T^3}+\frac52\right],
+\]
+并写出分离$\ln T$后的常数项。解释$N!$的作用。
+\Kfig{p12q}{\draw[physMain](0,0)rectangle(4,1.5);\draw[auxLine,dashed](2,0)--(2,1.5);
+\foreach \x in{.5,1.4,2.5,3.4}{\fill(\x,.75)circle(2pt);}
+\node[above]at(2,1.7){同种粒子的虚构标签不产生新态};
+\draw[<->,DeepBlue](1.4,.4)--(2.5,.4);}{交换相同粒子的标签后得到同一物理态，在总数中只计一次。}
+\end{exercise}
+\end{statementwithdiagram}
+
+\Kspace{10\baselineskip}
+\begin{statementwithdiagram}
+\begin{exercise}[三转动自由度的刚性转子]\label{h2-p13}\hypertarget{edq-94}{}
+一个非线性刚性转子的三个主惯量$I_1,I_2,I_3>0$，
+转动能$\sum_aL_a^2/(2I_a)$，分子取向对称数为$\sigma$。
+在高温经典转动极限求单转子配分函数。
+分别写出$N$个固定中心的独立转子，以及可平动的稀薄分子气体的配分函数。
+\Kfig{p13q}{\draw[->](0,0)--(1.8,.2)node[right]{$e_1$};\draw[->](0,0)--(-.5,1.5)node[above]{$e_2$};
+\draw[->](0,0)--(-.7,-.9)node[below]{$e_3$};
+\draw[physMain,thick,fill=PaleBlue](-.9,-.3)--(.9,-.3)--(.3,.9)--cycle;
+\node[align=left]at(4.5,.6){$I_1,I_2,I_3$\\三条体轴，整体取向可变};}{非线性刚性转子的取向空间为三维旋转群。}
+\end{exercise}
+\end{statementwithdiagram}
+
+% 使用题块的最小空间约束连续排版。
+\Kspace{10\baselineskip}
+\begin{statementwithdiagram}
+\begin{exercise}[无动能经典偶极子的配分函数]\label{h2-p14}\hypertarget{edq-95}{}
+$N$个固定中心、大小$p_0$的电偶极子在均匀外场$E$中独立转动，
+势能$-\!p_0E\cos\theta$，不计动能，取角相元$\dd\Omega/(4\pi)$。
+求$Z$、极化强度$P$及弱场电极化率$\chi_e=P/(\epsilon_0E)$。
+说明取向积分的归一化是否改变极化。
+\Kfig{p14q}{\foreach \y/\a in{0/30,1/65,2/-20}{
+\draw[->,DeepBlue](0,\y)--++(\a:1);}
+\draw[vecKin,->,thick](3,.8)--(5,.8)node[right]{$\vect E$};
+\node at(4,1.6){$\theta$为偶极与场夹角};}{外场偏好同向偶极，但有限温度下仍分布在各个取向。}
+\end{exercise}
+\end{statementwithdiagram}
+
+\Kspace{10\baselineskip}
+\begin{statementwithdiagram}
+\begin{exercise}[三维均匀玻色气体的凝聚热容]\label{h2-p15}\hypertarget{edq-96}{}
+在热力学极限下，三维均匀理想玻色气体满足
+\[
+ N_{\rm ex}=\frac{V}{\lambda_T^3}g_{3/2}(z),\qquad
+ U=\frac32\frac{VkT}{\lambda_T^3}g_{5/2}(z).
+\]
+固定$N,V$，求$T_c$上下两侧$C_V$，画出曲线并说明临界点是否发散、是否跳变。
+$g_\nu(z)=\sum_{\ell\ge1}z^\ell/\ell^\nu$。
+\Kfig{p15q}{\Klevels
+\foreach \x in{.3,.6,.9,1.2,1.5}{\fill(\x,0)circle(2pt);}
+\fill(.6,.7)circle(2pt);\fill(1.3,1.4)circle(2pt);
+\node[align=left]at(5, .7){基态宏观占据\\激发态仍携带能量\\固定粒子数决定$z(T)$};}{基态按单态占据数计算，激发态按连续态密度积分。}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+简并度是无量纲的状态计数。零温下有有限能隙时，总概率集中在最低能级。如果能隙相对于热能很小，平衡的总占据比趋向简并度之比，而能隙相对于热能充分大时，有限的简并因子无法抵消指数压低作用，激发态占比趋近零。
+\end{limitcheck}
+\begin{olympiadext}
+在同一热库内制备许多互不作用的粒子，测量只区分能级，记录时将属于同一能级的子态数相加。激发能级有三个子态而基态唯一，什么温度使两能级的总占据相等？（提示：令 $3\mathrm{e}^{-\Delta/(k_BT)}=1$，见图~\ref{edition:variant:10-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\beta\Delta$};\draw[axis](0,0)--(0,1.65)node[above]{$p_e/p_g$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(exp(-3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:10-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习解答}
+\label{edition:sec:10-6}
+\begin{problem}
+用有几个自由动量分量能判断经典粒子的热容吗？
+\end{problem}
+\begin{solution}[]
+\par\noindent\textbf{练习\ref{h2-p10}}
+
+\begin{solution}\hypertarget{eda-91}{}
+图\ref{h2:fig:p10q}中$\mu$是环境控制量。
+由$\Omega=-kT\ln\Xi$的微分读出
+\[
+ \langle N\rangle=kT\left(\frac{\partial\ln\Xi}{\partial\mu}\right)_{T,V},
+ \quad p=kT\left(\frac{\partial\ln\Xi}{\partial V}\right)_{T,\mu},
+\]
+\[
+ S=k\ln\Xi+kT\left(\frac{\partial\ln\Xi}{\partial T}\right)_{V,\mu}.
+\]
+用求和直接验证第一式时，导数将每项乘$\beta N$；
+体积导数将每项乘$-\beta\partial_VE$，给出平均广义力。
+\Kfig{p10s}{\draw[->](0,0)--(3.8,0)node[right]{$V$};\draw[->](0,0)--(0,2.1)node[above]{$\ln\Xi$};
+\draw[physMain,DeepBlue,thick](0,0)--(3.1,1.8);
+\node[above,rotate=29]at(1.9,1.3){均匀体相：斜率$p/(kT)$};
+\node[below]at(1.8,-.35){固定$T,\mu$并忽略边界修正};}{只有体积广延的均匀体相才能把体积偏导替换为除以体积。}
+在固定$\mu$时
+$-\partial_\beta\ln\Xi=U-\mu\langle N\rangle$，所以
+$U=-\partial_\beta\ln\Xi|_{\mu,V}+\mu\langle N\rangle$，
+也可写$S=k\ln\Xi+(U-\mu\langle N\rangle)/T$。
+图\ref{h2:fig:p10s}若满足$\Omega=-pV$，才有$pV=kT\ln\Xi$。
+有限盒的表面项、外场或非均匀体系中，直接偏导公式仍有意义，
+但简单的$pV$等式一般需要修正。
+\end{solution}
+
+
+
+\par\noindent\textbf{练习\ref{h2-p11}}
+
+\begin{solution}\hypertarget{eda-92}{}
+图\ref{h2:fig:p11q}中非相对论积分是三个高斯积分，
+\[
+ z_{\rm nr}=\frac V{h^3}\int\dd^3p\,\e^{-\beta p^2/(2m)}
+ =\frac V{h^3}(2\pi mkT)^{3/2}=\frac V{\lambda_T^3}.
+\]
+超相对论时
+\[
+ z_{\rm ur}=\frac{4\pi V}{h^3}\int_0^\infty p^2\e^{-\beta cp}\dd p
+ =\frac{8\pi V}{h^3}\left(\frac{kT}{c}\right)^3.
+\]
+稀薄极限两者均有$Z_N=z_1^N/N!$。
+于是$U=-\partial_\beta\ln Z_N$分别给$3NkT/2$和$3NkT$。
+\Kfig{p11s}{\draw[->](0,0)--(3.8,0)node[right]{$T$};\draw[->](0,0)--(0,2.1)node[above]{$U/(Nk)$};
+\draw[physMain,DeepBlue,thick](0,0)--(3.1,1);
+\draw[physMain,TextGray,thick](0,0)--(3.1,2);
+\node[right]at(3.1,1){$\frac32T$};\node[right]at(3.1,2){$3T$};}{三维二次色散与线性色散的平均能量系数不同。}
+两种情况下$z_1\propto V$，故$p=kT\partial_V\ln Z_N=NkT/V$，
+与图\ref{h2:fig:p11s}的能量一起给出所求比例。
+若只讨论单粒子平均能量，应写$\bar\epsilon=3kT/2$或$3kT$，
+相应的体系总能量为 $U=N\bar\epsilon$。
+第二种模型要求超相对论且粒子数固定；黑体光子气体的$N$不是固定控制量。
+\end{solution}
+
+
+
+\par\noindent\textbf{练习\ref{h2-p12}}
+
+\begin{solution}\hypertarget{eda-93}{}
+图\ref{h2:fig:p12q}解释了为何经典极限仍保留全同性因子。
+使用斯特林公式，
+$\ln Z_N\simeq N[\ln(V/(N\lambda_T^3))+1]$。
+由$U=3NkT/2$和$S=k(\ln Z_N+\beta U)$，得到
+\[
+ S=Nk\left[\ln\frac V{N\lambda_T^3}+\frac52\right]
+ =\frac32Nk\ln T+Nk\ln\frac VN+Nks_0,
+\]
+\[
+ s_0=\frac32\ln\frac{mk}{2\pi\hbar^2}+\frac52.
+\]
+后一种分拆只是合并对数的简写；
+每个有量纲量的对数不能脱离其他项单独解释，完整自变量才无量纲。
+\Kfig{p12s}{\draw[physMain,thick](0,0)rectangle(1.6,1);\node at(.8,.5){$S$};
+\draw[physMain,thick](2.2,0)rectangle(3.8,1);\node at(3,.5){$S$};
+\draw[->](4.2,.5)--(5,.5);\draw[physMain,thick](5.4,0)rectangle(7.5,1);\node at(6.45,.5){$2S$};
+\node[below]at(3.8,-.2){同状态同种气体合并，无宏观混合熵};}{在相同密度与温度下复制、合并，同种气体的熵保持可加。}
+图\ref{h2:fig:p12s}中$V,N$同时加倍，括号内保持不变，因此总熵加倍。
+若省去$N!$，熵中会出现$Nk\ln V$而缺少$-Nk\ln N$，
+导致同种气体移去隔板也出现虚假的宏观混合熵。
+有限$N$的斯特林余项不严格广延，这里讨论的是热力学极限的主项。
+\end{solution}
+
+
+
+\par\noindent\textbf{练习\ref{h2-p13}}
+
+\begin{solution}\hypertarget{eda-94}{}
+图\ref{h2:fig:p13q}的取向用欧拉角描述。
+正则相元换成体轴角动量后，
+$\dd^3q\,\dd^3p=\sin\theta\,\dd\phi\,\dd\theta\,\dd\psi\,\dd^3L$。
+这个Jacobian可由角速度比较：$p_\alpha=L_a\partial\omega_a/\partial\dot q_\alpha$，
+而ZXZ欧拉角的角速度系数矩阵的行列式绝对值为$\sin\theta$，
+故$\dd^3p=\sin\theta\,\dd^3L$。
+在$\phi,\psi\in[0,2\pi)$、$\theta\in[0,\pi]$积分，
+$(2\pi)^2\int_0^\pi\sin\theta\,\dd\theta=8\pi^2$；若$\sigma$种取向是同一分子的对称等价态，除以$\sigma$。
+三个角动量各做高斯积分，得到
+\[
+ z_{\rm rot}=\frac{8\pi^2}{\sigma h^3}
+ \prod_{a=1}^3\sqrt{2\pi I_a kT}
+ =\frac{\sqrt\pi}{\sigma}
+ \left(\frac{8\pi^2kT}{h^2}\right)^{3/2}\sqrt{I_1I_2I_3}.
+\]
+\Kfig{p13s}{\draw[->](0,0)--(3.7,0)node[right]{$T$};
+\draw[->](0,0)--(0,2.1)node[above]{$U_{\rm rot}$};
+\draw[physMain,DeepBlue,thick](0,0)--(3,1.8)node[right]{$\frac32NkT$};
+\node[below]at(1.7,-.35){三个二次角动量贡献三个半$kT$};}{经典转动区内，三个角动量自由度贡献$3NkT/2$。}
+图\ref{h2:fig:p13s}可由$-\partial_\beta\ln z_{\rm rot}^N$考察。
+固定中心的$N$个转子有$Z=z_{\rm rot}^N$，无需粒子交换的$N!$；
+可平动的稀薄全同分子则有
+$Z_N=[(V/\lambda_T^3)z_{\rm rot}]^N/N!$。
+$\sigma$消除单分子取向的重复计数，$N!$消除分子交换的重复计数，作用不同。
+线性分子的一个主惯量为零，只有两个有效转动自由度，应在二维转动相空间重新积分。
+低温应使用离散转动能级。
+\end{solution}
+
+
+
+\par\noindent\textbf{练习\ref{h2-p14}}
+
+\begin{solution}\hypertarget{eda-95}{}
+图\ref{h2:fig:p14q}的$x=p_0E/(kT)$控制取向偏置。
+单偶极积分为
+\[
+ z_{\rm dip}=\frac12\int_{-1}^{1}\e^{xu}\dd u=\frac{\sinh x}{x},
+ \qquad Z=z_{\rm dip}^N.
+\]
+平均投影由对$x$求导得到
+\[
+ \langle\cos\theta\rangle=\partial_x\ln z_{\rm dip}
+ =\coth x-\frac1x\equiv\mathcal L(x),\qquad
+ P=np_0\mathcal L(x).
+\]
+\Kfig{p14s}{\draw[->](0,0)--(4.1,0)node[right]{$x$};\draw[->](0,0)--(0,2.1)node[above]{$P/(np_0)$};
+\draw[auxLine,dashed](0,1.7)--(3.8,1.7);
+\draw[physMain,DeepBlue,thick](0,0)..controls(.8,.45)and(1.8,1.15)..(3.8,1.4);
+\node[left]at(0,1.7){$1$};\node[below]at(1.8,-.35){弱场线性，强场趋于饱和};}{朗之万函数把弱场极化与饱和极化连接起来。}
+图\ref{h2:fig:p14s}中$\mathcal L(x)=x/3+\order(x^3)$，
+因此$\chi_e=np_0^2/(3\epsilon_0kT)$。
+若角相元改为$\dd\Omega$，$z_{\rm dip}$只多一个$4\pi$，
+自由能增加与场无关的常数项，极化这一场导数不变。
+弱场结果假设偶极独立、忽略局域场修正；
+中心固定而没有动能的模型不能额外乘平动配分函数或随意除$N!$。
+\end{solution}
+
+
+
+\par\noindent\textbf{练习\ref{h2-p15}}
+
+\begin{solution}\hypertarget{eda-96}{}
+图\ref{h2:fig:p15q}基态能量选为零，故$U$完全来自激发态。
+$T<T_c$时$z\to1$，并有
+$N=V\lambda_{T_c}^{-3}\zeta(3/2)$。于是
+\[
+ U=\frac32NkT\,\frac{\zeta(5/2)}{\zeta(3/2)}
+ (T/T_c)^{3/2},\qquad
+ \frac{C_V^-}{Nk}=\frac{15}{4}
+ \frac{\zeta(5/2)}{\zeta(3/2)}(T/T_c)^{3/2}.
+\]
+$T>T_c$时没有宏观基态占据，
+$N=V\lambda_T^{-3}g_{3/2}(z)$隐式决定$z<1$。
+利用$z g_\nu'(z)=g_{\nu-1}(z)$，固定$N$求导得到
+\[
+ \frac{T}{z}\frac{\dd z}{\dd T}
+ =-\frac32\frac{g_{3/2}(z)}{g_{1/2}(z)},\qquad
+ \frac{C_V^+}{Nk}=
+ \frac{15}{4}\frac{g_{5/2}(z)}{g_{3/2}(z)}
+ -\frac94\frac{g_{3/2}(z)}{g_{1/2}(z)}.
+\]
+\Kfig{p15s}{\draw[->](0,0)--(4.5,0)node[right]{$T/T_c$};
+\draw[->](0,0)--(0,2.2)node[above]{$C_V/(Nk)$};
+\draw[physMain,DeepBlue,thick,domain=0:2,samples=100]plot({\x},{1.54*(\x/2)^1.5});
+\draw[physMain,DeepBlue,thick](2,1.54)..controls(2.25,1.38)and(3,1.29)..(4.2,1.24);
+\draw[auxLine,dashed](2,0)--(2,1.85);\node[below]at(2,0){$1$};
+\draw[auxLine,dashed](2.8,1.2)--(4.3,1.2);
+\node[right]at(4.3,1.2){$\frac32$};
+\node[above left]at(2,1.65){$\approx1.93$};}{均匀三维理想气体的热容在$T_c$处连续且有限，呈尖点趋势。}
+为看清上侧热容的两项，先写
+$U=(3/2)NkT\,g_{5/2}/g_{3/2}$，并记$a=g_{5/2},b=g_{3/2},c=g_{1/2}$。
+有$z\dd(a/b)/\dd z=(b^2-ac)/b^2$，
+所以$C_V/(Nk)=(3/2)[a/b+(T/z)z'(b^2-ac)/b^2]$。
+代入上式的$Tz'/z=-3b/(2c)$，便得到$15a/(4b)-9b/(4c)$。
+图\ref{h2:fig:p15s}的临界值两侧相同：
+$g_{1/2}(z)\to\infty$使第二项趋零，
+故$C_V(T_c)/(Nk)=15\zeta(5/2)/(4\zeta(3/2))\simeq1.926$。
+高温$z\ll1$时各$g_\nu\simeq z$，得到$C_V\to3Nk/2$；
+低温则按$T^{3/2}$趋零。
+这里是热容有限连续、导数行为发生改变，不能画成无穷大尖峰，
+也不能照搬谐振陷阱或有相互作用体系的热容跳变。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+每个连续二次动量项贡献 $k_B/2$ 的定容热容。限制为一维后，另外两项的能量涨落随可动自由度一起消失。总动能的单位由温度乘玻尔兹曼常数给出；在只剩一个方向能够运动的模型中，提高温度仍使这一个平动分量的平均能量线性增长，其余被冻结的分量不贡献该斜率。
+\end{limitcheck}
+\begin{olympiadext}
+取相同的粒子与温度，忽略轨道的弯曲，并将两个横向自由度冻结。同温下由三维自由运动改为仅沿细轨平移，经典平均平动能减少多少？（提示：分别写三个与一个高斯动量积分，见图~\ref{edition:variant:10-6}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$d$};\draw[axis](0,0)--(0,1.65)node[above]{$\langle E\rangle/(k_BT)$};\draw[auxLine](0.255,0)--(0.255,0.453);\fill[physMain](0.255,0.453)circle(1.55pt);\draw[auxLine](1.105,0)--(1.105,0.907);\fill[physMain](1.105,0.907)circle(1.55pt);\draw[auxLine](1.955,0)--(1.955,1.360);\fill[physMain](1.955,1.360)circle(1.55pt);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:10-6}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+

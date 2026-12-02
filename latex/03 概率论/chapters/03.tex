@@ -1,0 +1,280 @@
+\chapter{联合分布、变量变换与矩}
+\section{变量变换、平均值与涨落}
+\label{edition:sec:3-1}
+\begin{problem}
+非均匀变换如何把一个均匀读数变成带峰的分布？
+\end{problem}
+\begin{solution}[推导]
+\subsection{先数清一个新取值对应几条分支}
+若 $Y=g(X)$ 在所考察区间单调、可微且导数不为零，由同一批结果的概率不变，有
+\[
+ f_Y(y)|\dd y|=f_X(x)|\dd x|,\qquad
+ f_Y(y)=f_X(x(y))\left|\frac{\dd x}{\dd y}\right|.
+\]
+两侧的绝对值表示取样区间的宽度，递减分支的宽度同样为正。若同一个 $y$ 对应多个原取值，要把所有分支相加：
+\begin{equation}\label{r2ch13:eq:transform}
+ \boxed{f_Y(y)=\sum_{x_j:g(x_j)=y}\frac{f_X(x_j)}{|g'(x_j)|}}.
+\end{equation}
+孤立转折点可取各单调分支的单侧极限；下例的密度在端点无界，却能积得有限概率。若 $g$ 在一个正概率区间上恒为同一个值，该区间的概率将集中到一个点，要另行计入。
+
+取标准高斯变量 $X$，$f_X(x)=\e^{-x^2/2}/\sqrt{2\pi}$，定义 $E=X^2/2$。对 $E>0$，有 $x_\pm=\pm\sqrt{2E}$，每个分支的 $|\dd x/\dd E|=1/\sqrt{2E}$，因此
+\[
+ f_E(E)=\frac{\e^{-E}}{\sqrt{\pi E}},\qquad E>0.
+\]
+积分中令 $E=t^2$，得到 $\int_0^\infty f_E(E)\dd E=(2/\sqrt\pi)\int_0^\infty\e^{-t^2}\dd t=1$。正、负两种速度都对应同一动能，只算一支会少一半。若恢复单粒子质量和速度标准差 $\sigma$，有 $\varepsilon=mv_x^2/2=m\sigma^2E$，还要再除以能量尺度 $m\sigma^2$。
+\chThirteenBranches
+
+\subsection{期望、方差与协方差}
+期望是分布加权平均。离散和连续情形分别为
+\[
+ \langle X\rangle=\sum_i p_ix_i,\qquad
+ \langle X\rangle=\int xf_X(x)\dd x.
+\]
+更一般的 $\langle g(X)\rangle$，直接对 $g(x)$ 加权即可，不必总是先求新密度。方差定义为
+\[
+ \sigma_X^2=\langle(X-\mu_X)^2\rangle
+ =\langle X^2\rangle-\mu_X^2,\qquad\mu_X=\langle X\rangle.
+\]
+方差的单位是 $X$ 单位的平方，标准差 $\sigma_X$ 才与 $X$ 同单位。物理中“涨落”可能指偏离量、方差或均方根涨落，必须看题目定义。相对均方根涨落常记为 $\sigma_X/|\mu_X|$；若采用相对方差，则是 $\sigma_X^2/\mu_X^2$。平均值为零时，这些相对量不适用。
+
+协方差为 $\operatorname{Cov}(X,Y)=\langle(X-\mu_X)(Y-\mu_Y)\rangle$。对多个变量的和，展开平方可得
+\[
+ \operatorname{Var}\Bigl(\sum_{i=1}^nX_i\Bigr)
+ =\sum_i\operatorname{Var}(X_i)+2\sum_{i<j}\operatorname{Cov}(X_i,X_j).
+\]
+独立使交叉项为零，但零协方差一般不能反推出独立。例如对关于零对称的 $X$，$X$ 与 $X^2$ 可有零协方差，两者都由同一次取样决定。
+
+\subsection{样本平均的精度为何随次数变化}
+对 $n$ 次独立同分布测量，定义 $\bar X=n^{-1}\sum_iX_i$。只要均值和方差存在，就有
+\[
+ \langle\bar X\rangle=\mu,\qquad
+ \operatorname{Var}(\bar X)=\frac{\sigma^2}{n},\qquad
+ \sigma_{\bar X}=\frac{\sigma}{\sqrt n}.
+\]
+切比雪夫不等式给出
+\[
+ P(|\bar X-\mu|>\epsilon)\leq\frac{\sigma^2}{n\epsilon^2}
+ \longrightarrow0\qquad(n\to\infty).
+\]
+样本平均依概率收敛到总体期望。独立同分布且有有限一阶绝对矩时，也有大数律，但上述 $1/n$ 方差证明需要有限二阶矩。柯西分布的平均值不存在，其独立样本的算术平均仍服从同一柯西分布（对同一位置和尺度参数）。
+
+若测量有相关性，平均的方差应保留协方差。等方差、任意两次相关系数均为 $\rho$ 的模型中
+\[
+ \operatorname{Var}(\bar X)=\frac{\sigma^2}{n}[1+(n-1)\rho].
+\]
+正相关使误差降低更慢，系统偏差则不会由多次平均消除。把宏观粒子数增大时的涨落变小与仪器重复测量联系起来，可以理解它们共同的统计结构，也要比较各自是否满足独立近似。
+\end{solution}
+\begin{limitcheck}
+密度的量纲是所绘变量的倒数。单调变换保持任一区间及其像的概率一致。若把电压单位扩大一倍，电压密度的数值与电压微元的数值互相补偿；在电压接近零的端点，能量是电压的平方，等宽能量格所对应的电压格会变宽。
+\end{limitcheck}
+\begin{olympiadext}
+读出电路逐次记录同一电容的充电终值，电压可在正量程内连续变化，电容本身保持不变。电压 $V$ 在 $0$ 到 $V_0$ 均匀，求电容能量小于其最大值四分之一的概率。（提示：由 $E=CV^2/2$ 将能量阈值还原为电压阈值，见图~\ref{edition:variant:3-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$E/E_m$};\draw[axis](0,0)--(0,1.65)node[above]{$P(E'<E)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(sqrt(\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\input{original/continuous}
+\begin{statementwithdiagram}
+\begin{example}[速度平方的概率密度]\hypertarget{edq-11}{}
+\FullThirteenBindNextFigure{full:c13:q:ex:02}
+\label{r2ch13:ex:02}
+一个无量纲速度分量 $X$ 满足标准高斯分布。令 $E=X^2/2$，求 $E$ 的密度、平均值、方差，说明密度在零附近发散是否与归一性矛盾。
+
+\FullThirteenGaussianQ
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-11}{}
+\FullThirteenBindNextFigure{full:c13:s:ex:02}
+结合题设图~\ref{full:c13:q:ex:02}与解答图~\ref{full:c13:s:ex:02}，题图的高斯速度包含正负两侧，解答图的能量却只在正半轴；同一能量由两支贡献，雅可比产生的反平方根奇点须用面积判断归一性。
+
+
+对任意 $E>0$，两个原取值为 $x_\pm=\pm\sqrt{2E}$。各支雅可比均为 $1/\sqrt{2E}$，代入式\eqref{r2ch13:eq:transform}：
+\[
+ f_E(E)=\frac{2}{\sqrt{2\pi}}\e^{-E}\frac1{\sqrt{2E}}
+ =\frac{\e^{-E}}{\sqrt{\pi E}}.
+\]
+负能量范围的密度为零，点 $E=0$ 的概率也为零，尽管附近的密度变大。
+\chThirteenEnergyDensity
+直接从 $E=X^2/2$ 计算矩最方便。令 $I_j=\int_{-\infty}^{\infty}x^j\e^{-x^2/2}\dd x$，将一个 $x\e^{-x^2/2}$ 视为 $-\dd(\e^{-x^2/2})/\dd x$，分部积分且边界项为零，得到 $I_j=(j-1)I_{j-2}$。故 $I_2=I_0$、$I_4=3I_2=3I_0$，除以归一积分 $I_0$ 后，$\langle X^2\rangle=1$、$\langle X^4\rangle=3$。因此
+\[
+ \langle E\rangle=\frac12,\qquad
+ \langle E^2\rangle=\frac34,\qquad
+ \operatorname{Var}(E)=\frac34-\frac14=\frac12.
+\]
+也可对新密度积分：$\langle E^j\rangle=\Gamma(j+1/2)/\sqrt\pi$，对 $j=0,1,2$ 分别给出1、$1/2$、$3/4$。零附近 $f_E\sim E^{-1/2}/\sqrt\pi$，$\int_0^\delta E^{-1/2}\dd E=2\sqrt\delta$ 有限，所以发散可积。恢复实际速度尺度时，单分量动能 $\varepsilon=m\sigma^2E$ 的平均值为 $m\sigma^2/2$；取 $\sigma^2=kT/m$ 就是 $kT/2$。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+归一时间密度有时间倒数的量纲。两个均匀延迟卷积后，两端的可行重叠宽度都缩到零。时间抖动的最大跨度给总分布的长度尺度。让任一通道的抖动范围缩到零，卷积就成为另一通道原分布的平移，总概率仍保持为一。
+\end{limitcheck}
+\begin{olympiadext}
+以理想到时为共同零点，两通道延迟彼此独立，钟的分辨率远小于任一通道的延迟区间。两个通道延迟各在 $[0,h]$ 均匀，问总延迟落在 $[h/2,3h/2]$ 的比例。（提示：在三角密度两边各减去一个小三角，见图~\ref{edition:variant:3-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$t/(2h)$};\draw[axis](0,0)--(0,1.65)node[above]{$h f(t)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1-abs(2*\x-1))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{练习}
+\label{edition:sec:3-3}
+\begin{problem}
+测量转速的平均与转动能的平均如何联系？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[球面均匀方向]\hypertarget{edq-12}{}
+\FullThirteenBindNextFigure{full:c13:q:pr:02}
+\label{r2ch13:pr:02}
+\textbf{速度方向在球面上均匀，令 $\mu=\cos\theta$，$\theta$ 为与正 $z$ 轴的夹角}。求 $\mu$ 的密度、$\langle\mu\rangle$、$\langle\mu^2\rangle$，及落入 $0\leq\theta\leq\pi/3$ 锥体的概率。
+
+\FullThirteenSphereQ
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[均匀速度的平方能量]\hypertarget{edq-13}{}
+\FullThirteenBindNextFigure{full:c13:q:pr:03}
+\label{r2ch13:pr:03}
+单粒子有符号速度 $V$ 在 $[-a,a]$ 均匀，质量为 $m$。求动能 $E=mV^2/2$ 的密度、允许范围和平均值，并检查归一性。
+
+\FullThirteenUniformQ
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[相关测量的平均精度]\hypertarget{edq-14}{}
+\FullThirteenBindNextFigure{full:c13:q:pr:04}
+\label{r2ch13:pr:04}
+100次等精度测量的标准差均为4个测量单位，任意两次测量的相关系数均为0.020。求样本平均的方差和标准差，与独立测量比较。若同样的正相关模型维持到更大的测量次数，标准差是否会趋零？
+
+\FullThirteenCorrelatedQ
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[具有相同边缘分布的相关变量]\hypertarget{edq-15}{}
+\FullThirteenBindNextFigure{full:c13:q:pr:06}
+\label{r2ch13:pr:06}
+二元变量 $X,Y\in\{0,1\}$ 的联合概率矩阵为 $\begin{pmatrix}0.4&0.1\\0.1&0.4\end{pmatrix}$。求各边缘信息熵、联合熵及互信息。说明互信息为正的含义。
+
+\FullThirteenJointQ
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[固定能量振子的时间取样]\hypertarget{edq-16}{}
+\FullThirteenBindNextFigure{full:c13:q:pr:14}
+\label{r2ch13:pr:14}
+经典一维谐振子固定能量、振幅为 $A$。在一个周期内随机均匀选择时刻，求位置密度、$\langle q^2\rangle$ 和 $|q|<A/2$ 的概率。解释它为何不是热库平衡中的高斯位置密度。
+\FullThirteenOscillatorQ
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+$I\langle\omega^2\rangle/2$ 是能量。当速度离散度趋零时，它等于用平均角速度算出的转动能。若两种转向的角速度大小相同，转动能不随转向改变，角动量却随方向变号；当整个速度分布一起缩小时，平均动能按其尺度平方下降，平均角动量只按一次方变化。
+\end{limitcheck}
+\begin{olympiadext}
+一只转动惯量固定的飞轮每次经过光门时记录有符号的角速度，取许多次等概率的独立观测。若正负角速度各半且大小相同，平均角动量与平均动能分别怎样？（提示：比较 $\langle\omega\rangle$ 与 $\langle\omega^2\rangle$，见图~\ref{edition:variant:3-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$|\omega|$};\draw[axis](0,0)--(0,1.65)node[above]{$E_{\rm rot}$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x*\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:3-4}
+\begin{problem}
+从累计分布怎样求量程饱和的读数比例？
+\end{problem}
+\begin{solution}[]
+\noindent\textbf{练习\ref{r2ch13:pr:02}}\begin{solution}\hypertarget{eda-12}{}
+\FullThirteenBindNextFigure{full:c13:s:pr:02}
+\FullThirteenSphereS
+结合题设图~\ref{full:c13:q:pr:02}与解答图~\ref{full:c13:s:pr:02}，题图按球面面积取样，解答图把锥体边界变为方向余弦区间；投影的雅可比抵消球面面元中的正弦因子，阴影矩形面积才是锥体概率。
+
+
+各向同性有 $\dd P=\sin\theta\dd\theta\dd\varphi/(4\pi)$。对 $\varphi$ 积分为 $\dd P=(1/2)\sin\theta\dd\theta$，而 $|\dd\mu|=\sin\theta\dd\theta$，故 $f_\mu=1/2$，范围 $[-1,1]$。于是
+\[
+ \langle\mu\rangle=\frac12\int_{-1}^1\mu\dd\mu=0,\qquad
+ \langle\mu^2\rangle=\frac12\int_{-1}^1\mu^2\dd\mu=\frac13.
+\]
+锥体对应 $1/2\leq\mu\leq1$，概率为 $\int_{1/2}^1\dd\mu/2=1/4$。若把极角当均匀变量，会误得 $1/3$；球面的实际面元排除了这种取样方式。
+
+
+\end{solution}
+\noindent\textbf{练习\ref{r2ch13:pr:03}}\begin{solution}\hypertarget{eda-13}{}
+\FullThirteenBindNextFigure{full:c13:s:pr:03}
+\FullThirteenUniformS
+结合题设图~\ref{full:c13:q:pr:03}与解答图~\ref{full:c13:s:pr:03}，题图是有限速度区间上的均匀密度，解答图显示平方变换后的反平方根密度；两端速度对应同一能量上界，两条分支共同保证总概率为一。
+
+
+速度密度 $f_V=1/(2a)$。$0<E<E_{\max}=ma^2/2$ 时，$v_\pm=\pm\sqrt{2E/m}$，$|\dd v/\dd E|=1/\sqrt{2mE}$，因此
+\[
+ f_E(E)=2\frac1{2a}\frac1{\sqrt{2mE}}=\frac1{a\sqrt{2mE}}.
+\]
+其他范围密度为零，归一性可直接检查：
+\[
+ \int_0^{ma^2/2}\frac{\dd E}{a\sqrt{2mE}}=1.
+\]
+用速度矩直接算 $\langle V^2\rangle=(1/(2a))\int_{-a}^av^2\dd v=a^2/3$，故 $\langle E\rangle=ma^2/6=E_{\max}/3$。同一结果也可从能量密度积分得到，二者可用于互相比较。
+
+
+\end{solution}
+\noindent\textbf{练习\ref{r2ch13:pr:04}}\begin{solution}\hypertarget{eda-14}{}
+\FullThirteenBindNextFigure{full:c13:s:pr:04}
+\FullThirteenCorrelatedS
+结合题设图~\ref{full:c13:q:pr:04}与解答图~\ref{full:c13:s:pr:04}，题图中的各次测量彼此正相关，解答图将协方差分成对角和非对角两类；平均的方差按所有有序项求和，不能只保留一百个对角项。
+
+
+每次方差 $\sigma^2=16$，两次协方差为 $\rho\sigma^2=0.32$。平均方差展开为
+\[
+ \operatorname{Var}(\bar X)=\frac1{100^2}[100(16)+100(99)(0.32)]
+ =0.4768.
+\]
+标准差为 $0.69051$ 个测量单位。独立时只有对角项，标准差为 $4/\sqrt{100}=0.4$。固定正相关模型下，$\operatorname{Var}(\bar X)=16[(1-\rho)/n+\rho]$，当 $n\to\infty$ 仍趋 $16\rho=0.32$，标准差趋 $4\sqrt{0.02}=0.56569$。重复次数增加只降低独立成分，不会消除各次共有的波动。
+
+
+\end{solution}
+\noindent\textbf{练习\ref{r2ch13:pr:06}}\begin{solution}\hypertarget{eda-15}{}
+\FullThirteenBindNextFigure{full:c13:s:pr:06}
+\FullThirteenJointS
+结合题设图~\ref{full:c13:q:pr:06}与解答图~\ref{full:c13:s:pr:06}，题图给定每格联合权重，解答图另标行和、列和及独立比较分布；互信息比较的是每格实际概率与两个边缘概率的乘积。
+
+
+各行和及各列和都是0.5，所以 $H(X)=H(Y)=\ln2=0.693147$。联合熵逐格计算：
+\[
+ H(X,Y)=-2(0.4\ln0.4)-2(0.1\ln0.1)=1.193550.
+\]
+互信息 $I=2\ln2-H(X,Y)=0.192745$。若独立，各格都应为0.25；本题知道 $X$ 后，同值的 $Y$ 条件概率为0.8，故平均不确定性减少。条件熵 $H(Y\mid X)=H(X,Y)-H(X)=0.500402$，小于原边缘熵。
+
+
+\end{solution}
+\noindent\textbf{练习\ref{r2ch13:pr:14}}\begin{solution}\hypertarget{eda-16}{}
+\FullThirteenBindNextFigure{full:c13:s:pr:14}
+\FullThirteenOscillatorS
+结合题设图~\ref{full:c13:q:pr:14}与解答图~\ref{full:c13:s:pr:14}，题图在一个周期内均匀选时刻，解答图的两端密度较大，因为转折点附近停留更久；中央区间概率由两条相角分支共同贡献。
+
+
+写 $q=A\sin\phi$，相角 $\phi$ 在 $[0,2\pi)$ 上均匀。对 $|q|<A$，每个位置有两条相角分支，$|\dd\phi/\dd q|=1/\sqrt{A^2-q^2}$，故
+\[
+ f_q(q)=\frac1{\pi\sqrt{A^2-q^2}}.
+\]
+令 $q=A\sin\phi$ 可验证密度积分为1。用相角平均 $\langle q^2\rangle=A^2\langle\sin^2\phi\rangle=A^2/2$。中央区间概率为
+\[
+ P(|q|<A/2)=\frac2\pi\int_0^{A/2}\frac{\dd q}{\sqrt{A^2-q^2}}
+ =\frac2\pi\arcsin\frac12=\frac13.
+\]
+固定能量把取样限制在一条轨道；热库平衡还要按玻尔兹曼权重平均不同能量轨道，位置密度才成为 $\sqrt{m\omega^2/(2\pi kT)}\e^{-m\omega^2q^2/(2kT)}$。两种统计约束不同，不能互换。
+
+
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+累计概率无量纲。在量程上限趋于无穷时，饱和比例趋零。固定强度门槛时，增大信号的平均强度会使越过门槛的概率上升；平均强度趋零时，超过任何固定正门槛的数目比例都趋零，尽管读数范围的上端仍是无穷。
+\end{limitcheck}
+\begin{olympiadext}
+许多次闪光相互独立，饱和电路把高于阈值的读数一律显示为同一个量程终值。强度为指数分布，超过均值两倍即饱和，饱和读数占多少？（提示：从分布的生存函数读取阈值以上的面积，见图~\ref{edition:variant:3-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$I_c/\bar I$};\draw[axis](0,0)--(0,1.65)node[above]{$P(I>I_c)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(exp(-3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:3-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

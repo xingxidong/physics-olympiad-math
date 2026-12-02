@@ -1,0 +1,152 @@
+% !TEX program = xelatex
+\documentclass[11pt,fontset=fandol]{ctexart}
+\usepackage[paperwidth=176mm,paperheight=250mm,left=18mm,right=18mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,hyperref,array,booktabs}
+\newcommand{\remoteprintpage}[4]{\leavevmode\special{pdf:bann << /Type /Annot /Subtype /Link /Border [0 0 0] /A << /S /GoToR /F << /Type /Filespec /F <#1> /UF <#2> >> /D [#3 /Fit] >> >>}#4\special{pdf:eann}}
+\hypersetup{pdftitle={物理竞赛数学讲义·选读指南},hidelinks}
+\setlength{\parskip}{4pt}\linespread{1.15}
+\begin{document}
+\begin{center}{\small 物理竞赛数学讲义}\\[2.5mm]{\LARGE\bfseries 六册选读指南}\end{center}
+\noindent 学生遇到一道新题，通常先要认出它的数学结构。测量随什么改变？哪些条件一直成立？最后读出的是方向、总量、阈值还是误差？可以从下面任一条路线进入，再回到分册通读。文中索引均采用书页上印出的阿拉伯页码。
+
+\section*{先学的三组工具}
+\textbf{几何、三角与图像。} 三角形决定约束，法线决定入射角，曲线的切线和面积分别对应局部变化与累积量。练光学时，先平移两面法线，画出棱镜内部两角之和；练力学时，先沿杆投影速度，用不可伸长的条件消掉未知量。
+
+\remoteprintpage{303520e79fa2e9878fe8bf90e7ae972e706466}{feff00300035002077e291cf8fd07b97002e007000640066}{313}{《矢量运算》第 310 页}；\remoteprintpage{303520e79fa2e9878fe8bf90e7ae972e706466}{feff00300035002077e291cf8fd07b97002e007000640066}{102}{《矢量运算》第 99 页}。
+
+\textbf{近似、量纲与尺度。} 给定小量后，先说清同什么比较，再按所求量的首个非零阶展开。如小角摆在水平位移上已有一阶变化，抬升高度却含 $1-\cos\theta$，首项是 $\theta^2/2$。算小球何时回到出发高度时，先用量纲选单位、用图像圈定正根，然后迭代。
+
+\remoteprintpage{303120e9ab98e7ad89e695b0e5ada62e706466}{feff0030003100209ad87b4965705b66002e007000640066}{13}{《高等数学》第 10 页}；\remoteprintpage{303120e9ab98e7ad89e695b0e5ada62e706466}{feff0030003100209ad87b4965705b66002e007000640066}{34}{《高等数学》第 31 页}。
+
+\textbf{实验数据与数值计算。} 实验报告要说明斜率怎样变成待测量，哪些误差会随重复次数下降。用一组具体单摆数据计算加权斜率、残差和重力加速度，再比较同一只钟对各次计时的共同影响。计算题则可从逐次逼近、梯形积分及步长改变前后的差值入手。
+
+\remoteprintpage{303320e6a682e78e87e8aeba2e706466}{feff003000330020698273878bba002e007000640066}{254}{《概率论》第 249 页}；\remoteprintpage{303120e9ab98e7ad89e695b0e5ada62e706466}{feff0030003100209ad87b4965705b66002e007000640066}{255}{《高等数学》第 252 页}。
+
+\par\smallskip 几何、三角、近似、数值积分、测量不确定度和直线拟合，都能在国际物理奥林匹克大纲中找到相应要求。本套的广义本征值、格林函数、张量、积分反演等专题用于深入学习和教学备课，可按题目需要选读。\par\smallskip
+\href{https://www.ipho-new.org/statutes-syllabus/}{国际物理奥林匹克：竞赛大纲，第 3、4 部分}
+\newpage\section*{沿物理问题选读}
+\textbf{一个装置为什么有几个振动频率？}\quad
+
+从\remoteprintpage{303220e7babfe680a7e4bba3e695b02e706466}{feff0030003200207ebf60274ee36570002e007000640066}{147}{《线性代数》第 144 页}写出小振动的质量矩阵与刚度矩阵。再到\remoteprintpage{303220e7babfe680a7e4bba3e695b02e706466}{feff0030003200207ebf60274ee36570002e007000640066}{201}{《线性代数》第 198 页}，用一个方便的试探振型估计最低频率。
+
+\textbf{连续分布怎样变成可测的场？}\quad
+
+从\remoteprintpage{303520e79fa2e9878fe8bf90e7ae972e706466}{feff00300035002077e291cf8fd07b97002e007000640066}{38}{《矢量运算》第 35 页}写出有向面积元，在\remoteprintpage{303620e59cbae8aeba2e706466}{feff003000360020573a8bba002e007000640066}{5}{《场论》第 1 页}把通量与环流联系到局部导数。到\remoteprintpage{303620e59cbae8aeba2e706466}{feff003000360020573a8bba002e007000640066}{269}{《场论》第 265 页}，用同一个速度场求柱面压力和合力。
+
+\textbf{两个测温点怎样给出热扩散率？}\quad
+
+读\remoteprintpage{303420e695b0e5ada6e789a9e79086e696b9e6b3952e706466}{feff00300034002065705b667269740665b96cd5002e007000640066}{246}{《数学物理方法》第 242 页}。用两支探头之间的温度振幅比及波峰时延，分别反求热扩散率。再把右端改成绝热或恒温，比较低频响应。
+
+\textbf{看见的颗粒代表哪一种样本？}\quad
+
+在\remoteprintpage{303320e6a682e78e87e8aeba2e706466}{feff003000330020698273878bba002e007000640066}{97}{《概率论》第 92 页}比较容器内的分子和穿孔分子的速率权重。在\remoteprintpage{303320e6a682e78e87e8aeba2e706466}{feff003000330020698273878bba002e007000640066}{72}{《概率论》第 67 页}比较均匀选直线偏移和均匀选圆周端点的两种操作，找出同一圆上弦长分布不同的原因。
+
+\textbf{能否由下滑时间反求轨道？}\quad
+
+读\remoteprintpage{303120e9ab98e7ad89e695b0e5ada62e706466}{feff0030003100209ad87b4965705b66002e007000640066}{277}{《高等数学》第 274 页}。把每一薄层的弧长与速度写进下滑时间，再交换积分次序，用从槽底直到给定高度的一整段计时函数，重建单调支轨的形状。
+
+\textbf{空间中两个转动应怎样相加？}\quad
+
+读\remoteprintpage{303520e79fa2e9878fe8bf90e7ae972e706466}{feff00300035002077e291cf8fd07b97002e007000640066}{88}{《矢量运算》第 85 页}，先用有限转动的复合辨别次序，再到\remoteprintpage{303520e79fa2e9878fe8bf90e7ae972e706466}{feff00300035002077e291cf8fd07b97002e007000640066}{319}{《矢量运算》第 316 页}，对随转台变化的基矢求导，同时求环力与电机功率。
+
+\newpage\section*{分册与可编辑源码}
+\noindent 六册 PDF 与指南放在同一目录时，可点击书名和页码打开相应位置。每册独立编排目录、公式、图号和集中练习解答。总页数计入封面、前言和目录，正文页数从阿拉伯页码 1 起算。
+\begin{center}\small
+\begin{tabular}{@{}lrrp{6.9cm}@{}}\toprule 分册 & 全册 & 正文 & 一道代表性的物理问题\\\midrule
+
+
+高等数学 & 287 & 283 & 等时下滑的计时规律对应怎样的轨道？\\
+
+线性代数 & 262 & 258 & 网络多接一条支路，电阻下降多少？\\
+
+概率论 & 265 & 259 & 同一只钟的刻度误差如何影响四次单摆测量？\\
+
+数学物理方法 & 254 & 249 & 两支温度计的相位与振幅怎样给出热扩散率？\\
+
+矢量运算 & 327 & 323 & 偏轴转环上的滑珠需要多大的方位力？\\
+
+场论 & 277 & 272 & 如何积分圆柱表面的压力，得到绕流的升力？\\
+
+\bottomrule\end{tabular}\end{center}
+\subsection*{原有案例与新写专题}
+本次对照董兴习老师 2026 年 11 月 13 日的《物理竞赛一轮讲义》署名合订本（61 讲、2525 页），采用同开本，依题设图和过程图展开物理推导。二轮讲义中的微积分、电网络、简正模、分子速率、波动、场与刚体实例按数学主题重新编排。本次另写了有限转动、瑞利商、测量反演、随机轨迹、计数与抽样、扩散首达、积分反演、周期加热、控制面输运等专题。各册源码目录下的 \texttt{SOURCES.md} 标出选编范围和对应的仓库。
+\par\smallskip\href{https://github.com/xingxidong/physics-olympiad-lectures/releases/download/v2026.11.01-math-process/physics-olympiad-round1-61-lectures-combined-2026-11-13.pdf}{2525 页一轮讲义原书}
+\quad\href{https://github.com/xingxidong/physics-olympiad-round2-lectures}{二轮讲义仓库}
+\quad\href{https://github.com/xingxidong/physics-competition-second-round}{二轮主线与高阶专题仓库}
+\subsection*{备课时改一幅图}
+解压六册源码，进入相应册，按图题或图号所用标签查找。在 \texttt{tikzpicture} 环境或相应的绘图命令中改动点的位置、方向和标签，再在本册目录用 XeLaTeX 编译 \texttt{main.tex}。首次编译建立目录与引用，重复编译至图号稳定即可。
+\newpage\section*{十二道入手题}
+每册选两道题。先写出前一题的建模方程，再看后一题中取样、几何或约束的改变怎样进入推导。题名与页码均可打开对应分册。
+
+\subsection*{高等数学}
+
+\noindent\textbf{\remoteprintpage{303120e9ab98e7ad89e695b0e5ada62e706466}{feff0030003100209ad87b4965705b66002e007000640066}{192}{沿螺旋线截取质量微元}}\quad \remoteprintpage{303120e9ab98e7ad89e695b0e5ada62e706466}{feff0030003100209ad87b4965705b66002e007000640066}{192}{例 4.2，第 189 页}\par \noindent\textbf{\remoteprintpage{303120e9ab98e7ad89e695b0e5ada62e706466}{feff0030003100209ad87b4965705b66002e007000640066}{17}{在角动量固定时展开有效势}}\quad \remoteprintpage{303120e9ab98e7ad89e695b0e5ada62e706466}{feff0030003100209ad87b4965705b66002e007000640066}{17}{例 1.5，第 14 页}
+
+\subsection*{线性代数}
+
+\noindent\textbf{\remoteprintpage{303220e7babfe680a7e4bba3e695b02e706466}{feff0030003200207ebf60274ee36570002e007000640066}{95}{选参考节点列电势方程}}\quad \remoteprintpage{303220e7babfe680a7e4bba3e695b02e706466}{feff0030003200207ebf60274ee36570002e007000640066}{95}{例 5.1，第 92 页}\par \noindent\textbf{\remoteprintpage{303220e7babfe680a7e4bba3e695b02e706466}{feff0030003200207ebf60274ee36570002e007000640066}{150}{从圆环对称性寻找振型}}\quad \remoteprintpage{303220e7babfe680a7e4bba3e695b02e706466}{feff0030003200207ebf60274ee36570002e007000640066}{150}{例 6.1，第 147 页}
+
+\subsection*{概率论}
+
+\noindent\textbf{\remoteprintpage{303320e6a682e78e87e8aeba2e706466}{feff003000330020698273878bba002e007000640066}{101}{用两种能量的权重求平均}}\quad \remoteprintpage{303320e6a682e78e87e8aeba2e706466}{feff003000330020698273878bba002e007000640066}{101}{例 8.1，第 96 页}\par \noindent\textbf{\remoteprintpage{303320e6a682e78e87e8aeba2e706466}{feff003000330020698273878bba002e007000640066}{119}{给穿孔分子加上通量权重}}\quad \remoteprintpage{303320e6a682e78e87e8aeba2e706466}{feff003000330020698273878bba002e007000640066}{119}{例 8.9，第 114 页}
+
+\subsection*{数学物理方法}
+
+\noindent\textbf{\remoteprintpage{303420e695b0e5ada6e789a9e79086e696b9e6b3952e706466}{feff00300034002065705b667269740665b96cd5002e007000640066}{142}{沿弦的两条特征线跟踪扰动}}\quad \remoteprintpage{303420e695b0e5ada6e789a9e79086e696b9e6b3952e706466}{feff00300034002065705b667269740665b96cd5002e007000640066}{142}{例 6.1，第 138 页}\par \noindent\textbf{\remoteprintpage{303420e695b0e5ada6e789a9e79086e696b9e6b3952e706466}{feff00300034002065705b667269740665b96cd5002e007000640066}{156}{从热核计算流出端点的热流}}\quad \remoteprintpage{303420e695b0e5ada6e789a9e79086e696b9e6b3952e706466}{feff00300034002065705b667269740665b96cd5002e007000640066}{156}{例 7.2，第 152 页}
+
+\subsection*{矢量运算}
+
+\noindent\textbf{\remoteprintpage{303520e79fa2e9878fe8bf90e7ae972e706466}{feff00300035002077e291cf8fd07b97002e007000640066}{107}{投影杆端速度与加速度}}\quad \remoteprintpage{303520e79fa2e9878fe8bf90e7ae972e706466}{feff00300035002077e291cf8fd07b97002e007000640066}{107}{例 5.3，第 104 页}\par \noindent\textbf{\remoteprintpage{303520e79fa2e9878fe8bf90e7ae972e706466}{feff00300035002077e291cf8fd07b97002e007000640066}{235}{分解圆锥陀螺的角动量}}\quad \remoteprintpage{303520e79fa2e9878fe8bf90e7ae972e706466}{feff00300035002077e291cf8fd07b97002e007000640066}{235}{例 7.6，第 232 页}
+
+\subsection*{场论}
+
+\noindent\textbf{\remoteprintpage{303620e59cbae8aeba2e706466}{feff003000360020573a8bba002e007000640066}{46}{从偏心电荷看球冠的固体角}}\quad \remoteprintpage{303620e59cbae8aeba2e706466}{feff003000360020573a8bba002e007000640066}{46}{练习 2.3，第 42 页}\par \noindent\textbf{\remoteprintpage{303620e59cbae8aeba2e706466}{feff003000360020573a8bba002e007000640066}{123}{用导体条件选择球内像电荷}}\quad \remoteprintpage{303620e59cbae8aeba2e706466}{feff003000360020573a8bba002e007000640066}{123}{例 4.3，第 119 页}
+
+\newpage\section*{把数学用进 IPhO 2016 原题}
+\begingroup\normalsize\setlength{\parskip}{4pt}
+\noindent\fbox{\begin{minipage}{.94\linewidth}第 47 届国际物理奥林匹克在瑞士和列支敦士登举办。\href{https://science.olympiad.ch/fileadmin/user_upload/Archiv/Public/Reports_Intl_Olympiads_in_Switzerland/Final_Report_IPhO_2016/Exams-IPhO-2016-International-Physics-Olympiad.pdf\#page=3}{主办方英文原卷}的页码从封面起算。点击题号读原题，点击书名读相应推导。\end{minipage}}\par
+
+\par\medskip\noindent\textbf{\href{https://science.olympiad.ch/fileadmin/user_upload/Archiv/Public/Reports_Intl_Olympiads_in_Switzerland/Final_Report_IPhO_2016/Exams-IPhO-2016-International-Physics-Olympiad.pdf\#page=11}{实验一 A.1–A.3（第 11 页）}\quad 四探针的电阻与不确定度}\par\noindent 取至少四组电流和电压，将 $I$ 放在横轴，$V$ 放在纵轴。由斜率读电阻，由图估计其不确定度。若考察电压表的零点偏移，可再拟合 $V=RI+b$，见\remoteprintpage{303220e7babfe680a7e4bba3e695b02e706466}{feff0030003200207ebf60274ee36570002e007000640066}{84}{《线性代数》第 81 页}。
+
+\par\medskip\noindent\textbf{\href{https://science.olympiad.ch/fileadmin/user_upload/Archiv/Public/Reports_Intl_Olympiads_in_Switzerland/Final_Report_IPhO_2016/Exams-IPhO-2016-International-Physics-Olympiad.pdf\#page=20}{实验二 A.1–A.3（第 20 页）}\quad 两格种子何时均分}\par\noindent 每一档驱动电压至少观察五次，每次按 $N_1\leq N_2$ 给两格编号。对同档读数求标准差，画出粒数及其不确定度，由图判读稳态下两格粒数相等的临界示值。重复读数的离散程度见\remoteprintpage{303320e6a682e78e87e8aeba2e706466}{feff003000330020698273878bba002e007000640066}{247}{《概率论》第 242 页}。
+
+\par\medskip\noindent\textbf{\href{https://science.olympiad.ch/fileadmin/user_upload/Archiv/Public/Reports_Intl_Olympiads_in_Switzerland/Final_Report_IPhO_2016/Exams-IPhO-2016-International-Physics-Olympiad.pdf\#page=29}{理论一 B.6（第 29 页）}\quad 旋转空间站内的落点}\par\noindent 题目求小球落地时相对塔底的水平速度和偏移。先求沿塔向地板落下的速度，再用 $2\boldsymbol v_{\rm rel}\times\boldsymbol\Omega$ 的横向分量求加速度，积分至落地时刻。随动系的分量来自\remoteprintpage{303520e79fa2e9878fe8bf90e7ae972e706466}{feff00300035002077e291cf8fd07b97002e007000640066}{29}{《矢量运算》第 26 页}。
+
+\par\medskip\noindent\textbf{\href{https://science.olympiad.ch/fileadmin/user_upload/Archiv/Public/Reports_Intl_Olympiads_in_Switzerland/Final_Report_IPhO_2016/Exams-IPhO-2016-International-Physics-Olympiad.pdf\#page=32}{理论二 B.2（第 32 页）}\quad 一周振荡在两条支路各停多久}\par\noindent 取电容电压 $V$。在元件伏安曲线的每一段，流入电容的电流为 $(\mathcal E-V)/R-I_X(V)$。用 $C\,\mathrm dV=I_C\,\mathrm dt$ 积分至该段的切换电压，两段时间相加即为周期。分段驱动的处理可参读\remoteprintpage{303420e695b0e5ada6e789a9e79086e696b9e6b3952e706466}{feff00300034002065705b667269740665b96cd5002e007000640066}{94}{《数学物理方法》第 90 页}。
+
+\par\medskip\noindent\textbf{\href{https://science.olympiad.ch/fileadmin/user_upload/Archiv/Public/Reports_Intl_Olympiads_in_Switzerland/Final_Report_IPhO_2016/Exams-IPhO-2016-International-Physics-Olympiad.pdf\#page=35}{理论三 A.4（第 35 页）}\quad 从量纲推辐射功率}\par\noindent 题给加速度 $a$、电荷 $q$、光速 $c$ 和真空介电常数 $\varepsilon_0$。先由库仑力看出 $q^2/\varepsilon_0$ 具有“力乘长度平方”的量纲，再配出功率所需的 $a,c$ 次幂。原卷随后另给数值系数与相对论修正。参读\remoteprintpage{303120e9ab98e7ad89e695b0e5ada62e706466}{feff0030003100209ad87b4965705b66002e007000640066}{34}{《高等数学》第 31 页}。
+
+\par\medskip\noindent\textbf{\href{https://science.olympiad.ch/fileadmin/user_upload/Archiv/Public/Reports_Intl_Olympiads_in_Switzerland/Final_Report_IPhO_2016/Exams-IPhO-2016-International-Physics-Olympiad.pdf\#page=36}{理论三 A.6（第 36 页）}\quad 质子穿过匀强电场的时间}\par\noindent 由极板间距 $d$ 和电势差的大小 $V$ 得 $E=V/d$。从静止起算，恒定电场力给 $p(t)=eEt$，再以电场功 $eV$ 求末态相对论动量，即可读出飞行时间。电势差与场积分的关系见\remoteprintpage{303620e59cbae8aeba2e706466}{feff003000360020573a8bba002e007000640066}{17}{《场论》第 13 页}。
+
+\endgroup
+
+\newpage\section*{第 42 届全国中学生物理竞赛复赛}
+以下对应 2025 年 9 月 20 日理论试题。括号内是原卷分问，原卷和参考解答均取自董兴习老师的复赛资料库。\href{https://raw.githubusercontent.com/xingxidong/physics-competition-semifinals/789ac1938be073668d371fdf2bf368afe6293d41/\%E7\%AC\%AC42\%E5\%B1\%8A/\%E7\%AC\%AC42\%E5\%B1\%8A\%E5\%A4\%8D\%E8\%B5\%9B\%E7\%90\%86\%E8\%AE\%BA\%E8\%AF\%95\%E9\%A2\%98.pdf\#page=1}{查看原卷}\quad \href{https://raw.githubusercontent.com/xingxidong/physics-competition-semifinals/789ac1938be073668d371fdf2bf368afe6293d41/\%E7\%AC\%AC42\%E5\%B1\%8A/\%E7\%AC\%AC42\%E5\%B1\%8A\%E5\%A4\%8D\%E8\%B5\%9B\%E5\%8F\%82\%E8\%80\%83\%E8\%A7\%A3\%E7\%AD\%94.pdf\#page=1}{查看参考解答}
+
+\par\medskip\noindent\textbf{\href{https://raw.githubusercontent.com/xingxidong/physics-competition-semifinals/789ac1938be073668d371fdf2bf368afe6293d41/\%E7\%AC\%AC42\%E5\%B1\%8A/\%E7\%AC\%AC42\%E5\%B1\%8A\%E5\%A4\%8D\%E8\%B5\%9B\%E7\%90\%86\%E8\%AE\%BA\%E8\%AF\%95\%E9\%A2\%98.pdf\#page=1}{第一题（1）、（2）　原子密度和穿过探测面的原子流}}\par\noindent 撤阱以前，先用总粒子数归一化六维分布。撤阱后以竖直向下为正，初始坐标和速度由 $z=z_0+v_{z0}t+gt^2/2$ 映到测量面 $z=h$。对横截面和速度积分得到每单位高度的粒子数；在同一积分中再乘带符号的 $v_z$，才得到向下的净粒子流。参读\remoteprintpage{303320e6a682e78e87e8aeba2e706466}{feff003000330020698273878bba002e007000640066}{97}{《概率论》第 92 页}。
+
+\par\medskip\noindent\textbf{\href{https://raw.githubusercontent.com/xingxidong/physics-competition-semifinals/789ac1938be073668d371fdf2bf368afe6293d41/\%E7\%AC\%AC42\%E5\%B1\%8A/\%E7\%AC\%AC42\%E5\%B1\%8A\%E5\%A4\%8D\%E8\%B5\%9B\%E7\%90\%86\%E8\%AE\%BA\%E8\%AF\%95\%E9\%A2\%98.pdf\#page=2}{第三题（1）　霍尔器件的电流端和电压端怎样分工}}\par\noindent 先给八个端口统一规定流入为正，选定供电端和回流端，把开路测压端的电流置零。再按图 3b 的箭头写受控电源的电压，沿路径求两测压端的电势差，考察各接触电阻如何进入表达式。列节点方程的工具见\remoteprintpage{303220e7babfe680a7e4bba3e695b02e706466}{feff0030003200207ebf60274ee36570002e007000640066}{254}{《线性代数》第 251 页}。
+
+\par\medskip\noindent\textbf{\href{https://raw.githubusercontent.com/xingxidong/physics-competition-semifinals/789ac1938be073668d371fdf2bf368afe6293d41/\%E7\%AC\%AC42\%E5\%B1\%8A/\%E7\%AC\%AC42\%E5\%B1\%8A\%E5\%A4\%8D\%E8\%B5\%9B\%E7\%90\%86\%E8\%AE\%BA\%E8\%AF\%95\%E9\%A2\%98.pdf\#page=4}{第五题（2.1）　由相位梯度求约瑟夫森结的总电流}}\par\noindent 按原卷取 $q=2e(d+2\lambda)B_0/\hbar$，则 $\delta(y)=\delta_0+qy$。矩形结面上每一窄条贡献 $j_0\sin(\delta_0+qy)Z\,\mathrm dy$，把它从 $-Y/2$ 积至 $Y/2$。各条的相位随位置改变，这和均匀孔径的振幅积分有相同结构。参读\remoteprintpage{303420e695b0e5ada6e789a9e79086e696b9e6b3952e706466}{feff00300034002065705b667269740665b96cd5002e007000640066}{161}{《数学物理方法》第 157 页}。
+
+\par\medskip\noindent\textbf{\href{https://raw.githubusercontent.com/xingxidong/physics-competition-semifinals/789ac1938be073668d371fdf2bf368afe6293d41/\%E7\%AC\%AC42\%E5\%B1\%8A/\%E7\%AC\%AC42\%E5\%B1\%8A\%E5\%A4\%8D\%E8\%B5\%9B\%E7\%90\%86\%E8\%AE\%BA\%E8\%AF\%95\%E9\%A2\%98.pdf\#page=5}{第六题（1.2）　匀速转动的转轴受到怎样的轴承力}}\par\noindent 在杆经过 $xz$ 平面的瞬间，先求两小球和细杆对 $O$ 的总角动量。定角匀速转动时，地面系的变化率为 $\dot{\boldsymbol L}=\omega_0\boldsymbol e_z\times\boldsymbol L$。把轴承反力对 $O$ 的力矩和其余外力矩列入同一方程。参读\remoteprintpage{303520e79fa2e9878fe8bf90e7ae972e706466}{feff00300035002077e291cf8fd07b97002e007000640066}{223}{《矢量运算》第 220 页}。
+
+\par\medskip\noindent\textbf{\href{https://raw.githubusercontent.com/xingxidong/physics-competition-semifinals/789ac1938be073668d371fdf2bf368afe6293d41/\%E7\%AC\%AC42\%E5\%B1\%8A/\%E7\%AC\%AC42\%E5\%B1\%8A\%E5\%A4\%8D\%E8\%B5\%9B\%E7\%90\%86\%E8\%AE\%BA\%E8\%AF\%95\%E9\%A2\%98.pdf\#page=5}{第七题（1）至（3）　梯度折射率光纤中的空间曲线}}\par\noindent 以 $z$ 为参数，光程微元为 $n(\rho)\sqrt{1+\rho^{\prime 2}+\rho^2\theta^{\prime 2}}\,\mathrm dz$。被积式与 $\theta$ 本身及 $z$ 本身均无显式关系，可分别得到第一积分。最大半径处 $\rho^\prime=0$，再用初始位置和方向选取物理根。参读\remoteprintpage{303120e9ab98e7ad89e695b0e5ada62e706466}{feff0030003100209ad87b4965705b66002e007000640066}{266}{《高等数学》第 263 页}。
+
+\newpage\section*{六个模型，从一道题读起}
+
+\par\medskip\noindent\textbf{有限振幅的摆}\quad 从槽底量弧长，用每一段轨道对总下滑时间的贡献反推轨形。曲线的最高点由参数区间限定，再沿法线求支持力。　\remoteprintpage{303120e9ab98e7ad89e695b0e5ada62e706466}{feff0030003100209ad87b4965705b66002e007000640066}{277}{《高等数学》第 274 页}。
+
+\par\medskip\noindent\textbf{电阻网络的秩一更新}\quad 先在开路端读出电势差，再接入跨线。跨线只增加一条关联向量，由此可求其支路电流和端口电阻的改变量。　\remoteprintpage{303220e7babfe680a7e4bba3e695b02e706466}{feff0030003200207ebf60274ee36570002e007000640066}{256}{《线性代数》第 253 页}。
+
+\par\medskip\noindent\textbf{误差怎样进入斜率}\quad 摆长的共同零点移入截距，时钟刻度却进入斜率。将计时读数传播到周期平方，再按其方差分配权重。　\remoteprintpage{303320e6a682e78e87e8aeba2e706466}{feff003000330020698273878bba002e007000640066}{254}{《概率论》第 249 页}。
+
+\par\medskip\noindent\textbf{两支温度计读热波}\quad 分别用振幅比和展开后的相位差计算扩散率。侧面均匀漏热时，两个读数给出的结果向相反方向偏移。　\remoteprintpage{303420e695b0e5ada6e789a9e79086e696b9e6b3952e706466}{feff00300034002065705b667269740665b96cd5002e007000640066}{246}{《数学物理方法》第 242 页}。
+
+\par\medskip\noindent\textbf{转环上的支持力与功率}\quad 用柱坐标求滑珠的方位加速度，把环的方位力换成电机转矩。沿运动积分，得到转动系的守恒量。　\remoteprintpage{303520e79fa2e9878fe8bf90e7ae972e706466}{feff00300035002077e291cf8fd07b97002e007000640066}{319}{《矢量运算》第 316 页}。
+
+\par\medskip\noindent\textbf{积分流体压力}\quad 先标出驻点和底部流向，再按柱面外法线积分压力。远处复速度的倒数一次项决定单位展长的合力。　\remoteprintpage{303620e59cbae8aeba2e706466}{feff003000360020573a8bba002e007000640066}{269}{《场论》第 265 页}。
+
+\par\bigskip\noindent\href{https://cpho.pku.edu.cn/info/1033/1042.htm}{全国中学生物理竞赛内容提要}\quad\href{https://www.ipho-new.org/statutes-syllabus/}{国际物理奥林匹克竞赛大纲}
+
+\end{document}

@@ -1,0 +1,84 @@
+\section{联合密度的支集与卷积}
+\label{edition:sec:3-2}
+\begin{problem}
+两个固定宽度的时间抖动如何合成一个到时分布？
+\end{problem}
+\begin{solution}[推导]
+在探测面上逐个记录光子的两坐标，得到 $X,Y$。联合密度 $f(x,y)$ 的定义是小矩形概率等于 $f(x,y)\dd x\dd y$ 的一阶面积近似。边缘密度等于沿另一坐标方向求和或积分：
+\[
+ f_X(x)=\int f(x,y)\dd y,\qquad
+ f_{Y\mid X}(y\mid x)=\frac{f(x,y)}{f_X(x)}\quad(f_X(x)>0).
+\]
+分母给定一个固定的 $x$ 条带，分子只取条带中的一部分。若发光区域是圆盘，固定 $x$ 后允许的 $y$ 范围随 $x$ 改变，即使盘内每单位面积发光能力相同，两坐标仍可能相关或依赖。一个常见现象是 $\langle XY\rangle=0$ 而 $X,Y$ 有依赖：关于坐标轴对称使奇函数积分抵消，几何上允许的 $Y$ 区间却仍由 $X$ 控制。
+
+对 $Z=X+Y$，固定 $X=x$ 时 $Z$ 的密度是 $Y$ 的条件密度平移 $x$。若 $X,Y$ 独立，由全概率公式得到
+\[
+ \boxed{f_Z(z)=\int_{-\infty}^{\infty} f_X(x)f_Y(z-x)\dd x} .
+\]
+积分区间取 $x$ 的支集与 $z-x$ 的条件同时满足之处。以两只读数独立、均匀分布在 $[-h,h]$ 的误差为例，$z$ 的可能区间为 $[-2h,2h]$，可利用的 $x$ 区间长为 $2h-|z|$。所以和的密度呈三角形 $f_Z(z)=(2h-|z|)/(4h^2)$。中心附近有较多不同组合给出同一总误差。
+
+\begin{statementwithdiagram}
+\begin{example}[两次计时的先后差]\hypertarget{edq-9}{}
+两个粒子相互独立，分别在 $[0,T]$ 内等机会抵达。电子学电路同时记录两者即给出带符号的时差 $D=t_2-t_1$，另一个电路只在 $|D|<\tau$ 时亮灯。设 $0<\tau<T$。求时差的密度、亮灯概率，以及在已亮灯条件下 $|D|$ 的平均值。
+\Diagram{fig:continuous-time-q}{两个时间的联合空间是正方形，虚线间的斜带能点亮符合灯}{
+\draw[axis](0,0)--(3.6,0)node[right]{$t_1$};\draw[axis](0,0)--(0,3.55)node[above]{$t_2$};
+\fill[highlightFill](0,0)--(.65,0)--(3,2.35)--(3,3)--(2.35,3)--(0,.65)--cycle;
+\draw[physMain](0,0)rectangle(3,3);\draw[auxLine,dashed](.65,0)--(3,2.35)(0,.65)--(2.35,3);\node[below]at(3,0){$T$};\node[left]at(0,3){$T$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-9}{}
+图\ref{fig:continuous-time-q}中密度为 $1/T^2$。令 $t_1=x,t_2=x+d$，雅可比绝对值为一。给定 $d\ge0$ 时 $0\le x\le T-d$；$d<0$ 时 $-d\le x\le T$。所以
+\[
+ f_D(d)=\frac{T-|d|}{T^2},\quad |d|<T.
+\]
+图\ref{fig:continuous-time-a}中的阴影面积为 $P=2\tau/T-(\tau/T)^2$。在这部分重新归一，得
+\[
+ E(|D|\mid |D|<\tau)=\frac{2}{PT^2}\int_0^\tau d(T-d)\,\dd d
+ =\frac{\tau(T-2\tau/3)}{2T-\tau}.
+\]
+当 $\tau\to T$，回到两随机到达时刻的平均间隔 $T/3$。窄门 $\tau\ll T$ 只保留三角形顶部，近似均匀，平均时差趋于 $\tau/2$。
+\Diagram{fig:continuous-time-a}{阴影中的高度还要除以其面积，才得到条件密度}{
+\fill[highlightFill](-.8,0)--(-.8,1.2)--(0,1.8)--(.8,1.2)--(.8,0)--cycle;
+\draw[axis](-2.9,0)--(3,0)node[right]{$d$};\draw[axis](0,0)--(0,2.3)node[above]{$f_D$};\draw[physMain,thick](-2.4,0)--(0,1.8)--(2.4,0);
+\node[below]at(-2.4,0){$-T$};\node[below]at(2.4,0){$T$};\node[below]at(-.8,0){$-\tau$};\node[below]at(.8,0){$\tau$};}
+\end{solution}
+
+\subsection{条件期望与波动的两部分}
+来源 $H$ 可为入射束流的强弱，也可为被抽中的某个样品。按来源分组先求均值，再按其概率加权，
+\[
+ E(X)=E\bigl[E(X\mid H)\bigr].
+\]
+写 $m(H)=E(X\mid H)$，将 $X-EX=(X-m)+(m-EX)$ 平方。在给定 $H$ 后，第一项的条件均值为零，所以交叉项的期望为零，得到
+\[
+ \operatorname{Var}X
+ =E[\operatorname{Var}(X\mid H)]+\operatorname{Var}[E(X\mid H)] .
+\]
+设每次曝光的真实光强不同，使整窗期望光子数为随机量 $\Lambda$。给定 $\Lambda$ 时计数为泊松变量，故
+$E K=E\Lambda$，$\operatorname{Var}K=E\Lambda+\operatorname{Var}\Lambda$。
+观察到方差超过均值，可以由曝光间光强变化解释。若另设长期稳定的参考通道，便可据其记录分组以估算这种额外波动。
+
+\subsection{极值和次序统计量}
+$N$ 个独立粒子的速度大小服从同一个累积分布 $F$。最大者小于 $v$ 要求全部小于 $v$，故 $F_{\max}(v)=F(v)^N$；最小者大于 $v$ 则要求全部大于 $v$，故 $F_{\min}(v)=1-[1-F(v)]^N$。具有连续密度 $f$ 时，把第 $j$ 小的观测夹在 $v$ 与 $v+\dd v$ 中，需要其左侧有 $j-1$ 个结果、右侧有 $N-j$ 个。由多项计数，
+\[
+ f_{(j)}(v)=\frac{N!}{(j-1)!(N-j)!}F(v)^{j-1}[1-F(v)]^{N-j}f(v).
+\]
+在含离散能级的实验中可直接用事件“至少 $j$ 个读数小于等于 $v$”重新写出累积分布，能自然计入相等的读数。
+
+\begin{statementwithdiagram}
+\begin{example}[首次退激的时刻和原子身份]\hypertarget{edq-10}{}
+两个相互独立的激发原子分别以恒定速率 $a,b>0$ 退激，制备时刻均取零。求最先出现的光子的等待时间分布、该光子由 $A$ 原子发出的概率，并问等待时间是否给最先发光的身份提供额外信息。
+\Diagram{fig:continuous-race-q}{同一时刻准备两个原子，第一条到达记录终止等待}{
+\node[left]at(0,1){$A$};\node[left]at(0,0){$B$};\draw[->](0,1)--(4.5,1);\draw[->](0,0)--(4.5,0);\draw[auxLine,dashed](0,-.2)--(0,1.4);\node[above]at(2,1){速率 $a$};\node[below]at(2,0){速率 $b$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-10}{}
+图\ref{fig:continuous-race-q}中的等待 $W>t$ 要求两原子都仍处于激发态，概率为 $\ee^{-(a+b)t}$。因此 $f_W(t)=(a+b)\ee^{-(a+b)t}$。第一光子来自 $A$ 且 $W\in[t,t+\dd t]$ 的概率为
+\[
+ [a\ee^{-at}\dd t]\ee^{-bt}=\frac a{a+b}f_W(t)\dd t .
+\]
+图\ref{fig:continuous-race-a}将总密度拆成固定比例的两部分。无论观察到何种等待区间，第一光子来自 $A$ 的比例都是 $a/(a+b)$。因此在这个恒定速率模型中身份与等待独立。
+\Diagram{fig:continuous-race-a}{两种身份的密度具有相同的衰减常数，初始高度之比为 $a:b$}{
+\draw[axis](0,0)--(4.5,0)node[right]{$t$};\draw[axis](0,0)--(0,2.5)node[above]{联合密度};
+\draw[physMain,thick,domain=0:4]plot(\x,{2.1*exp(-.75*\x)});\draw[auxLine,dashed,domain=0:4]plot(\x,{.9*exp(-.75*\x)});
+\node[right]at(2.5,1.1){实线 $A$，虚线 $B$（$a>b$）};}
+\end{solution}

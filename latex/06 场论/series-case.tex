@@ -1,0 +1,303 @@
+\chapter{从圆柱表面的流速求压力合力}
+取圆柱轴为 $z$ 轴，在垂直柱轴的截面上看一股均匀来流如何绕开圆柱。连续性规定了控制面上的通量，流体紧贴固体表面的条件限定了法向速度，沿圆柱一周的环流则决定柱顶、柱底的速差。三个条件落在同一张截面图上，就能从速度场算到压力场，最后算出单位柱长受到的力。
+
+\section{流函数怎样记住通量}
+\label{edition:sec:8-1}
+\begin{problem}
+一条开曲线上的流量如何从两个端点读出？
+\end{problem}
+\begin{solution}[推导]
+二维定常、不可压流动满足 $\partial_xu_x+\partial_yu_y=0$。定义流函数 $\psi$ 使 $u_x=\partial_y\psi$、$u_y=-\partial_x\psi$，这两个速度分量便自动满足连续性。在图\ref{fld-path}的有向曲线 $AB$ 上，沿 $A\to B$ 看过去，向右的法向线元为 $(\dd y,-\dd x)$，单位柱长上的通过量为
+\[
+ \boxed{\int_A^B (u_x\,\dd y-u_y\,\dd x)=\psi(B)-\psi(A)}.
+\]
+因此两条相邻流线之间通过的体积流量，可以直接读为流函数之差。在极坐标下，沿圆弧和半径分别使用上式，得到
+\[
+ u_r=\frac1r\partial_\theta\psi,\qquad u_\theta=-\partial_r\psi .
+\]
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[thick,->](0,0)to[out=35,in=225](2,1.45)to[out=45,in=200](3.5,2.3);
+\fill(0,0)circle(2pt)node[left]{$A$};\fill(3.5,2.3)circle(2pt)node[right]{$B$};
+\draw[vecKin,->](2,1.45)--(2.8,.65)node[right]{$\boldsymbol n$};\draw[->](1.55,1.85)--(2.18,2.48)node[above]{走向};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fld-path}{\small 图\thefigure\quad 曲线的走向与右侧法线}\end{minipage}
+\end{center}
+
+另一个条件来自局部旋转。若流体内部 $\nabla\times\boldsymbol u=0$，则可在局部写 $\boldsymbol u=\nabla\Phi$，连续性因而给出 $\nabla^2\Phi=0$。在圆柱外的环形区域内，速度场处处可单值测量；若全圆环流非零，沿圆周积分一圈的势增量就等于该环流，可用局部势和一条选定的角度割线描述。
+\end{solution}
+\begin{limitcheck}
+平面流函数的单位为每单位柱长的体积流量。端点落在同一条流线上时，有向通量为零。沿同一路径反向走时，右法向随之翻转，所记录的通量严格变号；把曲线端点逐渐靠拢而围成闭线，二维稳恒不可压流的净有向通过量为零。
+\end{limitcheck}
+\begin{olympiadext}
+取匀速场 $U\boldsymbol e_x$，从 $(0,0)$ 沿抛物线 $y=x^2/a$ 走到 $(a,a)$，再经直线返回，求两段向右法线的通量。（提示：对两段分别使用 $\psi(B)-\psi(A)$，以曲线的终点减起点读取流函数，并在折返时互换两端的角色，见图~\ref{edition:variant:8-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.1,0)--(2.7,0)node[right]{$x$};\draw[axis](0,-.1)--(0,1.65)node[above]{$y$};
+\begin{scope}[x=1.55cm,y=1.15cm]\draw[physMain,->,domain=0:1,samples=100] plot(\x,{\x*\x});
+\draw[vecKin](1,1)--(.05,.05);\fill(1,1)circle(1.5pt)node[right]{$(a,a)$};\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{例题一\quad 由远处和表面两项条件构造流场}\hypertarget{edq-138}{}
+\label{edition:sec:8-2}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+理想不可压流体以速度 $U\boldsymbol e_x$ 从远处流来，绕过固定的长圆柱，半径为 $a$，其外域中处处无旋。先取环流为零。图\ref{fld-cylinder}给出极角正向。已知与 $\cos\theta$ 成比例的调和势可写为 $(Ar+B/r)\cos\theta$。求速度分量、流函数和驻点。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\fill[black!10](2.7,0)circle(1.05);\draw[physMain,thick](2.7,0)circle(1.05);
+\foreach \y in {-.72,0,.72}{\draw[->](-.7,\y)--(.55,\y);}
+\node[above]at(0,.75){$U$};\draw[->](2.7,0)--(4.4,0)node[right]{$x$};
+\draw[physMain](2.7,0)--(3.4,.78)node[midway,above left]{$a$};
+\draw[physMain](3.18,0)arc(0:48:.48);\node at(3.43,.32){$\theta$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fld-cylinder}{\small 图\thefigure\quad 从柱心的正 $x$ 轴量极角}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\end{problem}
+\begin{solution}
+均匀流的速度势为 $Ux=Ur\cos\theta$，所以远处要求 $A=U$。表面法向速度为零，即 $\partial_r\Phi|_{a}=(A-B/a^2)\cos\theta=0$，得到 $B=Ua^2$。再取梯度的两个分量，有\hypertarget{eda-138}{}
+\[
+ u_r=U(1-a^2/r^2)\cos\theta,\qquad
+ u_\theta=-U(1+a^2/r^2)\sin\theta .
+\]
+由 $r u_r=\partial_\theta\psi$ 对 $\theta$ 积分，得 $\psi=U(r-a^2/r)\sin\theta+C(r)$。用第二个速度分量可知 $C'(r)=0$，选柱面上的流函数为零，便得
+\[
+ \boxed{\psi=U(r-a^2/r)\sin\theta }.
+\]
+图\ref{fld-surface}中柱面上径向速度恒为零，切向速度只有在 $\theta=0,\pi$ 两点也为零，所以有前、后两个驻点。柱顶和柱底速度均为 $2U$，方向均沿 $+x$。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](0,0)circle(1.1);
+\foreach \x in {-1.1,1.1}{\fill(\x,0)circle(2pt);}
+\node[left]at(-1.13,0){$\pi$};\node[right]at(1.13,0){$0$};
+\draw[->,thick](0,1.1)--(1.28,1.1)node[right]{$2U$};
+\draw[->,thick](0,-1.1)--(1.28,-1.1)node[right]{$2U$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fld-surface}{\small 图\thefigure\quad 前后驻点和柱面上下两处实际速度方向}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+偶极项在远区按 $(a/r)^2$ 修正速度。把圆柱半径缩至零，固定测点的流速趋近匀强来流。沿柱顶竖直向外走到很远，速度的增加量按到柱心距离平方的倒数趋零；在紧邻柱顶的位置速度达到来流两倍，超额动压具有压强的单位。
+\end{limitcheck}
+\begin{olympiadext}
+在柱顶竖直测线上，求外域速度比远方来流快 $25\%$ 的位置，以及该点与无穷远的压强差。（提示：沿 $\theta=\pi/2$ 写切向速度，再用同一伯努利常量，在同一水平截面中比较两处的静压和动压，见图~\ref{edition:variant:8-2}，原图~\ref{fld-cylinder}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\fill[black!10](2.7,0)circle(1.05);\draw[physMain,thick](2.7,0)circle(1.05);
+\foreach \y in {-.72,0,.72}{\draw[->](-.7,\y)--(.55,\y);}
+\node[above]at(0,.75){$U$};\draw[->](2.7,0)--(4.4,0)node[right]{$x$};
+\draw[physMain](2.7,0)--(3.4,.78)node[midway,above left]{$a$};
+\draw[physMain](3.18,0)arc(0:48:.48);\node at(3.43,.32){$\theta$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-2}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{例题二\quad 环流与压力的竖直合力}\hypertarget{edq-139}{}
+\label{edition:sec:8-3}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+在上题的外部流场叠加逆时针为正的环流 $\Gamma$。其速度在外域为 $\Gamma\boldsymbol e_\theta/(2\pi r)$。流体密度为 $\rho$，忽略同一水平计算平面中的重力势变化。图\ref{fld-circq}标出正向。求单位柱长上的水平和竖直压力合力，以及柱面上仍有两个互异驻点的条件。继续增大环流时，外部流体中的驻点移到哪里？
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](0,0)circle(1.05);
+\draw[->](-3,.3)--(-1.6,.3)node[midway,above]{$U$};
+\draw[->,thick](1.30,0)arc(0:125:1.30)node[above left]{$\Gamma>0$};
+\draw[->](2,-.8)--(2,.48)node[above]{$y$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fld-circq}{\small 图\thefigure\quad 来流与正环流的约定}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\end{problem}
+\begin{solution}
+写 $C=\Gamma/(2\pi a)$。柱面速度为 $u_\theta=-2U\sin\theta+C$。取 $\Gamma>0$，在柱顶和柱底，速度的 $x$ 分量分别为 $2U-C$ 和 $2U+C$。随环流增强，柱顶流体先减速，在 $C=2U$ 时静止，再向左流动。两处速率平方之差始终为 $(2U+C)^2-(2U-C)^2=8UC$。对无旋定常流，伯努利常量在连通外域中相同，故\hypertarget{eda-139}{}
+\[
+ p(\theta)=p_\infty+\tfrac12\rho[U^2-(-2U\sin\theta+C)^2].
+\]
+图\ref{fld-element}给一小段柱面的外法向，流体对柱的压力方向为 $-\boldsymbol e_r$，因此单位柱长的受力元为 $-pa(\cos\theta,\sin\theta)\dd \theta$。对整周积分，$p$ 的常数项和 $\sin^2\theta$ 项均无净力，只有交叉项 $2\rho U C\sin\theta$ 对竖直合力有贡献。利用 $\int_0^{2\pi}\sin^2\theta\,\dd \theta=\pi$，
+\[
+ F_x=0,\qquad F_y=-2\pi a\rho U C=-\rho U\Gamma .
+\]
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](0,0)circle(1.15);\draw[physMain,very thick](.88,.74)arc(40:55:1.15);
+\draw[auxLine,dashed](0,0)--(.81,.81);\draw[vecKin,->](.81,.81)--(1.72,1.72)node[right]{$\boldsymbol e_r$};
+\draw[vecForce,->](.8,.8)--(.33,.33)node[below]{$-p\boldsymbol e_r$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fld-element}{\small 图\thefigure\quad 柱面一小段的法向与流体施加的压力}\end{minipage}
+\end{center}
+
+$F_x=0$ 是该理想流场的压力积分结果。\textbf{来流向右，逆时针环流使圆柱受到向下的升力，顺时针环流使圆柱受到向上的升力。}例如正环流时柱底比柱顶流速大，压强低，压力合力指向 $-y$。
+
+\subsection*{从柱面走向外域的驻点}
+令 $\kappa=\Gamma/(4\pi aU)$。在柱面 $u_r=0$，令 $u_\theta=0$ 即得 $\sin\theta=\kappa$。图\ref{fld-stag-two}左图取 $\kappa=3/5$，两个驻点在同一水平线上。环流增大至 $\kappa=1$ 时，两点在中图的柱顶 $S_1=S_2$ 处合并。要向柱面以外寻找驻点，利用
+\[
+ u_r=U(1-a^2/r^2)\cos\theta,\qquad
+ u_\theta=-U(1+a^2/r^2)\sin\theta+\Gamma/(2\pi r).
+\]
+外域 $r>a$，第一式要求 $\cos\theta=0$。当 $\kappa>1$，取柱顶正上方，令 $s=r/a$，第二式化为 $s^2-2\kappa s+1=0$。两根相乘为 $1$，外域只含 $s=\kappa+\sqrt{\kappa^2-1}$ 这一根。$\kappa=5/4$ 时它位于 $r=2a$。反号环流的驻点位置关于 $x$ 轴对称。当 $\kappa<-1$ 时，外域驻点的半径为 $a(|\kappa|+\sqrt{\kappa^2-1})$。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\foreach \dx in {0,3.35,6.70}{\begin{scope}[xshift=\dx cm]
+\fill[highlightFill] (0,0) circle(.78);
+\draw[physMain] (0,0) circle(.78);
+\draw[auxLine,->](-1.02,0)--(1.05,0)node[right]{$x$};
+\draw[auxLine,->](0,-.9)--(0,1.9)node[above]{$y$};
+\end{scope}}
+\draw[auxLine](-.624,.468)--(.624,.468);
+\fill(-.624,.468)circle(1.8pt)node[above left]{$S_1$};
+\fill(.624,.468)circle(1.8pt)node[above right]{$S_2$};
+\node at(0,-1.15){$\kappa=3/5$};
+\draw[auxLine,->](2.81,.67) to[bend left=14] (3.29,.794);
+\draw[auxLine,->](3.89,.67) to[bend right=14] (3.41,.794);
+\fill(3.35,.78)circle(2pt)node[above right]{$S_1=S_2$};
+\node at(3.35,-1.15){$\kappa=1$};
+\fill(6.70,1.56)circle(2pt)node[right]{$S\ (2a)$};
+\draw[physMain](6.70,.39)circle(1.8pt)node[right]{$a/2$};
+\node at(6.70,-1.15){$\kappa=5/4$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fld-stag-two}{\small 图\thefigure\quad 从左到右增大环流。柱面两驻点在中图的柱顶合并；右图实点为外域驻点，空圈为柱内的方程根。}
+\end{minipage}
+\end{center}
+
+\subsection*{把压力积分写成 Blasius 公式}
+在截面内记 $z=x+\mathrm{i}y$，复势 $W=\Phi+\mathrm{i}\psi$，复速度 $w=\dd W/\dd z=u_x-\mathrm{i}u_y$。取紧贴物体的一条闭合曲线 $C_b$，沿\textbf{绕物体逆时针}的方向走。此时与走向相配的右法线从物体指向流体，$\boldsymbol n\,\dd s=(\dd y,-\dd x)$。单位柱长上流体对物体的压力为 $-p\boldsymbol n\,\dd s$，故
+\[
+ F_x-\mathrm{i}F_y=-\mathrm{i}\oint_{C_b}p\,\dd \bar z.
+\]
+伯努利关系给 $p=p_0-\rho |w|^2/2$，常量的闭路积分为零。沿固体表面流速与切线平行，$w\,\dd z$ 为实数，于是 $w\,\dd z=\bar w\,\dd \bar z$。将这一式乘以 $w$，便得到沿柱面使用的 Blasius 公式
+\[
+ \boxed{F_x-\mathrm{i}F_y=\frac{\mathrm{i}\rho}{2}\oint_{C_b} w(z)^2\,\dd z}.
+\]
+对于本题，$w=U(1-a^2/z^2)+\Gamma/(2\pi \mathrm{i} z)$。绕物体的大圆也取逆时针，圆柱与大圆之间 $w^2$ 解析，两条曲线上的积分相等。平方后只有 $1/z$ 项在闭路积分中留下贡献，其系数为 $2U\Gamma/(2\pi \mathrm{i})$。因此 $F_x-\mathrm{i}F_y=\mathrm{i}\rho U\Gamma$，同柱面上逐点积分所得一致。
+
+更一般地，光滑物体外部的二维理想不可压流若定常、无旋，外域无额外奇点，且物体表面不可透过，远处均匀流向右，速度的 $1/z$ 系数由环流给定。确实，
+$w\,\dd z=\boldsymbol u\mathbin{\cdot}\dd \boldsymbol r+\mathrm{i}(u_x\,\dd y-u_y\,\dd x)$，其闭路积分的实部是逆时针环流，虚部是流出的体积通量；固壁和连续性使后者为零。因而仍有 $w=U+\Gamma/(2\pi \mathrm{i} z)+O(z^{-2})$，升力遵循同一公式。这就是\textbf{库塔--茹科夫斯基（Kutta--Joukowski）升力定理}。令 $\boldsymbol e_z$ 指向纸外，单位柱长受力为
+\[
+ \boxed{\boldsymbol F=\rho\,\boldsymbol U_\infty\times(\Gamma\boldsymbol e_z)}.
+\]
+力的大小 $\rho U|\Gamma|$ 的单位为 $\mathrm{N/m}$。
+\end{solution}
+\begin{limitcheck}
+环流的尺度为 $aU$。临界环流时，外域驻点趋近柱面；将环流变号会把驻点关于来流轴反射。来流固定时，驻点位置可用柱半径作长度单位，临界状态对应单位相对半径；环流改变符号后，单位柱长升力的方向也随之翻转而大小保持不变。
+\end{limitcheck}
+\begin{olympiadext}
+圆柱上方的外域驻点距心 $3a$，来流沿 $+x$。求环流和单位柱长上的升力矢量。（提示：将 $s=3$ 代入驻点二次方程，再用定向的压力积分结论，从驻点的上方位置确定环流采用的正负号，见图~\ref{edition:variant:8-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)circle(.65);\draw[axis](-1.1,0)--(1.65,0)node[right]{$x$};\draw[auxLine](0,0)--(0,1.95);\fill(0,1.95)circle(2pt)node[right]{$S\ (3a)$};\draw[vecKin](-2.05,.5)--(-1.1,.5)node[midway,above]{$U$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:8-4}
+\begin{problem}
+圆柱顶流管的分配如何反映局部速度？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\subsection*{1\quad 同一流管在两处有多宽}\hypertarget{edq-140}{}
+回到零环流。远处两相邻流线在同一侧相距 $h\ll a$，其中一条为紧邻柱面的极限流线。图\ref{fld-ex1}中，求它们经过柱顶附近的间距至 $h$ 的一阶，并用显式流函数再求二阶项。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](2.8,0)circle(.9);
+\draw[physMain,thick](-1,0)--(.7,0);\draw[auxLine,dashed](-1,.37)--(.7,.37);
+\draw[<->](-.5,0)--(-.5,.37)node[midway,left]{$h$};
+\draw[auxLine,dashed](2.25,1.12)to[bend left=10](3.35,1.12);\draw[<->](2.8,.91)--(2.8,1.16);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fld-ex1}{\small 图\thefigure\quad 在远处和柱顶各作一次横截}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\subsection*{2\quad 在圆环区域中计算旋度与环流}\hypertarget{edq-141}{}
+图\ref{fld-ex2}中的流体只占 $a<r<b$，速度 $u_\theta=K/r$，$u_r=0$。求区域内部旋度、内外两条圆周各按逆时针绕行的环流，以及沿整个流体区域正向轮廓的积分。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\fill[black!10](0,0)circle(1.4);\fill[white](0,0)circle(.66);\draw[physMain](0,0)circle(1.4) (0,0)circle(.66);
+\draw[auxLine,dashed](0,0)--(1.4,0);\node at(.4,-.18){$a$};\node at(1.16,-.18){$b$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fld-ex2}{\small 图\thefigure\quad 环形流体截面与两条圆周}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+单位柱长的体积流量以平方米每秒计，在远处等于来流速度乘流管宽度。取两条远处高度分别为一倍和两倍小宽度的流线，让该宽度与柱半径之比趋零，则柱顶处两流线的间距也趋零；柱顶流速趋于来流的两倍，柱顶间距与远处宽度之比趋于一半。
+\end{limitcheck}
+\begin{olympiadext}
+零环流时，远方从 $y=h$ 到 $y=2h$ 的流管经过柱顶，求柱顶两边界半径差到 $h^2/a$ 项。（提示：将两条流线的流函数依次设为 $Uh$ 和 $2Uh$，分别求出两条流线的柱顶位置，再相减少去共同的柱半径，见图~\ref{edition:variant:8-4}，原图~\ref{fld-ex1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](2.8,0)circle(.9);
+\draw[physMain,thick](-1,0)--(.7,0);\draw[auxLine,dashed](-1,.37)--(.7,.37);
+\draw[<->](-.5,0)--(-.5,.37)node[midway,left]{$h$};
+\draw[auxLine,dashed](2.25,1.12)to[bend left=10](3.35,1.12);\draw[<->](2.8,.91)--(2.8,1.16);
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-4}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习解答}
+\label{edition:sec:8-5}
+\begin{problem}
+有孔区域怎样给内外边线分别取向？
+\end{problem}
+\begin{solution}[]
+\subsection*{1\quad 同一流管在两处有多宽}\hypertarget{eda-140}{}
+图\ref{fld-tubes}中远处每单位柱长通过的流量为 $Uh$。柱顶邻近表面速度为 $2U$，故间距到一阶为 $h/2$。若柱顶外侧流线半径为 $a+d$，由同一条流线的 $\psi$ 在远处与近处相等，
+\[
+ h=a+d-\frac{a^2}{a+d}=2d-d^2/a+O(d^3/a^2).
+\]
+先写 $d=h/2+\alpha h^2/a+O(h^3/a^2)$，代回比较二次项，得 $2\alpha-1/4=0$，故 $d=h/2+h^2/(8a)+O(h^3/a^2)$。离柱面稍远处的速度低于表面值，同样的流量需要稍宽的截面。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](-1.2,0)to[bend left=24](1.2,0);
+\draw[auxLine,dashed](-1.2,.4)to[bend left=20](1.2,.4);\draw[<->](0,.27)--(0,.61)node[midway,right]{$d$};
+\draw[->](.35,.36)--(1.3,.36)node[right]{流向};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fld-tubes}{\small 图\thefigure\quad 柱顶外的径向距离给出流管截宽}\end{minipage}
+\end{center}
+
+\subsection*{2\quad 在圆环区域中计算旋度与环流}\hypertarget{eda-141}{}
+内部的轴向旋度为 $(1/r)\dd (ru_\theta)/\dd r=0$。按逆时针方向，半径为 $r$ 的任何圆周都有环流 $2\pi r(K/r)=2\pi K$。图\ref{fld-orient}中，按 $+z$ 法向给整个环形区域定向时，外圈逆时针、内圈顺时针，二者相加为零。这就是区域内旋度积分的值。只沿外圈积分得到的 $2\pi K$ 保存了孔内区域对速度场的整体影响。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain](0,0)circle(1.35) (0,0)circle(.65);
+\draw[->,thick](1.35,0)arc(0:75:1.35);\draw[->,thick](.65,0)arc(0:-100:.65);
+\node[right]at(1.55,.65){外圈};\node at(0,0){内圈};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fld-orient}{\small 图\thefigure\quad 整个流体区域的轮廓包括反向绕行的内圈}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+速度环量与面积旋度积分均有平方米每秒的单位。平面刚体转动时，环量随包围面积成正比。若环带宽度逐渐趋零，内外两圈按相反取向计算的环流彼此趋近，净差与面积一同趋零；同半径比下，刚体转动部分随装置线尺度的平方变化。
+\end{limitcheck}
+\begin{olympiadext}
+在 $a<r<b$ 的环带取 $u_\theta=K/r+\Omega r$。求沿环带正向轮廓的环流，并同轴向旋度的面积积分比较。（提示：外圈逆时针，内圈顺时针，分别计入两个速度项，对两个圆周始终使用同一正法向定向，见图~\ref{edition:variant:8-5}，原图~\ref{fld-orient}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain](0,0)circle(1.35) (0,0)circle(.65);
+\draw[->,thick](1.35,0)arc(0:75:1.35);\draw[->,thick](.65,0)arc(0:-100:.65);
+\node[right]at(1.55,.65){外圈};\node at(0,0){内圈};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-5}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}

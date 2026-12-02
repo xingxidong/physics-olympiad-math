@@ -1,0 +1,27 @@
+\section{只记粗刻度会丢失多少信息}
+\label{edition:sec:7-3}
+\begin{problem}
+粗刻度读数会丢掉多少可分辨状态？
+\end{problem}
+\begin{solution}[推导]
+设真实能区为 $X$，仪器将若干相邻细通道并入粗通道 $B=B(X)$。写 $p_x=p_b p_{x\mid b}$，则
+\[
+ \boxed{H(X)=-\sum_b\sum_{x\in b} p_x\ln p_x
+ =H(B)+\sum_b p_bH(X\mid B=b)}.
+\]
+减少的那部分熵是粗通道内部的平均不确定性。把刻度从电子伏换到焦耳不改变一个离散通道所收的光子数；若改用密度的微分熵，雅可比会同时进入密度与微元。因此比较仪器的信息时，可固定同一组通道，或比较相对于同一参考分布的相对熵。
+
+\begin{statementwithdiagram}
+\begin{example}[双通道计数器的串扰]\hypertarget{edq-39}{}
+束流的真实类型 $X$ 为左右两种，先验各半。探测器以概率 $e$ 将左记为右或将右记为左，$0\le e\le1/2$，输出记为 $Y$。求一次读数给出的互信息。若并联两只电子学读出且在给定 $X$ 后各自独立出错，两只读数一致时，误标的条件概率是多少？
+\Diagram{fig:info-read-q}{实线代表正确读出，虚线代表两个方向对称的误标}{
+\node[draw](a)at(0,1){左};\node[draw](b)at(0,-.4){右};\node[draw](c)at(3.5,1){左};\node[draw](d)at(3.5,-.4){右};
+\draw[->](a)--(c);\draw[->](b)--(d);\draw[auxLine,->,dashed](a)--(d);\draw[auxLine,->,dashed](b)--(c);}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-39}{}
+图\ref{fig:info-read-q}的两条输入先验相同，输出也各占一半，故 $H(Y)=\ln2$。给定任一输入，输出分布为 $e$ 和 $1-e$ 两项，条件熵为 $h(e)=-e\ln e-(1-e)\ln(1-e)$，其中 $0\ln0$ 取连续极限零。因此 $I(X;Y)=\ln2-h(e)$。$e=0$ 时得到一个完整二值信息，$e=1/2$ 时为零。
+\Diagram{fig:info-read-a}{两只读出一致，只含同对与同错两类路径}{
+\node[draw](c)at(0,.8){同对};\node[draw](w)at(0,-.5){同错};\node[draw](y)at(4,.15){接受};\draw[->](c)--(y)node[midway,above]{$(1-e)^2$};\draw[->](w)--(y)node[midway,below]{$e^2$};}
+图\ref{fig:info-read-a}右端合并两条互斥路径，故一致条件下误标概率为 $e^2/[e^2+(1-e)^2]$。例如 $e=0.1$ 时约为 $1/82$，而两路一致的接受率为 $0.82$。提高正确率的同时，被两路分别记为左右的事件随筛选被舍去。
+\end{solution}

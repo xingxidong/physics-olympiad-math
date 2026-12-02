@@ -1,0 +1,298 @@
+\chapter{实验数据处理与误差分析：从摆长与计时读重力加速度}
+四个不同摆长各给出一个周期，所得的四个 $g$ 往往有些差别。一次实验同时在问两件事：直线的斜率是多少，尺子从哪里开始量有效摆长？斜率和截距要用同一批数据求出，其不确定度也随测量方案而变。
+
+\section{把实验方程写成可拟合的量}
+\label{edition:sec:19-1}
+\begin{problem}
+单摆实验怎样在拟合前从摆长修正转到直线截距？
+\end{problem}
+\begin{solution}[推导]
+摆角很小时，单摆周期为 $T=2\pi\sqrt{L/g}$。若每次标尺读数为 $x$，摆球质心与标尺零位之间有固定长度修正 $d$，则 $L=x+d$。因此纵坐标宜取 $y=T^2$，有
+\[
+ \boxed{y=c+kx,\qquad k=4\pi^2/g,\quad c=kd} .
+\]
+图\ref{reg-pend}中同一把尺的零点会同时移动所有横坐标，斜率测量与绝对长度测量的关系由这个几何事实决定。实验中记录 $M$ 个整周期的时间 $t$，取 $T=t/M$。小的计时不确定度 $\sigma_t$ 传播到纵坐标，给出 $\sigma_y\simeq 2t\sigma_t/M^2$。即便各组计时的标准差相同，不同摆长的 $T^2$ 精度也会不同。若 $t_{\rm obs}=MT+e$、$E(e)=0$、$\operatorname{Var}(e)=\sigma_t^2$，则 $E[(t_{\rm obs}/M)^2]=T^2+\sigma_t^2/M^2$。下面以这个二阶修正可忽略或已扣除为条件，将平方周期作为零均值误差的读数。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,very thick](-.7,1.55)--(1.4,1.55);\draw[physMain](0,1.55)--(0,-.90);\fill[black!17](0,-1.10)circle(.21);\draw[physMain](0,-1.10)circle(.21);
+\draw[<->](.6,1.55)--node[right]{$x$}(.6,-.75);
+\draw[<->](1.3,-.75)--node[right]{$d$}(1.3,-1.10);
+\draw[auxLine,dashed](.04,-1.10)--(1.62,-1.10) (.25,-.75)--(1.61,-.75);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{reg-pend}{\small 图\thefigure\quad 标尺读数与支点到摆球质心的有效摆长}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+周期平方对摆长读数的斜率具有时间平方除以长度的量纲，斜率的倒数具有加速度量纲。摆长读数的零偏趋零时，理想小角单摆的拟合直线延至原点。单独改变尺子的读数原点而保持实际摆长，周期和两测点间的斜率保持。
+\end{limitcheck}
+\begin{olympiadext}
+一组小角单摆的周期已测定，给每个摆长读数加上同一个常数，再用含自由截距的直线拟合周期平方。原斜率、原截距和重力加速度的估计值各怎样变化？（提示：在原拟合式中用平移后的横坐标表示原摆长读数，见图~\ref{edition:variant:19-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$x$};\draw[axis](0,0)--(0,1.65)node[above]{$T^2$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(.22+.72*\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:19-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{独立读数的权重从哪里来}
+\label{edition:sec:19-2}
+\begin{problem}
+两种对数坐标下，斜率的量纲告诉了我们什么？
+\end{problem}
+\begin{solution}[推导]
+先把横坐标看作已知。设第 $i$ 个纵坐标的读数为 $y_i=c+kx_i+\epsilon_i$，误差独立、均值为零，各组标准差 $\sigma_i>0$ 由独立标定给定。若误差近似服从正态分布，则给定 $c,k$ 后的联合概率密度正比于
+\[
+ \exp\!\left[-\frac12\sum_i\frac{(y_i-c-kx_i)^2}{\sigma_i^2}\right].
+\]
+已知方差的独立正态模型中，最大似然估计使 $Q=\sum_i w_i(y_i-c-kx_i)^2$ 取最小，$w_i=1/\sigma_i^2$。一个精密点若偏离同样的纵向距离，它对 $Q$ 的影响更大。无论误差是否正态，下列估计量在上述独立、零均值和方差条件下都具有所求的均值与方差。
+
+记 $W=\sum_i w_i$、$\bar x_w=\sum_iw_i x_i/W$、$\bar y_w=\sum_iw_i y_i/W$。用 $u_i=x_i-\bar x_w$ 将横坐标原点移至加权中心，令 $b$ 为新原点的纵截距。图\ref{reg-center}表明 $c=b-k\bar x_w$。对 $Q=\sum_i w_i(y_i-b-ku_i)^2$ 分别求偏导，得到
+\[
+ \sum_i w_i(y_i-b-ku_i)=0,\qquad
+ \sum_i w_iu_i(y_i-b-ku_i)=0.
+\]
+第一式中 $\sum_i w_i u_i=0$，故 $\widehat b=\bar y_w$。将它代入第二式，当至少两个摆长不同，记 $S_{xx}=\sum_i w_iu_i^2>0$，便有
+\[
+ \widehat k=\frac{\sum_i w_i u_i(y_i-\bar y_w)}{S_{xx}},\qquad
+ \widehat c=\bar y_w-\widehat k\bar x_w .
+\]
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(5,0)node[right]{$x$};\draw[->](0,0)--(0,2.7)node[above]{$y$};
+\draw[physMain,thick](0,.42)--(4.6,2.25);\draw[auxLine,dashed](2.25,0)--(2.25,1.32)--(0,1.32);
+\fill(2.25,1.32)circle(2pt);\node[left]at(0,.42){$c$};\node[left]at(0,1.32){$b$};
+\node[below]at(2.25,0){$\bar x_w$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{reg-center}{\small 图\thefigure\quad 截距随原点平移而变，斜率与同一直线相联}\end{minipage}
+\end{center}
+
+
+用误差表示估计值和真值之差，$\widehat b-b=\sum_i w_i\epsilon_i/W$，$\widehat k-k=\sum_i w_i u_i\epsilon_i/S_{xx}$。各点相互独立且 $w_i^2\sigma_i^2=w_i$，故
+\begin{align*}
+ \operatorname{Var}(\widehat b)&=1/W, &
+ \operatorname{Var}(\widehat k)&=1/S_{xx},\\
+ \operatorname{Cov}(\widehat b,\widehat k)
+ &=\frac{\sum_i w_i u_i}{W S_{xx}}=0, &
+ \operatorname{Cov}(\widehat c,\widehat k)&=-\bar x_w/S_{xx}.
+\end{align*}
+这给出两个实验选择。要精确确定平均摆长附近的周期，可以提高总权重 $W$；要精确确定斜率，还需要把摆长拉开，增大分母 $S_{xx}$。
+
+\input{special/propagation}
+
+\section{例题一\quad 四个摆长的实测量如何合成}\hypertarget{edq-132}{}
+\label{edition:sec:19-3}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+按表中四个摆长作一组模拟测量。$y_i$ 为多周期计时所得的周期平方，$\sigma_i$ 为该结果的独立标准不确定度，横坐标的不确定度可以略去。图\ref{reg-data}给出作图方式。求 $g$ 及其标准不确定度，读出拟合截距，并利用残差描述数据与直线的吻合程度。
+\begin{center}
+\begin{tabular}{c|rrrr}
+$x_i/\mathrm m$ & .300 & .500 & .700 & .900\\
+$y_i/\mathrm{s}^2$ & 1.225 & 2.011 & 2.846 & 3.628\\
+$\sigma_i/\mathrm{s}^2$ & .010 & .010 & .020 & .020
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(5.35,0)node[right]{$x/\mathrm m$};\draw[->](0,0)--(0,3.25)node[above]{$y/\mathrm{s}^2$};
+\foreach \x/\y/\e/\l in {1.5/.98/.04/.3,2.5/1.609/.04/.5,3.5/2.277/.08/.7,4.5/2.902/.08/.9}{\fill(\x,\y)circle(2pt);\draw[physMain](\x,\y-\e)--(\x,\y+\e);\draw[physMain](\x-.08,\y-\e)--(\x+.08,\y-\e) (\x-.08,\y+\e)--(\x+.08,\y+\e);\node[below]at(\x,0){$\l$};}
+\foreach \j in {1,2,3}{\draw[physMain](-.07,.8*\j)--(.07,.8*\j);\node[left]at(-.09,.8*\j){$\j$};}
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{reg-data}{\small 图\thefigure\quad 横轴为摆长，纵轴为周期平方，图中误差棒放大五倍以便辨认}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\end{problem}
+\begin{solution}
+以表中的 SI 单位计算，四个权重依次为 $10000,10000,2500,2500$。两个较精密的点在短摆长端，使中心移至 $\bar x_w=0.480\,\mathrm m$。有 $\bar y_w=1.9418\,\mathrm s^2$、$S_{xx}=890\,\mathrm m^2\mathrm s^{-4}$，分子 $\sum w_i u_i(y_i-\bar y_w)=3571.9\,\mathrm m\,\mathrm s^{-2}$。从而\hypertarget{eda-132}{}
+\[
+ \widehat k=4.01337\,\mathrm s^2/\mathrm m,\qquad
+ \widehat c=0.01538\,\mathrm s^2 .
+\]
+斜率的标准不确定度为 $1/\sqrt{890}=0.03352\,\mathrm s^2/\mathrm m$，由 $g=4\pi^2/k$ 一阶传播得
+\[
+ \boxed{\widehat g=9.84\,\mathrm{m/s^2},\qquad
+ \sigma_g=\frac{4\pi^2}{\widehat k^2}\sigma_k
+          \simeq0.08\,\mathrm{m/s^2}}.
+\]
+截距不确定度为 $\sqrt{1/W+\bar x_w^2/S_{xx}}=0.01729\,\mathrm s^2$，与截距本身相当。这组点给出较清楚的斜率，对摆长零位的约束较弱。
+
+令 $z_i=(y_i-\widehat c-\widehat kx_i)/\sigma_i$。图\ref{reg-resid}将四个残差改画到同一个标准误差刻度上，其数值约为 $0.56,-1.11,1.06,0.03$，故 $Q_{\min}=\sum_i z_i^2\simeq2.67$。拟合中用四点确定两个参数，残差只剩两个独立方向。给定正态误差及其已知标准差时，$Q_{\min}$ 服从自由度为二的卡方分布，均值为二。本次残差的总体大小与各点报告的误差尺度相称。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(5.5,0)node[right]{$x$};\draw[->](0,-1.55)--(0,1.65)node[above]{$z$};
+\draw[auxLine,dashed](.1,1)--(5,1) (.1,-1)--(5,-1);\node[left]at(0,1){$1$};\node[left]at(0,-1){$-1$};
+\foreach \x/\y in {1.5/.561,2.5/-1.107,3.5/1.063,4.5/.029}{\draw[physMain](\x,0)--(\x,\y);\fill(\x,\y)circle(2pt);}
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{reg-resid}{\small 图\thefigure\quad 同一组数据的标准化残差}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+各点以周期平方读数的方差倒数为权，带权摆长离差平方和的倒数具有拟合斜率平方的量纲。若所有摆长收缩到同一读数，带自由截距的拟合失去斜率信息。固定各点精度并逐渐拉开摆长，斜率的标准不确定度随之减小。
+\end{limitcheck}
+\begin{olympiadext}
+一次单摆实验同时拟合斜率与截距。保持测点个数和各点的计时权重，把每个摆长读数到加权中心的有向距离都扩大一倍，斜率的标准差怎样改变？（提示：计算新的带权离差平方和，再由其倒数求斜率方差，见图~\ref{edition:variant:19-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\Delta x$};\draw[axis](0,0)--(0,1.65)node[above]{$S_{xx}$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x*\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:19-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{例题二\quad 同一只钟带来的相关性}\hypertarget{edq-133}{}
+\label{edition:sec:19-4}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+若测量使用同一只秒表，其时间刻度有相对校准误差 $\alpha$，满足 $t_{\text{读}}=(1+\alpha)t_{\text{真}}$。把 $\alpha$ 视为均值零、标准差 $s_\alpha$ 的公共校准量，与各次独立计时误差无关。图\ref{reg-clockq}中同一刻度影响所有点。求该项给 $g$ 带来的标准不确定度。在上题数据上取 $s_\alpha=0.20\%$，给出合并结果。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\node(a)at(2.5,1.3){秒表刻度 $1+\alpha$};
+\foreach \x/\i in {0/1,1.7/2,3.4/3,5.1/4}{\node(q\i)at(\x,0){$y_{\i}$};\draw[->](a)--(q\i);}
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{reg-clockq}{\small 图\thefigure\quad 各次计时共享一个刻度因子}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\end{problem}
+\begin{solution}
+时间刻度共同乘上 $1+\alpha$ 后，各个 $T^2$ 都乘上 $(1+\alpha)^2\simeq1+2\alpha$。在图\ref{reg-clocksol}中，各个摆长保持原值，纵坐标同乘一个因子，因而直线的斜率与截距也同乘 $1+2\alpha$。$g$ 与斜率成反比，因此 $\Delta g/g\simeq-2\alpha$，该项标准不确定度为 $2\widehat g s_\alpha\simeq0.039\,\mathrm{m/s^2}$。与上题独立部分按平方和合并：\hypertarget{eda-133}{}
+\[
+ \sigma_{g,\text{合}}\simeq\sqrt{(0.0822)^2+(0.0393)^2}\,\mathrm{m/s^2}
+ \simeq0.091\,\mathrm{m/s^2}.
+\]
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(4.7,0)node[right]{$x$};\draw[->](0,0)--(0,2.9)node[above]{$T^2$};
+\draw[physMain,thick](.35,.33)--(4.35,1.95);\draw[auxLine,dashed](.35,.43)--(4.35,2.55);
+\foreach \x/\y/\z in {1.1/.63/.83,2.5/1.2/1.56,3.9/1.77/2.32}{\draw[->](\x,\y)--(\x,\z);}
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{reg-clocksol}{\small 图\thefigure\quad 所有纵坐标同向伸缩时斜率也随之改变}\end{minipage}
+\end{center}
+
+也可直接写数据的协方差。当保留公共校准误差的一阶效应，并将独立随机误差的乘积项略去时，以模型真值 $y_i^{(0)}$ 作系数得到
+\[
+ \boxed{C_{ij}=\delta_{ij}\sigma_i^2+4s_\alpha^2y_i^{(0)}y_j^{(0)}} .
+\]
+第二项在不同点之间也存在，这项由一个列向量与其转置的外积构成，在 $s_\alpha>0$ 时秩为一，记录同一只钟带来的一个公共自由度。对于一般已知正定协方差 $C$，取设计矩阵 $X$ 的两列为全一列及 $x$ 列，参数向量 $\beta=(c,k)^{\mathsf{T}}$。将独立模型的加权平方和推广为 $(y-X\beta)^{\mathsf{T}}C^{-1}(y-X\beta)$，求导得到
+\[
+ (X^{\mathsf{T}}C^{-1}X)\widehat\beta=X^{\mathsf{T}}C^{-1}y .
+\]
+独立重复测量可减少上题的随机计时项，公共刻度项则由校准秒表的精度决定。
+\end{solution}
+\begin{limitcheck}
+时钟刻度误差与真实时间之比无量纲，重力加速度的相对不确定度也无量纲。独立重复计时很多次时，公共时标误差对平方周期的相对影响仍留在拟合中。若同一时钟同时测量两个周期并直接取比，共同的比例因子在分子分母抵消。
+\end{limitcheck}
+\begin{olympiadext}
+两只摆分别以同一只钟计满若干周期，钟有未知的共同刻度因子，两个读数的独立计时噪声可略。用读数求两摆周期之比，这个公共误差贡献多少相对不确定度？（提示：把每个测得周期写成真实周期与同一个时标因子的乘积，见图~\ref{edition:variant:19-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$N$};\draw[axis](0,0)--(0,1.65)node[above]{$u_g/g$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(sqrt(.08+.8/(1+5*\x)))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:19-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:19-5}
+\begin{problem}
+测量次数有限时应如何在两处摆长间分配？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\subsection*{1\quad 在哪里预测周期最精确}\hypertarget{edq-134}{}
+沿用例题一的量。要求预测某摆长 $x_*$ 对应的\emph{平均}周期平方，图\ref{reg-predq}以星号标出此处。求预测值及其方差并确定方差最小的 $x_*$。若再用一台独立仪器在该处作一次读数，其自身方差为 $\sigma_*^2$，求该新读数与预测值之差的方差。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(4.8,0)node[right]{$x$};\draw[->](0,0)--(0,2.5)node[above]{$y$};
+\draw[physMain,thick](.3,.49)--(4.45,2.15);\draw[auxLine,dashed](2.8,0)--(2.8,1.49);
+\node[below]at(2.8,0){$x_*$};\node at(2.8,1.49){$\star$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{reg-predq}{\small 图\thefigure\quad 利用拟合直线预测所选摆长处的纵坐标}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\subsection*{2\quad 两个摆长各测多少次}\hypertarget{edq-135}{}
+只使用 $x_1,x_2$ 两个摆长，单次周期平方的独立读数标准差分别为 $s_1,s_2$。总共可测 $N$ 次，每次耗时相同。图\ref{reg-planq}中各组次数为 $n_1,n_2$。求斜率方差最小时的组数之比，说明若长摆的单次误差是短摆的两倍，应如何分配。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(5.2,0)node[right]{$x$};
+\foreach \x/\j in {1/1,4/2}{\draw[physMain](\x,-.1)--(\x,.1);\node[below]at(\x,-.12){$x_\j$};\node[above]at(\x,.18){$n_\j$ 次};}
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{reg-planq}{\small 图\thefigure\quad 在两处摆长上分组重复测量}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+两点差分斜率的方差中，每组对纵坐标方差的贡献均以单次方差除以次数，再除以摆长差的平方。两组精度相同，最优分配趋于等次数；若一组噪声大得多，固定总次数下，大部分读数应分给噪声较大的那一组。
+\end{limitcheck}
+\begin{olympiadext}
+两处摆长的周期平方读数相互独立，单次标准差之比为一比三。总共可测二十次，各处至少测一次，怎样分配整数次数才能使差分斜率的方差最小？（提示：在总次数固定时先求连续最小点，若它落在整数处即可采用，见图~\ref{edition:variant:19-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$s_2/s_1$};\draw[axis](0,0)--(0,1.65)node[above]{$n_2/N$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(3*\x/(1+3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:19-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习解答}
+\label{edition:sec:19-6}
+\begin{problem}
+预测一个新的单次读数，比预测平均响应多哪一项？
+\end{problem}
+\begin{solution}[]
+\subsection*{1\quad 在哪里预测周期最精确}\hypertarget{eda-134}{}
+中心化以后，$\widehat y_*=\widehat b+\widehat k(x_*-\bar x_w)$。图\ref{reg-parab}中第一项误差与第二项误差协方差为零，故
+\[
+ \operatorname{Var}(\widehat y_*)=\frac1W+\frac{(x_*-\bar x_w)^2}{S_{xx}}.
+\]
+其最小值 $1/W$ 在 $x_*=\bar x_w$ 取得。新读数具有独立的新噪声，因此它与预测值之差的方差是上式加 $\sigma_*^2$。在直线中央预测平均值，随样本增加而逐渐精确；单次新读数还会有仪器自身的散布。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(4.9,0)node[right]{$x_*$};\draw[->](0,0)--(0,2.6)node[above]{方差};
+\draw[physMain,thick,domain=.35:4.45,samples=100]plot(\x,{.52+.32*(\x-2.4)^2});
+\draw[auxLine,dashed](0,.52)--(2.4,.52)--(2.4,0);\node[below]at(2.4,0){$\bar x_w$};\node[left]at(0,.52){$1/W$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{reg-parab}{\small 图\thefigure\quad 预测平均值的方差随横坐标离开中心而增大}\end{minipage}
+\end{center}
+
+\subsection*{2\quad 两个摆长各测多少次}\hypertarget{eda-135}{}
+图\ref{reg-twomeans}中两组均值之差除以横向间隔 $d_x=x_2-x_1$ 就是斜率。各组重复读数独立，故
+\[
+ \operatorname{Var}(\widehat k)=\frac{1}{d_x^2}\left(\frac{s_1^2}{n_1}+\frac{s_2^2}{N-n_1}\right).
+\]
+对 $n_1$ 求导，使两项的边际收益相等，得 $s_1/n_1=s_2/n_2$。因此 $n_1:n_2=s_1:s_2$，若长摆单次误差是短摆两倍，短、长组分配比为 $1:2$。整数次数取连续最优值两侧相邻的可行值，再代入上式比较即可。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](.5,.45)--(3.9,1.98);
+\draw[auxLine,dashed](.5,.45)--(3.9,.45)--(3.9,1.98);\fill(.5,.45)circle(2pt);\fill(3.9,1.98)circle(2pt);
+\node[below]at(2.2,.45){$d_x$};\node[right]at(3.9,1.21){$\bar y_2-\bar y_1$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{reg-twomeans}{\small 图\thefigure\quad 两个组均值之间的纵差和横差}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+用周期平方作纵坐标时，拟合平均响应的方差与新增一次读数的方差都具有时间四次方的量纲。新读数噪声趋零，单次预测与平均响应的两种方差合并。若拟合参数已由无限精确的数据给定，新增单次读数自身的散布仍然保留。
+\end{limitcheck}
+\begin{olympiadext}
+在某一摆长处，新增一次独立周期平方读数的噪声方差，恰等于该处拟合平均响应的估计方差。新读数与拟合值之差的标准差是其中单项标准差的几倍？（提示：把差值写成两个独立误差的差，计算方差后再开平方，见图~\ref{edition:variant:19-6}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$u_*$};\draw[axis](0,0)--(0,1.65)node[above]{$u_{\rm diff}$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(sqrt(.15+.8*\x*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:19-6}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

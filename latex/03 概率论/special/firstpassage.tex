@@ -1,0 +1,235 @@
+\chapter{扩散粒子先碰到哪一端}
+明亮的小颗粒在狭长通道中来回移动。实验者可以规定一个时刻拍照，统计照片上各位置的颗粒数；也可以在两端安放吸收片，数一数哪一片先粘到颗粒。前一种实验描述位置，后一种实验记录首次到达。把两端的动作写进概率方程，才能把吸收片读数同运动过程连起来。
+
+\section{从一步后的处境列式}
+\label{edition:sec:16-1}
+\begin{problem}
+从当前位置走一步后，命中右端的概率怎样递推？
+\end{problem}
+\begin{solution}[推导]
+把通道等分为 $N$ 段，每段长 $h$。一步用时 $\tau$，颗粒以概率 $0<p<1$ 向右、以概率 $q=1-p$ 向左，各步相互独立。抵达 $0$ 或 $N$ 即被吸收。令 $u_i$ 表示从 $i$ 出发先被右端吸收的概率。在内点，向左、向右的两种后续过程分别与从 $i-1,i+1$ 重新出发相同。因此
+\[
+ \boxed{u_i=p u_{i+1}+q u_{i-1},\qquad u_0=0,\quad u_N=1} .
+\]
+如图\ref{fp-back}，箭头给出的是第一步后的去向，方程左侧固定的是初始位置。它因此叫作后向方程。若研究时刻 $n$ 在内点 $i$ 的概率 $P_i(n)$，则要向前追问从哪两个点走来，写成 $P_i(n+1)=pP_{i-1}(n)+qP_{i+1}(n)$。当 $p\ne q$ 时，这两个式中 $p$ 所乘的下标清楚地标出了二者的区别。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\foreach \x/\s in {0/{i-1},2/{i},4/{i+1}}{\fill(\x,0)circle(2pt)node[below]{$\s$};}
+\draw[->](1.9,.16)to[bend right=24]node[above]{$q$}(.1,.16);
+\draw[->](2.1,.16)to[bend left=24]node[above]{$p$}(3.9,.16);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fp-back}{\small 图\thefigure\quad 第一步后的两个子过程}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+命中右端的概率无量纲，沿无偏轨道只含起点距左端与全长的比。将起点移至左吸收端，粒子当场被左端收走，这个比为零；移至右端则为一。放在中点时，两端互换保持步行规则不变，两种首次命中的概率相等。
+\end{limitcheck}
+\begin{olympiadext}
+把有两个吸收端的等距无偏轨道四等分，在靠左的第一个分点释放一个粒子。粒子每步向左或向右的概率相同，问它先碰到哪一端的概率为四分之三？（提示：以左端为原点，将右端命中概率写成一条直线，见图~\ref{edition:variant:16-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$x/L$};\draw[axis](0,0)--(0,1.65)node[above]{$P_R$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:16-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{例题一\quad 弱漂移怎样改变收集效率}\hypertarget{edq-119}{}
+\label{edition:sec:16-2}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+如图\ref{fp-probq}，左、右吸收片距离 $L=Nh$。由 $x=ih$ 放入一个粒子，$0<p<1$。求右端的收集概率，再取 $h,\tau\to0$ 且 $v=(p-q)h/\tau$、$D=h^2/(2\tau)$ 固定的极限。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,very thick](0,-.5)--(0,.6) (6,-.5)--(6,.6);
+\draw[physMain](0,0)--(6,0);\fill(2.5,0)circle(2pt)node[above]{$i$};
+\node[below]at(0,-.5){$0$};\node[below]at(6,-.5){$N$};
+\draw[->](2.63,-.32)--(3.5,-.32)node[right]{$p$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fp-probq}{\small 图\thefigure\quad 从两片之间给定的位置放入粒子}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\end{problem}
+\begin{solution}
+把相邻格点的概率差记作 $d_i=u_i-u_{i-1}$。后向方程变为 $pd_{i+1}=qd_i$。图\ref{fp-diffs}把 $u_i$ 画成前 $i$ 个增量之和。记 $\rho=q/p$；对 $p\ne q$，\hypertarget{eda-119}{}
+\[
+ u_i=\frac{1+\rho+\cdots+\rho^{i-1}}{1+\rho+\cdots+\rho^{N-1}}
+     =\frac{1-\rho^i}{1-\rho^N}.
+\]
+$p=q$ 时增量处处相等，于是 $u_i=i/N$。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[vecForce,->](0,0)--(6,0)node[right]{$j$};\draw[vecForce,->](0,0)--(0,2.3)node[above]{$d_j$};
+\foreach \x/\y in {1/1.8,2/1.35,3/1.0125,4/.759,5/.57}{\fill[highlightFill] (\x-.25,0)rectangle(\x+.25,\y);\draw[physMain](\x-.25,0)rectangle(\x+.25,\y);}
+\node at(3.7,1.9){$d_{j+1}/d_j=q/p$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fp-diffs}{\small 图\thefigure\quad 向右漂移时等步长格子上的概率增量依次减小}\end{minipage}
+\end{center}
+
+由 $p+q=1$ 得 $p=(1+v\tau/h)/2$，代入 $\tau=h^2/(2D)$ 得 $\ln\rho=\ln(1-vh/2D)-\ln(1+vh/2D)=-vh/D+O(h^3)$。因而 $\rho^i\to \mathrm{e}^{-vx/D}$。实验尺度上的收集概率为
+\[
+ \boxed{u(x)=\frac{1-\mathrm{e}^{-vx/D}}{1-\mathrm{e}^{-vL/D}}} .
+\]
+当 $vL/D\to0$，分子、分母均用指数的一阶展开，得 $x/L$。当 $vL/D\gg1$ 时，离开左片几个 $D/v$ 后，右端收集概率已接近一。这个长度由偏移与扩散共同决定。
+\end{solution}
+\begin{limitcheck}
+漂移速率乘极板间距再除以扩散系数得到无量纲量，弱漂移展开由它控制。漂移趋零时恢复无偏命中直线。粒子若从任一极板表面释放便被当场收集，微弱漂移对端点概率没有修正，增益只出现在两板之间。
+\end{limitcheck}
+\begin{olympiadext}
+两吸收板之间存在微弱的向右漂移。相对于相同起点的无偏扩散，求使右板收集概率的一阶增益最大的释放点，并在两板之间标出它的位置。（提示：把命中式对漂移速率展开，保留第一项位置相关的修正，见图~\ref{edition:variant:16-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$x/L$};\draw[axis](0,0)--(0,1.65)node[above]{$\Delta P_R$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(4*\x*(1-\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:16-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{例题二\quad 两片之间要等多久}\hypertarget{edq-120}{}
+\label{edition:sec:16-3}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+同一装置现取 $p=q=1/2$。图\ref{fp-timeq}中以离散步数 $K$ 记录第一次吸收。求从点 $i$ 出发的平均吸收时间，并求哪一处释放的粒子平均停留最久。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(5,0)node[right]{步数};\draw[->](0,0)--(0,2.7)node[above]{格点};
+\draw[auxLine,dashed](0,2.2)--(4.7,2.2)node[right]{$N$};
+\draw[physMain,thick](0,1.1)--(.7,1.65)--(1.4,1.1)--(2.1,.55)--(2.8,1.1)--(3.5,1.65)--(4.2,2.2);
+\fill(4.2,2.2)circle(2pt);\draw[auxLine,dashed](4.2,0)--(4.2,2.2);\node[below]at(4.2,0){$K$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fp-timeq}{\small 图\thefigure\quad 在首次粘到吸收片的时刻停表}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\end{problem}
+\begin{solution}
+令 $m_i=E_i(K)$。从内点出发，两种去向都要先花一步，再等待后续吸收，故\hypertarget{eda-120}{}
+\[
+ m_i=1+\tfrac12(m_{i-1}+m_{i+1}),\qquad m_0=m_N=0 .
+\]
+二阶差分 $m_{i+1}-2m_i+m_{i-1}=-2$ 是常数。因为 $i^2$ 的二阶差分为 $2$，可写 $m_i=-i^2+Ai+B$。两端取零给 $B=0,A=N$，于是
+\[
+ \boxed{E_i(K\tau)=i(N-i)\tau=\frac{x(L-x)}{2D}}.
+\]
+图\ref{fp-parabola}中连续抛物线的顶点在 $x=L/2$，其高度为 $L^2/(8D)$。离散通道若 $N$ 为奇数，中间两个格点同时取得最大值 $(N^2-1)\tau/4=(L^2-h^2)/(8D)$。连续极限或 $N$ 为偶数时，最大值为 $L^2/(8D)$。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(5.5,0)node[right]{$x$};\draw[->](0,0)--(0,2.5)node[above]{$E(t)$};
+\draw[physMain,thick,domain=0:5,samples=100]plot(\x,{.3*\x*(5-\x)});
+\draw[auxLine,dashed](2.5,0)--(2.5,1.875)--(0,1.875);
+\node[below]at(2.5,0){$L/2$};\node[below]at(5,0){$L$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fp-parabola}{\small 图\thefigure\quad 起点沿通道移动时平均吸收时间呈抛物线}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+扩散系数的量纲是长度平方除以时间，轨道长度的平方除以它给出首达时钟的尺度。由任一吸收端释放，时钟读数为零。起点接近左端时，平均时间的首项正比于到左端的距离；关于轨道中点反射，平均时间保持。
+\end{limitcheck}
+\begin{olympiadext}
+一段两端吸收的轨道上没有漂移，分别从靠左的四等分点和中点释放粒子，每次在粒子碰到任一端时停钟。两处平均读数之比是多少？（提示：将两个起点代入同一条首达时间抛物线，再消去扩散系数，见图~\ref{edition:variant:16-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$x/L$};\draw[axis](0,0)--(0,1.65)node[above]{$\langle T\rangle$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(4*\x*(1-\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:16-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{练习}
+\label{edition:sec:16-4}
+\begin{problem}
+反射端会怎样改变扩散首达的空间分布？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\subsection*{1\quad 一面反射，一面吸收}\hypertarget{edq-121}{}
+把图\ref{fp-refq}的左端换成反射片。在内点仍等概率向两侧走，到达 $0$ 后，下一步花时间 $\tau$ 确定地走到 $1$。右端仍吸收。求平均吸收步数与连续极限中的时间。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,very thick](0,-.45)--(0,.65) (5,-.45)--(5,.65);\draw[physMain](0,0)--(5,0);
+\draw[->](.08,.2)to[bend left=33]node[above]{$1$}(1.25,.12);
+\node[below]at(0,-.45){反射};\node[below]at(5,-.45){吸收};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fp-refq}{\small 图\thefigure\quad 起点落在反射片上时下一步必向右走}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\begin{statementwithdiagram}
+\subsection*{2\quad 连续采样看见的是哪一种粒子}\hypertarget{edq-122}{}
+实验者轮流释放两种容易辨认的粒子，一种扩散系数为 $D$，另一种为 $2D$。两种都从通道中点放入，上一颗被吸收后立即放入下一颗。图\ref{fp-sampleq}中快慢交替。每次投入时登记种类，另在很长的总记录中均匀抽一个时刻读出种类。求两种登记中慢粒子的比例。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(7,0)node[right]{$t$};
+\foreach \a/\b/\v in {0/1.8/D,1.8/2.8/2D,2.8/5.1/D,5.1/6.3/2D}{\draw[physMain](\a,.12)rectangle(\b,.63);\node at({(\a+\b)/2},.38){$\v$};}
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fp-sampleq}{\small 图\thefigure\quad 等次数投放时每次停留长度可以不同}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+扩散方程中的常数源项对应时钟每秒走过一秒，扩散系数乘平均时间的空间二阶导数无量纲。由吸收端出发，平均读数立即降到零。由反射端向内微移时，镜像对称使时间的一阶改变量消失，首项正比于位移的平方。
+\end{limitcheck}
+\begin{olympiadext}
+在无漂移的有限轨道上把左端改为反射壁，右端仍吸收。分别从左壁和两壁中点释放粒子，比较它们第一次到达右壁的平均时间。（提示：对首达时间方程积分，在左壁取零斜率，在右壁取零时间，见图~\ref{edition:variant:16-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$x/L$};\draw[axis](0,0)--(0,1.65)node[above]{$\langle T\rangle$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1-\x*\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:16-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{练习解答}
+\label{edition:sec:16-5}
+\begin{problem}
+多一个独立失活过程会怎样减少到达收集板的概率？
+\end{problem}
+\begin{solution}[]
+\subsection*{1\quad 一面反射，一面吸收}\hypertarget{eda-121}{}
+内点仍有 $m_i=-i^2+Ai+B$。图\ref{fp-ghost}把反射端展开，用虚点 $-1$ 和实点 $1$ 描述同一后续处境。这样在 $0$ 写出的方程正是 $m_0=1+m_1$。代入二次式得 $A=0$，再令 $m_N=0$ 得 $B=N^2$。平均吸收步数为 $N^2-i^2$，乘 $\tau$ 后为 $(L^2-x^2)/(2D)$。连续解在左端的斜率为零；右端的函数值为零，两块片作用不同。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain](-2.5,0)--(2.5,0);\draw[auxLine,dashed](0,-.65)--(0,1);
+\foreach \x/\s in {-1.7/{-1},0/0,1.7/1}{\fill(\x,0)circle(2pt)node[below]{$\s$};}
+\draw[<->](-1.7,.22)to[bend left=25]node[above]{相同处境}(1.7,.22);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fp-ghost}{\small 图\thefigure\quad 把反射端两边的后续过程对应起来}\end{minipage}
+\end{center}
+
+
+\subsection*{2\quad 连续采样看见的是哪一种粒子}\hypertarget{eda-122}{}
+每一对连续投放恰含慢、快各一颗，按投入次数计慢粒子的份额为 $1/2$。图\ref{fp-size}把观察时刻按所处的种类汇集，时间抽样给一段历程的权重正比于段长。慢粒子一次平均占用 $L^2/(8D)$，快粒子一次平均占用 $L^2/(16D)$。经过很多轮完整的两次投放，总占用时间之比趋于 $2:1$，故慢份额为 $2/3$。这一计算在每颗粒子被吸收后即时补入，整个计时期间通道总有一颗粒子。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\fill[highlightFill](0,0)rectangle(4,.55);\draw[physMain](0,0)rectangle(4,.55);\draw[physMain](4,0)rectangle(6,.55);
+\node at(2,.28){慢};\node at(5,.28){快};\draw[<->](0,-.26)--node[below]{$2$ 份}(4,-.26);
+\draw[<->](4,-.26)--node[below]{$1$ 份}(6,-.26);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{fp-size}{\small 图\thefigure\quad 大量轮次中两类粒子各自合计的占用时间}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+失活率乘首达时间无量纲，存活到收集板的概率介于零和一。失活率趋零，有限区间内最终可达收集板的粒子几乎都能到达。若输运时间严格固定，存活率为该时刻的指数值；若在板上释放，首达时间为零，粒子立即被收集。
+\end{limitcheck}
+\begin{olympiadext}
+两种输运方式的平均到板时间相同，一种每次用时固定，另一种的到板时间有涨落。粒子途中都以同一恒定速率独立失活，比较两种方式的平均收集概率。（提示：在平均到板时间处作指数存活曲线的切线，比较曲线与切线的位置，见图~\ref{edition:variant:16-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\lambda t$};\draw[axis](0,0)--(0,1.65)node[above]{$S$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(exp(-3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:16-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

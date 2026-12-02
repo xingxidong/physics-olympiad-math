@@ -1,0 +1,253 @@
+\chapter{从有限的记录估计物理量}
+实验本上有两种常见的空格。一种写着“观察了 $T$ 秒，计数为零”，另一种写着“这一段没有开机”。前一种记录了开机期间没有登记到粒子，后一种只给出仪器状态。把每一行记录到底包含的观测写成概率，就能自然地使用这两类信息。
+
+\section{一次释放留下多少时间信息}
+\label{edition:sec:17-1}
+\begin{problem}
+观测结束时尚未退激的粒子给测量留下什么信息？
+\end{problem}
+\begin{solution}[推导]
+设每个激发态独立退激，瞬时跃迁率为常数 $\lambda$。从制备完成计时，存活概率 $S(t)$ 满足
+\[
+ S(t+\dd t)=S(t)(1-\lambda\,\dd t)+o(\dd t),\qquad \boxed{S(t)=\mathrm{e}^{-\lambda t}}.
+\]
+在时刻 $t$ 左右探测到退激，似然中使用的时间密度为 $\lambda \mathrm{e}^{-\lambda t}$。若电子学只记录宽为 $h$ 的时间格 $[t,t+h)$，该格的概率为 $\mathrm{e}^{-\lambda t}(1-\mathrm{e}^{-\lambda h})$，其首项为 $\lambda \mathrm{e}^{-\lambda t}h$。一次观察到 $T$ 关机时仍处于激发态，概率为 $\mathrm{e}^{-\lambda T}$。图\ref{rec-life}中两种符号正对应这两种读数。把每种结果的概率相乘，并视作参数 $\lambda$ 的函数，得到似然。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(6,0)node[right]{$t$};\draw[auxLine,dashed](4.8,.1)--(4.8,1.8)node[above]{$T$};
+\draw[physMain,thick](0,1.28)--(2.6,1.28);\fill(2.6,1.28)circle(2pt)node[above]{退激};
+\draw[thick,->](0,.55)--(4.8,.55);\node[right]at(4.8,.55){仍存活};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{rec-life}{\small 图\thefigure\quad 有终点的记录与观察终止时仍继续的记录}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+衰变率乘关机时刻无量纲，单粒子存活概率和退激概率之和为一。计时门极短时，绝大多数粒子只留下从开始到关机的一段无事件记录。门宽远大于寿命时，固定粒子数中仍存活的期望数趋于零，几乎每颗都留下完整退激时刻。
+\end{limitcheck}
+\begin{olympiadext}
+同时制备一批相互独立的激发态粒子，各自按相同的恒定速率退激。若希望关机时仍存活的粒子数的期望等于制备数的一半，求计时门宽与平均寿命的比。（提示：写出每个粒子在关机时仍处于激发态的概率，见图~\ref{edition:variant:17-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\lambda T$};\draw[axis](0,0)--(0,1.65)node[above]{$N_s/n$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(exp(-3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:17-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{例题一\quad 半数事件还没结束就关机}\hypertarget{edq-123}{}
+\label{edition:sec:17-2}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+在同一时刻制备 $n$ 个独立的激发态粒子，并能分辨各粒子。到预定的 $T$ 时关机；退激粒子为 $k$ 个，时刻分别为 $t_1,\dots,t_k$，其余 $n-k$ 个存活到 $T$。探测效率视为一。按图\ref{rec-tq}的记录写出 $\lambda$ 的最大似然估计。若只留下 $k$ 和 $T$，再求一次估计。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\foreach \y/\t in {.35/1.7,.75/2.95,1.15/4.5,1.55/4.5}{\draw[physMain,thick](0,\y)--(\t,\y);}
+\foreach \y/\t in {.35/1.7,.75/2.95}{\fill(\t,\y)circle(2pt);}
+\draw[auxLine,dashed](4.5,.05)--(4.5,1.85)node[above]{$T$};\draw[->](0,0)--(5.3,0)node[right]{$t$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{rec-tq}{\small 图\thefigure\quad 四条示意记录中两条在终止线之前结束}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\end{problem}
+\begin{solution}
+图\ref{rec-area}给出尚在观测中的粒子数 $Y(t)$。每一颗粒子在制备到退激或关机之间贡献一条水平带，于是总观察时间为\hypertarget{eda-123}{}
+\[
+ \boxed{A=\int_0^T Y(t)\,dt=\sum_{j=1}^k t_j+(n-k)T} .
+\]
+乘上各条独立记录的概率后，与参数有关的部分为 $L(\lambda)=\lambda^k \mathrm{e}^{-\lambda A}$。取对数再求导，
+\[
+ \ell'(\lambda)=k/\lambda-A,\qquad\ell''(\lambda)=-k/\lambda^2 .
+\]
+有退激事件时似然峰在 $\widehat\lambda=k/A$；$k=0$ 时似然从零参数起单调下降，取值范围 $\lambda\ge0$ 上的最大点是零。$A$ 的量纲为时间，$k/A$ 就是每单位累计粒子观察时间发生的跃迁数。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\fill[highlightFill](0,0)--(0,2)--(1.7,2)--(1.7,1.5)--(2.95,1.5)--(2.95,1)--(4.5,1)--(4.5,0)--cycle;
+\draw[physMain,thick](0,2)--(1.7,2)--(1.7,1.5)--(2.95,1.5)--(2.95,1)--(4.5,1);
+\draw[->](0,0)--(5.2,0)node[right]{$t$};\draw[->](0,0)--(0,2.55)node[above]{$Y$};
+\node[below]at(4.5,0){$T$};\node at(1.2,.63){$A$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{rec-area}{\small 图\thefigure\quad 存活数曲线下的面积等于总观察时间}\end{minipage}
+\end{center}
+
+删去具体时刻后，每个粒子只留下是否在 $T$ 前退激的一位信息，成功概率为 $p=1-\mathrm{e}^{-\lambda T}$。由二项分布 $L(p)\propto p^k(1-p)^{n-k}$ 得 $\widehat p=k/n$，因而
+\[
+ \widehat\lambda_{\rm count}=-\frac1T\ln(1-k/n)\qquad(0\le k<n).
+\]
+若 $k=n$，所有粒子在关机前已退激，纯计数似然随速率增大而趋向一，给出的速率估计没有有限的最大点。原始计时仍保存了区分两种快速退激过程的信息。
+\end{solution}
+\begin{limitcheck}
+累计暴露量是各粒子实际在观测中的时间之和，事件数除以它具有速率量纲。若一直等到最后一颗退激，总暴露量收为所有实测寿命之和。若提前关机，仍存活的每颗粒子只贡献从制备到关机这一段时间，事件总数保持整数。
+\end{limitcheck}
+\begin{olympiadext}
+同时制备三颗相互独立的粒子，第一、第二颗在第一秒末和第二秒末退激，第三颗到第四秒末关闭仪器时仍然存活。求共同退激率的最大似然估计。（提示：先把三颗粒子各自处在观测中的时间相加，再数实际发生的退激次数，见图~\ref{edition:variant:17-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$t$};\draw[axis](0,0)--(0,1.65)node[above]{$Y(t)$};\draw[physMain](0,1.36)--(.64,1.36)--(.64,.91)--(1.28,.91)--(1.28,.45)--(2.55,.45);\draw[auxLine](2.55,0)--(2.55,1.43);\foreach \xx/\tt in {.64/1,1.28/2,2.55/4}{\node[below] at(\xx,0){$\tt$};}\foreach \yy/\nn in {.45/1,.91/2,1.36/3}{\node[left] at(0,\yy){$\nn$};}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:17-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{例题二\quad 样品测量与本底测量怎样分时}\hypertarget{edq-124}{}
+\label{edition:sec:17-3}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+可用总时间 $T$。放入样品的时间记作 $t$，计数率为 $s+b$；拿走样品后用 $T-t$ 测本底，计数率为 $b$。两段的计数独立、各服从相应均值的泊松分布。图\ref{rec-bgq}中两段的计数为 $N_1,N_0$。求源强 $s$ 的无偏估计、方差和最省方差的分时比。作计划时可采用预实验给出的 $s,b>0$。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\fill[highlightFill](0,0)rectangle(3.7,.65);\draw[physMain](0,0)rectangle(3.7,.65);\draw[physMain](3.7,0)rectangle(6,.65);
+\node at(1.85,.33){样品与本底};\node at(4.85,.33){本底};
+\node[below]at(0,0){$0$};\node[below]at(3.7,0){$t$};\node[below]at(6,0){$T$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{rec-bgq}{\small 图\thefigure\quad 总测量时间分给样品和本底}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\end{problem}
+\begin{solution}
+两次读数除以各自的测量时间，再作差，得到\hypertarget{eda-124}{}
+\[
+ \widehat s=\frac{N_1}{t}-\frac{N_0}{T-t},\qquad E(\widehat s)=s .
+\]
+泊松计数的方差等于其期望。图\ref{rec-bgs}用横坐标 $x=t/T$ 表示样品分时份额；两项方差各有一个时间因子留在分母，
+\[
+ V(t)=\frac{s+b}{t}+\frac{b}{T-t}.
+\]
+其导数为 $-(s+b)/t^2+b/(T-t)^2$。两项抵消时，两段多加一秒所能降低的方差相同，给出
+\[
+ \boxed{\frac{t}{T-t}=\sqrt{\frac{s+b}{b}},\qquad
+ V_{\min}=\frac{(\sqrt{s+b}+\sqrt b)^2}{T}}.
+\]
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(5.65,0)node[right]{$x$};\draw[->](0,0)--(0,3.3)node[above]{$TV/b$};
+\draw[physMain,thick,domain=.18:.93,samples=100]plot({5*\x},{.12*(4/\x+1/(1-\x))});
+\draw[auxLine,dashed](3.333,0)--(3.333,1.08);
+\node[below]at(3.333,0){$2/3$};\node[below]at(5,0){$1$};\fill(3.333,1.08)circle(2pt);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{rec-bgs}{\small 图\thefigure\quad 样品和本底的分时份额与合方差，示意取 $s=3b$}\end{minipage}
+\end{center}
+
+二阶导数 $2(s+b)/t^3+2b/(T-t)^3$ 在可用范围内恒正。同一分时也可由权方和形式的柯西不等式得到：
+\[
+ \left(\frac{s+b}{t}+\frac{b}{T-t}\right)[t+(T-t)]
+ \ge (\sqrt{s+b}+\sqrt b)^2,
+\]
+取等号时 $\sqrt{s+b}/t=\sqrt b/(T-t)$。强源 $s\gg b$ 时，本底所占份额 $(T-t)/T\simeq\sqrt{b/s}$，样品几乎用满总时间。弱源 $s\ll b$ 时 $t/T=\tfrac12+s/(8b)+O((s/b)^2)$，两段趋于等时，仍略多测样品。示例 $s=3b$ 时应按 $2:1$ 分时；样品段波动较大，分到的时间更多。
+\end{solution}
+\begin{limitcheck}
+净计数率估计的方差具有时间倒数平方的量纲，乘总时间后与计数率同量纲。弱源极限下，两段所见主要都是本底，等分时间给出最小方差。强源极限下，分给本底的时间份额以本底率和净源率之比的平方根趋于零。
+\end{limitcheck}
+\begin{olympiadext}
+已知样品的净计数率是本底率的八倍。一台探测器在给定的总时间内轮流测量样品加本底和单独本底，怎样分配两段时间才能使相减后的净率方差最小？（提示：先写装入样品期间的总计数率，再比较两段计数率的平方根，见图~\ref{edition:variant:17-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$s/b$};\draw[axis](0,0)--(0,1.65)node[above]{$t/T$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(sqrt(1+8*\x)/(1+sqrt(1+8*\x)))});\draw[thin](2.55,-.035)--(2.55,.035);\node[below] at(2.55,-.035){\scriptsize$8$};\draw[thin](-.035,0.68)--(.035,0.68);\node[left] at(-.035,0.68){\scriptsize$1/2$};\draw[thin](-.035,1.02)--(.035,1.02);\node[left] at(-.035,1.02){\scriptsize$3/4$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:17-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:17-4}
+\begin{problem}
+零计数上限怎样随有效曝光量变化？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\subsection*{1\quad 零计数对应怎样的上限}\hypertarget{edq-125}{}
+在可忽略本底的条件下，一台探测器连续开门 $T$，原始读数为零个脉冲（图\ref{rec-zeroq}）。假设到达服从速率 $r$ 恒定的泊松过程，求使“继续得到零个”这一事件概率等于 $5\%$ 的 $r_*$。若对每个脉冲的独立探测效率为 $\eta$，求相应的入射率上限。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(6,0)node[right]{$t$};\draw[physMain,thick](.4,.18)--(.4,.7)--(4.8,.7)--(4.8,.18);
+\node at(2.6,1.03){开门，$N=0$};\draw[<->](.4,-.28)--node[below]{$T$}(4.8,-.28);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{rec-zeroq}{\small 图\thefigure\quad 整个开门时段都进入记录}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\begin{statementwithdiagram}
+\subsection*{2\quad 两个泊松计数之比}\hypertarget{edq-126}{}
+在相同的曝光时间 $T$ 内，双通道测得两个独立的泊松计数 $N_L,N_R$。图\ref{rec-ratioq}中未知总计数率为 $a$，分入左边的比例为 $p$，两路的期望计数分别为 $apT$ 和 $a(1-p)T$。给定合计 $N>0$，写出 $p$ 的似然、估计和估计的条件方差。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\node(a)at(0,0){$a$};\node(l)at(3,.75){$N_L$};\node(r)at(3,-.75){$N_R$};
+\draw[->](a)--node[above]{$p$}(l);\draw[->](a)--node[below]{$1-p$}(r);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{rec-ratioq}{\small 图\thefigure\quad 总强度分流到两个计数窗}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+效率无量纲，有效曝光量具有时间量纲，空窗的源率上限以每秒计。固定置信水平，将同样的有效曝光量再积累一份且仍得零计数，上限减半。单独使探测效率趋于零，有限时长的空窗对真实入射率给出的上限趋于无穷。
+\end{limitcheck}
+\begin{olympiadext}
+同一恒定粒子源先后测了两次，两段的门宽和探测效率均已知，独立记录都为零，且无本底。给定单侧置信水平，怎样合用两次空窗求入射率的上限？（提示：分别写出两段无事件的概率，相乘后再对同一个源率求解，见图~\ref{edition:variant:17-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\eta T$};\draw[axis](0,0)--(0,1.65)node[above]{$r_*$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1/(1+4*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:17-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{练习解答}
+\label{edition:sec:17-5}
+\begin{problem}
+未知总通量怎样从分束比的误差中消失？
+\end{problem}
+\begin{solution}[]
+\subsection*{1\quad 零计数对应怎样的上限}\hypertarget{eda-125}{}
+零在泊松分布中的质量为 $P_0=\mathrm{e}^{-rT}$。图\ref{rec-zeros}中横线 $P_0=0.05$ 与指数曲线的交点给出
+\[
+ r_*=\frac{-\ln(0.05)}{T}\simeq\frac{2.996}{T}.
+\]
+对入射率 $r_{\rm in}$，有效登记率为 $\eta r_{\rm in}$，故相应上限为 $2.996/(\eta T)$。这里的 $5\%$ 是给定上限处的真实率后，重复实验还能得到零计数的概率，这一定义也说明上限为什么与观察时间成反比。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(5.3,0)node[right]{$rT$};\draw[->](0,0)--(0,2.7)node[above]{$P_0$};
+\draw[physMain,thick,domain=0:4.8,samples=100]plot(\x,{2.4*exp(-\x)});
+\draw[auxLine,dashed](0,.12)--(3,.12)--(3,0);\node[left]at(0,.16){$.05$};\node[below]at(3,0){$3.0$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{rec-zeros}{\small 图\thefigure\quad 从给定空窗概率读出横坐标}\end{minipage}
+\end{center}
+
+
+\subsection*{2\quad 两个泊松计数之比}\hypertarget{eda-126}{}
+设 $aT=\mu$。把两路各自的泊松概率相乘，再除以总数为 $N$ 的概率 $\mathrm{e}^{-\mu}\mu^N/N!$，得
+\[
+ P(N_L=k\mid N)={N\choose k}p^k(1-p)^{N-k}.
+\]
+图\ref{rec-ratios}中每个格子代表已登记的一颗粒子，向左分配的指示量均值为 $p$，方差为 $p(1-p)$。最大似然估计 $\widehat p=k/N$ 也是这些独立指示量的平均值，故 $\operatorname{Var}(\widehat p\mid N)=p(1-p)/N$。总强度在条件化时消去，测量分束比可以直接用命中数之比。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\foreach \i/\s in {0/L,1/R,2/R,3/L,4/L,5/R}{\draw[physMain](\i,0)rectangle(\i+.85,.68);\node at(\i+.425,.34){$\s$};}
+\draw[<->](0,-.24)--node[below]{$N$ 次分配}(5.85,-.24);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{rec-ratios}{\small 图\thefigure\quad 固定总数以后的通道指示量，示例 $N=6$}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+分束比是无量纲量，给定非零总命中数后，样本比例的方差也无量纲。两个出口等强时，单个粒子落到哪个出口的随机性最大。若把分束器调到粒子必走同一出口，每次得到同一个样本比例，即使总命中数很小，条件方差也为零。
+\end{limitcheck}
+\begin{olympiadext}
+固定两出口的总命中数，把无损分束器第一出口的透过概率从二分之一调到十分之一。用第一出口计数占总数的比例估计透过概率，求改动前后条件方差之比。（提示：取相同的总命中数，分别计算单个粒子落入第一出口的指示变量方差，见图~\ref{edition:variant:17-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$p$};\draw[axis](0,0)--(0,1.65)node[above]{$N\operatorname{Var}\widehat p$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(4*\x*(1-\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:17-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

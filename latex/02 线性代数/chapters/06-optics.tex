@@ -1,0 +1,538 @@
+\chapter{光线传输的实矩阵}
+物面上一条光线由两个初值确定。同一物点发出的光线具有不同的倾角；传播后恰好重新相交，意味着末高度对初始倾角的系数为零。这一节沿着系统各面跟踪两个分量。
+\section{符号与单球面光焦度}\label{th:o1power}
+\label{edition:sec:8-1}
+\begin{problem}
+正曲率折射面怎样改变平行近轴光束的会聚方向？
+\end{problem}
+\begin{solution}[推导]
+取光沿$z$正向传播，高度$y$向上，近轴倾角$\theta\simeq\dd y/\dd z$有正负。球面顶点为坐标原点，曲率中心在$+z$侧时$R>0$，否则$R<0$。物方、像方折射率为$n_1,n_2$，定义球面光焦度
+\[
+ \Phi=\frac{n_2-n_1}{R}.
+\]
+球面高度$y$处法线倾角近似$-y/R$，斯涅尔定律线性化给$n_1(\theta_1+y/R)=n_2(\theta_2+y/R)$，所以
+\begin{equation}\label{eq:o1surface}
+ n_2\theta_2=n_1\theta_1-\Phi y.
+\end{equation}
+若另把朝物方的几何半径记为$r>0$，该面$R=-r$，同式就写为$\Phi=(n_1-n_2)/r$。只要曲率和角度约定一致，两种写法给出同一折射方向。
+
+取实物距$u>0$为物点到顶点沿传播方向的距离，实像距$v>0$为顶点到像点的距离，虚物、虚像用负值。轴上物点发出的近轴光有$\theta_1\simeq y/u$，会聚到轴上像点需$\theta_2\simeq-y/v$。代入式\eqref{eq:o1surface}得
+\begin{equation}\label{eq:o1gauss}
+ \frac{n_1}u+\frac{n_2}v=\Phi.
+\end{equation}
+前焦距$f_a=n_1/\Phi$，后焦距$f_b=n_2/\Phi$。它们一般不等，二者符号都由$\Phi$确定。将$n_1=\Phi f_a$、$n_2=\Phi f_b$代入成像式并乘$uv/\Phi$，得$f_av+f_bu=uv$，即$(u-f_a)(v-f_b)=f_af_b$。令$x_u=u-f_a$、$x_v=v-f_b$，就有牛顿式$x_ux_v=f_af_b$。这里$x_u,x_v$分别由两个焦点量起，给出有向的焦点偏移。
+
+\Diagram{fig:o1surface}{球面顶点 $V$、曲率中心 $C$ 和折射点 $P$}{
+ \OptAxis
+ \pgfmathsetmacro{\xp}{6.2-sqrt(3.6^2-.72^2)}
+ \draw[curve,domain=-1.3:1.3,samples=100]plot({6.2-sqrt(3.6^2-(\x)^2)},\x);
+ \draw[guide](\xp,.72)--(6.2,0);
+ \draw[axis](.15,0)--(\xp,.72);\draw[axis](\xp,.72)--(5.45,.51);
+ \fill(\xp,.72)circle(1.3pt)node[above left]{$P$};
+ \fill(.15,0)circle(1.3pt)node[below]{$S$};\fill(2.6,0)circle(1.2pt)node[below left]{$V$};\fill(6.2,0)circle(1.3pt)node[below]{$C$};
+ \node at(1.05,1.32){$n_1$};\node at(4.55,1.32){$n_2$};
+}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o1surface}\hypertarget{edq-100}{}
+折射率$n_1=1$的空气中有轴上点光源，位于顶点左方$u=30\,\mathrm{cm}$。右侧玻璃折射率$n_2=1.5$，界面曲率中心在右侧，$R=10\,\mathrm{cm}$。求像距、焦距，并求物距改为10 cm时的像。
+\Diagram{fig:o1surfaceq}{曲率中心在玻璃侧，初始物距为三个曲率半径}{
+ \OptAxis\draw[curve,domain=-.96:.96,samples=100]plot({4.95-sqrt(1.2^2-(\x)^2)},\x);
+ \fill(.15,0)circle(1.4pt)node[below]{$S$};\fill(3.75,0)circle(1.3pt)node[below left]{$V$};\fill(4.95,0)circle(1.3pt)node[below]{$C$};
+ \node at(1.15,1.22){空气};\node at(5.35,1.22){玻璃};
+ \draw[<->](.15,-.82)--(3.75,-.82)node[midway,below]{$u=30\,\mathrm{cm}$};
+ \draw[<->](3.75,-1.08)--(4.95,-1.08)node[midway,below]{$R=10\,\mathrm{cm}$};
+}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-100}{}
+采用图\ref{fig:o1surfaceq}的有向半径：曲率中心在右，故$R=+10\,\mathrm{cm}$。球面光焦度及前后主焦距大小为
+\[
+ \Phi=\frac{n_2-n_1}R=.05\,\mathrm{cm}^{-1},\quad
+ f_a=\frac{n_1}\Phi=20\,\mathrm{cm},\quad
+ f_b=\frac{n_2}\Phi=30\,\mathrm{cm}.
+\]
+其中前焦点在顶点左侧20 cm，后焦点在右侧30 cm，两侧折射率不同，两个焦距大小一般不等。物距为30 cm时，
+\[
+ \frac{n_2}v=\Phi-\frac{n_1}u
+ =\frac1{20}-\frac1{30}=\frac1{60}\,\mathrm{cm}^{-1},
+\]
+所以$v=90\,\mathrm{cm}>0$，折射光在玻璃中会聚。
+\Diagram{fig:o1surfacea}{物点到顶点的距离为 $R$，虚像位于顶点左侧 $3R$}{
+ \OptAxis\pgfmathsetmacro{\xp}{5.2-sqrt(1.2^2-.42^2)}
+ \draw[curve,domain=-.95:.95,samples=100]plot({5.2-sqrt(1.2^2-(\x)^2)},\x);
+ \foreach \h in{.42,-.42}{
+  \draw[axis](2.8,0)--(\xp,\h);
+  \draw[axis](\xp,\h)--(6.65,{\h*(6.65-.4)/(\xp-.4)});
+  \draw[guide](.4,0)--(\xp,\h);
+ }
+ \fill(.4,0)circle(1.3pt)node[below]{$S'$};\fill(2.8,0)circle(1.3pt)node[below left,yshift=-5pt]{$S$};
+ \fill(4,0)circle(1.2pt)node[below right]{$V$};\fill(5.2,0)circle(1.3pt)node[below]{$C$};
+ \draw[<->](.4,-1.12)--(4,-1.12)node[midway,below]{$30\,\mathrm{cm}$};
+}
+物距改为10 cm时，同一成像方程给$1.5/v=.05-.1=-.05\,\mathrm{cm}^{-1}$，故$v=-30\,\mathrm{cm}$。图~\ref{fig:o1surfacea}中的折射光在玻璃中发散，出射角由玻璃折射率 $n_2$ 决定。沿两条虚线反向延长，交点 $S'$ 位于顶点 $V$ 左侧 $30\,\mathrm{cm}$，即虚像的位置。
+
+在任一近轴高度 $y$ 处，入射倾角近似为$\theta_1=y/u$，出射约化倾角为$n_2\theta_2=n_1y/u-\Phi y=-n_2y/v$。$v>0$ 时，折射角与入射点高度 $y$ 异号，光线向轴会聚成实像。图~\ref{fig:o1surfacea}取 $v<0$，两者同号，光线离轴，虚像在反向延长线的交点。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+球面光焦度 $(n_2-n_1)/R$ 以倒米计。两侧介质折射率相等时，球面光焦度为零。在折射率差固定时，把曲率半径放大一倍，焦点到顶点的距离也放大一倍；球面趋于平面时，近轴平行光折射后仍平行，会聚距离趋于无穷。
+\end{limitcheck}
+\begin{olympiadext}
+半径为 $R>0$ 的球面分隔空气与折射率 $3/2$ 的玻璃，自空气入射的近轴平行光在玻璃中距顶点多远会聚？（提示：把像方焦距写成像方折射率除以球面光焦度，沿入射光的前进方向量像方轴向距离，见图~\ref{edition:variant:8-1}，原图~\ref{fig:o1surface}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+
+ \OptAxis
+ \pgfmathsetmacro{\xp}{6.2-sqrt(3.6^2-.72^2)}
+ \draw[curve,domain=-1.3:1.3,samples=100]plot({6.2-sqrt(3.6^2-(\x)^2)},\x);
+ \draw[guide](\xp,.72)--(6.2,0);
+ \draw[axis](.15,0)--(\xp,.72);\draw[axis](\xp,.72)--(5.45,.51);
+ \fill(\xp,.72)circle(1.3pt)node[above left]{$P$};
+ \fill(.15,0)circle(1.3pt)node[below]{$S$};\fill(2.6,0)circle(1.2pt)node[below left]{$V$};\fill(6.2,0)circle(1.3pt)node[below]{$C$};
+ \node at(1.05,1.32){$n_1$};\node at(4.55,1.32){$n_2$};
+
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-1}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{约化光线矩阵与复合系统}\label{th:o1matrix}
+\label{edition:sec:8-2}
+\begin{problem}
+两薄透镜拉开间距以后，系统何时成为无焦系统？
+\end{problem}
+\begin{solution}[推导]
+用列向量$\vct q=(y,n\theta)^{\mathsf{T}}$表示近轴光线。厚度$d$、折射率$n$的均匀层只改变高度；球面只改变约化倾角，所以
+\[
+ T(d,n)=\begin{pmatrix}1&d/n\\0&1\end{pmatrix},\quad
+ S(\Phi)=\begin{pmatrix}1&0\\-\Phi&1\end{pmatrix}.
+\]
+光先经历的矩阵写在最右侧。各矩阵行列式均为1。两折射面相隔$d$、中间折射率$n_3$时，
+\[
+ M=S(\Phi_2)T(d,n_3)S(\Phi_1)
+ =\begin{pmatrix}1-d\Phi_1/n_3&d/n_3\\-\Phi&1-d\Phi_2/n_3\end{pmatrix},
+\]
+其中$\Phi=\Phi_1+\Phi_2-d\Phi_1\Phi_2/n_3$。厚度项来自第一面改变倾角，进而改变第二面入射高度；简单相加光焦度只在$d=0$或该项可忽略时成立。
+
+
+\subsection{两折射面的逐次成像}\label{th:o1successive}
+设第一、第二折射面沿轴相隔 $d$，各面的前、后焦距为 $f_{1a},f_{1b}$ 和 $f_{2a},f_{2b}$。图~\ref{fig:o1successive}中，第一面单独成像的位置记为 $I_1$，第二面接收的正是原本指向 $I_1$ 的光束。若 $I_1$ 在第二面右侧，第二面物距为负。
+\Diagram{fig:o1successive}{第二面的物距从第二顶点量到第一面单独形成的中间像}{
+ \draw[axis](-.3,0)--(8.2,0)node[right]{$z$};
+ \draw[curve](1.8,-1.15)--(1.8,1.58);\draw[curve](4.3,-1.15)--(4.3,1.58);
+ \draw[curve](.1,0)--(1.8,1.15)--(4.3,.65)--(5.6,0);
+ \draw[guide](4.3,.65)--(7.55,0);
+ \foreach \x/\s in{.1/S,5.6/I_2,7.55/I_1}{\fill(\x,0)circle(1.2pt)node[below]{$\s$};}
+ \fill(1.8,0)circle(1.2pt)node[below right]{$V_1$};\fill(4.3,0)circle(1.2pt)node[below right]{$V_2$};
+ \draw[<->](1.8,-1.4)--(4.3,-1.4)node[midway,below]{$d$};
+ \node[above]at(3.02,1.1){中间介质};
+}
+令 $K_i=f_{ia}f_{ib}$，$x_1=u_1-f_{1a}$ 为原物点到第一前焦点的有向偏移，$x_2'=v_2-f_{2b}$ 为最终像点到第二后焦点的有向偏移。第一面的牛顿式给 $v_1=f_{1b}+K_1/x_1$，所以第二面的物方偏移为
+\[
+ u_2=d-v_1,\qquad x_2=u_2-f_{2a}=\Delta-\frac{K_1}{x_1},\qquad \Delta=d-f_{1b}-f_{2a}.
+\]
+第二面的牛顿式为 $x_2x_2'=K_2$。先乘 $x_1$，得到 $(\Delta x_1-K_1)x_2'=K_2x_1$。对 $\Delta\ne0$，移项并配成乘积，
+\begin{equation}\label{eq:o1twonewton}
+ \left(x_1-\frac{K_1}{\Delta}\right)\left(x_2'-\frac{K_2}{\Delta}\right)=\frac{K_1K_2}{\Delta^2}.
+\end{equation}
+当 $x_2'$ 趋向无穷远，$x_1$ 趋向 $K_1/\Delta$，它给出系统前焦点。反过来令 $x_1$ 趋向无穷远，得到系统后焦点的偏移 $K_2/\Delta$。所以式\eqref{eq:o1twonewton}是以系统两个焦点为原点的牛顿式。若 $\Delta=0$，应回到未除以 $\Delta$ 的关系 $-K_1x_2'=K_2x_1$，此时矩阵的总光焦度为零，平行束经过两面仍为平行束。
+
+\subsection{主平面的位置}
+一般近轴系统写成$M=\bigl(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\bigr)$。若$C\ne0$，等效光焦度为$\Phi=-C$。设第一主面在第一顶点右方$h_1$，第二主面在最后顶点右方$h_2$，则
+\[
+ M=T(-h_2,n_2)S(\Phi)T(h_1,n_1).
+\]
+比较$A,D$得$h_1=n_1(1-D)/\Phi$、$h_2=-n_2(1-A)/\Phi$。主面物像距满足$n_1/u_H+n_2/v_H=\Phi$，两个有向距离分别从相应的主平面量起。
+
+若$C=0$，系统无焦，平行入射束仍以平行束出射。此时应直接使用有限的$A,B,D$矩阵，研究角放大率、束径与光束传播。无焦系统仍由束高、倾角之间的有限矩阵关系确定。
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o1pair}\hypertarget{edq-101}{}
+空气中两个薄透镜焦距为$f_1,f_2$，间隔$d=f_1+f_2+\Delta$。求等效焦距、两主面位置及其有向间距；讨论$\Delta=0$。
+\Diagram{fig:o1pairq}{两薄透镜间隔$d$及各自焦点的间隔$\Delta$}{\OptAxis\draw[<->](1,-1.3)--(1,1.3);\draw[<->](5,-1.3)--(5,1.3);\node[above]at(1,1.3){$f_1$};\node[above]at(5,1.3){$f_2$};\draw[<->](1,-1.8)--(5,-1.8)node[midway,below]{$d$};\fill(2.7,0)circle(1.3pt)node[above]{$F'_1$};\fill(3.8,0)circle(1.3pt)node[above]{$F_2$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-101}{}
+将图\ref{fig:o1pairq}的两透镜作为$\Phi_i=1/f_i$代入，
+\[
+ \Phi=\frac{f_1+f_2-d}{f_1f_2}=-\frac\Delta{f_1f_2},\quad f=-\frac{f_1f_2}\Delta.
+\]
+若$\Delta\ne0$，$A=1-d/f_1$、$D=1-d/f_2$，故从第一透镜位置$z=0$计，$z_{H_1}=fd/f_2$、$z_{H_2}=d-fd/f_1$。两主面的有向间距为
+\begin{align*}
+ z_{H_2}-z_{H_1}
+ &=d-fd(1/f_1+1/f_2)\\
+ &=d\left[1-\frac{f_1+f_2}{f_1+f_2-d}\right]
+ =\frac{d^2}\Delta.
+\end{align*}
+\Diagram{fig:o1paira}{主面可能在实体透镜外侧；示例取$f_1=f_2=1,d=3$}{\draw[axis](-3.7,0)--(6.7,0)node[right]{$z$};\foreach\x/\t in{0/L_1,3/L_2}{\draw[<->](\x,-.8)--(\x,.8);\node[above]at(\x,.8){$\t$};}\foreach\x/\t in{-3/H_1,6/H_2}{\draw[guide](\x,-1.2)--(\x,1.2);\node[above]at(\x,1.2){$\t$};}}
+图\ref{fig:o1paira}取$\Delta=1$，于是$f=-1$、$H_1$在$-3$、$H_2$在6，主面间隔9。主面是等效光学基准，允许在系统外甚至交叉。若$\Delta=0$，$\Phi=0$，矩阵仍有限，形成无焦系统；主面公式分母为零，已失去适用条件。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o1ball}\hypertarget{edq-102}{}
+空气中有半径$r$、折射率$n>1$的玻璃球。求等效焦距、主面及背焦距。轴上物点位于球心左方$nr$，求其像的位置并讨论$n=3/2$两侧的情况。
+\Diagram{fig:o1ballq}{玻璃球的两个顶点与球心}{\OptAxis\draw[curve](3,0)circle(1.3);\fill(3,0)circle(1.2pt)node[below]{$O$};\fill(.2,0)circle(1.4pt)node[below]{$S$};\node[above]at(3,1.3){$n$};\node[below]at(1.7,0){$V_1$};\node[below]at(4.3,0){$V_2$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-102}{}
+图\ref{fig:o1ballq}的第一面$R_1=r$、$n_1=1,n_2=n$，第二面$R_2=-r$、$n_1=n,n_2=1$，两面光焦度都是$(n-1)/r$。厚度$2r$、中间折射率$n$，所以
+\[
+ \Phi=\frac{2(n-1)}r-\frac{2r}n\frac{(n-1)^2}{r^2}
+ =\frac{2(n-1)}{nr},\quad f=\frac{nr}{2(n-1)}.
+\]
+$A=D=(2-n)/n$，主面位置$h_1=r,h_2=-r$，两主面均经过球心。背焦距从后顶点起算为$f-r=r(2-n)/[2(n-1)]$。
+\Diagram{fig:o1balla}{示例取 $n=2$，物点和球外实像分别位于球心两侧 $2r$ 处}{
+ \OptAxis\draw[curve](3.3,0)circle(1.05);\draw[guide](3.3,-1.36)--(3.3,1.36);
+ \foreach \h in{.33,-.33}{
+  \draw[axis](1.2,0)--({3.3-sqrt(1.05^2-\h^2)},\h);
+  \draw[curve]({3.3-sqrt(1.05^2-\h^2)},\h)--({3.3+sqrt(1.05^2-\h^2)},\h);
+  \draw[axis]({3.3+sqrt(1.05^2-\h^2)},\h)--(5.4,0);
+ }
+ \fill(1.2,0)circle(1.4pt)node[below left]{$S$};\fill(3.3,0)circle(1.3pt)node[below]{$O$};\fill(5.4,0)circle(1.4pt)node[below right]{$S'$};
+ \draw[<->](1.2,-1.52)--(3.3,-1.52)node[midway,below]{$2r$};\draw[<->](3.3,-1.52)--(5.4,-1.52)node[midway,below]{$2r$};
+}
+球心主面到物点的距离为 $u_H=nr$。图~\ref{fig:o1balla}取 $n=2$，物点恰在第一面的前焦点，球内光线平行。由$1/u_H+1/v_H=1/f$，得$v_H=nr/(2n-3)$。主面位于球心，判断出射束的实虚像还须改从后顶点量距：
+\[
+ v_{V_2}=v_H-r=\frac{(3-n)r}{2n-3}.
+\]
+当$3/2<n<3$，$v_{V_2}>0$，折射光在球外会聚成实像。$n=3/2$时出射平行、像在无穷远；$1<n<3/2$时像在球心左侧，为虚像。$n=3$时近轴像落在后顶点。若$n>3$，$0<v_H<r$，像虽在球心右侧，却位于后顶点之前，出射束反向延长相交于球内，仍为虚像。从末折射面向前延长出射线，实际交点或反向延长线的交点决定出射束的会聚、发散。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+空气中矩阵左下元是倒长度。系统无焦时，入射平行束出射仍为平行束。改变整个望远镜的长度尺度时，两镜焦距与间隔同比扩大，束径比仍是纯数；第二镜移到与第一镜相邻焦点重合的位置时，出射的锥形角收为零。
+\end{limitcheck}
+\begin{olympiadext}
+正薄透镜焦距依次为 $f,2f$，置于空气中。求无焦间距，以及在该间距下平行细光束直径的放大率绝对值。（提示：令第一镜的像方焦点与第二镜的物方焦点重合，见图~\ref{edition:variant:8-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.4,0)--(4.3,0)node[right]{$z$};\draw[physMain,<->](0,-1)--(0,1);\draw[physMain,<->](3,-1.55)--(3,1.55);\draw[vecKin](-.65,.62)--(0,.62)--(3,-1.24)--(4,-1.24);\fill(1,0)circle(1.6pt)node[above]{$F$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{成像矩阵与横向放大率}
+\label{edition:sec:8-3}
+\begin{problem}
+同一物点发出的近轴光线怎样在一个确定平面重逢？
+\end{problem}
+\begin{solution}[推导]
+设物面到像面的总矩阵为$M_{OI}=\bigl(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\bigr)$。同一物点高度$y_O$发出不同倾角的光，像面高度为$y_I=Ay_O+B n_O\theta_O$。所有出射方向都汇于同一像点，要求$B=0$，横向放大率就是$A$。因为行列式为1，此时$AD=1$，取来自同一物点的两条光线，两者约化倾角之差满足 $\Delta(n_I\theta_I)=D\,\Delta(n_O\theta_O)$。角差的放大率 $D$ 与横向放大率 $A$ 互为倒数。
+
+对物像面两条光线，双线性量$y_1n\theta_2-y_2n\theta_1$在每个行列式为1的矩阵下不变，这就是近轴光学不变量。它约束像高与孔径角的乘积：同一系统不可能既把像无代价放大，又保持全部出射角不变。有限孔径、亮度和通光范围需在这个几何约束之外再结合能流研究。
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o1matriximage}\hypertarget{edq-103}{}
+近轴系统两端都在空气，总矩阵为$\bigl(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\bigr)$。物面在入射参考面前$u$，像面在出射参考面后$v$。推导成像条件及放大率，说明它比只给焦距多保留了什么信息。
+\Diagram{fig:o1matrixq}{物、像距离分别从系统两参考面量起}{\OptAxis\draw[curve](1.8,-1)rectangle(3.8,1);\node at(2.8,.5){$M$};\draw[->](0,0)--(0,.8);\draw[guide](5.8,-1.2)--(5.8,1.2);\node[below]at(.9,-.5){$u$};\node[below]at(4.8,-.5){$v$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-103}{}
+图\ref{fig:o1matrixq}的光线变量取$(y,p)$，空气中$p=\theta$。由物面先向右传播$u$，再经过系统$M$，最后传播$v$，因此从右向左依次相乘：
+\[
+ T(v)MT(u)=
+ \begin{pmatrix}
+ A+vC&Au+B+v(Cu+D)\\ C&Cu+D
+ \end{pmatrix}.
+\]
+同一物点发出的光线具有相同$y_O$、不同$p_O$。要使它们到像面有同一高度，输出高度中$p_O$的系数为零，即$Au+B+v(Cu+D)=0$。若$Cu+D\ne0$，
+\[
+ v=-\frac{Au+B}{Cu+D}.
+\]
+\Diagram{fig:o1matrixa}{同一物点的两条不同初始倾角光线须落在同一像点}{\OptAxis\draw[curve](2,-1.2)rectangle(3,1.2);\draw[->](0,.8)--(2,1);\draw[->](0,.8)--(2,-.2);\draw[->](3,.5)--(5.5,-.6);\draw[->](3,-.8)--(5.5,-.6);\fill(5.5,-.6)circle(1.4pt);}
+图\ref{fig:o1matrixa}中两条入射光线在像面汇于同点，横向放大率为矩阵左上元：
+\begin{align*}
+ m_y&=A+vC
+ =\frac{A(Cu+D)-C(Au+B)}{Cu+D}\\
+ &=\frac{AD-BC}{Cu+D}=\frac1{Cu+D}.
+\end{align*}
+最后使用约化光线矩阵的$\det M=1$。若$Cu+D=0$，行列式又保证$Au+B$有非零值，否则矩阵两列线性相关；此时出射为平行束，有限$v$处没有像面。$C=0$的无焦系统仍可用完整矩阵求共轭，无须引入发散的主面坐标。$C$只决定总光焦度，$A,D$还保留焦点相对系统外壳的位置，$B$则影响有限物距的共轭关系。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o1thicklens}\hypertarget{edq-104}{}
+空气中厚透镜折射率$n$，轴向厚度$d$，前后曲率半径$R_1,R_2$均按本讲有向约定。推导厚透镜制作者公式，并求对称双凸$R_1=R,R_2=-R$的焦距与主面偏移。
+\Diagram{fig:o1thickq}{前后曲率中心的方向不同，$R_1>0,R_2<0$}{\OptAxis\draw[curve](2,-1.5)..controls(1.4,-.5)and(1.4,.5)..(2,1.5);\draw[curve](2,-1.5)..controls(3,-.5)and(3,.5)..(2,1.5);\node[above]at(2.2,1.7){$n,d$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-104}{}
+图\ref{fig:o1thickq}中两界面光焦度为$\Phi_1=(n-1)/R_1$、$\Phi_2=(1-n)/R_2$。折射矩阵$S_j=\bigl(\begin{smallmatrix}1&0\\-\Phi_j&1\end{smallmatrix}\bigr)$，玻璃内传播矩阵$T=\bigl(\begin{smallmatrix}1&d/n\\0&1\end{smallmatrix}\bigr)$，故
+\[
+ S_2TS_1=\begin{pmatrix}
+ 1-d\Phi_1/n&d/n\\
+ -\Phi_1-\Phi_2+d\Phi_1\Phi_2/n&1-d\Phi_2/n
+ \end{pmatrix}.
+\]
+由$C=-\Phi$读出厚透镜制作者公式
+\[
+ \Phi=(n-1)\left[\frac1{R_1}-\frac1{R_2}
+ +\frac{(n-1)d}{nR_1R_2}\right].
+\]
+\Diagram{fig:o1thicka}{$n=3/2$、$d=R$ 时，从两个顶点各向内量 $2d/5$ 得到主面}{
+\OptAxis\draw[guide](1.2,-1.3)--(1.2,1.3);\draw[guide](5.2,-1.3)--(5.2,1.3);
+\draw[physMain,very thick](2.8,-.9)--(2.8,.9);\draw[physMain,very thick](3.6,-.9)--(3.6,.9);
+\node[above]at(1.2,1.3){$V_1$};\node[above]at(5.2,1.3){$V_2$};
+\node[below]at(2.8,-.9){$H_1$};\node[below]at(3.6,-.9){$H_2$};
+\draw[->](1.2,.45)--(2.8,.45)node[midway,above]{$h_1$};\draw[->](5.2,.45)--(3.6,.45)node[midway,above]{$h_2$};}
+图\ref{fig:o1thicka}采用$R_1=R$、$R_2=-R$，所以$\Phi_1=\Phi_2=\Phi_s=(n-1)/R$，$\Phi=2\Phi_s-d\Phi_s^2/n$、$f=1/\Phi$。以两个顶点分别为基准的主面有向偏移为
+\[
+ h_1=\frac{1-D}\Phi=\frac{d\Phi_s}{n\Phi},\qquad
+ h_2=\frac{A-1}\Phi=-\frac{d\Phi_s}{n\Phi}.
+\]
+常规会聚情形 $\Phi>0$，前主面向右偏，后主面向左偏。图\ref{fig:o1thicka}取 $n=3/2,d=R$，得到 $f=6R/5$、$h_1=2R/5$、$h_2=-2R/5$。从后顶点量到后焦点时应从后主面的有向位置出发，背焦距为 $h_2+f=4R/5$。令$d\to0$，两主面均回到薄透镜平面，$\Phi\to2(n-1)/R$。若参数使$\Phi=0$，总矩阵仍可使用，但这些除以$\Phi$的焦距、主面公式不适用，应按无焦系统处理。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:o1apparentdepth}\hypertarget{edq-105}{}
+水中点物体距平界面深$h$，水折射率$n$，空气中观察。求近轴表观深度，并说明球面成像在 $R\to\infty$ 时怎样化为平面折射的射线关系。
+\Diagram{fig:o1depthq}{折射光的反向延长给出水中的虚像}{\draw[curve](-2.5,0)--(2.5,0);\fill(0,-2)circle(1.5pt)node[below]{物点};\draw[->](0,-2)--(1,0)--(2.3,1.4);\draw[guide](0,-2)--(0,1.7);\node[left]at(-2.5,-.8){$n$};\node[left]at(-2.5,.8){空气};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-105}{}
+沿向上方向取光轴，图\ref{fig:o1depthq}物方$n_1=n$、像方$n_2=1$，平面$\Phi=0$。式\eqref{eq:o1gauss}给$n/h+1/v=0$，所以$v=-h/n$，表观深度为$h/n$。
+\Diagram{fig:o1deptha}{近轴时折射角变大，延长线交于较浅位置}{\draw[curve](-2.5,0)--(2.5,0);\fill(0,-2)circle(1.5pt)node[left]{$h$};\fill(0,-1.2)circle(1.5pt)node[left]{$h/n$};\draw[->](0,-2)--(1,0);\draw[->](1,0)--(2.5,1.8);\draw[guide](1,0)--(0,-1.2);}
+射线在水中角$i$、空气角$r$，$n\sin i=\sin r$。若界面交点距轴$y$，真实深度$h=y/\tan i$，延长交点深度$h_a=y/\tan r$。近轴$r\simeq ni$，所以$h_a\simeq h/n$。图\ref{fig:o1deptha}画的是近轴虚像；大角度时$h_a=h\tan i/\tan r$依角度变，平面折射并不对所有孔径形成严格同一点像。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+空气中从物面到像面矩阵的 $B$ 元以长度计。成为共轭面时，出射高度对初始角度的系数为零。在准确的共轭像面上，角度的微小不确定性在一阶近轴近似下对像高没有贡献；观察屏偏离该面时，光线因角度不同而分开，散开量正比于离焦距离。
+\end{limitcheck}
+\begin{olympiadext}
+物面距薄透镜 $3f$，求其共轭像面与横向放大率；再将像面后移 $\epsilon$，求成像矩阵 $B$ 的一阶变化。（提示：在已成像的矩阵左侧乘上一段传播 $\epsilon$ 的矩阵，追踪传输矩阵的右上元并保留它的符号，见图~\ref{edition:variant:8-3}，原图~\ref{fig:o1matrixq}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\OptAxis\draw[curve](1.8,-1)rectangle(3.8,1);\node at(2.8,.5){$M$};\draw[->](0,0)--(0,.8);\draw[guide](5.8,-1.2)--(5.8,1.2);\node[below]at(.9,-.5){$u$};\node[below]at(4.8,-.5){$v$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-3}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{矩阵成像与高斯光束的连接}
+\label{edition:sec:8-4}
+\begin{problem}
+一束高斯光通过透镜，束腰是否恰在几何焦点？
+\end{problem}
+\begin{solution}[推导]
+\subsection{高斯积分的归一化与带相位形式}
+光束传播与相干平均都会用到
+\[
+ \mathcal G(a,b)=\int_{-\infty}^{\infty}\exp(-ax^2+bx)\dd x,
+ \qquad \operatorname{Re}a>0.
+\]
+先取实数$a>0,b=0$。将积分平方写成二维积分，再取极坐标，
+\[
+ \mathcal G(a,0)^2=\int_0^{2\pi}\dd\varphi\int_0^\infty
+ r\ee^{-ar^2}\dd r
+ =2\pi\left[-\frac{\ee^{-ar^2}}{2a}\right]_0^\infty=\frac\pi a.
+\]
+原积分为正，故$\mathcal G(a,0)=\sqrt{\pi/a}$。对$b$求导并分部积分，
+\begin{align*}
+ \partial_b\mathcal G
+ &=\int_{-\infty}^{\infty}x\ee^{-ax^2+bx}\dd x\\
+ &=-\frac1{2a}[\ee^{-ax^2+bx}]_{-\infty}^{\infty}
+ +\frac b{2a}\int_{-\infty}^{\infty}\ee^{-ax^2+bx}\dd x
+ =\frac b{2a}\mathcal G.
+\end{align*}
+边界项由$\operatorname{Re}a>0$保证为零。乘积分因子$\exp[-b^2/(4a)]$，有$\partial_b\{\ee^{-b^2/(4a)}\mathcal G\}=0$，以$b=0$的值确定常数，得到
+\begin{equation}\label{eq:o1gaussintegral}
+ \mathcal G(a,b)=\sqrt{\frac\pi a}\exp\frac{b^2}{4a}.
+\end{equation}
+对复数$a$取在正实轴上为正的连续平方根。积分与右侧在$\operatorname{Re}a>0$均解析，上式由实正$a$连续延拓到该半平面；它适用于后面含二次相位的收敛积分。
+
+\subsection{光束宽度与波前曲率需要同时传播}
+束腰附近的有限光斑会发生衍射扩展，需要同时计算场的振幅与相位。对沿$+z$传播、时间因子为$\ee^{-\mathrm{i}\omega t}$的标量场，写作$E=U(x,y,z)\ee^{\mathrm ikz}$。在$|\partial_z^2U|\ll|k\partial_zU|$的近轴条件下，Helmholtz方程化为
+\[
+ 2\mathrm ik\partial_zU+\nabla_\perp^2U=0.
+\]
+均匀介质中试取轴对称解$U=Cq^{-1}\exp[\mathrm ikr^2/(2q)]$。对$z,r$分别求导，
+\begin{align*}
+ \frac{\partial_zU}{U}&=-\frac{q'}q-\frac{\mathrm ikr^2q'}{2q^2},\\
+ \frac{\partial_rU}{U}&=\frac{\mathrm ikr}q,\qquad
+ \frac{\partial_r^2U}{U}=\frac{\mathrm ik}q-\frac{k^2r^2}{q^2},\\
+ \frac{\nabla_\perp^2U}{U}&=\frac{2\mathrm ik}q-\frac{k^2r^2}{q^2}.
+\end{align*}
+代入近轴方程，剩余$(1-q')[2\mathrm ik/q-k^2r^2/q^2]=0$，要求$q'=1$。以束腰处$q(z_w)=-\mathrm iz_R$为初值，$q(z)-q(z_w)=\int_{z_w}^z\dd s=z-z_w$，故
+\[
+ q=z-z_w-\mathrm iz_R,\qquad z_R>0,
+ \quad\frac1q=\frac1{R_w}+\mathrm{i}\frac2{kw^2}.
+\]
+这里$z_w$为束腰位置，$w$是场振幅降至轴上$1/\ee$的半径，也即强度降至$1/\ee^2$的半径；$R_w$为波前有向曲率半径。这个$q$的虚部为负，与所选传播相位一致；若传播相位取共轭，复参数的定义也随之取共轭。
+
+由复数倒数直接比较实虚部，得到
+\[
+ w^2(z)=w_0^2\left[1+\frac{(z-z_w)^2}{z_R^2}\right],
+ \quad z_R=\frac{kw_0^2}{2}=\frac{\pi n w_0^2}{\lambda_0},
+\]
+\[
+ R_w=(z-z_w)+\frac{z_R^2}{z-z_w}.
+\]
+束腰处 $R_w$ 趋于无穷大，波前为平面。随着距束腰的距离 $|z-z_w|$ 增大，束宽逐渐展宽，在远处的发散半角为 $w_0/z_R=\lambda_0/(\pi n w_0)$。
+\ExpansionDiagram{fig:dep-o1-gaussian}{束腰附近的光束边界；虚线为远区渐近线}{
+\draw[->](-3.4,0)--(3.5,0)node[right]{$z-z_w$};\draw[physMain,thick,domain=-3:3,samples=100]plot(\x,{.55*sqrt(1+(\x)^2)});\draw[physMain,thick,domain=-3:3,samples=100]plot(\x,{-.55*sqrt(1+(\x)^2)});\draw[auxLine,dashed](-3,1.65)--(3,-1.65);\draw[auxLine,dashed](-3,-1.65)--(3,1.65);\draw[<->](0,-.55)--(0,.55);\node[right,fill=white,inner sep=1pt]at(.12,.23){$2w_0$};}
+图\ref{fig:dep-o1-gaussian}的上下曲线分别为$\pm w(z)$，所对应的光强是轴上光强的 $\ee^{-2}$ 倍；边界外仍有指数尾部。遮挡功率由光阑挡住的区域上实际强度的面积积分给出。
+
+\subsection{同一ABCD矩阵怎样作用于复参数}
+在同一均匀介质的光线坐标$(y,\theta)$下，自由传播使$q\mapsto q+d$。薄透镜附加相位$\exp[-\mathrm ikr^2/(2f)]$，使$1/q\mapsto1/q-1/f$。两者与光线矩阵一致，因此由这些元件组成的系统满足
+\[
+ q_{\rm out}=\frac{Aq_{\rm in}+B}{Cq_{\rm in}+D}.
+\]
+在约化光线坐标 $(y,n\theta)$ 中，配套的参数是 $Q=q/n$，因为
+\[
+ \frac1Q=\frac n{R_w}+\mathrm{i}\frac{\lambda_0}{\pi w^2}.
+\]
+设 $A,B,C,D$ 取自约化矩阵，则 $Q_{\rm out}=(A Q_{\rm in}+B)/(C Q_{\rm in}+D)$。一层厚度 $d$ 的均匀介质给出 $Q_{\rm out}=Q_{\rm in}+d/n$。平面折射界面的约化矩阵是单位阵，故 $Q$ 连续，普通参数则按 $q_{\rm out}/q_{\rm in}=n_{\rm out}/n_{\rm in}$ 改变。本节例题两侧均为空气。
+
+\begin{statementwithdiagram}
+\begin{example}透镜后的束腰未必在几何焦平面\hypertarget{edq-106}{}
+一高斯光束恰在薄正透镜平面有束腰，腰半径$w_0$、Rayleigh长度$z_R$，透镜焦距$f>0$。求透镜后的新束腰位置和腰半径，比较$z_R\gg f$与$z_R=f$两种情况。
+\ExpansionDiagram{fig:dep-o1-gaussfocus-q}{透镜位于原束腰面，入射波前平坦但束宽有限}{
+\draw[->](-3,0)--(4.5,0)node[right]{$z$};\draw[<->,thick](0,-1.4)--(0,1.4)node[above]{透镜};\draw[physMain,thick,domain=-2.5:0,samples=100]plot(\x,{.7*sqrt(1+(\x/3)^2)});\draw[physMain,thick,domain=-2.5:0,samples=100]plot(\x,{-.7*sqrt(1+(\x/3)^2)});\draw[auxLine,dashed](3,-1.2)--(3,1.2)node[above]{$f$};\node[left]at(0,-1.6){原束腰};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-106}{}
+图\ref{fig:dep-o1-gaussfocus-q}中入射$q_-=-\mathrm iz_R$。薄透镜后
+\[
+ \frac1{q_+}=-\frac1f+\frac{\mathrm{i}}{z_R},\qquad
+ q_+=-\frac{fz_R^2}{f^2+z_R^2}
+ -\mathrm{i}\frac{f^2z_R}{f^2+z_R^2}.
+\]
+继续传播距离$z$后，$q(z)=q_++z$。新束腰要求实部为零，所以
+\[
+ z_w'=\frac{fz_R^2}{f^2+z_R^2},\qquad
+ z_R'=\frac{f^2z_R}{f^2+z_R^2},\qquad
+ \frac{w_0'}{w_0}=\sqrt{\frac{z_R'}{z_R}}
+ =\frac f{\sqrt{f^2+z_R^2}}.
+\]
+\ExpansionDiagram{fig:dep-o1-gaussfocus-a}{新束腰在几何焦点之前；图示$z_R=f$时位于$f/2$}{
+\draw[->](0,0)--(6,0)node[right]{$z$};\draw[physMain,thick,domain=0:5,samples=100]plot(\x,{.55*sqrt(1+(\x-2)^2/4)});\draw[physMain,thick,domain=0:5,samples=100]plot(\x,{-.55*sqrt(1+(\x-2)^2/4)});\draw[<->](0,-1.5)--(0,1.5);\draw[auxLine,dashed](2,-1.2)--(2,1.2)node[above]{$f/2$};\draw[auxLine,dashed](4,-1.5)--(4,1.5)node[above]{$f$};}
+当$z_R\gg f$，$z_w'\simeq f$、$w_0'\simeq\lambda_0f/(\pi w_0)$，几何焦平面近似成立。若$z_R=f$，图\ref{fig:dep-o1-gaussfocus-a}中$z_w'=f/2,z_R'=f/2,w_0'=w_0/\sqrt2$。束腰处波前平坦，有限腰半径仍带来有限角谱宽度，传播中光束因衍射而展宽。
+
+该结果假定透镜孔径足够大、无明显像差，且新束腰仍满足近轴条件$\lambda_0/(\pi w_0')\ll1$。若透镜截断光束，出射场由高斯振幅与实际孔径的乘积经衍射积分得到。
+\end{solution}
+\providecommand{\ExpansionDiagram}[3]{\begin{figure}[H]\centering\begin{tikzpicture}#3\end{tikzpicture}\caption{#2}\label{#1}\end{figure}}
+\end{solution}
+\begin{limitcheck}
+复参数 $q$ 的实部与虚部都以长度计。入射束腰的瑞利长度远大于焦距时，焦后束腰位置趋于几何焦点。若瑞利长度远小于焦距，光腰附近的束本来发散很快，透镜产生的新腰离透镜很近；输入光腰参数乘一实数尺度时，薄镜前后各段传播距离都以米计。
+\end{limitcheck}
+\begin{olympiadext}
+薄透镜恰置于入射束腰，$q_{\rm in}=iz_R$。求新束腰距透镜的距离，并计算 $z_R=f$ 时的结果。（提示：出射面上的 $q$ 满足 $1/q'=1/q_{\rm in}-1/f$，向后传播距离 $d$ 后实部归零，向右为传播正方向，并由新束腰相对于出射面的坐标给出距离，见图~\ref{edition:variant:8-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$z_R/f$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$d/f$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*(((0+(4-(0))*\x/4.4)*(0+(4-(0))*\x/4.4)/(1+(0+(4-(0))*\x/4.4)*(0+(4-(0))*\x/4.4)))-(0))/((1.1)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$4$};\node[left] at (0,2) {$1.1$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{有限孔径、光瞳与可成像的视场}
+\label{edition:sec:8-5}
+\begin{problem}
+固定孔径怎样把同一物点的入射光线筛成一个角度区间？
+\end{problem}
+\begin{solution}[推导]
+\subsection{成像条件并不保证光线能够通过}
+矩阵给出光线的交点，镜框、光阑和透镜边缘则限制哪些光线能够到达该处。求出像面后，还需逐面计算光线高度，与各面的通光口径比较。
+
+取物面光线坐标为$(y,p)^{\mathsf{T}}$，其中$p=n_O\theta$。从物面到第$j$个孔径平面的矩阵第一行为$(A_j,B_j)$，该孔径半宽为$a_j$，则通过条件是
+\[
+ |A_jy+B_jp|\leq a_j.
+\]
+给定物点高度$y$，每个孔径在$p$轴上限定一个区间，通过全部孔径的光线方向由这些区间的交集确定。$B_j=0$时，该孔径只限制物高；$B_j\ne0$时，它限制该物点可用的光线方向。交集缩小会造成渐晕，交集为空则该物点没有光到达像面。采用同一套有向光线坐标时，这一判定也适用于虚物和无焦系统。
+
+对轴上物点$y=0$，最先限制入射角的孔径是孔径光阑。它通过前方光学元件所成的像称为入瞳，通过后方元件所成的像称为出瞳。入瞳的位置由前方光组对光阑成的像确定，也可以是虚像。主光线通过孔径光阑中心；边缘光线通过光阑边缘。前者便于追踪视场，后者便于判断数值孔径。
+
+\ExpansionDiagram{fig:dep-o1-interval}{固定物高时，不同孔径对入射方向的限制形成区间交集}{
+\draw[->](0,0)--(8,0)node[right]{$p$};
+\draw[physMain,very thick](1,.7)--(5,.7);\draw[physMain](1,.55)--(1,.85);\draw[physMain](5,.55)--(5,.85);\node[left]at(.9,.7){孔径1};
+\draw[physMain,very thick](3,1.5)--(7,1.5);\draw[physMain](3,1.35)--(3,1.65);\draw[physMain](7,1.35)--(7,1.65);\node[left]at(2.9,1.5){孔径2};
+\fill[highlightFill](3,-.25)rectangle(5,.25);\node[below]at(4,-.35){通过区间};
+\draw[auxLine,dashed](3,-.25)--(3,1.6);\draw[auxLine,dashed](5,-.25)--(5,1.6);}
+图\ref{fig:dep-o1-interval}中的阴影是两个允许区间的交集。物高变化时，区间通常发生相对平移，所以边缘视场的有效通光量可能低于轴上通光量，即使两个物点都严格成像。
+
+\subsection{光学不变量与通光量的几何限制}
+设同一系统中的两条近轴光线为$(y_1,p_1)$、$(y_2,p_2)$。约化矩阵的行列式为1，故
+\[
+ H=y_1p_2-y_2p_1
+\]
+在近轴传播和折射中保持不变。直接代入$y_j'=Ay_j+Bp_j$、$p_j'=Cy_j+Dp_j$，展开两乘积，$ACy_1y_2$及$BDp_1p_2$项相消，剩下$H'=(AD-BC)(y_1p_2-y_2p_1)=H$。它是二维光线相空间中的有向面积。选一条从轴上物点出发的边缘光线和一条从轴外物点出发的主光线，在物面得到$|H|=n_O|y_O\theta_O|$，在像面则为$n_I|y_I\theta_I|$。因此
+\[
+ n_O|y_O\theta_O|=n_I|y_I\theta_I|.
+\]
+放大像高以后，像方角孔径相应减小。孔径遮挡删去一部分光线；通过无损近轴系统的光线所占相空间面积依行列式保持。这里使用近轴角度；大角度系统应以正弦形式及相应光学条件重新讨论。
+
+\begin{statementwithdiagram}
+\begin{example}两孔径引起的渐晕\hypertarget{edq-107}{}
+空气中薄透镜焦距$f>0$、半口径$a$，物面在透镜前$2f$。透镜后$f$处有半宽同为$a$的光阑。求像面位置、轴上角孔径，以及物高$h$变化时可通过的方向区间和无光视场边界。
+\ExpansionDiagram{fig:dep-o1-aperture-q}{透镜与后置光阑分别限制光线高度}{
+\draw[->](-3.5,0)--(4,0)node[right]{$z$};
+\draw[<->,thick](0,-1)--(0,1);\node[above]at(0,1.2){透镜};\draw[<->](-.45,0)--(-.45,1)node[midway,left]{$a$};
+\draw[physMain,very thick](1.5,1)--(1.5,1.7);\draw[physMain,very thick](1.5,-1)--(1.5,-1.7);\node[above]at(1.5,1.8){光阑};
+\draw[->](-3,0)--(-3,.8)node[above]{$h$};\draw[auxLine,dashed](3,-1.4)--(3,1.4)node[above]{像面};
+\draw[physMain](-3,-.5)--(0,-.5)node[midway,below]{$2f$};\draw[physMain](0,-1.9)--(1.5,-1.9)node[midway,below]{$f$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-107}{}
+由$1/(2f)+1/v=1/f$得$v=2f$，横向放大率为$-1$。图\ref{fig:dep-o1-aperture-q}中像面在光阑之后，光阑本身不改变成像位置。
+
+设物点发射角为$\theta$。到达透镜时高度$y_L=h+2f\theta$，折射后方向为
+\[
+ \theta_+=\theta-\frac{y_L}{f}=-\frac hf-\theta.
+\]
+再传播$f$到光阑，高度变为$y_S=y_L+f\theta_+=f\theta$。两个通过条件分别给出
+\[
+ \frac{-a-h}{2f}\leq\theta\leq\frac{a-h}{2f},
+ \qquad -\frac af\leq\theta\leq\frac af.
+\]
+轴上第一段较窄，所以透镜边缘是孔径光阑，轴上角半宽$a/(2f)$。
+\ExpansionDiagram{fig:dep-o1-aperture-a}{方向区间随物高平移；临界时交集收缩为一点}{
+\draw[vecKin,->](-1.28,0)--(6.3,0)node[right]{$f\theta/a$};\node[below]at(-1,0){$-2$};
+\draw[physMain,very thick](1,.5)--(5,.5);\node[left]at(.9,.5){后光阑};
+\draw[physMain,very thick](2,1.2)--(4,1.2);\node[right]at(4.1,1.2){$h=0$};
+\draw[physMain,very thick](0,1.9)--(2,1.9);\node[right]at(2.1,1.9){$h=2a$};
+\draw[physMain,very thick](-1,2.6)--(1,2.6);\node[right]at(1.1,2.6){$h=3a$};
+\node[below]at(1,0){$-1$};\node[below]at(3,0){$0$};\node[below]at(5,0){$1$};\draw[auxLine,dashed](1,.2)--(1,2.8);}
+在图\ref{fig:dep-o1-aperture-a}中，透镜允许区间的中心为$-h/(2f)$，半宽$a/(2f)$；后光阑的区间固定。由两个端点比较可得方向区间长度
+\[
+ \Delta\theta=\begin{cases}
+ a/f,& |h|\leq a,\\
+ (3a-|h|)/(2f),&a<|h|<3a,\\
+ 0,&|h|\geq3a.
+ \end{cases}
+\]
+当 $h=3a$ 时，图\ref{fig:dep-o1-aperture-a}的临界方向为 $f\theta/a=-1$。这条边缘光线在透镜处达到 $y_L=a$，再掠过后光阑的下沿 $y_S=-a$。此时方向区间宽度为零；继续增高物点，两个区间完全分开。
+$|h|=3a$时仅剩一条几何边界光线，其连续光束通量为零；$|h|>3a$时完全遮挡。这里求得一个子午截面的方向宽度；三维情况还需积分允许方向的面积。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}像面偏离与弥散斑\hypertarget{edq-108}{}
+仍取焦距$f$、半口径$a$的薄透镜，轴上物点在$2f$处。屏从理想像面沿$+z$移开$\delta$。求几何弥散斑半径；若物点还发生小轴向位移$\Delta z_O$，求一阶合并后的离焦量。忽略衍射，要求$|\delta|,|\Delta z_O|\ll f$。
+\ExpansionDiagram{fig:dep-o1-defocus-q}{像点两侧的截面都可能形成弥散斑}{
+\draw[->](-.5,0)--(6,0)node[right]{$z$};\draw[<->,thick](0,-1.3)--(0,1.3);
+\draw[physMain](0,1.2)--(4,0)--(5,-.3);\draw[physMain](0,-1.2)--(4,0)--(5,.3);
+\fill(4,0)circle(1.4pt)node[below]{$I$};\draw[physMain,thick](5,-1)--(5,1)node[above]{屏};\draw[<->](4,.65)--(5,.65)node[midway,above]{$\delta$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-108}{}
+图\ref{fig:dep-o1-defocus-q}中任一到达透镜高度$y_L$的光线，在透镜后为$y(z)=y_L(1-z/(2f))$。屏在$z=2f+\delta$，故$y=-y_L\delta/(2f)$。取$|y_L|\leq a$即得斑半径
+\[
+ r_g=\frac{a|\delta|}{2f}.
+\]
+物点坐标向右移动$\Delta z_O$意味着物距由$2f$变为$2f-\Delta z_O$。对$1/u+1/v=1/f$求微分，$-\dd u/u^2-\dd v/v^2=0$，故$\dd v/\dd u=-v^2/u^2$。在$u=v=2f$代入得$\dd v=-\dd u$，所以像点向右移动$\Delta z_I=\Delta z_O$。屏相对新像面的离焦量为$\delta-\Delta z_O$。
+\ExpansionDiagram{fig:dep-o1-defocus-a}{物面移动与屏面移动共同决定实际离焦}{
+\draw[->](0,0)--(7,0)node[right]{$z$};\fill(2,0)circle(1.4pt)node[below]{$I$};\fill(3,0)circle(1.4pt)node[below]{$I'$};
+\draw[physMain,thick](5,-1)--(5,1)node[above]{屏};\draw[<->](2,.4)--(3,.4)node[midway,above]{$\Delta z_O$};\draw[<->](3,-.7)--(5,-.7)node[midway,below]{$\delta-\Delta z_O$};}
+因此一阶结果为$r_g\simeq a|\delta-\Delta z_O|/(2f)$。图\ref{fig:dep-o1-defocus-a}中两种位移同向且相等时，一阶离焦消失。若需要更高精度，应使用新的像距与新的像方角度；若斑半径已接近衍射尺度，实际点像宽度还取决于孔径的衍射响应。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+孔径半径与离轴物点的横坐标都是长度；它们的差除以物点到光阑的轴向距离，才是可同入射近轴倾角比较的无量纲量。两个光阑移到同一平面且同轴时，较大的光阑不起额外限制；缩小有效孔径则会收窄容许的入射角范围。
+\end{limitcheck}
+\begin{olympiadext}
+离轴物点位于 $(0,h)$，两等半径光阑 $a$ 置于轴向距离 $L,2L$。求存在至少一条直通光线的最大 $|h|$。（提示：把两条件 $|h+L\theta|\le a$ 与 $|h+2L\theta|\le a$ 写成区间并找相接情形，在临界位置，考虑怎样有一条光线恰好擦过两个相反孔边，见图~\ref{edition:variant:8-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.2,0)--(4.3,0)node[right]{$z$};\foreach \x in {1.8,3.6}{\draw[physMain](\x,.52)--(\x,1.25) (\x,-.52)--(\x,-1.25);}\draw[vecKin](0,1.56)--(3.6,-.52);\fill(0,1.56)circle(2pt)node[left]{$h$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

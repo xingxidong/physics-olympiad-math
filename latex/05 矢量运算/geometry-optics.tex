@@ -1,0 +1,245 @@
+\chapter{从两面法线读棱镜的偏向角}
+把棱镜缓缓转过去，屏上光斑先向一边移动，停住片刻，又向另一边移去。光斑折返的位置用来测折射率。要说明这件事，需要把两次折射中的四个角正确地放进一个三角形，再判断哪个姿态使偏向角最小。
+
+\section{先取界面切向，再补上法向}
+\label{edition:sec:8-1}
+\begin{problem}
+在斜置界面前，怎样不用实验室坐标角来写折射率关系？
+\end{problem}
+\begin{solution}[推导]
+用 $\boldsymbol s_1,\boldsymbol s_2$ 表示沿光传播方向的单位矢量，单位法向 $\boldsymbol n$ 从介质一指向介质二。分解成切向矢量及法向分量，写成
+\[
+ \boldsymbol t_1=\boldsymbol s_1-(\boldsymbol s_1\cdot\boldsymbol n)\boldsymbol n,
+ \qquad n_2\boldsymbol t_2=n_1\boldsymbol t_1 .
+\]
+后一式的方向表达了入射线、出射线与法线共面，大小正是 $n_2\sin r=n_1\sin i$。图\ref{prism-plane}中折射线穿向介质二，法向分量取非负，于是
+\[
+ \boldsymbol s_2=\boldsymbol t_2+\sqrt{1-|\boldsymbol t_2|^2}\,\boldsymbol n .
+\]
+当 $n_1>n_2$，根号中量减到零时折射线趋于沿界面，此时 $\sin i_{\rm c}=n_2/n_1$。再增大入射角，几何光线发生全反射。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain](-2.7,0)--(2.7,0);\draw[auxLine,dashed,->](0,-1.7)--(0,1.75)node[above]{$\boldsymbol n$};
+\draw[->,thick](-1.85,-1.15)--(0,0);\draw[vecKin,->,thick](0,0)--(.93,1.35)node[right]{$\boldsymbol s_2$};
+\draw[auxLine,dashed](.93,1.35)--(.93,0);\draw[->](.04,.025)--(.91,.025);
+\node[below]at(.67,-.08){$\boldsymbol t_2$};\node at(-2,.67){$n_2$};\node at(-2,-.48){$n_1$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{prism-plane}{\small 图\thefigure\quad 把单位光线投影到同一条界面切线上}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+切向波数是折射率乘单位方向的切向分量再乘真空波数，单位为每米，界面两侧使用同一真空波长。入射方向趋近法线时，两侧的切向波数同时趋零；若在固定斜入射角下使两折射率趋于相等，折射方向将连续趋向原来的入射方向。
+\end{limitcheck}
+\begin{olympiadext}
+由空气向折射率 $3/2$ 的玻璃入射，入射单位方向与法线夹 $45^\circ$。求透射单位矢量在同一切法基中的两个分量。（提示：先用切向连续求切向分量，再选指向玻璃内的正法向根，见图~\ref{edition:variant:8-1}，原图~\ref{prism-plane}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain](-2.7,0)--(2.7,0);\draw[auxLine,dashed,->](0,-1.7)--(0,1.75)node[above]{$\boldsymbol n$};
+\draw[->,thick](-1.85,-1.15)--(0,0);\draw[vecKin,->,thick](0,0)--(.93,1.35)node[right]{$\boldsymbol s_2$};
+\draw[auxLine,dashed](.93,1.35)--(.93,0);\draw[->](.04,.025)--(.91,.025);
+\node[below]at(.67,-.08){$\boldsymbol t_2$};\node at(-2,.67){$n_2$};\node at(-2,-.48){$n_1$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-1}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{例题\quad 棱镜转到什么姿态，光斑会折返}\hypertarget{edq-150}{}
+\label{edition:sec:8-2}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+玻璃棱镜的顶角为 $A$，周围为空气，玻璃折射率为 $n>1$，取 $0<A<2\arcsin(1/n)$。光束垂直棱线进入棱镜，再由另一侧面出射。研究图\ref{prism-symm}所示、内光线位于两面法线方向之间的穿行方式。求最小偏向角，写出用这一角度反求 $n$ 的公式，并证明驻值对应最小值。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](0,0)--(2,{2*sqrt(3)})--(4,0)--cycle;
+\coordinate(P)at(.9,{.9*sqrt(3)});
+\pgfmathsetmacro{\qx}{(3.1*sqrt(3)+.9*tan(-3))/(sqrt(3)+tan(-3))}
+\coordinate(Q)at(\qx,{(4-\qx)*sqrt(3)});
+\pgfmathsetmacro{\ain}{-30+asin(1.5*sin(27))}
+\pgfmathsetmacro{\aout}{30-asin(1.5*sin(33))}
+\draw[->,thick]($(P)+({180+\ain}:2.25)$)--(P);
+\draw[->,thick](P)--(Q);\draw[->,thick](Q)--($(Q)+(\aout:2.1)$);
+\draw[auxLine,dashed]($(P)+(150:.9)$)--($(P)+(-30:.9)$)
+ ($(Q)+(-150:.85)$)--($(Q)+(30:.85)$);
+\fill(P)circle(1.5pt)node[below left]{$P$};\fill(Q)circle(1.5pt)node[below right]{$Q$};
+\node at(2,2.86){$A$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{prism-symm}{\small 图\thefigure\quad 棱镜截面及靠近最小偏向位置的一条通光路径}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+\end{problem}
+\begin{solution}
+第一次折射的外角和内角分别记为 $i_1,r_1$，第二次的内角和外角记为 $r_2,i_2$，均从相应法线量起。图\ref{prism-directions}把 $P,Q$ 处指向传播前方的法线平移至同一点。两法线的夹角为 $A$，中间一条内部光线将其分为 $r_1,r_2$，所以 $r_1+r_2=A$。第一次折向法线转过 $i_1-r_1$，第二次离开法线又向同一侧转过 $i_2-r_2$。总偏向角为\hypertarget{eda-150}{}
+\[
+ \delta=i_1+i_2-A=f(r_1)+f(A-r_1)-A,\qquad f(r)=\arcsin(n\sin r).
+\]
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(3.1,-1.79)node[right]{第一面法线};
+\draw[->](0,0)--(3.1,1.79)node[right]{第二面法线};
+\draw[->,thick](0,0)--(-3:3.55)node[right]{内部光线};
+\draw[physMain](-30:1.35)arc(-30:-3:1.35);\draw[physMain](-3:1.64)arc(-3:30:1.64);
+\node at(1.65,-.52){$r_1$};\node at(2.03,.47){$r_2$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{prism-directions}{\small 图\thefigure\quad 平移法线后，棱镜顶角变成两个内部折射角之和}\end{minipage}
+\end{center}
+
+在 $0\le r<\arcsin(1/n)$ 上，求两次导数得
+\[
+ f'(r)=\frac{n\cos r}{\sqrt{1-n^2\sin^2r}},\qquad
+ f''(r)=\frac{n(n^2-1)\sin r}{(1-n^2\sin^2r)^{3/2}}.
+\]
+对于 $r>0$，$f'$ 随角度增大。若 $r_1< A/2$，则 $f'(r_1)-f'(A-r_1)<0$；越过中点该差为正。因此最小值落在 $r_1=r_2=A/2$，且 $i_1=i_2$。回到图\ref{prism-symm}，这时入、出光路关于顶角平分线对称。实验换算式为
+\[
+ \delta_{\min}=2\arcsin[n\sin(A/2)]-A,\qquad
+ n=\frac{\sin[(A+\delta_{\min})/2]}{\sin(A/2)}.
+\]
+在这一点附近，改变棱镜姿态给偏向角的一阶改变量为零，因而容易通过光斑折返的位置找到最小偏向角。
+\end{solution}
+\begin{limitcheck}
+顶角与偏向角均用弧度求导。顶角很小时，偏向近似与顶角及折射率增量成正比。若折射率逐渐接近一，空气中棱镜的最小偏向趋零，而给定顶角下的折射率微小改变量还可导致有限的一阶偏角；在顶角趋零时这种角色散同时减弱。
+\end{limitcheck}
+\begin{olympiadext}
+固定棱镜顶角 $A$，分别测两种波长的最小偏向。由 $\sin[(A+\delta_{\min})/2]=n\sin(A/2)$ 求 $\partial\delta_{\min}/\partial n$。（提示：对两边求导，保留半角带来的因子，在共同的顶角下比较不同颜色各自的最小偏向，最后写明角度的微分以弧度为单位，见图~\ref{edition:variant:8-2}，原图~\ref{prism-symm}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](0,0)--(2,{2*sqrt(3)})--(4,0)--cycle;
+\coordinate(P)at(.9,{.9*sqrt(3)});
+\pgfmathsetmacro{\qx}{(3.1*sqrt(3)+.9*tan(-3))/(sqrt(3)+tan(-3))}
+\coordinate(Q)at(\qx,{(4-\qx)*sqrt(3)});
+\pgfmathsetmacro{\ain}{-30+asin(1.5*sin(27))}
+\pgfmathsetmacro{\aout}{30-asin(1.5*sin(33))}
+\draw[->,thick]($(P)+({180+\ain}:2.25)$)--(P);
+\draw[->,thick](P)--(Q);\draw[->,thick](Q)--($(Q)+(\aout:2.1)$);
+\draw[auxLine,dashed]($(P)+(150:.9)$)--($(P)+(-30:.9)$)
+ ($(Q)+(-150:.85)$)--($(Q)+(30:.85)$);
+\fill(P)circle(1.5pt)node[below left]{$P$};\fill(Q)circle(1.5pt)node[below right]{$Q$};
+\node at(2,2.86){$A$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-2}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:8-3}
+\begin{problem}
+由镜面反射方向读角度时，为什么镜面姿态的变化被放大？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\subsection*{1\quad 用两个谱线读色散}\hypertarget{edq-151}{}
+同一顶角 $60^\circ$ 的棱镜分别用两条谱线照明，每次独立找到最小偏向位置。谱线一的最小偏向角为 $30^\circ$，谱线二比它大一个很小的 $\varepsilon$（以弧度计）。图\ref{prism-colorq}以同一参考方向记录两角。求 $n_1$ 及 $n_2-n_1$ 的一阶近似。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[auxLine,dashed,->](0,0)--(4,0)node[right]{参考方向};
+\draw[->](0,0)--(3.46,-2)node[right]{一};\draw[->](0,0)--(3.23,-2.35)node[right]{二};
+\draw[physMain](2.55,-1.47)arc(-30:-36:2.94);\node at(2.38,-1.64){$\varepsilon$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{prism-colorq}{\small 图\thefigure\quad 从同一入射方向比较两次最小偏向}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+\begin{statementwithdiagram}
+\subsection*{2\quad 用两个反射光斑测顶角}\hypertarget{edq-152}{}
+为测顶角 $0<A<90^\circ$，以宽平行光束从顶角平分线方向照向棱镜顶点的两侧，每个面各有一部分光被反射。图\ref{prism-spaceq}中，望远镜先后对准两束反射光，记录其传播方向之间的夹角 $\gamma$。求 $A$，并说明平行光入射方向在垂直于棱线的截面内有微小偏转时，两反射光的夹角怎样变化。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[physMain,thick](0,0)--(1.65,2.86)--(3.30,0)--cycle;
+\draw[->](.85,2.7)--(.85,1.47);\draw[->](2.45,2.7)--(2.45,1.47);
+\draw[->,thick](.85,1.47)--(-.36,.77);\draw[->,thick](2.45,1.47)--(3.66,.77);
+\node at(1.65,2.20){$A$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{prism-spaceq}{\small 图\thefigure\quad 用一束宽平行光同时照亮棱镜两个面}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+方向角的变化用弧度表示。平面镜微转 $\dd \alpha$ 时，固定入射方向对应的反射方向转过 $2\dd \alpha$。把屏距增为两倍且保持镜面转角，光斑位移也增为两倍；若镜面只作极小转动，光斑位移与镜面转角的首项成正比，其比例系数具有长度量纲。
+\end{limitcheck}
+\begin{olympiadext}
+固定入射光，将平面镜转 $0.5^\circ$。距反射点 $L$ 的观察屏最初垂直于反射光，求光斑在屏上移动的距离，保留精确三角式。（提示：把反射方向的转角作三角形顶角，以屏距为邻边，见图~\ref{edition:variant:8-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$\alpha/(1^\circ)$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$\Delta y/L$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((tan(2*(0+(3-(0))*\x/4.4)))-(0))/((0.12)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$3$};\node[left] at (0,2) {$0.12$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习解答}
+\label{edition:sec:8-4}
+\begin{problem}
+怎样从两个反射方向找出棱镜面夹角，并估计读数误差？
+\end{problem}
+\begin{solution}[]
+\subsection*{1\quad 用两个谱线读色散}\hypertarget{eda-151}{}
+由测量式得 $n_1=\sin45^\circ/\sin30^\circ=\sqrt2$。图\ref{prism-sine}中函数 $\sin u$ 的横坐标是 $u=(A+\delta_{\min})/2$，所以第二次测量向右移 $\varepsilon/2$，纵坐标增加 $\cos45^\circ\,\varepsilon/2$。除以 $\sin30^\circ$ 得
+\[
+ n_2-n_1\simeq\frac{\varepsilon}{\sqrt2}.
+\]
+折射率随最小偏向角一起增加；同一棱镜测两条谱线时，顶角保持固定。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[vecKin,->](0,0)--(4.25,0)node[right]{$u$};\draw[vecKin,->](0,0)--(0,2.25)node[above]{$\sin u$};
+\draw[physMain,thick,domain=0:3.6,samples=100]plot(\x,{1.8*sin(\x*24)});
+\draw[auxLine,dashed](.98,.70)--(2.9,1.71);\fill(1.875,1.273)circle(2pt);
+\node[below]at(1.875,0){$\pi/4$};\draw[auxLine,dashed](1.875,.04)--(1.875,1.23);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{prism-sine}{\small 图\thefigure\quad 用正弦曲线的切线把角差换成折射率差}\end{minipage}
+\end{center}
+
+\subsection*{2\quad 用两个反射光斑测顶角}\hypertarget{eda-152}{}
+在截面中取一固定水平参考方向，把入射线的方向角记作 $\alpha$，两面的切线方向角记作 $\beta_1,\beta_2$，相差 $A$（切线本身以 $\pi$ 为周期）。图\ref{prism-spaces}中关于切线的镜面对称把入射方向角变为 $2\beta_j-\alpha$。因此两束出光的方向角差，取对应的较小夹角后为 $\gamma=2A$，即 $A=\gamma/2$。
+    
+在该截面内把入射方向转过 $\dd \alpha$，两束反射光都转过 $-\dd \alpha$，图\ref{prism-spaces}右侧的夹角保持 $2A$。若入射线偏出截面 $\varepsilon$，反射后沿棱线的分量均为 $\sin\varepsilon$，截面内投影的长度均为 $\cos\varepsilon$。两个出射单位矢量点乘给出 $\cos\gamma=\sin^2\varepsilon+\cos^2\varepsilon\cos(2A)$。调节光束垂直于棱线，便可直接由 $\gamma/2$ 读出顶角。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[auxLine,dashed](-.3,0)--(2.9,0)node[right]{切线};
+\draw[->,thick](0,0)--(2.25,-1.26)node[right]{入射方向};
+\draw[->,thick](0,0)--(2.25,1.26)node[right]{反射方向};
+\draw[physMain](-29:1.07)arc(-29:0:1.07);\draw[physMain](1.28,0)arc(0:29:1.28);
+\node at(1.63,.35){$\eta$};\node at(1.44,-.34){$\eta$};
+\begin{scope}[shift={(6.45,.82)}]
+\fill(0,0)circle(1.5pt);\draw[auxLine,dashed,->](0,0)--(-90:1.96)node[below]{入射};
+\draw[vecKin,thick,->](0,0)--(-150:2.04)node[below left]{$\boldsymbol s'_1$};
+\draw[vecKin,thick,->](0,0)--(-30:2.04)node[below right]{$\boldsymbol s'_2$};
+\draw[physMain](-150:.7)arc(-150:-30:.7);
+\node[fill=white,inner sep=1pt]at(0,-1.05){$\gamma=2A$};
+\end{scope}
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{prism-spaces}{\small 图\thefigure\quad 左图以切线作镜面对称，右图将两个面的出射方向移到同一原点}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+折射或反射中的角增量以弧度计。两个反射方向各含独立同精度读数误差时，差值的方差为单次的两倍。如果两方位读数还叠加同一零点偏置，则取差会消除这个共同角偏移；两个独立读数的不确定度若降至零，由读数传播而来的顶角不确定度也随之趋零。
+\end{limitcheck}
+\begin{olympiadext}
+沿用双反射法，顶角为两反射方位差绝对值的一半（取同一支）。两个方位各有独立标准差 $\sigma$，求顶角的标准不确定度。（提示：对半差作线性传播，并在方差上合并独立误差，见图~\ref{edition:variant:8-4}，原图~\ref{prism-spaces}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[auxLine,dashed](-.3,0)--(2.9,0)node[right]{切线};
+\draw[->,thick](0,0)--(2.25,-1.26)node[right]{入射方向};
+\draw[->,thick](0,0)--(2.25,1.26)node[right]{反射方向};
+\draw[physMain](-29:1.07)arc(-29:0:1.07);\draw[physMain](1.28,0)arc(0:29:1.28);
+\node at(1.63,.35){$\eta$};\node at(1.44,-.34){$\eta$};
+\begin{scope}[shift={(6.45,.82)}]
+\fill(0,0)circle(1.5pt);\draw[auxLine,dashed,->](0,0)--(-90:1.96)node[below]{入射};
+\draw[vecKin,thick,->](0,0)--(-150:2.04)node[below left]{$\boldsymbol s'_1$};
+\draw[vecKin,thick,->](0,0)--(-30:2.04)node[below right]{$\boldsymbol s'_2$};
+\draw[physMain](-150:.7)arc(-150:-30:.7);
+\node[fill=white,inner sep=1pt]at(0,-1.05){$\gamma=2A$};
+\end{scope}
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:8-4}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}

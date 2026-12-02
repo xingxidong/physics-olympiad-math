@@ -1,0 +1,3155 @@
+\chapter{标架微分与空间运动}
+
+由短弧的切线转角确定曲率，再由速度的大小和方向变化确定加速度，是本讲的出发点。抛物线与椭圆用来联系几何曲率和辅助运动；平面刚体、螺线与转动参考系把这一方法推广到材料点和空间轨迹。最后讨论直立圆盘转弯、圆锥滚动与陀螺，角速度的大小及轴向均按时间变化处理。
+
+\section{曲率与自然坐标}
+\label{edition:sec:6-1}
+\begin{problem}
+只靠一次速度和加速度测量能读出轨迹的曲率半径吗？
+\end{problem}
+\begin{solution}[推导]
+加速度同时描述速率变化和方向变化。切向、法向把运动时序与轨迹几何分开，曲率半径由实际空间中的弧长和转角确定。
+
+短弧上两个相邻速度的差，可以分为沿切线改变大小、朝凹侧改变方向两部分。先只转动速度方向，模长为$v$的速度端点在速度平面上走过小圆弧，因而$|\dd\vct v_n|=v|\dd\psi|$。再用实际路程$\dd s=v\dd t$，
+\[
+ a_n=\frac{|\dd\vct v_n|}{\dd t}
+ =v\frac{|\dd\psi|}{\dd s}\frac{\dd s}{\dd t}
+ =\frac{v^2}{\rho},\qquad \rho=\left|\frac{\dd s}{\dd\psi}\right|.
+\]
+这样，圆周运动的向心公式在每个普通曲线点上以局部曲率半径使用；曲率圆圆心和实际转动的固定轴分别由各自的几何关系确定。下面将这一短弧图像写成单位切向量的导数，以便处理反向运动和空间曲线。
+
+\subsection{弧长、切线与曲率圆}
+设光滑轨迹的位置为$\vct r(q)$，在所讨论的区间内$\vct r_q\ne0$。先沿$q$增大的方向量取有向弧长$\sigma$，定义该方向的单位切向量$\vct t_q$：
+\[
+\dd\sigma=|\vct r_q|\dd q,\qquad
+\vct t_q=\frac{\vct r_q}{|\vct r_q|}.
+\]
+实际运动的速率为$v=|\vct r_q|\,|\dot q|$。在$v>0$的一段单向运动中，沿前进方向累计路程$s$，并将单位切向量记为$\vct e_t$，于是
+\[
+\dot s=v,\qquad
+\vct e_t=\frac{\vct v}{v}
+=\operatorname{sgn}(\dot q)\vct t_q.
+\]
+当$q$随时间减小时，$\vct e_t$与$\vct t_q$反向；沿同一曲线反向运动仍有相同的曲率和主法线。自然分解采用实际运动的$s,\vct e_t$；计算参数曲线的几何曲率时，采用$\sigma,\vct t_q$。在停止、反向或尖点处，先用位置的参数方程求导，再讨论两侧极限。
+
+单位切向量满足 $\vct e_t\cdot\vct e_t=1$，求导可得 $\vct e_t\cdot\dd\vct e_t/\dd s=0$。在曲率不为零的点，定义
+\begin{equation}\label{mp3:eq:l3-curv}
+\frac{\dd\vct e_t}{\dd s}=\kappa\vct e_n,\qquad
+\kappa=\left|\frac{\dd\vct e_t}{\dd s}\right|,\qquad \rho=\frac1\kappa.
+\end{equation}
+$\vct e_n$ 是主法线方向，指向轨迹弯曲的一侧。图\ref{mp3:fig:l3-natural}中的曲率圆与轨迹在 $P$ 处相切，圆心 $K=P+\rho\vct e_n$。曲率圆与轨迹在 $P$ 附近具有相同的二阶展开，离开 $P$ 后一般不再重合。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[curve,domain=-1.6:1.6,samples=100]plot(\x,{.32*\x*\x+.015*\x*\x*\x*\x});
+\draw[guide](0,1.5625)circle(1.5625);
+\fill(0,0)circle(1.3pt)node[below]{$P$};\fill(0,1.5625)circle(1.3pt)node[left]{$K$};
+\draw[axis](0,0)--(1.3,0)node[right]{$\vct e_t$};
+\draw[axis](0,0)--(0,1.3)node[right]{$\vct e_n$};
+\node[left]at(-.05,.8){$\rho$};
+\fill(1,.335)circle(1.3pt)node[right]{$Q$};
+\node at(1.1,1.7){曲率圆};
+\begin{scope}[shift={(5.8,.35)}]
+\draw[axis](0,0)--(1.8,0)node[right]{$\vct e_t(s)$};
+\draw[axis](0,0)--({1.8*cos(35)},{1.8*sin(35)})node[above]{$\vct e_t(s+\dd s)$};
+\draw[axis](1.8,0)--({1.8*cos(35)},{1.8*sin(35)})node[midway,right]{$\dd\vct e_t$};
+\draw[physMain](.65,0)arc(0:35:.65);\node at(.95,.27){$\dd\psi$};
+\node[below]at(.8,-.5){$|\dd\vct e_t|\simeq|\dd\psi|$};
+\end{scope}
+\end{tikzpicture}
+\caption{弧长与切线的转角。左图以局部坐标表示轨迹及曲率圆；右图把两个相邻切向单位向量移至同一起点。}\label{mp3:fig:l3-natural}
+\end{figure}
+
+
+对平面曲线，若切线与固定 $x$ 轴的夹角为 $\psi$，则 $\kappa=|\dd\psi/\dd s|$。有向曲率 $\dd\psi/\dd s$ 可以正、可以负，式\eqref{mp3:eq:l3-curv}中的 $\kappa$ 则非负。主法线始终朝凹侧。平面轨迹经过拐点时，凹向可以改变，而 $\kappa$ 在拐点降为零。
+
+\subsection{加速度的自然分解}
+由 $\vct v=v\vct e_t$ 使用乘积与链式法则，
+\[
+\vct a=\dot v\vct e_t+v\frac{\dd\vct e_t}{\dd s}\dot s
+=\dot v\vct e_t+v^2\kappa\vct e_n.
+\]
+用 $\rho=1/\kappa$ 改写，
+\begin{equation}\label{mp3:eq:l3-natural-a}
+\vct a=\dot v\,\vct e_t+\frac{v^2}{\rho}\vct e_n
+=a_t\vct e_t+a_n\vct e_n.
+\end{equation}
+其中 $a_t=\dot v$ 是带符号的分量，减速时为负；$a_n=v^2/\rho\ge0$。切向力改变速率，法向合力使速度转向。因此
+\[
+F_t=m v\frac{\dd v}{\dd s},\qquad F_n=m\frac{v^2}{\rho}.
+\]
+$F_n$ 表示各真实力在主法线上的分量之和；有接触支持力时，重力等其他力的法向分量也须计入。
+
+若已知 $\vct v,\vct a$ 而未显式求出轨迹，先对 $v^2=\vct v\cdot\vct v$ 求导，得到 $2v\dot v=2\vct v\cdot\vct a$。扣除切向投影，余下的矢量即为法向加速度；同时 $|\vct v\times\vct a|=va_n=v^3\kappa$。由此得到
+\begin{align}
+a_t&=\frac{\vct v\cdot\vct a}{v},&
+\vct a_\perp&=\vct a-\frac{\vct v\cdot\vct a}{v^2}\vct v,\label{mp3:eq:l3-proj}\\
+\kappa&=\frac{|\vct v\times\vct a|}{v^3},&
+\rho&=\frac{v^3}{|\vct v\times\vct a|}.\label{mp3:eq:l3-vacurv}
+\end{align}
+当 $v>0$ 且 $\vct a_\perp\ne0$ 时，曲率中心还可直接写为
+\[
+\vct r_K=\vct r+\frac{v^2}{|\vct a_\perp|^2}\vct a_\perp.
+\]
+在$v>0$的正则点，$\vct v\times\vct a=0$对应曲率为零，例如直线上的点或平面曲线的拐点。
+
+\subsection{不同轨迹方程下的曲率}
+设平面轨迹为$\vct r(q)=(x(q),y(q))$，记$w=|\vct r_q|>0$。沿参数增大的方向，$\dd\sigma/\dd q=w$、$\vct t_q=\vct r_q/w$。由商法则，
+\[
+\begin{aligned}
+w_q&=\frac{\vct r_q\cdot\vct r_{qq}}w,\\
+\frac{\dd\vct t_q}{\dd\sigma}
+&=\frac1w\frac{\dd}{\dd q}\left(\frac{\vct r_q}w\right)
+=\frac{\vct r_{qq}}{w^2}
+-\frac{\vct r_q(\vct r_q\cdot\vct r_{qq})}{w^4}.
+\end{aligned}
+\]
+这也是实际运动中$\dd\vct e_t/\dd s$的值：反向时切向量与弧长的选向同时反转，两次负号相消。
+取模，并用 $|\vct r_q\times\vct r_{qq}|^2=w^2|\vct r_{qq}|^2-(\vct r_q\cdot\vct r_{qq})^2$，得到
+\begin{equation}\label{mp3:eq:l3-param-curv}
+\kappa=\frac{|x_qy_{qq}-y_qx_{qq}|}{(x_q^2+y_q^2)^{3/2}}.
+\end{equation}
+参数 $q$ 可以是时间、转角或任何正则参数。若轨迹写为 $y=f(x)$，令 $q=x$ 即得
+\[
+\rho=\frac{[1+(f')^2]^{3/2}}{|f''|}.
+\]
+轨迹近乎竖直时，$y=f(x)$ 可能失效，此时应交换坐标或保留参数形式。
+
+极坐标中的两个单位向量随 $\varphi$ 转动，满足
+$\dd\vct e_r/\dd\varphi=\vct e_\varphi$、
+$\dd\vct e_\varphi/\dd\varphi=-\vct e_r$。故对轨迹 $r=r(\varphi)$，
+\[
+\vct r_\varphi=r'\vct e_r+r\vct e_\varphi,\quad
+\vct r_{\varphi\varphi}=(r''-r)\vct e_r+2r'\vct e_\varphi.
+\]
+两次导数的叉积为
+\[
+(\vct r_\varphi\times\vct r_{\varphi\varphi})\cdot\vct k
+=2(r')^2-r(r''-r)=r^2+2(r')^2-rr''.
+\]
+代入式\eqref{mp3:eq:l3-param-curv}的向量形式，
+\begin{equation}\label{mp3:eq:l3-polar-curv}
+\rho=\frac{[r^2+(r')^2]^{3/2}}
+{|r^2+2(r')^2-rr''|}.
+\end{equation}
+式中的撇号表示对 $\varphi$ 求导。分母为零而分子非零时，曲率为零；若分子也为零，则参数不正则，曲率需由原曲线的局部展开确定。
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[抛体轨迹的曲率与曲率中心]\label{mp3:example:l3-e1}\hypertarget{edq-71}{}
+
+质点从原点以初速 $v_0$、仰角 $\theta$ 抛出，$0<\theta<\pi/2$，忽略空气阻力，重力加速度为 $g$。运动区域不设地面，轨迹可延伸至发射点下方。图\ref{mp3:fig:l3-e1-q}中 $u=v_0\cos\theta$ 为不变的水平分速度。求任意时刻的曲率半径，确定其最小值，并给出最高点与下降过程中 $v_y=-u$ 时的曲率中心。
+
+\end{example}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[axis](-.3,0)--(5.4,0)node[right]{$x$};\draw[axis](0,-.2)--(0,2.8)node[above]{$y$};
+\draw[curve,domain=0:4,samples=100]plot(\x,{\x-.25*\x*\x});
+\fill(0,0)circle(1.3pt)node[below left]{$O$};
+\fill(2,1)circle(1.3pt)node[above]{$H$};
+\fill(3,.75)circle(1.3pt)node[above right]{$P$};
+\draw[axis](0,0)--(1,1)node[above right]{$\vct v_0$};
+\draw[axis](3,.75)--(4,.25)node[right]{$\vct v$};
+\draw[axis](3,.75)--(3,-.3)node[below]{$\vct g$};
+\draw[physMain](.6,0)arc(0:45:.6);\node at(.85,.3){$\theta$};
+\node at(4.7,1.8){$v_x=u$};
+
+\end{tikzpicture}
+\caption{抛体在最高点 $H$ 与下降段 $P$ 的速度方向。}\label{mp3:fig:l3-e1-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-71}{}
+抛体的速度、加速度分别为
+\[
+\vct v=(u,w),\quad w=v_0\sin\theta-gt,\qquad \vct a=(0,-g).
+\]
+所以 $|\vct v\times\vct a|=gu$，式\eqref{mp3:eq:l3-vacurv}给出
+\[
+\rho(t)=\frac{(u^2+w^2)^{3/2}}{gu}.
+\]
+在整条抛物线上，$u$ 不变，$w=0$ 时速率最小，故
+\[
+\rho_{\min}=\rho_H=\frac{u^2}{g}.
+\]
+图\ref{mp3:fig:l3-e1-s}左图将 $H$ 平移至局部原点。此时速度水平向右，加速度竖直向下，主法线指向下方，曲率中心在 $H$ 的正下方，距离为 $u^2/g$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[curve,domain=-1.35:1.35,samples=100]plot(\x,{-.5*\x*\x});
+\draw[guide](0,-1)circle(1);
+\fill(0,0)circle(1.3pt)node[above left]{$H$};
+\fill(0,-1)circle(1.3pt)node[left]{$K_H$};
+\draw[axis](0,0)--(1.2,0)node[right]{$\vct v_H$};
+\draw[axis](0,0)--(0,-.65)node[right]{$\vct e_n$};
+\node at(0,-2.55){$\rho_H=u^2/g$};
+\begin{scope}[shift={(5.7,0)}]
+\fill(0,0)circle(1.3pt)node[above]{$P$};
+\draw[axis](0,0)--(1.1,-1.1)node[right]{$\vct v$};
+\draw[axis](0,0)--(-.85,-.85)node[left]{$\vct a_\perp$};
+\draw[axis](0,0)--(.85,-.85)node[above right]{$a_t\vct e_t$};
+\draw[axis,thick](0,0)--(0,-1.7)node[right]{$\vct g$};
+\draw[guide](-.85,-.85)--(0,-1.7)--(.85,-.85);
+\draw[guide](0,0)--(-1.65,-1.65);
+\fill(-1.65,-1.65)circle(1.3pt)node[left]{$K$};
+\node at(.1,-2.55){$w=-u$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{最高点的曲率圆，以及 $w=-u$ 时重力的自然分解。右图各加速度箭头按同一比例绘制。}\label{mp3:fig:l3-e1-s}
+\end{figure}
+
+
+一般位置的法向加速度矢量为
+\[
+\vct a_\perp=\frac{gu}{u^2+w^2}(w,-u).
+\]
+由曲率中心的位置公式，
+\[
+\vct r_K-\vct r_P
+=\left(\frac{(u^2+w^2)w}{gu},-\frac{u^2+w^2}{g}\right).
+\]
+在 $w=-u$ 时，$\rho=2\sqrt2\,u^2/g$，且
+\[
+\vct r_K-\vct r_P
+=\left(-\frac{2u^2}{g},-\frac{2u^2}{g}\right).
+\]
+右图的 $PK$ 朝左下方，与下降速度垂直。重力在 $PK$ 方向的分量决定 $v^2/\rho$，沿速度方向的分量则使小球继续加速。
+
+\end{solution}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[抛物线形槽中的支持力]\label{mp3:example:l3-e2}\hypertarget{edq-72}{}
+
+质量为 $m$ 的小珠在固定、光滑的抛物线形轨道内侧运动，轨道方程为 $y=x^2/(2p)$，$p>0$。小珠从最低点 $O$ 以速率 $u$ 向右出发，见图\ref{mp3:fig:l3-e2-q}。求速度、曲率半径与支持力随位置的变化，判断小珠能否在运动中脱离轨道。
+
+\end{example}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[axis](-2.3,0)--(2.7,0)node[right]{$x$};\draw[axis](0,-.2)--(0,2.5)node[above]{$y$};
+\draw[curve,domain=-2:2,samples=100]plot(\x,{.45*\x*\x});
+\fill(0,0)circle(1.3pt)node[below left]{$O$};
+\fill(1.35,.8201)circle(2.3pt)node[right]{$P(x,y)$};
+\draw[axis](0,0)--(1,0)node[midway,below]{$u$};
+\draw[guide](1.35,0)--(1.35,.8201);
+\node at(-1.2,2.25){$y=x^2/(2p)$};
+
+\end{tikzpicture}
+\caption{小珠由槽底沿右支上升；轨道从小珠下方提供支持。}\label{mp3:fig:l3-e2-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-72}{}
+沿图~\ref{mp3:fig:l3-e2-q}的右支从槽底 $O$ 升到 $P(x,y)$，小珠的微位移沿槽的切线，支持力沿法线，因而不做功。机械能守恒给出
+\[
+v^2=u^2-2gy=u^2-\frac{gx^2}{p}.
+\]
+令 $q=x/p$。轨道的一、二阶导数为 $y'=x/p=q$、$y''=1/p$，代入函数图像的曲率公式，
+\[
+\rho=\frac{(1+y'^2)^{3/2}}{|y''|}=p(1+q^2)^{3/2},\qquad
+\vct e_n=\frac{(-q,1)}{\sqrt{1+q^2}}.
+\]
+图\ref{mp3:fig:l3-e2-s}中 $\vct e_n$ 指向槽内凹侧。重力在该方向的分量为 $-mg/\sqrt{1+q^2}$，所以
+\[
+N-\frac{mg}{\sqrt{1+q^2}}=\frac{mv^2}{p(1+q^2)^{3/2}}.
+\]
+代入能量关系，含 $x^2$ 的两项相消，得到
+\[
+N=\frac{m(u^2+gp)}{p(1+q^2)^{3/2}}>0.
+\]
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[curve,domain=-.3:2,samples=100]plot(\x,{.45*\x*\x});
+\coordinate(P)at(1,.45);\fill(P)circle(2pt)node[below right]{$P$};
+\draw[axis](P)--({1-1.05*.9/sqrt(1.81)},{.45+1.05/sqrt(1.81)})node[above left]{$\vct e_n,\ N$};
+\draw[axis](P)--({1+1.05/sqrt(1.81)},{.45+1.05*.9/sqrt(1.81)})node[right]{$\vct e_t$};
+\draw[axis](P)--(1,-.8)node[below]{$mg$};
+\node at(4.9,1.5){$N>0$};
+\draw[axis](3.5,0)--(6.3,0)node[right]{$x$};
+\draw[axis](3.5,0)--(3.5,2.3)node[above]{$N$};
+\draw[curve,domain=0:2.3,samples=100]plot({3.5+\x},{2/(1+.5*\x*\x)^1.5});\fill(5.8,{2/(1+.5*2.3*2.3)^1.5})circle(1.3pt);\draw[guide](5.8,0)--(5.8,{2/(1+.5*2.3*2.3)^1.5});\node[below]at(5.8,0){$x_{\max}$};
+\node[left]at(3.5,2){$N(0)$};
+\node at(5,-.9){可达区间内始终接触};
+
+\end{tikzpicture}
+\caption{支持力沿主法线指向槽内。右图为支持力随 $x\ge0$ 的变化示意，曲线只取小珠可达部分。}\label{mp3:fig:l3-e2-s}
+\end{figure}
+
+
+小珠到达 $x_{\max}=u\sqrt{p/g}$ 时停止上升，随后沿原路返回。转向点的曲率半径有限，但法向加速度为零，支持力恰好平衡重力的法向分量。整个可达区间内 $N>0$，接触得以维持。
+
+上述接触中，轨道沿法向提供向内的支持力。若用细环将小珠套在曲线上，约束可以双侧受力，便无须另加 $N\ge0$ 的条件。
+
+\end{solution}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[沿对数螺线运动]\label{mp3:example:l3-e3}\hypertarget{edq-73}{}
+
+平面轨迹为 $r=r_0\ee^{b\varphi}$，其中 $r_0>0,b>0$，质点满足 $\dot\varphi=\Omega>0$。见图\ref{mp3:fig:l3-e3-q}。求速度、加速度的极坐标分量，以及切向、法向加速度和曲率半径；确定主法线相对径向的方向。
+
+\end{example}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[axis](-2.4,0)--(2.6,0)node[right]{$x$};\draw[axis](0,-1.9)--(0,2.4)node[above]{$y$};
+\draw[curve,domain=0:300,samples=160]plot({.6*exp(.22*\x*pi/180)*cos(\x)},{.6*exp(.22*\x*pi/180)*sin(\x)});
+\coordinate(P)at({.6*exp(.22*60*pi/180)*cos(60)},{.6*exp(.22*60*pi/180)*sin(60)});
+\draw[guide](0,0)--(P);\fill(P)circle(1.5pt)node[above right]{$P$};
+\node[below left]at(0,0){$O$};
+\draw[physMain](.4,0)arc(0:60:.4);\node at(.6,.24){$\varphi$};
+\node at(4,1.1){$r=r_0\ee^{b\varphi}$};
+\node at(4,.3){$\dot\varphi=\Omega$};
+
+\end{tikzpicture}
+\caption{对数螺线的一段；随 $\varphi$ 增大，质点向外运动。}\label{mp3:fig:l3-e3-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-73}{}
+对 $r=r_0\ee^{b\varphi}$ 使用链式法则，
+\[
+\dot r=br_0\ee^{b\varphi}\dot\varphi=b\Omega r,
+\qquad \ddot r=b\Omega\dot r=b^2\Omega^2r.
+\]
+再对位置矢量 $r\vct e_r$ 求导，代入极坐标速度、加速度式，得到
+\[
+\vct v=\Omega r(b\vct e_r+\vct e_\varphi),\qquad
+\vct a=\Omega^2r[(b^2-1)\vct e_r+2b\vct e_\varphi].
+\]
+速率为 $v=\Omega r\sqrt{1+b^2}$，故
+\[
+a_t=\dot v=\Omega\sqrt{1+b^2}\dot r
+=b\Omega^2r\sqrt{1+b^2}.
+\]
+图\ref{mp3:fig:l3-e3-s}以同一点 $P$ 为起点画出两组单位向量。与速度同向的单位切向量和向内弯曲的主法线分别为
+\[
+\vct e_t=\frac{b\vct e_r+\vct e_\varphi}{\sqrt{1+b^2}},
+\qquad
+\vct e_n=\frac{-\vct e_r+b\vct e_\varphi}{\sqrt{1+b^2}}.
+\]
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\fill(0,0)circle(1.5pt)node[below]{$P$};
+\draw[axis](0,0)--(1.6,0)node[right]{$\vct e_r$};
+\draw[axis](0,0)--(0,1.6)node[above]{$\vct e_\varphi$};
+\draw[axis,thick](0,0)--({1.6*.5/sqrt(1.25)},{1.6/sqrt(1.25)})node[above right]{$\vct e_t$};
+\draw[axis,thick](0,0)--({-1.6/sqrt(1.25)},{1.6*.5/sqrt(1.25)})node[left]{$\vct e_n$};
+\coordinate(K)at({-2.4/sqrt(1.25)},{2.4*.5/sqrt(1.25)});
+\draw[guide]({-1.6/sqrt(1.25)},{1.6*.5/sqrt(1.25)})--(K);
+\fill(K)circle(1.5pt)node[above]{$K$};
+\node at(4,1.25){$a_t=b\Omega^2r\sqrt{1+b^2}$};
+\node at(4,.3){$a_n=\Omega^2r\sqrt{1+b^2}$};
+\node at(4,-.6){$PK=\rho=r\sqrt{1+b^2}$};
+
+\end{tikzpicture}
+\caption{局部方向图取 $b=1/2$。四个单位向量等长；$K$ 在主法线的延长线上。}\label{mp3:fig:l3-e3-s}
+\end{figure}
+
+
+将加速度投影到 $\vct e_n$，
+\[
+a_n=\frac{\Omega^2r[-(b^2-1)+2b^2]}{\sqrt{1+b^2}}
+=\Omega^2r\sqrt{1+b^2}.
+\]
+因此
+\[
+\rho=\frac{v^2}{a_n}=r\sqrt{1+b^2}.
+\]
+主法线含沿 $+\vct e_\varphi$ 的分量，曲率中心不在径向线上。也可在式\eqref{mp3:eq:l3-polar-curv}中代入 $r'=br,r''=b^2r$，得到同一结果。当 $b\to0$ 时，轨迹趋于半径为 $r_0$ 的圆，$a_t\to0$、$\rho\to r_0$；当 $b>0$ 时，即使角速度不变，速率仍随 $r$ 增大。
+
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+$\rho=v^3/|\boldsymbol v\times\boldsymbol a|$ 有长度量纲。速度非零而法向加速度趋零时，局部轨迹趋直。保持同一法向加速度而增加通过点的速率，可能的曲率半径按速率平方增长；若粒子速度与加速度处处同向，轨迹在该段只改变快慢，局部曲率等于零。
+\end{limitcheck}
+\begin{olympiadext}
+粒子瞬时 $\boldsymbol v=(3,4)\,\mathrm{m/s}$、$\boldsymbol a=(4,-3)\,\mathrm{m/s^2}$。求切向加速度、曲率半径及主法向。（提示：先用点积判断两矢量夹角，用速度的大小除以角速度求半径，或用速率平方除以法向加速度，同时给出主法向的单位分量，见图~\ref{edition:variant:6-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.3,0)--(2.1,0)node[right]{$x$};\draw[axis](0,-1.2)--(0,1.85)node[above]{$y$};\draw[vecKin](0,0)--(1.02,1.36)node[right]{$\boldsymbol v$};\draw[vecForce](0,0)--(1.36,-1.02)node[right]{$\boldsymbol a$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{刚体平面运动}
+\label{edition:sec:6-2}
+\begin{problem}
+怎样从两个已知点的速度找到平面运动刚体的瞬心？
+\end{problem}
+\begin{solution}[推导]
+各点速度由参考点的平动和绕它的转动共同决定。瞬心简化某一时刻的速度计算，加速度仍从完整的刚体运动公式求出。
+
+\subsection{从转角到各点的轨迹}
+对平面刚体取一个材料点 $A$ 为参考点。另一材料点 $P$ 在刚体坐标中的位置为常矢量 $\vct \xi$，则
+\[
+\vct r_P(t)=\vct r_A(t)+Q(\theta)\vct \xi,\qquad
+Q(\theta)=
+\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}.
+\]
+令 $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$，直接对矩阵各元素求导，有 $\dot Q=\omega JQ$、$J^2=-I$。再次求导，
+\[
+\ddot Q=\alpha JQ+\omega J\dot Q
+=\alpha JQ+\omega^2J^2Q=(\alpha J-\omega^2I)Q.
+\]
+将 $J$ 的作用写为 $\vct k\times$，并令 $\vct r=\vct r_P-\vct r_A$，位置式的两次导数便成为
+\begin{align}
+\vct v_P&=\vct v_A+\omega\vct k\times\vct r,\label{mp3:eq:l3-rigid-v}\\
+\vct a_P&=\vct a_A+\alpha\vct k\times\vct r-\omega^2\vct r.\label{mp3:eq:l3-rigid-a}
+\end{align}
+其中 $\omega=\dot\theta$、$\alpha=\ddot\theta$，逆时针为正。式\eqref{mp3:eq:l3-rigid-v}给出瞬时速度分布。材料点的完整轨迹由 $\vct r_A(t)$ 和转角 $\theta(t)$ 共同确定。
+
+\subsection{速度瞬心及其适用范围}
+当 $\omega\ne0$，令平面延拓中的某点 $I$ 的瞬时速度为零，由式\eqref{mp3:eq:l3-rigid-v}解得
+\[
+\vct r_I-\vct r_A=\frac{\vct k\times\vct v_A}{\omega},\qquad
+\vct v_P=\omega\vct k\times(\vct r_P-\vct r_I).
+\]
+因此 $IP$ 垂直于 $\vct v_P$，且 $v_P=|\omega|IP$。已知两点的非平行速度方向时，过两点分别作速度的垂线，其交点便是瞬心。
+
+瞬心可以位于刚体内部、外部或刚体的几何延拓上。若 $\omega=0$ 而刚体在运动，各点速度相同，瞬心退至无穷远；若此时各点速度也为零，所有位置的速度都为零，瞬心的位置失去唯一性。
+
+瞬心随构形迁移，各时刻的瞬心属于不同的刚体位置。求当前瞬心处的加速度时，取与刚体固连、此刻位于该处的参考点；位于刚体外时采用同样的固连延拓。它的速度此刻为零，加速度由式\eqref{mp3:eq:l3-rigid-a}给出，也可直接对固定材料点的位置求二阶导数。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\coordinate(A)at(0,0);\coordinate(B)at(2,1.7);\coordinate(I)at(0,1.7);
+\draw[physMain,thick](A)--(B);\draw[guide](A)--(I)--(B);
+\fill(A)circle(1.4pt)node[below]{$A$};\fill(B)circle(1.4pt)node[above right]{$B$};
+\fill(I)circle(1.4pt)node[above]{$I$};
+\draw[axis](A)--(1,0)node[below]{$\vct v_A$};
+\draw[axis](B)--(2,{1.7+2/1.7})node[above]{$\vct v_B$};
+\begin{scope}[shift={(6,1)}]
+\draw[curve](0,0)circle(1);\draw[physMain,thick](-1.6,-1)--(1.8,-1);
+\fill(0,0)circle(1.4pt)node[above left]{$C$};\fill(0,-1)circle(1.4pt)node[below]{$I$};
+\draw[axis](0,0)--(1.4,0)node[right]{$V$};
+\draw[axis,thick](0,-1)--(0,-.2)node[midway,left]{$\vct a_I$};
+\draw[axis](.4,.4)arc(45:-90:.57);
+\node at(.8,-.55){$\omega$};
+\end{scope}
+\end{tikzpicture}
+\caption{速度瞬心的作图与加速度的区别。右图为匀速滚动轮，瞬时接触材料点 $I$ 的速度为零，加速度向上。}\label{mp3:fig:l3-ic}
+\end{figure}
+
+
+\subsection{由刚体运动求轨迹曲率}
+求材料点 $P$ 的曲率，可先用式\eqref{mp3:eq:l3-rigid-v}、\eqref{mp3:eq:l3-rigid-a}求出 $\vct v_P,\vct a_P$，再代入式\eqref{mp3:eq:l3-vacurv}。瞬心到 $P$ 的距离满足 $v_P=|\omega|IP$；轨迹曲率还取决于 $P$ 的法向加速度，所以曲率半径一般不同于 $IP$。
+
+纯滚动还需写接触处的速度条件。对圆轮沿固定直线滚动，轮心位移与自转角满足 $x_C=R\vartheta$；对内滚、外滚，接触点到转动中心的方向不同，角速度关系的符号也随之改变。下列例题从接触速度推导，不预设轮廓上的点走圆周。
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[轮内标记点的轨迹与拐点]\label{mp3:example:l3-e4}\hypertarget{edq-74}{}
+
+半径为 $R$ 的圆轮以轮心速度 $V=R\Omega$ 向右匀速纯滚动，$\Omega>0$。材料点 $P$ 到轮心的距离为 $d$，$0<d\le R$，初始位于轮心正下方。取顺时针转过的角度为 $\vartheta=\Omega t$，见图\ref{mp3:fig:l3-e4-q}。求 $P$ 的轨迹、速度、加速度与曲率半径；当 $d<R$ 时，确定拐点的位置。
+
+\end{example}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.85]
+
+\draw[physMain,thick](-.3,0)--(6,0);\draw[axis](-.3,-.35)--(6,-.35)node[right]{$x$};
+\coordinate(C)at(2.5,1.3);\coordinate(P)at(1.65,1.3);
+\draw[curve](C)circle(1.3);\draw[guide](2.5,0)--(C);
+\draw[physMain,thick](C)--(P);
+\fill(C)circle(1.4pt)node[above right]{$C$};\fill(P)circle(1.8pt)node[left]{$P$};
+\fill(2.5,0)circle(1.4pt)node[below right]{$I$};
+\draw[axis](C)--(4.3,1.3)node[right]{$V$};
+\draw[physMain](2.5,.8)arc(-90:-180:.5);\node at(1.95,.75){$\vartheta$};
+\node[above]at(2.02,1.55){$d$};\node[right]at(2.55,.55){$R$};
+\node at(5,2.6){$\vartheta=\pi/2$};
+
+\end{tikzpicture}
+\caption{图示为 $\vartheta=\pi/2$ 的构形；$P$ 是固定在轮内的材料点，$I$ 是当前接触位置。}\label{mp3:fig:l3-e4-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-74}{}
+轮心位置为 $(R\vartheta,R)$。从初始向下的半径顺时针转过 $\vartheta$，得到
+\begin{align*}
+x_P&=R\vartheta-d\sin\vartheta,& y_P&=R-d\cos\vartheta,\\
+\vct v_P&=\Omega(R-d\cos\vartheta,\ d\sin\vartheta),&
+\vct a_P&=\dd \Omega^2(\sin\vartheta,\ \cos\vartheta).
+\end{align*}
+加速度指向当前轮心 $C$，因为轮心匀速平移而 $P$ 相对轮心匀速转动。速度与 $CP$ 的夹角随位形变化。轨迹的曲率中心应沿瞬时法向寻找。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.85]
+
+\draw[axis](0,0)--(6.9,0)node[right]{$x$};
+\draw[curve,domain=0:360,samples=180]plot({.95*(\x*pi/180-.65*sin(\x))},{.95*(1-.65*cos(\x))});
+\fill(0,{.95*(1-.65)})circle(1.3pt);
+\fill({.95*2*pi},{.95*(1-.65)})circle(1.3pt);
+\draw[guide](0,0)--(0,{.95*(1-.65)});
+\draw[guide]({.95*2*pi},0)--({.95*2*pi},{.95*(1-.65)});
+\node[below]at(0,0){$0$};\node[below]at({.95*2*pi},0){$2\pi R$};
+\draw[axis]({.95*(105*pi/180-.65*sin(105))},{.95*(1-.65*cos(105))})--({.95*(115*pi/180-.65*sin(115))},{.95*(1-.65*cos(115))});
+\pgfmathsetmacro{\drawangle}{acos(.65)}
+\fill({.95*(\drawangle*pi/180-.65*sin(\drawangle))},{.95*(1-.65*cos(\drawangle))})circle(1.5pt)node[left]{$F_1$};
+\fill({.95*((360-\drawangle)*pi/180-.65*sin(360-\drawangle))},{.95*(1-.65*cos(360-\drawangle))})circle(1.5pt)node[right]{$F_2$};
+\node at(2.9,2.15){$d<R$：短幅摆线};
+\begin{scope}[shift={(7.7,.45)},scale=.75]
+\fill(0,0)circle(1.5pt)node[below]{$P$};
+\draw[axis](0,0)--(1.3,.845)node[above right]{$\vct v_P$};
+\draw[axis](0,0)--(1.3,0)node[midway,below]{$\vct a_P$};
+\draw[guide](0,0)--(1.8,0);\fill(1.8,0)circle(1.5pt)node[above right]{$C$};
+\node at(.4,1.9){$\vartheta=\pi/2$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{左图两端对应 $\vartheta=0$ 与 $2\pi$，箭头表示参数增大；右图在 $\vartheta=\pi/2$ 比较速度和加速度，后者指向轮心。}\label{mp3:fig:l3-e4-s}
+\end{figure}
+
+
+由图\ref{mp3:fig:l3-e4-s}中的分量，
+\[
+v^2=\Omega^2(R^2+d^2-2Rd\cos\vartheta),
+\]
+\[
+(\vct v_P\times\vct a_P)\cdot\vct k
+=\dd \Omega^3[(R-d\cos\vartheta)\cos\vartheta-d\sin^2\vartheta]
+=\dd \Omega^3(R\cos\vartheta-d).
+\]
+在分母不为零且 $v>0$ 的位置，
+\[
+\rho=
+\frac{(R^2+d^2-2Rd\cos\vartheta)^{3/2}}
+{d|R\cos\vartheta-d|}.
+\]
+当 $d<R$，$v\ge\Omega(R-d)>0$。每一周期的两个拐点满足
+$\cos\vartheta=d/R$，图中以 $F_1,F_2$ 标出；在那里加速度与速度平行，曲率为零，$\rho\to\infty$。越过每个 $F_i$ 时，$\vct v_P\times\vct a_P$ 的有向分量变号，轨迹凹向随之改变。
+
+当 $d=R$，轨迹成为普通摆线。在 $0<\vartheta<2\pi$ 内，
+\[
+v=2R\Omega\sin\frac\vartheta2,\qquad
+\rho=4R\sin\frac\vartheta2.
+\]
+顶点 $\vartheta=\pi$ 处 $\rho=4R$，而速度瞬心到 $P$ 的距离仅为 $2R$。端点 $\vartheta=0,2\pi$ 处 $v=0$，是尖点，只能讨论邻域的曲率极限。
+
+\end{solution}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[滑梯中点的曲率与瞬心]\label{mp3:example:l3-e5}\hypertarget{edq-75}{}
+
+长为 $l$ 的刚杆 $AB$ 两端沿互相垂直的固定导轨滑动。$A=(l\cos\theta,0)$，$B=(0,l\sin\theta)$，$0<\theta<\pi/2$。端点 $A$ 以恒定速率 $u$ 向右运动。求杆的角速度、角加速度，以及中点 $M$ 的轨迹、速率、切向和法向加速度，见图\ref{mp3:fig:l3-e5-q}。
+
+\end{example}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[physMain,thick](-.2,0)--(4,0);\draw[physMain,thick](0,-.2)--(0,3.4);
+\coordinate(A)at(3,0);\coordinate(B)at(0,2.4);\coordinate(M)at(1.5,1.2);
+\draw[physMain,very thick](A)--(B);\draw[guide](A)--(3,2.4)--(B);
+\fill(A)circle(1.5pt)node[below]{$A$};\fill(B)circle(1.5pt)node[left]{$B$};
+\fill(M)circle(1.5pt)node[above right]{$M$};\fill(3,2.4)circle(1.5pt)node[above]{$I$};
+\draw[axis](A)--(4,0)node[above]{$u$};
+\draw[axis](B)--(0,{2.4-3/2.4})node[left]{$\vct v_B$};
+\draw[physMain](.6,0)arc(0:38.66:.6);\node at(.9,.3){$\theta$};
+\draw[guide](0,0)--(M);\node[below left]at(0,0){$O$};
+\node at(3.3,3.1){$AB=l$};
+
+\end{tikzpicture}
+\caption{端点速度的垂线相交于 $I=(l\cos\theta,l\sin\theta)$。图中 $\theta$ 是 $OM$ 与水平线的夹角。}\label{mp3:fig:l3-e5-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-75}{}
+由 $\dot x_A=-l\sin\theta\,\dot\theta=u$，
+\[
+\dot\theta=-\frac{u}{l\sin\theta},\qquad
+\ddot\theta=\frac{u\cos\theta}{l\sin^2\theta}\dot\theta
+=-\frac{u^2\cos\theta}{l^2\sin^3\theta}.
+\]
+杆的有向姿态角可取 $\pi-\theta$，故逆时针角速度为
+$\omega=-\dot\theta=u/(l\sin\theta)$，角加速度为
+$\alpha=-\ddot\theta=u^2\cos\theta/(l^2\sin^3\theta)$。
+
+中点位置满足
+\[
+\vct r_M=\frac l2(\cos\theta,\sin\theta),\qquad OM=\frac l2.
+\]
+所以 $M$ 沿第一象限的四分之一圆向右下方运动，轨迹曲率半径恒为 $l/2$。图\ref{mp3:fig:l3-e5-s}中的 $\vct e_t=(\sin\theta,-\cos\theta)$、$\vct e_n=(-\cos\theta,-\sin\theta)$ 分别沿实际运动与指向 $O$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[axis](-.2,0)--(3.5,0)node[right]{$x$};\draw[axis](0,-.2)--(0,3.2)node[above]{$y$};
+\draw[curve](2.1,0)arc(0:90:2.1);
+\coordinate(M)at({2.1*cos(40)},{2.1*sin(40)});
+\draw[guide](0,0)--({3.2*cos(40)},{3.2*sin(40)});
+\fill(M)circle(1.5pt)node[above right]{$M$};
+\node[below left]at(0,0){$O$};
+\draw[axis](M)--++({1.1*sin(40)},{-1.1*cos(40)})node[right]{$\vct e_t$};
+\draw[axis](M)--++({-1.1*cos(40)},{-1.1*sin(40)})node[left]{$\vct e_n$};
+\begin{scope}[shift={(5.6,1.6)}]
+\fill(0,0)circle(1.5pt)node[above]{$M$};
+\draw[axis](0,0)--(.8,-.953)node[right]{$a_t\vct e_t$};
+\draw[axis](0,0)--(-.8,-.671)node[left]{$a_n\vct e_n$};
+\draw[axis,thick](0,0)--(0,-1.624)node[below]{$\vct a_M$};
+\draw[guide](.8,-.953)--(0,-1.624)--(-.8,-.671);
+\end{scope}
+
+\end{tikzpicture}
+\caption{左图为 $M$ 的实际轨迹；右图按 $\theta=40^\circ$ 的分量比例合成加速度。}\label{mp3:fig:l3-e5-s}
+\end{figure}
+
+
+直接求导，中点的竖直速度为 $(l/2)\cos\theta\dot\theta=-(u/2)\cot\theta$。再次求导，$a_{My}=(u/2)\csc^2\theta\dot\theta$，所以
+\[
+\vct v_M=\left(\frac u2,-\frac u2\cot\theta\right),\qquad
+\vct a_M=\left(0,-\frac{u^2}{2l\sin^3\theta}\right).
+\]
+于是
+\[
+\begin{aligned}
+v_M&=\frac{u}{2\sin\theta},\\
+a_t=\dot v_M&=-\frac{u\cos\theta}{2\sin^2\theta}\dot\theta
+=\frac{u^2\cos\theta}{2l\sin^3\theta},\\
+a_n=\frac{v_M^2}{l/2}&=\frac{u^2}{2l\sin^2\theta}.
+\end{aligned}
+\]
+两分量相加时，水平分量正好相消，合加速度竖直向下。
+
+速度瞬心 $I$ 到 $M$ 的距离也为 $l/2$。它位于 $OM$ 的延长线上，与曲率中心 $O$ 分居 $M$ 两侧。若把当前位于 $I$ 的刚体延拓材料点记为 $I^\ast$，由式\eqref{mp3:eq:l3-rigid-a}，
+\[
+\begin{aligned}
+\vct a_{I^\ast}
+&=\alpha\vct k\times(0,l\sin\theta)-\omega^2(0,l\sin\theta)\\
+&=(-\alpha l\sin\theta,-\omega^2l\sin\theta)\\
+&=\left(-\frac{u^2\cos\theta}{l\sin^2\theta},
+-\frac{u^2}{l\sin\theta}\right)\ne0.
+\end{aligned}
+\]
+在该式中参考点为 $A$，$\vct r_{I^\ast}-\vct r_A=(0,l\sin\theta)$。该材料点虽在此刻静止，下一瞬间仍有非零的速度变化。
+
+\end{solution}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[内滚小圆产生直线运动]\label{mp3:example:l3-e6}\hypertarget{edq-76}{}
+
+半径为 $b$ 的小圆在半径为 $a$ 的固定大圆内无滑动滚动，$a>b$。大圆心为 $O$，小圆心为 $C$，$\angle xOC=\vartheta=\Omega t$，$\Omega>0$。初始时材料点 $P$ 与大圆最右端接触，见图\ref{mp3:fig:l3-e6-q}。求 $P$ 的轨迹；证明 $a=2b$ 时 $P$ 始终沿一条直径运动，并求其速度与加速度。
+
+\end{example}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[curve](0,0)circle(2.1);\draw[axis](-2.5,0)--(3.1,0)node[right]{$x$};
+\coordinate(C)at({1.05*cos(45)},{1.05*sin(45)});\coordinate(I)at({2.1*cos(45)},{2.1*sin(45)});
+\draw[curve](C)circle(1.05);\draw[guide](0,0)--(I);
+\fill(0,0)circle(1.5pt)node[below]{$O$};\fill(C)circle(1.5pt)node[above]{$C$};
+\fill(I)circle(1.5pt)node[above right]{$I$};
+\fill(2.1,0)circle(1.5pt)node[below right]{$P(0)$};
+\draw[physMain](.55,0)arc(0:45:.55);\node at(.8,.25){$\vartheta$};
+\node at(3.6,1.5){$OC=a-b$};
+\node at(3.6,.7){$CI=b$};
+
+\end{tikzpicture}
+\caption{内滚接触点 $I$ 位于 $OC$ 的外延线上。图示半径比取 $a=2b$。}\label{mp3:fig:l3-e6-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-76}{}
+令 $c=a-b$，则 $\vct r_C=c(\cos\vartheta,\sin\vartheta)$，
+$\vct v_C=c\Omega\vct e_\varphi$。接触材料点相对轮心的矢量为 $b\vct e_r$。固定大圆要求
+\[
+\vct v_I=\vct v_C+\omega\vct k\times(b\vct e_r)=0,
+\quad \omega=-\frac cb\Omega.
+\]
+小圆的自转方向与公转方向相反。若 $\psi$ 为材料半径 $CP$ 与固定 $x$ 轴的夹角，由 $\psi(0)=0$ 得 $\psi=-c\vartheta/b$。所以
+\[
+x_P=c\cos\vartheta+b\cos\frac{c\vartheta}{b},\qquad
+y_P=c\sin\vartheta-b\sin\frac{c\vartheta}{b}.
+\]
+这组参数式在整个滚动过程中有效，闭合与否取决于 $c/b$ 的有理性。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[curve](0,0)circle(2);\draw[physMain,thick](-2,0)--(2,0);
+\foreach \drawangle in {35,90,145}{
+\coordinate(C)at({cos(\drawangle)},{sin(\drawangle)});
+\coordinate(P)at({2*cos(\drawangle)},0);
+\draw[guide](C)circle(1);\draw[guide](0,0)--(C);\draw[physMain,thick](C)--(P);
+\fill(C)circle(1.3pt);\fill(P)circle(1.5pt);
+}
+\node[below]at(0,0){$O$};\node[above left,fill=white,inner sep=1pt]at(0,1){$C_2$};
+\node[below]at(1.638,0){$P_1$};\node[below]at(-1.638,0){$P_3$};
+\node at(5.2,1.4){$OC=CP=b$};
+\node at(5.2,.4){$y_P=b\sin\vartheta-b\sin\vartheta=0$};
+\node at(5.2,-.6){$x_P=2b\cos\vartheta$};
+
+\end{tikzpicture}
+\caption{三个时刻的构形叠画。每条细圆都是对应时刻的小圆；三个标记位置 $P_1,O,P_3$ 共线。}\label{mp3:fig:l3-e6-s}
+\end{figure}
+
+
+当 $a=2b$，$c=b$，两个正弦项相消，
+\[
+x_P=2b\cos\vartheta,\qquad y_P=0,
+\]
+\[
+\vct v_P=(-2b\Omega\sin\vartheta,0),\qquad
+\vct a_P=(-2b\Omega^2\cos\vartheta,0).
+\]
+图\ref{mp3:fig:l3-e6-s}中，每一构形都有 $CP$ 的竖直分量恰好抵消 $OC$ 的竖直分量。点 $P$ 沿直径作简谐运动，运动区间为 $[-2b,2b]$。除两端转向点外，轨迹曲率为零；转向点速度为零，式\eqref{mp3:eq:l3-vacurv}中的速度归一化在该瞬间失去定义。
+
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+瞬心到各点的距离乘同一角速度，给出速率。刚体趋于纯平移时，有限点的速度方向彼此趋同。固定两条不平行速度线时，瞬心离速度较大点的距离较长；若一端材料点的速度恰为零且有非零角速度，瞬心便落在这个材料点上。
+\end{limitcheck}
+\begin{olympiadext}
+杆的两端坐标为 $(a,0),(0,b)$，端点分别在水平、竖直槽中滑动。若第一端向右速率 $u$，求瞬心与第二端速度。（提示：两条速度垂线交于 $(a,b)$，再由两臂长度比读出速率比，在瞬心两侧画出垂直于半径的速度箭头，见图~\ref{edition:variant:6-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.8,0)node[right]{$x$};\draw[axis](0,0)--(0,1.9)node[above]{$y$};\draw[physMain](2.1,0)--(0,1.3);\draw[auxLine](2.1,0)--(2.1,1.3)--(0,1.3);\fill(2.1,1.3)circle(1.8pt)node[right]{$P$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{空间运动}
+\label{edition:sec:6-3}
+\begin{problem}
+空间螺旋线上，哪些变化来自速度的转向，哪些来自上升？
+\end{problem}
+\begin{solution}[推导]
+空间转动的各轴一般不在同一平面内。转轴、角速度和位置用矢量统一表示，再由投影得到题目要求的运动分量。
+
+\subsection{柱坐标与随位置转动的基矢}
+空间点用柱坐标 $(r,\varphi,z)$ 表示，位置矢量为
+$\vct r=r\vct e_r+z\vct e_z$。其中 $\vct e_z$ 固定，
+$\dot{\vct e}_r=\dot\varphi\vct e_\varphi$、
+$\dot{\vct e}_\varphi=-\dot\varphi\vct e_r$。对位置逐项求导得到速度，再对速度中的三项分别求导：
+\[
+\begin{aligned}
+\frac{\dd}{\dd t}(\dot r\vct e_r)
+&=\ddot r\vct e_r+\dot r\dot\varphi\vct e_\varphi,\\
+\frac{\dd}{\dd t}(r\dot\varphi\vct e_\varphi)
+&=(\dot r\dot\varphi+r\ddot\varphi)\vct e_\varphi
+-r\dot\varphi^2\vct e_r,\\
+\frac{\dd}{\dd t}(\dot z\vct e_z)&=\ddot z\vct e_z.
+\end{aligned}
+\]
+合并相同方向的项，
+\begin{align}
+\vct v&=\dot r\vct e_r+r\dot\varphi\vct e_\varphi+\dot z\vct e_z,\label{mp3:eq:l3-cyl-v}\\
+\vct a&=(\ddot r-r\dot\varphi^2)\vct e_r
++(r\ddot\varphi+2\dot r\dot\varphi)\vct e_\varphi+\ddot z\vct e_z.\label{mp3:eq:l3-cyl-a}
+\end{align}
+图\ref{mp3:fig:l3-cylinder}中 $\vct e_r,\vct e_\varphi$ 位于经过 $P$ 的水平面内。$-\!r\dot\varphi^2\vct e_r$ 指向竖直轴，不一定指向三维曲线的曲率中心。若 $\dot z$ 或 $\dot r$ 不为零，还须对完整的 $\vct v,\vct a$ 作自然分解。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\begin{scope}[x={(.95cm,-.2cm)},y={(.25cm,.65cm)},z={(0cm,1cm)}]
+\draw[axis](0,0,0)--(3.6,0,0)node[right]{$x$};
+\draw[axis](0,0,0)--(0,3,0)node[right]{$y$};
+\draw[axis](0,0,0)--(0,0,3.3)node[above]{$z$};
+\coordinate(H)at(2,1.4,0);\coordinate(P)at(2,1.4,2.1);
+\draw[guide](0,0,0)--(H)--(P)--(0,0,2.1);
+\draw[physMain,thick](0,0,0)--(P);
+\fill(H)circle(1.3pt)node[below]{$H$};\fill(P)circle(1.5pt)node[below right]{$P$};
+\draw[axis](P)--++(.819,.573,0)node[right]{$\vct e_r$};
+\draw[axis](P)--++(-.573,.819,0)node[above left]{$\vct e_\varphi$};
+\draw[axis](P)--++(0,0,1)node[above]{$\vct e_z$};
+\node[above]at(1.3,.91,0){$r$};\node[left]at(0,0,2.1){$z$};
+\draw[physMain,domain=0:35,samples=100]plot({.7*cos(\x)},{.7*sin(\x)},0);
+\node at(1,.25,0){$\varphi$};\node[below left]at(0,0,0){$O$};
+\end{scope}
+\end{tikzpicture}
+\caption{柱坐标的投影关系。三维图采用固定斜投影；标出的三个基矢在实际空间中互相垂直且均为单位向量。}\label{mp3:fig:l3-cylinder}
+\end{figure}
+
+
+\subsection{球坐标的速度与加速度}
+\textbf{以下以 $r$ 表示到原点的距离，$\theta$ 为从 $+z$ 轴量起的极角，$\varphi$ 为方位角}。它与柱坐标的径向距离不同，使用时由上下文区分。球坐标基矢为
+\begin{align*}
+\vct e_r&=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta),\\
+\vct e_\theta&=(\cos\theta\cos\varphi,\cos\theta\sin\varphi,-\sin\theta),\\
+\vct e_\varphi&=(-\sin\varphi,\cos\varphi,0).
+\end{align*}
+对这些笛卡尔分量求导，得到
+\begin{align*}
+\dot{\vct e}_r&=\dot\theta\vct e_\theta+\dot\varphi\sin\theta\vct e_\varphi,\\
+\dot{\vct e}_\theta&=-\dot\theta\vct e_r+\dot\varphi\cos\theta\vct e_\varphi,\\
+\dot{\vct e}_\varphi&=-\dot\varphi(\sin\theta\vct e_r+\cos\theta\vct e_\theta).
+\end{align*}
+由 $\vct r=r\vct e_r$，
+\[
+\vct v=\dot r\vct e_r+r\dot\theta\vct e_\theta
++r\sin\theta\dot\varphi\vct e_\varphi.
+\]
+再求导时，三个标量系数和三根基矢都随时间变化。分别展开为
+\[
+\begin{aligned}
+\frac{\dd}{\dd t}(\dot r\vct e_r)
+&=\ddot r\vct e_r+\dot r\dot\theta\vct e_\theta
++\dot r\sin\theta\dot\varphi\vct e_\varphi,\\
+\frac{\dd}{\dd t}(r\dot\theta\vct e_\theta)
+&=(\dot r\dot\theta+r\ddot\theta)\vct e_\theta
+-r\dot\theta^2\vct e_r
++r\dot\theta\cos\theta\dot\varphi\vct e_\varphi,\\
+\frac{\dd}{\dd t}(r\sin\theta\dot\varphi\vct e_\varphi)
+&=(\dot r\sin\theta\dot\varphi+r\cos\theta\dot\theta\dot\varphi
++r\sin\theta\ddot\varphi)\vct e_\varphi\\
+&\quad-r\sin\theta\dot\varphi^2
+(\sin\theta\vct e_r+\cos\theta\vct e_\theta).
+\end{aligned}
+\]
+按三基矢归并，
+\begin{align}
+a_r&=\ddot r-r\dot\theta^2-r\sin^2\theta\dot\varphi^2,\nonumber\\
+a_\theta&=r\ddot\theta+2\dot r\dot\theta
+-r\sin\theta\cos\theta\dot\varphi^2,\label{mp3:eq:l3-spherical-a}\\
+a_\varphi&=r\sin\theta\ddot\varphi
++2\dot r\sin\theta\dot\varphi
++2r\cos\theta\dot\theta\dot\varphi.\nonumber
+\end{align}
+球面上的运动虽有 $r=\text{常量}$，仍有两个角变量。沿纬线绕行时，法向加速度由 $a_r$ 与 $a_\theta$ 两个分量合成。在两极 $\sin\theta=0$ 处方位角失去唯一性，应回到笛卡尔坐标或换一个局部坐标图。
+
+\subsection{空间曲线的自然标架}
+式\eqref{mp3:eq:l3-curv}与\eqref{mp3:eq:l3-natural-a}在三维中仍成立。在 $\kappa\ne0$ 处定义副法向量
+$\vct e_b=\vct e_t\times\vct e_n$。副法线表示局部密切平面的法向，其转动用挠率 $\tau$ 描述：
+\[
+\frac{\dd\vct e_b}{\dd s}=-\tau\vct e_n.
+\]
+由单位长度可知 $\vct e_n\cdot\vct e_{n,s}=0$。再分别对 $\vct e_t\cdot\vct e_n=0$、$\vct e_b\cdot\vct e_n=0$ 求导，
+\[
+\vct e_t\cdot\vct e_{n,s}=-\vct e_{t,s}\cdot\vct e_n=-\kappa,
+\qquad
+\vct e_b\cdot\vct e_{n,s}=-\vct e_{b,s}\cdot\vct e_n=\tau.
+\]
+这确定了 $\vct e_{n,s}$ 的三个分量，故全部导数为
+\[
+\frac{\dd\vct e_t}{\dd s}=\kappa\vct e_n,\quad
+\frac{\dd\vct e_n}{\dd s}=-\kappa\vct e_t+\tau\vct e_b,\quad
+\frac{\dd\vct e_b}{\dd s}=-\tau\vct e_n.
+\]
+设 $\vct j=\dot{\vct a}$ 为加速度的时间导数。对 $\vct a=\dot v\vct e_t+v^2\kappa\vct e_n$ 求导，
+\[
+\begin{aligned}
+\vct j={}&\ddot v\vct e_t+\dot v(v\kappa\vct e_n)
++(2v\dot v\kappa+v^2\dot\kappa)\vct e_n\\
+&+v^2\kappa\,v(-\kappa\vct e_t+\tau\vct e_b).
+\end{aligned}
+\]
+合并得到
+\[
+\vct j=(\ddot v-v^3\kappa^2)\vct e_t
++(3v\dot v\kappa+v^2\dot\kappa)\vct e_n
++v^3\kappa\tau\vct e_b.
+\]
+由于 $\vct v\times\vct a=v^3\kappa\vct e_b$，上式给出
+\[
+(\vct v\times\vct a)\cdot\vct j=v^6\kappa^2\tau,
+\qquad |\vct v\times\vct a|^2=v^6\kappa^2.
+\]
+因此在 $v>0,\kappa>0$ 时，
+\begin{equation}\label{mp3:eq:l3-torsion}
+\tau=\frac{(\vct v\times\vct a)\cdot\vct j}{|\vct v\times\vct a|^2}.
+\end{equation}
+加速度本身没有副法向分量，三维扭转首先出现在 $\vct j$ 中。在一个连通的正则区间内，若 $\kappa>0$ 且 $\tau$ 恒为零，副法向量固定，轨迹就在一个固定平面内。平面内曲率恒定的正则曲线是圆弧；空间中还要考察挠率，圆柱螺线同时具有恒定的非零曲率与挠率。
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[匀速圆柱螺线]\label{mp3:example:l3-e7}\hypertarget{edq-77}{}
+
+质点满足 $x=a\cos\Omega t,\ y=a\sin\Omega t,\ z=h\Omega t$，其中 $a,h,\Omega>0$，见图\ref{mp3:fig:l3-e7-q}。求速率、加速度、曲率半径与挠率；写出自然标架，并说明曲率圆心在什么位置。
+
+\end{example}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\begin{scope}[x={(.85cm,-.25cm)},y={(.55cm,.3cm)},z={(0cm,.65cm)}]
+\draw[axis](0,0,0)--(2.2,0,0)node[below right]{$x$};
+\draw[axis](0,0,0)--(0,2.1,0)node[right]{$y$};
+\draw[axis](0,0,0)--(0,0,5.7)node[above]{$z$};
+\draw[curve,domain=0:660,samples=220]plot({1.3*cos(\x)},{1.3*sin(\x)},{.007*\x});
+\draw[guide,domain=0:360,samples=100]plot({1.3*cos(\x)},{1.3*sin(\x)},0);
+\draw[guide](1.3,0,0)--(1.3,0,2.52);
+\draw[guide](1.3,0,0)--(2.25,0,0);
+\draw[guide](1.3,0,2.52)--(2.25,0,2.52);
+\fill(1.3,0,0)circle(1.2pt);\fill(1.3,0,2.52)circle(1.2pt);
+\draw[|-|](2.25,0,0)--(2.25,0,2.52)node[midway,right]{$2\pi h$};
+\node[below]at(.65,0,0){$a$};\draw[guide](0,0,0)--(1.3,0,0);
+\end{scope}
+\node at(5.1,2.7){$r=a$};
+\node at(5.1,1.7){$z=h\varphi$};
+
+\end{tikzpicture}
+\caption{每绕一周上升 $2\pi h$。图中的虚线圆是水平投影。}\label{mp3:fig:l3-e7-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-77}{}
+令 $L=\sqrt{a^2+h^2}$，$\varphi=\Omega t$。柱坐标公式给出
+\[
+\vct v=\Omega(a\vct e_\varphi+h\vct e_z),\qquad
+\vct a=-a\Omega^2\vct e_r.
+\]
+速率 $v=\Omega L$ 恒定，故切向加速度为零，主法线为 $-\vct e_r$。于是
+\[
+\rho=\frac{v^2}{a\Omega^2}=\frac{a^2+h^2}{a},\qquad
+\vct e_t=\frac{a\vct e_\varphi+h\vct e_z}{L},\quad
+\vct e_n=-\vct e_r.
+\]
+由右手叉积关系，
+\[
+\vct e_b=\frac{a\vct e_z-h\vct e_\varphi}{L}.
+\]
+图\ref{mp3:fig:l3-e7-s}左图把这三个方向移至相同的水平位置比较，切向量沿螺线上升，副法线则有与方位运动反向的分量。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\begin{scope}[x={(.9cm,-.25cm)},y={(.6cm,.35cm)},z={(0cm,1cm)}]
+\coordinate(P)at(1.5,0,0);
+\fill(P)circle(1.5pt)node[below right]{$P$};
+\draw[axis](P)--++(0,.8,.6)node[above]{$\vct e_t$};
+\draw[axis](P)--++(-1,0,0)node[left]{$\vct e_n$};
+\draw[axis](P)--++(0,-.6,.8)node[left]{$\vct e_b$};
+\end{scope}
+\begin{scope}[shift={(5,0)}]
+\draw[guide](-1.4,0)--(2.3,0);
+\fill(1.7,0)circle(1.5pt)node[above]{$P$};
+\fill(0,0)circle(1.5pt)node[above]{$H$};
+\fill(-.95625,0)circle(1.5pt)node[above]{$K$};
+\draw[|-|](0,-.55)--(1.7,-.55)node[midway,fill=white]{$a$};
+\draw[|-|](-.95625,-1.1)--(1.7,-1.1)node[midway,fill=white]{$\rho=(a^2+h^2)/a$};
+\draw[guide](0,-.25)--(0,1.3)node[above]{竖直轴};
+\end{scope}
+
+\end{tikzpicture}
+\caption{左图取 $h/a=3/4$ 表示自然标架，三根基矢实际等长；右图在同一水平面内确定曲率中心 $K$。}\label{mp3:fig:l3-e7-s}
+\end{figure}
+
+
+因为 $\dd\vct e_\varphi/\dd\varphi=-\vct e_r$ 且 $\dd s/\dd\varphi=L$，
+\[
+\frac{\dd\vct e_b}{\dd s}
+=\frac{h}{L^2}\vct e_r=-\frac{h}{L^2}\vct e_n,
+\qquad
+\tau=\frac{h}{a^2+h^2}.
+\]
+曲率中心为 $K=P-\rho\vct e_r$。在 $P$ 所在水平面内，
+\[
+\vct r_K=-\frac{h^2}{a}\vct e_r+z\vct e_z.
+\]
+图中 $PK$ 穿过竖直轴上的 $H$ 后，再延长 $h^2/a$ 到达曲率中心 $K$。仅当 $h=0$ 时，螺线退化成水平圆，才有 $K=H$、$\tau=0$。
+
+\end{solution}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[圆锥内表面的圆周运动与小扰动]\label{mp3:example:l3-e8}\hypertarget{edq-78}{}
+
+光滑固定圆锥的轴竖直，顶点为原点，半顶角为 $\beta$，$0<\beta<\pi/2$，内表面向上张开。质量 $m$ 的小珠沿内表面运动。\textbf{用从顶点沿母线量起的距离 $s$ 与方位角 $\varphi$ 描述位置，见图\ref{mp3:fig:l3-e8-q}}。求高度固定的水平圆周运动条件及支持力；在保持竖直角动量不变的小扰动下，求 $s$ 的小振动频率。
+
+\end{example}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[axis](0,-.2)--(0,3.8)node[above]{$z$};
+\draw[curve](0,0)--(-2.1,3.2);\draw[curve](0,0)--(2.1,3.2);
+\draw[guide](0,2.2)ellipse(1.444 and .3);
+\coordinate(P)at(1.444,2.2);\fill(P)circle(2pt)node[right]{$P$};
+\draw[physMain,thick](0,0)--(P);\node[right]at(.72,1.1){$s$};
+\node[below]at(0,0){$O$};\draw[physMain](0,.7)arc(90:56.72:.7);
+\node at(.25,.9){$\beta$};
+\draw[guide](P)--(1.444,2.85);
+\draw[|-|](0,2.85)--(1.444,2.85)node[midway,fill=white]{$s\sin\beta$};
+\node at(4,2.9){$z=s\cos\beta$};
+
+\end{tikzpicture}
+\caption{圆锥的子午截面与一条水平圆轨道。虚线椭圆表示空间水平圆的投影。}\label{mp3:fig:l3-e8-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-78}{}
+在柱坐标中 $r=s\sin\beta,z=s\cos\beta$。沿母线向上的单位向量与指向内侧的单位法向量为
+\[
+\vct e_s=\sin\beta\vct e_r+\cos\beta\vct e_z,\qquad
+\vct n=-\cos\beta\vct e_r+\sin\beta\vct e_z.
+\]
+将式\eqref{mp3:eq:l3-cyl-a}投影到这两个方向和 $\vct e_\varphi$，分别得到
+\begin{align*}
+m(\ddot s-s\sin^2\beta\dot\varphi^2)&=-mg\cos\beta,\\
+m\sin\beta(s\ddot\varphi+2\dot s\dot\varphi)&=0,\\
+N-mg\sin\beta&=ms\sin\beta\cos\beta\dot\varphi^2.
+\end{align*}
+第二式乘以 $s\sin\beta$ 后可写成乘积的导数：
+\[
+\frac{\dd}{\dd t}(ms^2\sin^2\beta\dot\varphi)
+=m\sin^2\beta(2s\dot s\dot\varphi+s^2\ddot\varphi)=0.
+\]
+因此 $\ell=ms^2\sin^2\beta\dot\varphi$ 为常量，即竖直轴角动量守恒。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[curve](0,0)--(2,3);
+\coordinate(P)at(1.3,1.95);\fill(P)circle(2pt)node[right]{$P$};
+\draw[axis](P)--(.2,2.683)node[above left]{$N_0\vct n$};
+\draw[axis](P)--(1.3,1.217)node[below]{$mg$};
+\draw[axis,thick](P)--(.2,1.95)node[left]{$m v_0^2/r_0$};
+\draw[guide](.2,2.683)--(.2,1.95);
+\node at(4.5,2.8){$\vct e_s=(\sin\beta,\cos\beta)$};
+\node at(4.5,1.8){$\vct n=(-\cos\beta,\sin\beta)$};
+\draw[axis](3.1,.2)--(6,.2)node[right]{$\eta$};
+\draw[axis](4.5,-.6)--(4.5,1.05)node[above]{$\ddot\eta$};
+\draw[curve](3.5,.9)--(5.5,-.5);
+
+\end{tikzpicture}
+\caption{圆周运动中的受力方向，以及扰动加速度与位移 $\eta$ 的反向关系。左图的两力合成为水平向心合力。}\label{mp3:fig:l3-e8-s}
+\end{figure}
+
+
+对 $s=s_0$ 的水平圆周，设角速度为 $\Omega_0$。第一式给出
+\[
+s_0\sin^2\beta\,\Omega_0^2=g\cos\beta.
+\]
+轨道半径 $r_0=s_0\sin\beta$，高度 $z_0=s_0\cos\beta$，故
+\[
+v_0^2=g r_0\cot\beta=g z_0,\qquad N_0=\frac{mg}{\sin\beta}.
+\]
+图\ref{mp3:fig:l3-e8-s}中，$N_0$ 的竖直分量平衡重力，水平分量提供向心加速度。
+
+扰动后$\ell$守恒，角速度随$s$变化。将其消去，
+\[
+\ddot s=\frac{\ell^2}{m^2s^3\sin^2\beta}-g\cos\beta.
+\]
+令 $s=s_0+\eta$，$|\eta|\ll s_0$。圆周条件给出$\ell^2/(m^2s_0^3\sin^2\beta)=g\cos\beta$，所以
+\[
+\ddot\eta=g\cos\beta\left[\left(1+\frac\eta{s_0}\right)^{-3}-1\right]
+=-\frac{3g\cos\beta}{s_0}\eta
++O\!\left(\frac{g\eta^2}{s_0^2}\right).
+\]
+保留一阶项，得到
+\[
+\ddot\eta=-\frac{3g\cos\beta}{s_0}\eta,\qquad
+\omega_s=\sqrt{\frac{3g\cos\beta}{s_0}}
+=\sqrt3\,\Omega_0\sin\beta.
+\]
+频率为实数，表明该圆轨道对这种子午方向的小扰动稳定。一般运动中
+$N=m[g\sin\beta+s\sin\beta\cos\beta\,\dot\varphi^2]>0$，
+与内表面的单侧接触相容。
+
+\end{solution}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[绕竖直直径转动的光滑圆环]\label{mp3:example:l3-e9}\hypertarget{edq-79}{}
+
+半径为 $a$ 的光滑圆环绕其竖直直径以恒定角速度 $\Omega$ 转动。\textbf{质量 $m$ 的小珠穿在环上，先在右半环用从最低点量起的角度 $\theta$ 描述位置，$0\le\theta\le\pi$，左半环由对称关系补出，见图\ref{mp3:fig:l3-e9-q}}。求 $\theta$ 的运动方程、相对平衡位置及其稳定性，并求圆环约束力的两个分量。
+
+\end{example}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[axis](0,-2)--(0,2.4)node[above]{$z$};
+\draw[curve](0,0)circle(1.6);\draw[guide](0,0)--(0,-1.6);
+\coordinate(P)at({1.6*sin(55)},{-1.6*cos(55)});
+\draw[physMain,thick](0,0)--(P);\fill(P)circle(2pt)node[right]{$P$};
+\fill(0,0)circle(1.4pt)node[left]{$O$};
+\draw[physMain](0,-.55)arc(-90:-35:.55);\node at(.3,-.72){$\theta$};
+\draw[axis,thick](.7,1.85)--(.7,2.65)node[right]{$\vct\Omega=\Omega\vct e_z$};
+\node at(4,1){$r=a\sin\theta$};
+\node at(4,0){$z=-a\cos\theta$};
+
+\end{tikzpicture}
+\caption{圆环在当前时刻的子午截面。$\vct\Omega$ 沿 $+z$；转向由右手定则确定。}\label{mp3:fig:l3-e9-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-79}{}
+在右半环，柱坐标为 $r=a\sin\theta,\ z=-a\cos\theta,\ \varphi=\Omega t$。对应加速度分量为
+\begin{align*}
+a_r&=a(\cos\theta\,\ddot\theta-\sin\theta\,\dot\theta^2-\Omega^2\sin\theta),\\
+a_\varphi&=2a\Omega\cos\theta\,\dot\theta,\\
+a_z&=a(\sin\theta\,\ddot\theta+\cos\theta\,\dot\theta^2).
+\end{align*}
+图\ref{mp3:fig:l3-e9-s}左图的环切向量为
+$\vct e_\theta=\cos\theta\vct e_r+\sin\theta\vct e_z$。
+圆环约束力在该方向分量为零，重力分量为 $-mg\sin\theta$，故
+\[
+a(\ddot\theta-\Omega^2\sin\theta\cos\theta)=-g\sin\theta,
+\qquad
+\ddot\theta=\sin\theta\left(\Omega^2\cos\theta-\frac ga\right).
+\]
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[curve](0,0)circle(1.5);
+\coordinate(P)at({1.5*sin(55)},{-1.5*cos(55)});
+\fill(P)circle(1.5pt)node[right]{$P$};
+\draw[axis](P)--++({.9*cos(55)},{.9*sin(55)})node[above right]{$\vct e_\theta$};
+\draw[axis](P)--++({-.9*sin(55)},{.9*cos(55)})node[above left]{$\vct n$};
+\draw[axis](P)--++(0,-1)node[below]{$mg$};
+\draw[fill=white](-1,-1.6)circle(.11);\draw[physMain](-1.06,-1.66)--(-.94,-1.54);\draw[physMain](-1.06,-1.54)--(-.94,-1.66);
+\node[left]at(-1.2,-1.6){$\vct e_\varphi$};
+\begin{scope}[shift={(5.4,0)}]
+\draw[axis](-.2,-2)--(3,-2)node[right]{$\Omega/\sqrt{g/a}$};
+\draw[axis](0,-2.2)--(0,1.9)node[above]{$\theta_\ast$};
+\draw[curve](0,0)--(1,0);\draw[guide](1,0)--(2.7,0);\node[left]at(0,0){$0$};
+\draw[curve,domain=1:2.7,samples=100]plot(\x,{acos(1/(\x*\x))*pi/180});
+\draw[curve,domain=1:2.7,samples=100]plot(\x,{-acos(1/(\x*\x))*pi/180});
+\draw[guide](1,-2)--(1,0);\node[below]at(1,-2){$1$};
+\node at(2.15,1.8){稳定分支};
+\node at(1.7,-2.75){完整环取有向角};
+\end{scope}
+
+\end{tikzpicture}
+\caption{左图的 $\vct e_\varphi$ 指向纸面内；右图用有向角表示两个对称的非零平衡，实线稳定、虚线不稳定。}\label{mp3:fig:l3-e9-s}
+\end{figure}
+
+
+相对平衡满足 $\dot\theta=\ddot\theta=0$。最低点 $\theta=0$ 与最高点 $\theta=\pi$ 始终存在；当 $\Omega^2>g/a$ 时，还存在
+\[
+\theta_0=\arccos\frac{g}{a\Omega^2}.
+\]
+在完整圆环上它对应竖直轴两侧对称的两个位置。将运动方程右端记作 $f(\theta)$，用乘积法则求导，
+\[
+f'(\theta)=\cos\theta\left(\Omega^2\cos\theta-\frac ga\right)
+-\Omega^2\sin^2\theta.
+\]
+平衡附近有 $\ddot\eta=f'(\theta_\ast)\eta$。最低点 $f'(0)=\Omega^2-g/a$，所以 $\Omega^2<g/a$ 时稳定，$\Omega^2>g/a$ 时不稳定；最高点 $f'(\pi)=\Omega^2+g/a>0$，始终不稳定。
+
+非零平衡处 $f'(\theta_0)=-\Omega^2\sin^2\theta_0$，故稳定，小振动频率为 $|\Omega|\sin\theta_0$。临界转速 $\Omega^2=g/a$ 时，最低点的线性恢复项为零，但
+$\ddot\theta=-\Omega^2\theta^3/2+O(\theta^5)$。要判断这一临界情形的稳定性，将运动方程乘以 $ma^2\dot\theta$，左边为 $\dd(ma^2\dot\theta^2/2)/\dd t$。右边将 $\dot\theta\dd t$ 换成 $\dd\theta$，积分得
+\[
+\begin{aligned}
+\frac{ma^2}{2}[\dot\theta^2(t)-\dot\theta^2(0)]
+&=\int_{\theta(0)}^{\theta(t)}
+(ma^2\Omega^2\sin u\cos u-mga\sin u)\dd u\\
+&=\left[\frac{ma^2\Omega^2}{2}\sin^2u+mga\cos u\right]_{\theta(0)}^{\theta(t)}.
+\end{aligned}
+\]
+移项后，守恒量为 $ma^2\dot\theta^2/2+U_{\rm eff}(\theta)$，其中
+\[
+U_{\rm eff}=-mga\cos\theta-\frac12ma^2\Omega^2\sin^2\theta.
+\]
+在$g=a\Omega^2$时，
+\[
+U_{\rm eff}(\theta)-U_{\rm eff}(0)
+=\frac12ma^2\Omega^2(1-\cos\theta)^2
+=\frac18ma^2\Omega^2\theta^4+O(\theta^6)>0
+\]
+对充分小的非零$\theta$成立。因此最低点仍稳定，恢复力从三次项开始，振动频率随振幅趋零而趋零。
+
+环的两个法向方向可取指向环心的
+$\vct n=-\sin\theta\vct e_r+\cos\theta\vct e_z$
+以及垂直环面的 $\vct e_\varphi$。约束力写为 $R_n\vct n+R_\varphi\vct e_\varphi$，投影得
+\[
+R_n=m[a\dot\theta^2+a\Omega^2\sin^2\theta+g\cos\theta],
+\quad R_\varphi=2ma\Omega\cos\theta\,\dot\theta.
+\]
+这里圆珠穿在细环上，可由环的不同侧面受力，$R_n$ 是带符号的分量。非平衡运动中的 $R_\varphi$ 使小珠随环面转向，须与子午截面内的 $R_n$ 一同保留。
+
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+匀速圆周部分的向心加速度为 $R\Omega^2$。螺旋的轴向速度趋零时，曲率半径趋于圆半径。若圆周半径和角速度固定而逐渐增加轴向速度，每一圈沿轴推进的距离增大，轨迹越来越直；轴向速度虽然使总速率增加，向心加速度却仍由横向圆周运动单独决定。
+\end{limitcheck}
+\begin{olympiadext}
+取 $\boldsymbol r=(R\cos\Omega t,R\sin\Omega t,wt)$。求曲率半径，以及 $w=R\Omega$ 时它与 $R$ 的关系。（提示：速率恒定，全部加速度均为法向加速度，将速率平方写成圆周与轴向两部分的和，代入时留意比较的是曲率半径而非水平面的投影半径，见图~\ref{edition:variant:6-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$w/(R\Omega)$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$\rho/R$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((1+(0+(2-(0))*\x/4.4)*(0+(2-(0))*\x/4.4))-(0))/((5.5)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$2$};\node[left] at (0,2) {$5.5$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{动坐标与相对运动}
+\label{edition:sec:6-4}
+\begin{problem}
+观察原点本身有加速度时，相对加速度的转换式增加哪一项？
+\end{problem}
+\begin{solution}[推导]
+随机构运动的坐标系能简化相对轨迹，基矢的转动则增加速度和加速度项。这些项由基矢求导得到，再与地面系的实际运动对应。
+
+\subsection{矢量导数的转换}
+设动系原点为 $O(t)$，相对惯性系的角速度为 $\vct\Omega(t)$。动系基矢 $\vct e_i(t)$ 满足 $\dot{\vct e}_i=\vct\Omega\times\vct e_i$。对任意矢量 $\vct A=\sum_i A_i\vct e_i$，使用乘积法则，
+\[
+\left(\frac{\dd\vct A}{\dd t}\right)_{\!S}
+=\sum_i\dot A_i\vct e_i+\sum_iA_i(\vct\Omega\times\vct e_i)
+=\sum_i\dot A_i\vct e_i+\vct\Omega\times\vct A.
+\]
+将只对分量求导的第一项记为动系导数，便得到
+\begin{equation}\label{mp3:eq:l3-transport}
+\left(\frac{\dd\vct A}{\dd t}\right)_{\!S}
+=\left(\frac{\dd\vct A}{\dd t}\right)_{\!S'}
++\vct\Omega\times\vct A.
+\end{equation}
+右边第一个导数只对动系分量 $A_i$ 求导。两个导数的差来自基矢本身的转动。
+
+质点位置写为 $\vct r_P=\vct r_O+\vct\rho$，在式\eqref{mp3:eq:l3-transport}中先取 $\vct A=\vct\rho$，再按式\eqref{mp2:eq:l2-transport}前的乘积展开对速度求导，得到
+\begin{align}
+\vct v_P&=\vct v_O+\vct v_{\rm rel}+\vct\Omega\times\vct\rho,\label{mp3:eq:l3-transport-v}\\
+\vct a_P&=\vct a_O+\vct a_{\rm rel}
++2\vct\Omega\times\vct v_{\rm rel}
++\dot{\vct\Omega}\times\vct\rho
++\vct\Omega\times(\vct\Omega\times\vct\rho).\label{mp3:eq:l3-transport-a}
+\end{align}
+两个科里奥利项分别来自相对速度基矢的转动，以及牵连速度中 $\vct\rho$ 的变化，合为系数 $2$。若 $\vct\Omega$ 自身改变方向，$\dot{\vct\Omega}$ 也须按矢量求导。它在两系中的导数相同，因为二者的差为 $\vct\Omega\times\vct\Omega=0$。
+
+\subsection{在动系中列运动方程}
+将式\eqref{mp3:eq:l3-transport-a}代入惯性系中的 $m\vct a_P=\vct F$，并移项，可写为
+\begin{align}
+m\vct a_{\rm rel}={}&\vct F-m\vct a_O
+-2m\vct\Omega\times\vct v_{\rm rel}\nonumber\\
+&-m\dot{\vct\Omega}\times\vct\rho
+-m\vct\Omega\times(\vct\Omega\times\vct\rho).\label{mp3:eq:l3-moving-newton}
+\end{align}
+右端依次含平动惯性力、科里奥利力、欧拉惯性力和离心力。各项的方向由相应叉积确定。例如在水平面内，离心力沿径向向外，欧拉惯性力则与转动角加速度的切向作用相反。
+
+科里奥利力与 $\vct v_{\rm rel}$ 垂直，所以对相对运动不做功，但会改变相对轨迹的方向。离心力在固定转轴匀速转动时可写为势能 $-\tfrac12m|\vct\Omega\times\vct\rho|^2$ 的负梯度；若转速随时间改变，还须保留欧拉项对相对运动的作用。
+
+图\ref{mp3:fig:l3-moving}统一采用 $\vct\Omega=\Omega\vct k$ 向外、$\Omega>0$。相对速度沿 $+\vct e_r$ 时，运动学中的科里奥利加速度朝 $+\vct e_\varphi$，而移到动系方程右端的科里奥利力朝 $-\vct e_\varphi$。两者的符号用途不同。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.85]
+
+\foreach \drawshift in {0,5.5}{
+\begin{scope}[shift={(\drawshift,0)}]
+\draw[guide](0,0)--(3,0);\fill(0,0)circle(1.4pt)node[below]{$O$};
+\fill(2,0)circle(1.5pt)node[below]{$P$};
+\draw[axis](2,-.4)--(2.9,-.4)node[right]{$\vct v_{\rm rel}$};
+\end{scope}}
+\draw[axis,thick](2,0)--(.8,0)node[midway,above]{$-\Omega^2r\,\vct e_r$};
+\draw[axis](2,0)--(2,1.4)node[above]{$(2\Omega\dot r+\dot\Omega r)\vct e_\varphi$};
+\node at(1.5,-1){加速度中的项};
+\draw[axis,thick](7.5,0)--(8.7,0)node[above]{$m\Omega^2r\,\vct e_r$};
+\draw[axis](7.5,0)--(7.5,-1.4)node[below]{$-m(2\Omega\dot r+\dot\Omega r)\vct e_\varphi$};
+\node at(7,1.35){动系中的惯性力};
+
+\end{tikzpicture}
+\caption{左图把同向的两项切向加速度合画，右图是移项后的惯性力。取 \mbox{$\Omega>0$}，\mbox{$\dot\Omega>0$}，\mbox{$\dot r>0$}；下方的相对速度箭头经过平移。}\label{mp3:fig:l3-moving}
+\end{figure}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[匀速转动直槽中的自由滑珠]\label{mp3:example:l3-e10}\hypertarget{edq-80}{}
+
+水平面内一条光滑直槽绕端点 $O$ 以恒定角速度 $\Omega>0$ 转动，质量为 $m$ 的小珠可沿槽无摩擦滑动。小珠初始距 $O$ 为 $r_0$，相对槽静止，见图\ref{mp3:fig:l3-e10-q}。求 $r(t)$、槽对珠的横向力，以及维持转速的电机对小珠所做的功。
+
+\end{example}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[axis](-.3,0)--(4.5,0)node[right]{$x$};
+\draw[physMain,very thick](0,0)--(3.6,1.8);
+\draw[guide](0,0)--(3.6,0);
+\fill(0,0)circle(1.5pt)node[below]{$O$};
+\fill(2.3,1.15)circle(2.5pt)node[above]{$P$};
+\draw[|-|](.3,-.6)--(2.6,.55)node[midway,below]{$r$};
+\draw[physMain](.65,0)arc(0:26.565:.65);\node at(.95,.2){$\Omega t$};
+\draw[axis](1.4,.2)arc(8:80:1.42);\node at(1.7,1.8){$\Omega$};
+\node at(5,1.1){$\dot r(0)=0$};
+
+\end{tikzpicture}
+\caption{俯视水平转槽。重力与竖直支持力平衡，图中只讨论水平运动。}\label{mp3:fig:l3-e10-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-80}{}
+在惯性系中沿槽没有真实力，径向方程为
+$m(\ddot r-\Omega^2r)=0$。特征方程$\lambda^2-\Omega^2=0$有两根$\pm\Omega$，故$r=C_1\ee^{\Omega t}+C_2\ee^{-\Omega t}$。初值$r(0)=r_0,\dot r(0)=0$分别给出$C_1+C_2=r_0$、$\Omega(C_1-C_2)=0$，即$C_1=C_2=r_0/2$。因此
+\[
+r=r_0\cosh\Omega t,\qquad \dot r=r_0\Omega\sinh\Omega t.
+\]
+图\ref{mp3:fig:l3-e10-s}左图中，相对运动沿槽向外，槽壁需提供沿 $+\vct e_\varphi$ 的力，维持质点方位角速度与槽相同：
+\[
+N_\varphi=m a_\varphi=2m\Omega\dot r
+=2mr_0\Omega^2\sinh\Omega t.
+\]
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[physMain,thick](0,0)--(3.5,0);\fill(0,0)circle(1.4pt)node[below]{$O$};
+\fill(2,0)circle(2pt)node[below]{$P$};
+\draw[axis](2,0)--(2,1.3)node[above]{$N_\varphi$};
+\draw[axis,guide](2,0)--(2,-1.3)node[below]{$-2m\Omega\dot r\,\vct e_\varphi$};
+\draw[axis](2,-.35)--(3.3,-.35)node[right]{$\dot r$};
+\node at(1.5,2){动系受力};
+\begin{scope}[shift={(6.2,0)},scale=.55]
+\draw[axis](-.3,0)--(3.6,0)node[right]{$x/r_0$};
+\draw[axis](0,-.3)--(0,4.6)node[above]{$y/r_0$};
+\draw[curve,domain=0:1.5,samples=100]plot({cosh(\x)*cos(\x*180/pi)},{cosh(\x)*sin(\x*180/pi)});
+\fill(1,0)circle(1.5pt)node[below]{$P(0)$};
+\node at(3.2,3.6){$r=r_0\cosh\varphi$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{左图为随槽转动坐标系中的横向力平衡，虚线箭头是惯性力；右图画出 $0\le\Omega t\le1.5$ 的惯性系实际轨迹。}\label{mp3:fig:l3-e10-s}
+\end{figure}
+
+
+在动系中，离心力提供径向相对加速度，科里奥利力朝 $-\vct e_\varphi$，与槽壁力平衡。它们与惯性系中的两条分量方程给出相同结果。
+
+小珠对转轴的力矩为 $-rN_\varphi$，电机须补偿的力矩为 $rN_\varphi$。因此电机传给小珠的功率为
+\[
+\mathcal P=(rN_\varphi)\Omega
+=2m\Omega^2r\dot r.
+\]
+从 $r_0$ 积分到 $r$，
+\[
+W=\int_0^t2m\Omega^2r\dot r\dd t
+=2m\Omega^2\int_{r_0}^r\xi\dd\xi
+=2m\Omega^2\left[\frac{\xi^2}{2}\right]_{r_0}^r
+=m\Omega^2(r^2-r_0^2).
+\]
+惯性系中的动能是 $K=\tfrac12m(\dot r^2+\Omega^2r^2)$。由解得
+$\dot r^2=\Omega^2(r^2-r_0^2)$，故
+$K-K(0)=m\Omega^2(r^2-r_0^2)=W$。
+
+槽壁的接触力沿 $\vct e_\varphi$，小珠在惯性系中有同向速度分量 $\Omega r$，所以接触力的功率为 $N_\varphi\Omega r$。电机的功同时增加径向运动的动能与随槽转动的动能；沿槽光滑只保证相对滑动方向没有摩擦。
+
+\end{solution}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[旋转圆盘上释放的自由质点]\label{mp3:example:l3-e11}\hypertarget{edq-81}{}
+
+光滑水平圆盘以角速度 $\Omega>0$ 逆时针转动。质点最初固定在距轴 $R$ 处，$t=0$ 时解除固定，随后只受竖直力，在圆盘上自由滑动。初始动、静坐标轴重合，质点位于 $(R,0)$。求惯性系与圆盘系中的轨迹，见图\ref{mp3:fig:l3-e11-q}。若圆盘半径为 $L>R$，求质点首次到达盘缘的时刻。
+
+\end{example}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[curve](0,0)circle(1.9);\draw[axis](-2.3,0)--(2.6,0)node[right]{$x,x'$};
+\draw[axis](0,-2.3)--(0,2.6)node[above]{$y,y'$};
+\fill(0,0)circle(1.4pt)node[below left]{$O$};
+\fill(1.15,0)circle(2pt)node[below]{$P(0)$};
+\draw[axis](1.15,0)--(1.15,1.2)node[above]{$\Omega R$};
+\draw[|-|](0,-.45)--(1.15,-.45)node[midway,fill=white]{$R$};
+\draw[axis](0,1.3)arc(90:165:1.3);\node at(-1.6,1.05){$\Omega$};
+
+\end{tikzpicture}
+\caption{释放时质点保留切向速度 $\Omega R$，其相对圆盘的初速度为零。}\label{mp3:fig:l3-e11-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-81}{}
+释放后水平合力为零，初速度仍为释放前的切向速度 $\vct v(0)=(0,\Omega R)$。对零加速度积分，$\vct v(t)=\vct v(0)+\int_0^t\vct0\dd t=\vct v(0)$。再对常速度积分，
+\[
+\vct r(t)=(R,0)+\int_0^t(0,\Omega R)\dd t
+=(R,0)+(0,\Omega Rt).
+\]
+因此惯性系中
+\[
+x=R,\qquad y=\Omega Rt.
+\]
+令 $\tau=\Omega t$。圆盘系坐标由逆旋转得到，
+\[
+\begin{pmatrix}x'\\y'\end{pmatrix}
+=\begin{pmatrix}\cos\tau&\sin\tau\\-\sin\tau&\cos\tau\end{pmatrix}
+\begin{pmatrix}R\\R\tau\end{pmatrix},
+\]
+\[
+x'=R(\cos\tau+\tau\sin\tau),\qquad
+y'=R(-\sin\tau+\tau\cos\tau).
+\]
+图\ref{mp3:fig:l3-e11-s}分别用各自的固定坐标画轨迹。两幅图采用不同的坐标基准；右图的初始相对速度由随车坐标中的轨迹切线给出。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[axis](-.2,0)--(2.3,0)node[right]{$x/R$};
+\draw[axis](0,-.2)--(0,2.8)node[above]{$y/R$};
+\draw[curve](1,0)--(1,2.4);\fill(1,0)circle(1.5pt)node[below]{$P_0$};
+\draw[axis](1,.9)--(1,1.6); \node[right]at(1,2.1){惯性系};
+\begin{scope}[shift={(5.2,1.5)}]
+\draw[axis](-.2,0)--(3.1,0)node[right]{$x'/R$};
+\draw[axis](0,-2.5)--(0,1)node[above]{$y'/R$};
+\draw[curve,domain=0:1.8,samples=100]plot({cos(\x*180/pi)+\x*sin(\x*180/pi)},{-sin(\x*180/pi)+\x*cos(\x*180/pi)});
+\fill(1,0)circle(1.5pt)node[above]{$P_0$};
+\fill({cos(1.8*180/pi)+1.8*sin(1.8*180/pi)},{-sin(1.8*180/pi)+1.8*cos(1.8*180/pi)})circle(1.5pt)node[below]{后续位置};
+\node at(1.7,.7){圆盘系};
+\end{scope}
+
+\end{tikzpicture}
+\caption{同一次自由运动在两系中的表示。右图仅取 $0\le\tau\le1.8$，从 $P_0$ 开始向外并向顺时针一侧弯曲。}\label{mp3:fig:l3-e11-s}
+\end{figure}
+
+
+对 $\tau\ll1$ 展开，
+\[
+x'=R\left(1+\frac{\tau^2}{2}+O(\tau^4)\right),\qquad
+y'=-\frac R3\tau^3+O(\tau^5).
+\]
+因此相对速度初始为零，相对加速度初始沿径向向外；顺时针弯曲在随后出现。动系方程为
+\[
+\ddot x'=2\Omega\dot y'+\Omega^2x',\qquad
+\ddot y'=-2\Omega\dot x'+\Omega^2y',
+\]
+初值代入也得到 $\ddot x'(0)=\Omega^2R,\ddot y'(0)=0$。科里奥利力在释放瞬间为零；随着向外的相对速度建立，它才逐渐使轨迹向顺时针一侧弯曲。
+
+到轴的距离不受坐标旋转影响，
+\[
+r=\sqrt{x^2+y^2}=R\sqrt{1+\Omega^2t^2}.
+\]
+所以首次到达盘缘的时间为
+\[
+t_{\rm edge}=\frac1\Omega\sqrt{\frac{L^2}{R^2}-1}.
+\]
+以上解仅描述到达盘缘前质点仍由盘面竖直支持的阶段。
+
+\end{solution}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[角加速圆盘上的摩擦极限]\label{mp3:example:l3-e12}\hypertarget{edq-82}{}
+
+水平圆盘从静止开始以恒定角加速度 $\alpha>0$ 转动。质量为 $m$ 的小块放在距轴 $r>0$ 处，静摩擦因数为 $\mu_s$，动摩擦因数为 $\mu_k<\mu_s$。见图\ref{mp3:fig:l3-e12-q}。求小块随盘静止的条件、首次滑动时刻，并确定刚开始滑动时的相对加速度方向。
+
+\end{example}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[curve](0,0)circle(1.9);\draw[guide](0,0)--(1.3,0);
+\fill(0,0)circle(1.5pt)node[below]{$O$};
+\draw[fill=white](1.1,-.18)rectangle(1.5,.18);\node[below]at(1.3,-.25){$P$};
+\draw[|-|](0,-.65)--(1.3,-.65)node[midway,fill=white]{$r$};
+\draw[axis](0,1.3)arc(90:175:1.3);\node at(-2.15,1.3){$\alpha$};
+\node at(3.6,1){$\Omega(t)=\alpha t$};
+\node at(3.6,0){$\mu_k<\mu_s$};
+
+\end{tikzpicture}
+\caption{俯视圆盘。开始转动后，静摩擦同时提供切向与径向加速度。}\label{mp3:fig:l3-e12-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-82}{}
+若小块相对圆盘静止，惯性系中的加速度为
+\[
+\vct a=-r\Omega^2\vct e_r+r\alpha\vct e_\varphi.
+\]
+竖直支持力为 $mg$，水平静摩擦力须等于 $m\vct a$。图\ref{mp3:fig:l3-e12-s}左图将两项按正交方向合成，所以不滑动的充要条件为
+\[
+mr\sqrt{\Omega^4+\alpha^2}\le\mu_smg.
+\]
+若 $r\alpha>\mu_sg$，在启动时静摩擦就不足，小块立即滑动。若 $r\alpha=\mu_sg$，启动时恰达极限，任意 $t>0$ 所需摩擦都会超过极限，首次滑动仍取 $t_\ast=0$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\fill(0,0)circle(1.5pt)node[below right]{$P$};
+\draw[axis](0,0)--(-1.5,0)node[below]{$mr\Omega^2$};
+\draw[axis](0,0)--(0,1)node[right]{$mr\alpha$};
+\draw[axis,thick](0,0)--(-1.5,1)node[above left]{$\vct f_s$};
+\draw[guide](-1.5,0)--(-1.5,1)--(0,1);
+\begin{scope}[shift={(5.4,0)}]
+\fill(0,0)circle(1.5pt)node[above left]{$P$};
+\draw[axis](0,0)--(1.5,0)node[above]{$m r\Omega_\ast^2$};
+\draw[axis](0,0)--(0,-1)node[left]{$m r\alpha$};
+\draw[axis,thick](0,0)--(1.5,-1)node[right]{$\vct d$};
+\draw[axis](0,0)--(-.85,.567)node[left]{$\vct f_k$};
+\draw[guide](1.5,0)--(1.5,-1)--(0,-1);
+\end{scope}
+
+\end{tikzpicture}
+\caption{左图为随盘运动所需的真实静摩擦力；右图为起滑瞬间两项惯性力的合方向及反向动摩擦。箭头长度只示意分量关系。}\label{mp3:fig:l3-e12-s}
+\end{figure}
+
+
+若 $r\alpha<\mu_sg$，由 $\Omega=\alpha t$，
+\[
+t_\ast=\frac1\alpha
+\left[\left(\frac{\mu_sg}{r}\right)^2-\alpha^2\right]^{1/4}.
+\]
+设刚开始滑动时的转速为 $\Omega_\ast$。相对速度尚为零，科里奥利项为零；离心与欧拉惯性力的合方向为
+\[
+\vct d=\frac{\Omega_\ast^2\vct e_r-\alpha\vct e_\varphi}
+{\sqrt{\Omega_\ast^4+\alpha^2}}.
+\]
+图\ref{mp3:fig:l3-e12-s}右侧画出 $\Omega_*>0$ 时的起滑方向，离心项指向盘外，欧拉项指向落后于转动的一侧。动摩擦与相对滑动方向 $\vct d$ 反向。因此起滑后的右极限为
+\[
+\vct a_{\rm rel}(t_\ast^+)
+=\left[r\sqrt{\Omega_\ast^4+\alpha^2}-\mu_kg\right]\vct d.
+\]
+对 $t_\ast>0$，括号等于 $(\mu_s-\mu_k)g>0$。对立即滑动情形，取 $\Omega_\ast=0$，相对加速度沿 $-\vct e_\varphi$，其大小为 $r\alpha-\mu_kg$。在启动瞬间 $\Omega=0$，静摩擦的需求已有 $mr\alpha$；之后径向分量增大，合摩擦力沿上述矢量关系变化。
+
+\end{solution}
+
+
+\subsection{转动参考系中的机构与接触运动}
+\subsubsection{从一般变换到逆变换}
+在式\eqref{mp3:eq:l3-transport-v}、\eqref{mp3:eq:l3-transport-a}中，将动系原点的速度、加速度记为 $\vct V_O,\vct A_O$，角加速度记为 $\vct\alpha=\dot{\vct\Omega}$，相对位置改记为 $\vct r$。这与前面的 $\vct\rho$ 表示同一位矢。
+在三维运动中，由矢量三重积可知，最后一项等于$\vct\Omega(\vct\Omega\cdot\vct r)-\Omega^2\vct r$；只有$\vct r\perp\vct\Omega$时才能简写成$-\Omega^2\vct r$。
+
+若已知地面运动，应先求相对速度，再求相对加速度：
+\[
+ \vct v_{\rm rel}=\vct v-\vct V_O-\vct\Omega\times\vct r,
+\]
+把速度逆变换代入原加速度关系，先保留两项二次叉积：
+\[
+\begin{aligned}
+\vct a_{\rm rel}={}&\vct a-\vct A_O-\vct\alpha\times\vct r
+-2\vct\Omega\times(\vct v-\vct V_O-\vct\Omega\times\vct r)\\
+&-\vct\Omega\times(\vct\Omega\times\vct r)\\
+={}&\vct a-\vct A_O-\vct\alpha\times\vct r
+-2\vct\Omega\times(\vct v-\vct V_O)\\
+&+\vct\Omega\times(\vct\Omega\times\vct r).
+\end{aligned}
+\]
+逆变换中的科里奥利项使用相对速度；消去它时产生上式中的附加二次叉积项。图\ref{mp3:fig:hw:transport}标出相对位置、速度以及转动轴。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\draw[axis](0,0)--(3.4,0)node[right]{$x$};\draw[axis](0,0)--(0,2.7)node[above]{$z$};\draw[axis](0,0)--(-1.2,-.65)node[left]{$y$};\fill(0,0)circle(1.3pt)node[below right]{$O$};
+\draw[axis,thick](0,0)--(2,1.1)node[midway,below]{$\vct r$};\fill(2,1.1)circle(1.3pt)node[below right]{$P$};\draw[axis](2,1.1)--(2.8,2.2)node[above]{$\vct v_{\rm rel}$};\draw[axis](0,0)--(.5,2.2)node[left]{$\vct\Omega$};\node[align=left,right]at(4,.9){$\vct v_{\rm rel}$在动系中求导\\$\vct\Omega$的方向可以随时间改变};
+
+\end{tikzpicture}
+\caption{三维转动参考系中的位置、相对速度与转动轴}\label{mp3:fig:hw:transport}
+\end{figure}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[转动参考系中给定的速度与加速度]\label{mp3:hw:l3-16}\hypertarget{edq-83}{}
+动系与地面系共用固定原点$O$，其角速度、角加速度为$\vct\Omega,\vct\beta$。质点$P$相对动系的位置、速度、加速度分别为$\vct r,\vct v',\vct a'$，见图\ref{mp3:fig:hw:l3-16-q}。求质点在地面系中的加速度，并写出平面转动时的两个分量。
+\end{example}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.9]
+\coordinate(O)at(0,0);\coordinate(P)at(2.6,1.6);
+\draw[axis](-.4,0)--(4.6,0)node[right]{$x$};\draw[axis](0,-.4)--(0,3.5)node[above]{$y$};
+\draw[axis](O)--(3.5,2.45)node[right]{$x'$};\draw[axis](O)--(-1.6,2.3)node[above]{$y'$};
+\draw[axis,thick](O)--(P)node[midway,below]{$\vct r$};
+\fill(P)circle(1.6pt)node[above left]{$P$};\node[below left]at(O){$O$};
+\draw[axis,thick](P)--(3.0,2.9)node[above left]{$\vct v'$};\draw[axis](P)--(3.8,1.2)node[right]{$\vct a'$};
+\draw[->](.75,0)arc(0:35:.75)node[midway,right]{$\psi$};
+\node at(1.4,3.2){$\vct\Omega,\vct\beta$};
+\end{tikzpicture}
+\caption{质点的相对运动与转动坐标轴。平面情形取$\vct\Omega=\Omega\vct k$、$\vct\beta=\beta\vct k$，$\vct k$垂直纸面向外。}\label{mp3:fig:hw:l3-16-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-83}{}
+图\ref{mp3:fig:hw:l3-16-q}中原点固定，地面速度由相对速度与坐标轴转动两部分组成：$\vct v=\vct v'+\vct\Omega\times\vct r$。对第一项使用矢量导数转换，对第二项使用叉积的乘积法则，分别得到
+\[
+\left(\frac{\dd\vct v'}{\dd t}\right)_{S}
+=\vct a'+\vct\Omega\times\vct v',
+\]
+\[
+\left(\frac{\dd}{\dd t}\right)_{S}(\vct\Omega\times\vct r)
+=\vct\beta\times\vct r
++\vct\Omega\times(\vct v'+\vct\Omega\times\vct r).
+\]
+两式相加，两个$\vct\Omega\times\vct v'$合并，故
+\[
+\vct a=\vct a'+\vct\beta\times\vct r
++2\vct\Omega\times\vct v'
++\vct\Omega\times(\vct\Omega\times\vct r).
+\]
+在平面情形，用当前动系基矢表示$\vct r=x'\vct i'+y'\vct j'$、$\vct v'=v'_x\vct i'+v'_y\vct j'$，三个转动项逐项展开为
+\[
+\begin{aligned}
+\vct\beta\times\vct r&=-\beta y'\vct i'+\beta x'\vct j',\\
+2\vct\Omega\times\vct v'&=-2\Omega v'_y\vct i'+2\Omega v'_x\vct j',\\
+\vct\Omega\times(\vct\Omega\times\vct r)&=-\Omega^2x'\vct i'-\Omega^2y'\vct j'.
+\end{aligned}
+\]
+所以地面加速度在当前动轴方向上的分量为
+\[
+a_{x'}=a'_x-\beta y'-2\Omega v'_y-\Omega^2x',\qquad
+ a_{y'}=a'_y+\beta x'+2\Omega v'_x-\Omega^2y'.
+\]
+图\ref{mp3:fig:hw:l3-16-s}取$P$在$+x'$轴、相对速度沿$+x'$的时刻，便于读出这三项的方向。一般位置仍按上面的分量式计算。三维运动保留二次叉积，其作用由质点到转轴的垂直位矢决定。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=1]
+\draw[axis](0,0)--(6,0)node[right]{$x'$};\node[below]at(0,0){$O$};\coordinate(P)at(3,0);\fill(P)circle(1.5pt)node[below]{$P$};
+\draw[axis,thick](P)--(1.4,0)node[midway,above]{$-\Omega^2r\vct i'$};
+\draw[axis,thick](P)--(3,1.5)node[right]{$2\Omega v'\vct j'$};
+\draw[axis](3.65,0)--(3.65,2.4)node[above]{$\beta r\vct j'$};
+\draw[axis](3,-.6)--(4.9,-.6)node[midway,below]{$\vct v'$};
+\end{tikzpicture}
+\caption{取$\Omega,\beta,v'>0$时的转动贡献。欧拉项与科里奥利项沿$+y'$，向心项沿$-x'$；欧拉项的箭头平移至右侧。}\label{mp3:fig:hw:l3-16-s}
+\end{figure}
+\end{solution}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[两根转杆的绝对转动与相对转动]\label{mp3:hw:l3-17}\hypertarget{edq-84}{}
+图\ref{mp3:fig:hw:l3-17-q}中，$AB=2l$、$BC=l$，$A$固定。当前$AB$水平向右，$BC$竖直向上。两杆的绝对角速度、角加速度分别为$\omega_1,\beta_1$和$\omega_2,\beta_2$，均以逆时针为正。求$C$的地面速度、加速度，并在随$AB$转动的参考系中重算。
+\end{example}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\draw[axis](-.3,0)--(4,0)node[right]{$x$};\draw[axis](0,-.3)--(0,2.5)node[above]{$y$};\draw[physMain,thick](0,0)--(3,0)--(3,1.5);\fill(0,0)circle(1.5pt)node[below left]{$A$};\fill(3,0)circle(1.5pt)node[below]{$B$};\fill(3,1.5)circle(1.5pt)node[above]{$C$};\node[below]at(1.5,0){$2l$};\node[right]at(3,.8){$l$};\node at(1.2,1){$\omega_1,\beta_1$};\node[right]at(3.5,1.8){$\omega_2,\beta_2$};
+
+\end{tikzpicture}
+\caption{当前构形中的两根连杆；角速度均指相对地面的转动}\label{mp3:fig:hw:l3-17-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-84}{}
+先把$BC$相对于$B$的运动与$B$的平动相加。由$\vct r_B=(2l,0)$，
+\[
+ \vct v_B=(0,2l\omega_1),\qquad
+ \vct a_B=(-2l\omega_1^2,2l\beta_1).
+\]
+再用$\vct r_{C/B}=(0,l)$，得到
+\[
+ \boxed{\vct v_C=(-l\omega_2,2l\omega_1)},
+ \qquad
+ \boxed{\vct a_C=(-2l\omega_1^2-l\beta_2,
+                         2l\beta_1-l\omega_2^2)}.
+\]
+本题给出的$BC$角速度相对地面定义；$AB$的转动已经通过铰点的平动计入。
+
+改在随$AB$转动、原点仍为$A$的动系中计算。$B$固定，$BC$相对动系的角速度与角加速度为$\omega_2-\omega_1$、$\beta_2-\beta_1$，因而
+\[
+ \vct v'_C=-l(\omega_2-\omega_1)\vct e_x,
+\]
+\[
+ \vct a'_C=-l(\beta_2-\beta_1)\vct e_x
+           -l(\omega_2-\omega_1)^2\vct e_y.
+\]
+图\ref{mp3:fig:hw:l3-17-s}右图将相对加速度与三项转动贡献分开。代入运输公式时，位置从动系原点$A$量起，即$\vct r_C=(2l,l)$。各项为
+\[
+ \begin{aligned}
+ \vct\beta_1\times\vct r_C&=(-l\beta_1,2l\beta_1),\\
+ -\omega_1^2\vct r_C&=(-2l\omega_1^2,-l\omega_1^2),\\
+ 2\vct\omega_1\times\vct v'_C
+  &=(0,-2l\omega_1(\omega_2-\omega_1)).
+ \end{aligned}
+\]
+纵向三个平方项合并成$-l\omega_2^2$，横向两个角加速度项合并成$-l\beta_2$，与地面系结果相同。若某杆实际顺时针运动，只须给它的有符号角速度取负值。
+
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\fill(0,0)circle(1.5pt)node[below left]{$B$};\draw[axis](0,0)--(0,1.7)node[above]{$\vct v_B$};\draw[axis](0,1.7)--(-1.6,1.7)node[left]{$\vct v_{C/B}$};\draw[axis,thick](0,0)--(-1.6,1.7)node[midway,left]{$\vct v_C$};
+\node[right,align=left]at(1.4,1.2){随$AB$的动系：\\[5pt]相对项$\vct a'_C$\\欧拉项$\vct\beta_1\times\vct r_C$\\向心项$-\omega_1^2\vct r_C$\\科里奥利项$2\vct\omega_1\times\vct v'_C$};
+
+\end{tikzpicture}
+\caption{左图按正角速度示意速度合成；右侧列出动系计算所需的四项}\label{mp3:fig:hw:l3-17-s}
+\end{figure}
+
+\end{solution}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[绕圆周上一点转动的水平圆环]\label{mp3:hw:l3-18}\hypertarget{edq-85}{}
+半径$R$的光滑圆环保持水平，绕圆周上的固定点$O$以恒定角速度$\omega\vct e_z$转动。质量$m$的小环套在大环上，当前相对大环的有符号速率为$v$。在随大环转动的平面坐标中，圆心为$C=(R,0)$，小环位置为$P=C+R(\cos\theta,\sin\theta)$，$v>0$指向$\theta$增大。求相对切向加速度及大环对小环的支持力，重力竖直向下。见图\ref{mp3:fig:hw:l3-18-q}。
+\end{example}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\draw[curve](1.6,0)circle(1.6);\draw[axis](-.4,0)--(3.9,0)node[right]{$x'$};\fill(0,0)circle(1.4pt)node[below left]{$O$};\fill(1.6,0)circle(1.4pt)node[below]{$C$};\coordinate(P)at(2.731,1.131);\draw[guide](1.6,0)--(P)node[midway,above left]{$R$};\fill(P)circle(1.6pt)node[above right]{$P$};\draw[axis](P)--(2.024,1.838)node[above]{$v$};\draw[physMain](2.15,0)arc(0:45:.55);\node at(2.32,.27){$\theta$};\node[left]at(-.1,1){$\omega\vct e_z$};
+
+\end{tikzpicture}
+\caption{转动圆环的平面坐标与小环的相对运动方向}\label{mp3:fig:hw:l3-18-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-85}{}
+取向外径向单位矢量$\vct n=(\cos\theta,\sin\theta)$、切向$\vct t=(-\sin\theta,\cos\theta)$。在大环系中，
+\[
+ \vct v'=v\vct t,\qquad
+ \vct a'=\dot v\vct t-\frac{v^2}{R}\vct n.
+\]
+\textbf{运输项的位置须从转轴量起，因此$\vct r=\overrightarrow{OP}=R(1+\cos\theta,\sin\theta)$}。$\overrightarrow{CP}$只用于小环相对大环的圆周运动。其投影为
+\[
+ \vct r\cdot\vct t=-R\sin\theta,\qquad
+ \vct r\cdot\vct n=R(1+\cos\theta).
+\]
+科里奥利项$2\omega\vct e_z\times v\vct t=-2\omega v\vct n$沿径向。光滑接触没有平面切向力，因此
+\[
+ m(\dot v+\omega^2R\sin\theta)=0,
+ \qquad \boxed{\dot v=-\omega^2R\sin\theta}.
+\]
+图\ref{mp3:fig:hw:l3-18-s}中，平面法向的三项加速度相加后，大环作用力的水平分量为
+\[
+ \boxed{\vct N_h=-m\left[\frac{v^2}{R}+2\omega v
+                         +\omega^2R(1+\cos\theta)\right]\vct n}.
+\]
+小环还受到向上的支持分量$mg\vct e_z$，从而总支持力为$\vct N=\vct N_h+mg\vct e_z$，大小为
+\[
+ N=m\sqrt{g^2+\left[v^2/R+2\omega v+\omega^2R(1+\cos\theta)\right]^2}.
+\]
+小环套在环上，水平法向力可向内也可向外；单侧接触时，接触侧决定允许的水平法向力方向。令$\omega=0$，结果回到固定水平圆环的向心力及竖直支持。
+
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\fill(0,0)circle(1.5pt)node[below right]{$P$};\draw[axis](0,0)--(-2,0)node[left]{$\vct N_h$};\draw[axis](0,0)--(0,1.6)node[above]{$mg\vct e_z$};\draw[axis,thick](0,0)--(-2,1.6)node[above left]{$\vct N$};\node[right,align=left]at(1.1,.7){水平径向加速度：\\$-v^2/R$\\$-2\omega v$\\$-\omega^2R(1+\cos\theta)$};
+
+\end{tikzpicture}
+\caption{水平法向加速度的三项贡献，以及支持力的竖直分量}\label{mp3:fig:hw:l3-18-s}
+\end{figure}
+
+\end{solution}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[两根不等角速度转杆的交点]\label{mp3:hw:l3-19}\hypertarget{edq-86}{}
+两根无限长直杆分别绕$A=(0,0)$、$B=(l,0)$转动，当前几何交点$C=(0,l)$，见图\ref{mp3:fig:hw:l3-19-q}。两杆均顺时针转动，角速度大小分别为$\omega$、$\sqrt2\omega$，顺时针角加速度分别为$\beta$、$\sqrt2\beta$。求$C$的速度与加速度；$\beta$允许为负。
+\end{example}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\draw[axis](-.4,0)--(3.3,0)node[right]{$x$};\draw[axis](0,-.3)--(0,3)node[above]{$y$};\draw[physMain,thick](0,-.15)--(0,2.8);\draw[physMain,thick](-.5,2.5)--(2.5,-.5);\fill(0,0)circle(1.4pt)node[below left]{$A$};\fill(2,0)circle(1.4pt)node[below]{$B$};\fill(0,2)circle(1.4pt)node[above right]{$C$};\node[below]at(1,0){$l$};\node[left]at(0,1){$l$};\node[right]at(.8,2.5){$\omega,\beta$};\node[right]at(2.2,1){$\sqrt2\omega,\sqrt2\beta$};\draw[physMain](1.5,0)arc(180:135:.5);\node at(1.27,.27){$45^\circ$};
+
+\end{tikzpicture}
+\caption{交点同时位于两根转杆上，两杆转向均为顺时针}\label{mp3:fig:hw:l3-19-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-86}{}
+对绕固定点转动的直线，设其单位方向为 $\vct e$、左法线为 $\vct n$，交点到铰点的有向距离为 $s$。采用例\ref{mp2:rev:intersection}从法向位置约束逐步求导所得的关系，
+\[
+ \vct n\cdot\vct v=\Omega s,\qquad
+ \vct n\cdot\vct a=2\Omega\vct e\cdot\vct v+\dot\Omega s.
+\]
+这里$\Omega$以逆时针为正，所以本题两杆分别取$-\omega$、$-\sqrt2\omega$。由杆$AC$的法向速度关系，$v_x=l\omega$；由杆$BC$的关系，$v_x+v_y=2\sqrt2l\omega$。于是
+\[
+ \boxed{\vct v_C=l\omega(1,2\sqrt2-1)}.
+\]
+再对$AC$使用加速度关系，得
+\[
+ a_x=2\omega v_y+l\beta.
+\]
+对$BC$，取$\vct e=(-1,1)/\sqrt2$、$s=\sqrt2l$，得到
+\[
+ a_x+a_y=2\sqrt2\omega(-v_x+v_y)+2\sqrt2l\beta.
+\]
+消去速度分量，
+\[
+ \boxed{\begin{aligned}
+ a_x&=l\big[(4\sqrt2-2)\omega^2+\beta\big],\\
+ a_y&=l\big[(10-8\sqrt2)\omega^2+(2\sqrt2-1)\beta\big].
+ \end{aligned}}
+\]
+图\ref{mp3:fig:hw:l3-19-s}中的两条法线分别给出一个标量方程。加速度关系中的$2\Omega\vct e\cdot\vct v$来自交点沿转杆的相对移动。也可让两杆方向角分别取$\pi/2-\omega t-\beta t^2/2$、$3\pi/4-\sqrt2\omega t-\sqrt2\beta t^2/2$，先求直线交点，再在$t=0$求导，独立得到上述结果。
+
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\fill(0,0)circle(1.5pt)node[below left]{$C$};\draw[axis](0,0)--(1.1,2.01)node[above]{$\vct v_C$};\draw[guide](0,0)--(1.1,0)--(1.1,2.01);\node[below]at(.55,0){$l\omega$};\node[right]at(1.1,1){$(2\sqrt2-1)l\omega$};\begin{scope}[shift={(4.8,0)}]\draw[physMain,thick](0,-.6)--(0,2);\draw[physMain,thick](-1.2,1.2)--(1.2,-1.2);\fill(0,0)circle(1.5pt);\draw[axis](0,0)--(-1.5,0)node[left]{$\vct n_A$};\draw[axis](0,0)--(-1,-1)node[below]{$\vct n_B$};\end{scope}
+
+\end{tikzpicture}
+\caption{速度分量与用于求解加速度的两条杆法线}\label{mp3:fig:hw:l3-19-s}
+\end{figure}
+
+\end{solution}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[绕焦点转动的椭圆与竖直顶杆]\label{mp3:hw:l3-20}\hypertarget{edq-87}{}
+椭圆的长半轴$a=2l$、半焦距$c=l$，绕固定焦点$F$转动。$A$为半短轴端点，当前位于$F$正上方；椭圆中心在$FA$右侧，见图\ref{mp3:fig:hw:l3-20-q}。竖直导向的杆端始终位于过$F$的竖直线上，并与椭圆光滑接触。椭圆的有符号角速度、角加速度为$\omega,\beta$，以逆时针为正，求杆端速度与加速度。
+\end{example}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\coordinate(F)at(0,0);\coordinate(C)at(.866,.5);\begin{scope}[shift={(C)},rotate=30]\draw[curve](0,0)ellipse[x radius=2,y radius=1.732];\draw[guide](-2,0)--(2,0);\end{scope}\draw[physMain,thick](0,2)--(0,3.2);\draw[physMain,thick](-.35,2.7)--(-.12,2.7);\draw[physMain,thick](.12,2.7)--(.35,2.7);\fill(F)circle(1.5pt)node[below left]{$F$};\fill(C)circle(1.4pt)node[right]{$C$};\fill(0,2)circle(1.6pt)node[above left]{$A$};\draw[guide](F)--(0,2)node[midway,left]{$2l$};\node[right]at(3.4,1.7){$a=2l,\ b=\sqrt3l$};\node[right]at(3.4,.8){$\omega,\beta$：逆时针为正};
+
+\end{tikzpicture}
+\caption{半短轴端点、固定焦点与竖直导杆的瞬时位置}\label{mp3:fig:hw:l3-20-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-87}{}
+由$b^2=a^2-c^2$，得$b=\sqrt3l$。图\ref{mp3:fig:hw:l3-20-s}中，椭圆长轴方向与水平线夹角为$q_0=\pi/6$。令长轴方向为$\vct u=(\cos q,\sin q)$，短轴方向为$\vct w=(-\sin q,\cos q)$，则椭圆中心为$l\vct u$。杆端位置$(0,y)$满足
+\[
+ \frac{(y\sin q-l)^2}{4l^2}
+ +\frac{y^2\cos^2q}{3l^2}=1.
+\]
+该约束给出竖直导向线与椭圆的交点。乘以$12l^2$并整理，可因式分解为
+\[
+(4-\sin^2q)y^2-6ly\sin q-9l^2
+=[(2-\sin q)y-3l][(2+\sin q)y+3l]=0.
+\]
+杆端接触上方分支，故$y=3l/(2-\sin q)>0$。求导始终跟踪这一几何位置，接触的椭圆材料点则随时间更换。连续求导得
+\[
+y_q=\frac{3l\cos q}{(2-\sin q)^2},\qquad
+y_{qq}=3l\left[-\frac{\sin q}{(2-\sin q)^2}
++\frac{2\cos^2q}{(2-\sin q)^3}\right].
+\]
+在当前$q=\pi/6$处，$y=2l$，且
+\[
+ \frac{\dd y}{\dd q}=\frac{2l}{\sqrt3},\qquad
+ \frac{\dd^2y}{\dd q^2}=\frac{2l}{3}.
+\]
+由$\dot q=\omega$、$\ddot q=\beta$，有$\dot y=y_q\omega$、$\ddot y=y_q\beta+y_{qq}\omega^2$，因而
+\[
+ \boxed{\vct v=\frac{2l\omega}{\sqrt3}\vct e_y},\qquad
+ \boxed{\vct a=\left(\frac{2l\beta}{\sqrt3}
+                         +\frac{2l\omega^2}{3}\right)\vct e_y}.
+\]
+也可用图\ref{mp3:fig:hw:l3-20-s}中的接触相对运动重算。当前椭圆材料点速度为$-2l\omega\vct e_x$，所以杆端相对椭圆的速度为$\vct v'=(2l\omega,2l\omega/\sqrt3)$，沿长轴方向的切线$\vct u$。$A$处曲率半径为$\rho=a^2/b=4l/\sqrt3$，相对法向指向$-\vct w$。记相对切向加速度为$a'_t$，则
+\[
+\vct a'=a'_t\vct u-\frac{|\vct v'|^2}{\rho}\vct w
+=a'_t\left(\frac{\sqrt3}{2},\frac12\right)
++\left(\frac{2l\omega^2}{\sqrt3},-2l\omega^2\right).
+\]
+原点$F$固定；欧拉项、向心项和科里奥利项依次为
+\[
+\beta\vct k\times\vct r=(-2l\beta,0),\qquad
+-\omega^2\vct r=(0,-2l\omega^2),\qquad
+2\omega\vct k\times\vct v'
+=\left(-\frac{4l\omega^2}{\sqrt3},4l\omega^2\right).
+\]
+杆端的水平加速度为零，因此
+$\sqrt3a'_t/2-2l\beta-2l\omega^2/\sqrt3=0$，解得
+$a'_t=4l\beta/\sqrt3+4l\omega^2/3$。竖直方向三个法向、向心与科里奥利分量相消，剩下$a_y=a'_t/2$，与坐标求导一致。图中的速度三角形同时说明：接触处法向速度相同，材料点速度与杆端速度并不相同。
+
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\coordinate(A)at(0,0);\draw[guide](-1.2,-.693)--(2.8,1.617)node[right]{切线};\fill(A)circle(1.5pt)node[below right]{$A$};\draw[axis,thick](A)--(0,1.5)node[above right]{杆端速度};\draw[axis](A)--(-2.6,0)node[left]{材料点速度};\draw[axis](-2.6,0)--(0,1.5)node[midway,above left]{相对速度};\draw[guide](0,0)--(-.8,1.386)node[left]{$\vct w$};\node at(1.8,-.8){$q_0=\pi/6$};
+
+\end{tikzpicture}
+\caption{正角速度下的速度合成；相对速度沿椭圆在半短轴端点的切线}\label{mp3:fig:hw:l3-20-s}
+\end{figure}
+
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+小车的平动加速度和转台向心项都以米每秒平方计，两者大小相等时，所需半径是平动加速度除以角速度平方，具有长度量纲。若标记移到转轴上，实验室中只留下小车的平动加速度；若小车改作匀速运动，则只保留指向转轴的向心项。
+\end{limitcheck}
+\begin{olympiadext}
+水平小车以 $A$ 向右加速，其上转盘以恒角速度 $\Omega$ 转动，标记固定在盘上，恰位于轴右方 $r$ 处。求实验室瞬时加速度，找出其为零的半径。（提示：此刻向心加速度朝左，与小车平动加速度反向，见图~\ref{edition:variant:6-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$r\Omega^2/A$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$a_x/A$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((1-(0+(2-(0))*\x/4.4))-(-1.2))/((1.2)-(-1.2))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$2$};\node[left] at (0,2) {$1.2$};
+\node[left] at (0,0) {$-1.2$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{空间滚动与定点转动}
+\label{edition:sec:6-5}
+\begin{problem}
+空间无滑移接触给出的角速度约束，能确定全部三个分量吗？
+\end{problem}
+\begin{solution}[推导]
+空间滚动同时受接触条件和刚体姿态限制。绝对角速度合成后，由接触点瞬时静止求平动；材料点加速度还包含角速度方向变化的贡献。
+
+\subsection{定点转动的姿态与角速度}
+一般空间刚体的位形由参考点的位置和三个姿态参数确定。参考点$O$固定时，余下三个自由度描述绕它的转动。由$O$向材料点作矢量$\vct r$；若支架相对地面转动，刚体又相对支架自转，这个矢量的地面系导数为
+\[
+ \left(\frac{\dd\vct r}{\dd t}\right)_S
+ =\vct\Omega\times\vct r+\vct\omega_{\rm rel}\times\vct r
+ =(\vct\Omega+\vct\omega_{\rm rel})\times\vct r.
+\]
+于是绝对角速度是$\vct W=\vct\Omega+\vct\omega_{\rm rel}$。图\ref{src:mp3:angular-sum}中，支架绕固定竖直方向$\vct k$以角速度$\Omega$转动，自转轴$\vct n$随支架运动，取$\vct\omega_{\rm rel}=\omega_s\vct n$，便有
+\[
+ \dot{\vct n}=\Omega\vct k\times\vct n,\qquad
+ \dot{\vct W}=\dot\Omega\vct k+\dot\omega_s\vct n
+ +\omega_s\Omega\vct k\times\vct n.
+\]
+即使$\Omega,\omega_s$均为常量，最后一项仍使绝对角速度转向。之后的材料点加速度含$\dot{\vct W}\times\vct r$与$\vct W\times(\vct W\times\vct r)$两项。空间滚动还以接触材料点的速度条件确定各分量的关系。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,scale=.85]
+ \draw[auxLine,dashed](0,0)--(0,3.8)node[above]{$\vct k$};\draw[auxLine,dashed](0,0)--(2.1,3.64)node[above right]{$\vct n$};
+ \draw[vecKin,->,thick](0,0)--(0,1.3)node[left]{$\Omega\vct k$};
+ \draw[vecKin,->,thick](0,0)--(1,1.732)node[right]{$\omega_s\vct n$};
+ \draw[auxLine,dashed](0,1.3)--(1,3.032)--(1,1.732);
+ \draw[vecKin,->,very thick](0,0)--(1,3.032)node[above left]{$\vct W$};
+ \node[below left]at(0,0){$O$};
+\end{tikzpicture}
+\caption{进动与自转的角速度合成。两分量均按地面系中的当前方向相加。}\label{src:mp3:angular-sum}
+\end{figure}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[沿圆周转弯的直立圆盘]\label{mp3:hw:l3-21}\hypertarget{edq-88}{}
+半径$r$的直立圆盘在水平面上纯滚动。圆心$B$由水平杆$O'B=R$带动，绕竖直轴以恒定角速度$\omega>0$转动。图\ref{mp3:fig:hw:l3-21-q}所示瞬间，$O=(0,0,0)$、$O'=(0,0,r)$、$B=(0,R,r)$，圆盘平面为$xz$平面。求圆盘的绝对角速度，以及盘上材料点$C=(-r,R,r)$的速度、加速度。
+\end{example}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\draw[axis](0,0)--(4,0)node[right]{$y$};\draw[axis](0,0)--(-1.7,-1)node[left]{$x$};\draw[axis](0,0)--(0,3.4)node[above]{$z$};\coordinate(B)at(2.4,1.3);\draw[physMain,thick](0,1.3)--(B)node[midway,above]{$R$};\draw[curve,domain=0:360,samples=100]plot({2.4-.7*cos(\x)},{1.3-.4*cos(\x)+1.3*sin(\x)});\draw[guide](B)--(2.4,0)node[midway,right]{$r$};\fill(0,1.3)circle(1.4pt)node[left]{$O'$};\fill(B)circle(1.4pt)node[above right]{$B$};\fill(3.1,1.7)circle(1.4pt)node[right]{$C$};\fill(2.4,0)circle(1.4pt)node[below]{$D$};\node[below left]at(0,0){$O$};\node[right]at(4,2.8){$C=(-r,R,r)$};
+
+\end{tikzpicture}
+\caption{圆盘的自转轴随水平连杆转动；$D$为当时接触地面的材料点}\label{mp3:fig:hw:l3-21-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-88}{}
+圆心作水平圆周运动，当前
+\[
+ \vct v_B=-R\omega\vct e_x,\qquad
+ \vct a_B=-R\omega^2\vct e_y.
+\]
+设绕连杆方向的自转角速度为$\nu\vct e_y$。接触点$D$相对$B$的位置为$-r\vct e_z$，纯滚动要求
+\[
+ 0=\vct v_B+(\omega\vct e_z+\nu\vct e_y)\times(-r\vct e_z),
+\]
+所以$\nu=-R\omega/r$，绝对角速度为
+\[
+ \boxed{\vct W=\omega\vct e_z-\frac{R}{r}\omega\vct e_y}.
+\]
+图\ref{mp3:fig:hw:l3-21-s}左图把自转与转弯的角速度作矢量合成。两个分量的大小恒定，但$\vct e_y$绕竖直轴转动，$\dot{\vct e}_y=-\omega\vct e_x$，故
+\[
+ \boxed{\vct\alpha=\frac{R}{r}\omega^2\vct e_x}.
+\]
+对材料点$C$，$\vct r_{C/B}=-r\vct e_x$，先计算相对圆心的两次叉积：
+\[
+\vct W\times\vct r_{C/B}=-r\omega\vct e_y-R\omega\vct e_z,
+\qquad
+\vct W\times(\vct W\times\vct r_{C/B})
+=\left(r+\frac{R^2}{r}\right)\omega^2\vct e_x.
+\]
+欧拉项$\vct\alpha\times\vct r_{C/B}=0$。再分别加上圆心的速度和加速度，得到
+\[
+ \boxed{\vct v_C=-R\omega\vct e_x-r\omega\vct e_y
+                         -R\omega\vct e_z},
+\]
+\[
+ \boxed{\vct a_C=\left(r+\frac{R^2}{r}\right)\omega^2\vct e_x
+                         -R\omega^2\vct e_y}.
+\]
+对盘上其他点，欧拉项一般仍有贡献。本点的竖直加速度也恰为零。
+
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\draw[axis](0,0)--(0,1.6)node[above]{$\omega\vct e_z$};\draw[axis](0,0)--(-2,0)node[left]{$-(R/r)\omega\vct e_y$};\draw[axis,thick](0,0)--(-2,1.6)node[above left]{$\vct W$};\fill(0,0)circle(1.4pt);\begin{scope}[shift={(4.2,.2)}]\fill(0,0)circle(1.5pt)node[below right]{$C$};\draw[axis](0,0)--(1.3,.65)node[above]{$-R\omega\vct e_x$};\draw[axis](0,0)--(-1.3,0)node[left]{$-r\omega\vct e_y$};\draw[axis](0,0)--(0,-1.5)node[below]{$-R\omega\vct e_z$};\end{scope}
+
+\end{tikzpicture}
+\caption{角速度合成与材料点$C$的三个速度分量；投影方向仅作空间示意}\label{mp3:fig:hw:l3-21-s}
+\end{figure}
+
+\end{solution}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[圆锥在水平面上的定点纯滚动]\label{mp3:hw:l3-22}\hypertarget{edq-89}{}
+圆锥轴向高度为$h$、半顶角为$\theta\in(0,\pi/2)$，锥尖铰接在水平面上的固定点$O$，圆锥在平面上纯滚动。对称轴绕竖直方向匀速转动，周期$2\pi/\Omega$。当前接触母线沿$x$正向，轴线位于$xz$平面，见图\ref{mp3:fig:hw:l3-22-q}。求底面圆心$O'$、当前最高材料点$B$的速度与加速度。
+\end{example}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\draw[axis](0,0)--(4.6,0)node[right]{$x$};\draw[axis](0,0)--(0,3.2)node[above]{$z$};\draw[axis](0,0)--(-1,-.6)node[left]{$y$};\coordinate(C)at(2.6,1.5);\coordinate(B)at(1.733,3);\coordinate(D)at(3.466,0);\draw[physMain,thick](B)--(0,0)--(D);\draw[curve,domain=0:360,samples=100]plot({2.6-.867*cos(\x)-.953*sin(\x)},{1.5+1.5*cos(\x)-.5196*sin(\x)});\draw[guide](0,0)--(C)node[midway,above]{$h$};\draw[guide](B)--(D);\fill(C)circle(1.4pt)node[right]{$O'$};\fill(B)circle(1.4pt)node[above]{$B$};\node[below left]at(0,0){$O$};\draw[physMain](.7,0)arc(0:30:.7);\node at(.95,.22){$\theta$};\node at(4.7,2.5){$r=h\tan\theta$};
+
+\end{tikzpicture}
+\caption{接触母线、圆锥轴与最高点；当前轴线与水平面的夹角为$\theta$}\label{mp3:fig:hw:l3-22-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-89}{}
+令$\vct e=(\cos\theta,0,\sin\theta)$为由锥尖指向底面圆心的轴向，$\vct n=(-\sin\theta,0,\cos\theta)$为截面内向上方向。当前位置为
+\[
+ \vct r_{O'}=h\vct e,\qquad
+ \vct r_B=h\vct e+h\tan\theta\vct n.
+\]
+纯滚动时接触母线上的材料点速度均为零，故绝对角速度沿$x$轴。若相对进动系的自转角速度为$\nu\vct e$，则
+\[
+ \vct W=\Omega\vct e_z+\nu\vct e,
+ \quad\Omega+\nu\sin\theta=0,
+ \quad\boxed{\vct W=-\Omega\cot\theta\vct e_x}.
+\]
+图\ref{mp3:fig:hw:l3-22-s}中，瞬时轴虽然在地面上，其方向仍随进动旋转；所以
+\[
+ \vct\alpha=-\Omega\cot\theta\frac{\dd\vct e_x}{\dd t}
+ =-\Omega\cot\theta(\Omega\vct e_y)
+ =-\Omega^2\cot\theta\vct e_y.
+\]
+对任一固定材料点使用$\vct v=\vct W\times\vct r$、$\vct a=\vct\alpha\times\vct r+\vct W\times(\vct W\times\vct r)$。对当前位于$xz$平面内的点$\vct r=(x,0,z)$，分别展开为
+\[
+\begin{aligned}
+\vct v&=\Omega z\cot\theta\,\vct e_y,\\
+\vct\alpha\times\vct r
+&=-\Omega^2z\cot\theta\,\vct e_x
++\Omega^2x\cot\theta\,\vct e_z,\\
+\vct W\times(\vct W\times\vct r)
+&=-\Omega^2z\cot^2\theta\,\vct e_z.
+\end{aligned}
+\]
+圆心的$x=h\cos\theta,z=h\sin\theta$，两项竖直加速度恰好相消，于是
+\[
+ \boxed{\vct v_{O'}=\Omega h\cos\theta\vct e_y,
+ \qquad\vct a_{O'}=-\Omega^2h\cos\theta\vct e_x}.
+\]
+最高点的坐标为$[h\cos(2\theta)/\cos\theta,0,2h\sin\theta]$。其欧拉项与二次叉积项分别为
+\[
+\begin{aligned}
+\vct\alpha\times\vct r_B
+&=-2\Omega^2h\cos\theta\,\vct e_x
++\frac{\Omega^2h\cos2\theta}{\sin\theta}\vct e_z,\\
+\vct W\times(\vct W\times\vct r_B)
+&=-\frac{2\Omega^2h\cos^2\theta}{\sin\theta}\vct e_z.
+\end{aligned}
+\]
+竖直分量相加时，$\cos2\theta-2\cos^2\theta=-1$，因此
+\[
+ \boxed{\vct v_B=2\Omega h\cos\theta\vct e_y},\qquad
+ \boxed{\vct a_B=-2\Omega^2h\cos\theta\vct e_x
+                        -\frac{\Omega^2h}{\sin\theta}\vct e_z}.
+\]
+这里跟踪的是当前位于最高位置的材料点。它随后会离开该位置；各时刻的几何最高位置连成的轨迹，属于另一个求导对象。
+
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\draw[axis](0,0)--(3,0)node[right]{接触母线};\draw[axis,thick](0,0)--(-1.8,0)node[left]{$\vct W$};\draw[axis](0,0)--(0,2)node[above]{$\Omega\vct e_z$};\draw[axis](0,0)--(-1.8,-2)node[below left]{$\nu\vct e$};\draw[guide](0,2)--(-1.8,0);\node[right,align=left]at(4.5,1.5){$\vct\alpha=-\Omega^2\cot\theta\vct e_y$\\[6pt]$v_B=2v_{O'}$\\[6pt]$a_{Bz}<0$};
+
+\end{tikzpicture}
+\caption{进动、自转合成沿接触母线的瞬时角速度；其方向仍随时间改变}\label{mp3:fig:hw:l3-22-s}
+\end{figure}
+
+\end{solution}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{example}[匀速进动陀螺上的两个材料点]\label{mp3:hw:l3-23}\hypertarget{edq-90}{}
+半顶角$\alpha$、底面半径$r$的圆锥陀螺，锥尖固定于$O'$。\textbf{其对称轴与竖直方向夹角为$\theta$，绕竖直轴以恒定角速度$\Omega$进动，同时相对进动系绕自身轴以恒定有符号角速度$\omega$自转}。取当前轴线与竖直方向所在平面为$xz$平面，向上的轴向为$\vct e=(\sin\theta,0,\cos\theta)$，陀螺从锥尖沿$-\vct e$伸展。$A$为底面圆周上当前最低材料点，$B$为沿$-y$方向最远的材料点，见图\ref{mp3:fig:hw:l3-23-q}。求两点的速度和加速度。
+\end{example}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\coordinate(O)at(0,0);\coordinate(C)at(-1.25,-2.165);\draw[axis](O)--(2,0)node[right]{$x$};\draw[axis](O)--(0,1.4)node[above]{$z$};\draw[axis](O)--(1,.43)node[right]{$y$};\draw[curve,domain=0:360,samples=100]plot({-1.25+.9*(.866*cos(\x)+.7*sin(\x))},{-2.165+.9*(-.5*cos(\x)+.3*sin(\x))});\draw[physMain,thick](-2.029,-1.715)--(O)--(-.471,-2.615);\draw[guide](O)--(C)node[midway,left]{$h$};\fill(C)circle(1.4pt)node[right]{$C$};\fill(-.471,-2.615)circle(1.5pt)node[below right]{$A$};\fill(-1.88,-2.435)circle(1.5pt)node[below left]{$B$};\node[above left]at(O){$O'$};\draw[axis](O)--(.6,1.039)node[right]{$\vct e$};\node[right]at(2,-1.6){$h=r\cot\alpha$};
+
+\end{tikzpicture}
+\caption{陀螺的轴向、底面及两种材料点；$B$沿$-y$方向偏离纸面}\label{mp3:fig:hw:l3-23-q}
+\end{figure}
+\end{statementwithdiagram}
+
+\end{minipage}\par\medskip
+\begin{solution}\hypertarget{eda-90}{}
+记$h=r\cot\alpha$、$s=\sin\theta$、$c=\cos\theta$，并取截面内向下偏移的单位矢量$\vct t=(c,0,-s)$。当前
+\[
+ \vct r_A=-h\vct e+r\vct t=(-hs+rc,0,-hc-rs),
+ \qquad\vct r_B=-h\vct e-r\vct e_y=(-hs,-r,-hc).
+\]
+绝对角速度由这两种角速度作矢量相加得到。图\ref{mp3:fig:hw:l3-23-s}中，绝对角速度和角加速度为
+\[
+ \vct W=\Omega\vct e_z+\omega\vct e,
+ \qquad\vct\alpha=\Omega\omega\sin\theta\vct e_y.
+\]
+后一式来自$\dot{\vct e}=\Omega\vct e_z\times\vct e$，即使$\Omega,\omega$均恒定，角加速度也一般不为零。为展开叉积，暂记$p=\omega s$、$q=\Omega+\omega c$、$k=\Omega\omega s$，则$\vct W=(p,0,q)$、$\vct\alpha=(0,k,0)$。对当前位矢为$(x,y,z)$的固定材料点，
+\[
+\begin{aligned}
+\vct v&=(-qy,\ qx-pz,\ py),\\
+\vct\alpha\times\vct r&=(kz,0,-kx),\\
+\vct W\times(\vct W\times\vct r)
+&=(-q^2x+pqz,\ -(p^2+q^2)y,\ pqx-p^2z).
+\end{aligned}
+\]
+所以$a_x=(k+pq)z-q^2x$、$a_y=-(p^2+q^2)y$、$a_z=(pq-k)x-p^2z$。代入$A$的坐标，并用$s^2+c^2=1$合并自转项和混合项，得到
+\[
+ \boxed{\vct v_A=[-\Omega hs+\Omega rc+\omega r]\vct e_y},
+\]
+\[
+ \boxed{\vct a_A=[\Omega^2hs-\Omega^2rc-2\Omega\omega r
+                     -\omega^2rc]\vct e_x
+                     +\omega^2rs\vct e_z}.
+\]
+对$B$，代入$x=-hs,y=-r,z=-hc$。由于$pq-k=\omega^2sc$，竖直加速度为$\omega^2sc(-hs)-\omega^2s^2(-hc)=0$；其余分量为
+\[
+ \boxed{\vct v_B=r(\Omega+\omega c)\vct e_x
+                 -\Omega hs\vct e_y-\omega rs\vct e_z},
+\]
+\[
+ \boxed{\vct a_B=\Omega^2hs\vct e_x
+       +r(\Omega^2+2\Omega\omega c+\omega^2)\vct e_y}.
+\]
+若改在进动系中计算，$A,B$相对该系只随自转运动，分别加入$2\Omega\vct e_z\times\vct v'$及$\Omega\vct e_z\times(\Omega\vct e_z\times\vct r)$，会得到相同结果。取$\Omega=0$可还原定轴自转；取$\omega=0$则整个锥体只有绕竖直轴的定轴转动。混合项随进动消失，自转项则在停止自转时消失。
+
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+
+\draw[axis](0,0)--(0,2.3)node[above]{$\Omega\vct e_z$};\draw[axis](0,0)--(1.25,2.165)node[right]{$\omega\vct e$};\draw[axis,thick](0,0)--(1.25,4.465)node[above]{$\vct W$};\draw[guide](0,2.3)--(1.25,4.465);\draw[guide](1.25,2.165)--(1.25,4.465);\node[right,align=left]at(2.4,2.2){进动使轴向改变：\\[4pt]$\dot{\vct e}=\Omega\vct e_z\times\vct e$\\[6pt]$\vct\alpha=\omega\dot{\vct e}$};
+
+\end{tikzpicture}
+\caption{进动与自转的角速度合成；轴向变化产生角加速度}\label{mp3:fig:hw:l3-23-s}
+\end{figure}
+
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+接触点到球心的距离乘角速度的水平分量，单位为米每秒，可抵消球心在桌面上的平移速度。将球半径加倍而保持平移速度不变，所需水平角速度减为一半；绕接触法线的分量沿着半径方向，对接点的瞬时速度贡献始终为零。
+\end{limitcheck}
+\begin{olympiadext}
+球在水平桌上无滑移，球心以 $u$ 向东运动。求角速度的两个水平分量，并说明竖直分量可如何选。（提示：令接触材料点速度 $\boldsymbol v_C+\boldsymbol\omega\times(-R\boldsymbol e_z)$ 等于零，规定向东、向北、向上依次构成右手坐标系，见图~\ref{edition:variant:6-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](-1.8,-1)--(2.1,-1);\draw[physMain](0,0)circle(1);\draw[vecKin](0,0)--(1.47,0)node[right]{$v_C$};\fill(0,-1)circle(2pt)node[below]{$P$};\draw[auxLine](0,1)--(0,-1);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+
+
+\section*{本讲小结}\addcontentsline{toc}{section}{本讲小结}
+\label{edition:sec:6-s118208}
+\begin{problem}
+同一时刻的瞬心能为速度与加速度各提供多少信息？
+\end{problem}
+\begin{solution}[]
+曲率由相邻切线随弧长的转向确定。速度与加速度已知时，先把加速度分解为切向与法向，再用$\rho=v^2/a_n$求局部曲率；参数方程和极坐标方程中的曲率式，都来自同一几何定义。速度为零的位置由轨迹参数及其邻域处理。
+
+刚体上的材料点由参考点平移与刚体转动共同带动。速度瞬心给出当前速度分布；曲率中心由该点实际轨迹的法向加速度确定。接触位置和杆槽交点沿几何约束迁移，其导数中同时含相对移动与构件转动的贡献。
+
+空间计算先统一转轴、基矢和有向角速度。柱坐标与球坐标中的基矢导数进入加速度，空间转动还要保留角速度方向的变化。动系与地面系描述同一次运动，运输公式将相对运动、牵连运动和科里奥利项逐项联系起来。
+\end{solution}
+\begin{limitcheck}
+相对于质心的转动速度是 $R\omega$，匀速时的向心加速度是 $R\omega^2$。加速度随角速度平方改变。若观察的时间间隔缩短一半，轮底材料点在初始切平面法向的离开距离首项减为四分之一；整个轮心仍以恒速前进，一个轮上点与随后着地的另一点可有不同加速度方向。
+\end{limitcheck}
+\begin{olympiadext}
+一个轮子匀速纯滚，地面接触处的轮上材料点此时为瞬心。问其在随后极短时间 $\delta t$ 内的竖直位移首项为几阶，并求系数。（提示：在该瞬时用材料点的初速度与初加速度作时间展开，见图~\ref{edition:variant:6-s118208}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=1cm,y=1cm]
+\draw[axis] (0,0)--(4.9,0) node[right]{$u\delta t/R$};
+\draw[axis] (0,0)--(0,2.35) node[above]{$\Delta y/R$};
+\draw[physMain,samples=100,domain=0:4.4,variable=\x] plot (\x,{2*((1-cos(deg((0+(1-(0))*\x/4.4))))-(0))/((0.55)-(0))});
+\node[below] at (0,0) {$0$};\node[below] at (4.4,0) {$1$};\node[left] at (0,2) {$0.55$};
+\end{scope}
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-s118208}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section*{练习}\addcontentsline{toc}{section}{练习}
+\label{edition:sec:6-s52515}
+\begin{problem}
+切向运动与参考系转动怎样共同确定小珠的轨迹初始曲率？
+\end{problem}
+\begin{solution}[]
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[椭圆上的曲率极值]\label{mp3:exercise:l3-p1}\hypertarget{edq-91}{}
+
+质点的位置为 $x=a\cos\omega t,\ y=b\sin\omega t$，其中 $a>b>0,\omega>0$，见图\ref{mp3:fig:l3-p1-q}。求曲率半径及其极值；判断加速度是否总沿主法线，并求第一象限内一般点的曲率中心。
+
+\end{exercise}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[axis](-2.8,0)--(3,0)node[right]{$x$};\draw[axis](0,-1.5)--(0,1.8)node[above]{$y$};
+\draw[curve](0,0)ellipse(2.3 and 1.15);
+\fill(2.3,0)circle(1.3pt)node[below right]{$A(a,0)$};
+\fill(0,1.15)circle(1.3pt)node[above left]{$B(0,b)$};
+\fill({2.3*cos(40)},{1.15*sin(40)})circle(1.3pt)node[above right]{$P$};
+\draw[guide](0,0)--({2.3*cos(40)},{1.15*sin(40)});
+\node[below left]at(0,0){$O$};
+
+\end{tikzpicture}
+\caption{椭圆的参数角为 $\omega t$，一般不同于位置矢量的极角。}\label{mp3:fig:l3-p1-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[心形线的正则段与尖点（选做）]\label{mp3:exercise:l3-p2}\hypertarget{edq-92}{}
+
+质点沿极坐标曲线 $r=a(1+\cos\varphi)$ 运动，$a>0$，$\dot\varphi=\Omega>0$，且 $-\pi<\varphi<\pi$。求速率、切向加速度、法向加速度和曲率半径，并说明 $\varphi\to\pm\pi$ 时直接使用自然坐标公式须注意什么。图\ref{mp3:fig:l3-p2-q}给出完整曲线的形状。
+
+\end{exercise}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[axis](-1,0)--(4.2,0)node[right]{$x$};\draw[axis](0,-2.4)--(0,2.5)node[above]{$y$};
+\draw[curve,domain=-180:180,samples=200]plot({1.6*(1+cos(\x))*cos(\x)},{1.6*(1+cos(\x))*sin(\x)});
+\fill(0,0)circle(1.5pt)node[below left]{$O$};
+\fill(3.2,0)circle(1.5pt)node[below right]{$A$};
+\coordinate(P)at({1.6*(1+cos(55))*cos(55)},{1.6*(1+cos(55))*sin(55)});
+\draw[guide](0,0)--(P);\fill(P)circle(1.5pt)node[right]{$P$};
+\draw[physMain](.5,0)arc(0:55:.5);\node at(.8,.3){$\varphi$};
+
+\end{tikzpicture}
+\caption{心形线在 $O$ 有尖点。题目规定的开区间不含该点。}\label{mp3:fig:l3-p2-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[凸形轨道上的接触条件]\label{mp3:exercise:l3-p3}\hypertarget{edq-93}{}
+
+小球从凸形轨道顶点 $O$ 以水平速率 $u>0$ 向右运动。轨道光滑，方程 $y=-x^2/(2p)$，$p>0$，小球位于轨道上方，支持力只能把它推离轨道，见图\ref{mp3:fig:l3-p3-q}。求维持接触时的支持力，并区分 $u^2<gp,\ u^2=gp,\ u^2>gp$ 三种情形。
+
+\end{exercise}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[axis](-.5,0)--(4.2,0)node[right]{$x$};\draw[axis](0,-2.3)--(0,1)node[above]{$y$};
+\draw[curve,domain=-.5:3.1,samples=100]plot(\x,{-.2*\x*\x});
+\fill(0,0)circle(1.5pt)node[above left]{$O$};
+\draw[axis](0,0)--(1.1,0)node[above]{$u$};
+\fill(2,-.8)circle(2pt)node[right]{$P$};
+\node at(2.5,.65){$y=-x^2/(2p)$};
+
+\end{tikzpicture}
+\caption{小球在凸轨道上表面运动；向轨道凹侧的主法线朝左下方。}\label{mp3:fig:l3-p3-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[匀速移动支点上的转杆]\label{mp3:exercise:l3-p4}\hypertarget{edq-94}{}
+
+刚杆 $AB$ 长为 $l$。支点 $A$ 沿水平线以速度 $u>0$ 匀速运动，杆相对地面以恒定逆时针角速度 $\omega>0$ 转动。取某时刻 $A=(0,0)$、$B=(l,0)$，见图\ref{mp3:fig:l3-p4-q}。求该时刻 $B$ 的速度、加速度、曲率半径及速度瞬心。
+
+\end{exercise}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[physMain,thick](-.7,0)--(4.4,0);\draw[physMain,very thick](0,0)--(3,0);
+\fill(0,0)circle(1.5pt)node[below]{$A$};\fill(3,0)circle(1.5pt)node[below]{$B$};
+\draw[axis](0,.45)--(1.2,.45)node[right]{$u$};
+\draw[axis](1.9,.3)arc(15:100:.7);\node at(1.7,1.3){$\omega$};
+\draw[|-|](0,-.6)--(3,-.6)node[midway,fill=white]{$l$};
+
+\end{tikzpicture}
+\caption{支点在惯性系中匀速移动，杆的自转角速度恒定。}\label{mp3:fig:l3-p4-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[外滚等圆的轮缘轨迹（选做）]\label{mp3:exercise:l3-p5}\hypertarget{edq-95}{}
+
+半径为 $a$ 的小圆在半径同为 $a$ 的固定圆外纯滚动，轮心 $C$ 绕固定圆心 $O$ 以角速度 $\Omega>0$ 逆时针公转。初始接触点为 $(a,0)$，材料点 $P$ 初始就在该处，见图\ref{mp3:fig:l3-p5-q}。求 $P$ 的参数轨迹、速率和曲率半径，并给出第一周中的尖点位置。
+
+\end{exercise}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[curve](0,0)circle(1);\draw[axis](-1.4,0)--(4.2,0)node[right]{$x$};
+\coordinate(C)at({2*cos(35)},{2*sin(35)});
+\draw[curve](C)circle(1);\draw[guide](0,0)--(C);
+\fill(0,0)circle(1.4pt)node[below]{$O$};\fill(C)circle(1.4pt)node[above]{$C$};
+\fill({cos(35)},{sin(35)})circle(1.4pt)node[left]{$I$};
+\fill(1,0)circle(1.4pt)node[below]{$P(0)$};
+\draw[physMain](.45,0)arc(0:35:.45);\node at(.7,.17){$\vartheta$};
+\node at(4,1.8){$OC=2a$};
+
+\end{tikzpicture}
+\caption{外滚时接触半径从 $C$ 指向 $I$，朝向固定圆心。}\label{mp3:fig:l3-p5-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[瞬时平移与不同的轨迹曲率]\label{mp3:exercise:l3-p6}\hypertarget{edq-96}{}
+
+水平刚杆 $AB$ 长为 $l$。某时刻两端速度均为 $u\vct i$，其中 $u>0$；$A$ 的加速度为零，杆的角加速度为 $\beta\vct k$，$\beta>0$，见图\ref{mp3:fig:l3-p6-q}。求该时刻两端的曲率半径，并说明能否由这一瞬间的速度相等推出杆在一段时间内平移。
+
+\end{exercise}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[physMain,very thick](0,0)--(3,0);
+\fill(0,0)circle(1.4pt)node[below]{$A$};\fill(3,0)circle(1.4pt)node[below]{$B$};
+\draw[axis](0,.3)--(1.1,.3)node[right]{$u$};
+\draw[axis](3,.3)--(4.1,.3)node[right]{$u$};
+\draw[|-|](0,-.5)--(3,-.5)node[midway,fill=white]{$l$};
+\node at(1.5,1.25){$\vct\alpha=\beta\vct k$};
+
+\end{tikzpicture}
+\caption{两端瞬时速度相同，但角加速度不为零。}\label{mp3:fig:l3-p6-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[变速螺线运动]\label{mp3:exercise:l3-p7}\hypertarget{edq-97}{}
+
+质点沿 $r=a,\ z=h\varphi$ 的圆柱螺线运动，$a,h>0$，但 $\varphi(t)$ 不再匀速，所讨论区间满足 $\dot\varphi>0$。见图\ref{mp3:fig:l3-p7-q}。求加速度的柱坐标分量与自然分量，说明 $\ddot\varphi$ 是否改变轨迹的曲率。
+
+\end{exercise}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\begin{scope}[x={(.85cm,-.2cm)},y={(.55cm,.3cm)},z={(0cm,.7cm)}]
+\draw[axis](0,0,0)--(0,0,4.6)node[above]{$z$};
+\draw[curve,domain=0:540,samples=160]plot({1.3*cos(\x)},{1.3*sin(\x)},{.007*\x});
+\coordinate(P)at(1.3,0,2.52);\fill(P)circle(1.5pt)node[right]{$P$};
+\draw[guide](0,0,2.52)--(P);
+\node[above]at(.65,0,2.52){$a$};
+\end{scope}
+\node at(4.2,2.4){$z=h\varphi$};\node at(4.2,1.4){$\dot\varphi>0$};
+
+\end{tikzpicture}
+\caption{同一条空间轨迹可按不同的时间规律通过。}\label{mp3:fig:l3-p7-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[球面纬线的曲率中心]\label{mp3:exercise:l3-p8}\hypertarget{edq-98}{}
+
+质点在半径为 $a$ 的球面上沿纬线匀速运动，球坐标满足 $r=a,\theta=\theta_0,\varphi=\Omega t$，其中 $0<\theta_0<\pi,\Omega>0$。见图\ref{mp3:fig:l3-p8-q}。求球坐标加速度分量、轨迹曲率半径及曲率中心，说明轨迹曲率半径与球面半径的关系。
+
+\end{exercise}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[curve](0,0)circle(1.8);\draw[axis](0,-2.1)--(0,2.4)node[above]{$z$};
+\draw[guide](0,.9)ellipse(1.559 and .26);
+\coordinate(P)at(1.559,.9);\draw[physMain,thick](0,0)--(P);\fill(P)circle(1.5pt)node[right]{$P$};
+\fill(0,.9)circle(1.4pt)node[left]{$H$};\fill(0,0)circle(1.4pt)node[below left]{$O$};
+\draw[physMain](0,.6)arc(90:30:.6);\node at(.4,.65){$\theta_0$};
+\node at(3.7,1){$OP=a$};
+\node at(3.7,0){$PH=a\sin\theta_0$};
+
+\end{tikzpicture}
+\caption{纬线圆位于高度 $z=a\cos\theta_0$ 的水平面内。}\label{mp3:fig:l3-p8-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[球面轨迹的瞬时曲率与挠率（选做）]\label{mp3:exercise:l3-p9}\hypertarget{edq-99}{}
+
+长为 $a$ 的杆一端固定在 $O$，杆所在竖直平面以角速度 $\Omega>0$ 绕 $z$ 轴转动，杆又在该平面内以角速度 $\omega>0$ 从水平位置向上抬起。端点 $P$ 的位置为
+\[
+\vct r_P=a(\cos\omega t\cos\Omega t,\ \cos\omega t\sin\Omega t,\ \sin\omega t).
+\]
+图\ref{mp3:fig:l3-p9-q}给出两个角的定义。求 $t=0$ 时的曲率半径和挠率，判断轨迹是否是球面上的大圆。
+
+\end{exercise}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\begin{scope}[x={(.9cm,-.2cm)},y={(.25cm,.65cm)},z={(0cm,.9cm)}]
+\draw[axis](0,0,0)--(3.3,0,0)node[right]{$x$};
+\draw[axis](0,0,0)--(0,2.8,0)node[right]{$y$};
+\draw[axis](0,0,0)--(0,0,2.8)node[above]{$z$};
+\coordinate(H)at(1.9,1.1,0);\coordinate(P)at(1.9,1.1,1.5);
+\draw[guide](0,0,0)--(H)--(P);\draw[physMain,very thick](0,0,0)--(P);
+\fill(P)circle(1.5pt)node[right]{$P$};\node[below left]at(0,0,0){$O$};
+\draw[physMain,domain=0:30,samples=100]plot({.8*cos(\x)},{.8*sin(\x)},0);
+\node at(1.1,.2,0){$\Omega t$};
+\draw[physMain,domain=0:34.4,samples=100]plot({cos(30)*cos(\x)},{sin(30)*cos(\x)},{sin(\x)});\node[right]at(1.1,.64,.4){$\omega t$};
+\node[left]at(.95,.55,.75){$a$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{方位角为 $\Omega t$，仰角为 $\omega t$。两个转动的瞬时轴向不同，角速度按矢量合成。}\label{mp3:fig:l3-p9-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[同时平动和转动的观察坐标]\label{mp3:exercise:l3-p10}\hypertarget{edq-100}{}
+
+惯性系中质点 $P$ 固定在 $(L,0)$，$L>0$。动系原点满足 $O(t)=(At^2/2,0)$，$A>0$，动系又以恒定角速度 $\Omega>0$ 逆时针转动，初始两系坐标轴平行，见图\ref{mp3:fig:l3-p10-q}。求 $P$ 的动系坐标，并分别用坐标求导和加速度转换公式求$t=0$时的相对加速度，说明两种计算中的各项关系。原点经过质点时，是否出现物理奇点？
+
+\end{exercise}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[axis](-.3,0)--(5,0)node[right]{$x$};\draw[axis](0,-.3)--(0,2.6)node[above]{$y$};
+\fill(0,0)circle(1.4pt)node[below]{$O_0$};\fill(4,0)circle(1.8pt)node[above]{$P$};
+\coordinate(O)at(1.3,0);\fill(O)circle(1.4pt)node[below]{$O(t)$};
+\draw[axis](O)--++({2*cos(35)},{2*sin(35)})node[right]{$x'$};
+\draw[axis](O)--++({-1.4*sin(35)},{1.4*cos(35)})node[above]{$y'$};
+\draw[axis](1.3,-.6)--(2.5,-.6)node[right]{$\vct a_O=A\vct i$};
+\draw[|-|](0,-1.1)--(4,-1.1)node[midway,fill=white]{$L$};
+\draw[physMain](1.8,0)arc(0:35:.5);\node at(2.1,.24){$\Omega t$};
+
+\end{tikzpicture}
+\caption{质点在惯性系中静止，观察坐标系的原点沿水平线加速并同时转动。}\label{mp3:fig:l3-p10-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[近地竖直下落的向东偏移]\label{mp3:exercise:l3-p11}\hypertarget{edq-101}{}
+
+在北纬 $\lambda$ 处，从距地面高度 $H$ 的位置相对地面静止释放小球。以释放点地面的铅垂投影为原点，取东、北、上为 $x,y,z$ 正向，见图\ref{mp3:fig:l3-p11-q}。把地球视为以角速度 $\Omega$ 匀速转动，$g$ 表示当地有效重力加速度。忽略空气阻力、地球曲率及所有 $\Omega^2$ 量，求落地时的水平偏移。
+
+\end{exercise}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\begin{scope}[x={(1cm,0)},y={(.5cm,.35cm)},z={(0cm,1cm)}]
+\draw[axis](0,0,0)--(2.5,0,0)node[right]{$x$（东）};
+\draw[axis](0,0,0)--(0,2.3,0)node[right]{$y$（北）};
+\draw[axis](0,0,0)--(0,0,3.2)node[above]{$z$（上）};
+\fill(0,0,2.3)circle(2pt)node[above left]{$P_0$};
+\draw[guide](0,0,0)--(0,0,2.3);
+\draw[axis](0,0,2.3)--(0,0,1.4)node[left]{$g$};
+\draw[axis,thick](0,0,0)--(0,1.3,1.5)node[right]{$\vct\Omega$};
+\draw[guide](0,0,0)--(-.5,0,0);
+\draw[guide](0,0,2.3)--(-.5,0,2.3);
+\draw[|-|](-.5,0,0)--(-.5,0,2.3)node[midway,left]{$H$};
+\draw[physMain,domain=0:49.086,samples=100]plot(0,{1.15*cos(\x)},{1.15*sin(\x)});
+\node[right]at(0,.88,.47){$\lambda$};
+\end{scope}
+\node at(5,2.5){$\vct\Omega=(0,\Omega\cos\lambda,\Omega\sin\lambda)$};
+
+\end{tikzpicture}
+\caption{当地随地球转动的坐标系；地轴方向在当地坐标中分成北向与上向。}\label{mp3:fig:l3-p11-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\textwidth}
+\begin{statementwithdiagram}
+\begin{exercise}[转动坐标中的各向同性振子（选做）]\label{mp3:exercise:l3-p12}\hypertarget{edq-102}{}
+
+水平光滑面上质点受到指向原点的线性回复力
+$\vct F=-m\omega_0^2\vct r$，$\omega_0>0$。观察坐标系绕同一原点以角速度 $\Omega>0$ 匀速转动，见图\ref{mp3:fig:l3-p12-q}。推导动系运动方程及两个圆运动模态，判断 $\Omega>\omega_0$ 时是否失稳。再求惯性系初值 $\vct r(0)=(A,0)$、$\vct v(0)=0$ 对应的动系轨迹。
+
+\end{exercise}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[axis](-.3,0)--(4.2,0)node[right]{$x$};
+\draw[axis](0,-.3)--(0,2.5)node[above]{$y$};
+\fill(0,0)circle(1.5pt)node[below left]{$O$};
+\fill(2.4,1)circle(2pt)node[right]{$P$};
+\draw[guide](0,0)--(2.4,1);\draw[axis,thick](2.4,1)--(1.2,.5)node[below right]{$-m\omega_0^2\vct r$};
+\draw[axis,guide](0,0)--({2.6*cos(50)},{2.6*sin(50)})node[above]{$x'$};
+\draw[axis,guide](0,0)--({-1.6*sin(50)},{1.6*cos(50)})node[above]{$y'$};
+\draw[physMain](.65,0)arc(0:50:.65);\node at(.9,.45){$\Omega t$};
+
+\end{tikzpicture}
+\caption{回复力各向同性，观察坐标的旋转不改变其形式。}\label{mp3:fig:l3-p12-q}
+\end{figure}
+\end{statementwithdiagram}
+\end{minipage}\par\medskip
+\end{solution}
+\begin{limitcheck}
+在给定时间点取 $a_n/v^2$ 可得到倒长度。径向槽转速趋零且相对速度恒定时，水平轨迹变直。将转速减半而相对出发速率保持不变，初始弯曲半径扩大一倍；这段运动的角速度与出发速率给出两个尺度，其商为长度，乘积为横向加速度。
+\end{limitcheck}
+\begin{olympiadext}
+小珠从转轴出发沿以 $\Omega$ 匀速转动的径向槽以相对速率 $u$ 向外。求出发瞬间实验室轨迹的曲率半径。（提示：在原点速度为 $u$，此时只有方位加速度 $2\Omega u$，把两项方向分别投在离轴与沿转动的方向，见图~\ref{edition:variant:6-s52515}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](-.3,0)--(3,0)node[right]{槽};\fill(0,0)circle(2pt)node[below]{$O$};\fill(1.55,0)circle(2.6pt);\draw[vecKin](1.55,.06)--(2.5,.06)node[above]{$u$};\draw[vecForce](1.55,0)--(1.55,1.05)node[above]{$\boldsymbol e_\phi$};\draw[auxLine,->](.65,0)arc(0:45:.65);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-s52515}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section*{练习解答}\addcontentsline{toc}{section}{练习解答}
+\label{edition:sec:6-s119386}
+\begin{problem}
+怎样由圆周上一点的地面读数反求转动和平动的份额？
+\end{problem}
+\begin{solution}[]
+
+\subsection*{练习\ref{mp3:exercise:l3-p1}}
+\begin{solution}\hypertarget{eda-91}{}
+令 $q=\omega t$，并记 $D=\sqrt{a^2\sin^2q+b^2\cos^2q}$。先列出参数的一、二阶导数：
+\[
+x_q=-a\sin q,\quad y_q=b\cos q,\qquad
+x_{qq}=-a\cos q,\quad y_{qq}=-b\sin q.
+\]
+于是
+\[
+x_qy_{qq}-y_qx_{qq}=ab\sin^2q+ab\cos^2q=ab,
+\qquad \rho=\frac{D^3}{ab}.
+\]
+因为 $b\le D\le a$，曲率半径的最小值与最大值分别为
+\[
+\rho_{\min}=\frac{b^2}{a}\quad(q=0,\pi),\qquad
+\rho_{\max}=\frac{a^2}{b}\quad(q=\pi/2,3\pi/2).
+\]
+图\ref{mp3:fig:l3-p1-s}画出两处极值点的曲率中心。长轴端的切线随弧长转动得更快，因此曲率较大。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[curve](0,0)ellipse(2 and 1);
+\fill(2,0)circle(1.5pt)node[right]{$A$};
+\fill(1.5,0)circle(1.5pt)node[above]{$K_A$};
+\draw[axis](2,0)--(1.5,0);\node[below]at(1.75,-.1){$b^2/a$};
+\fill(0,1)circle(1.5pt)node[above]{$B$};
+\fill(0,-3)circle(1.5pt)node[left]{$K_B$};
+\draw[guide](0,1)--(0,-3);\node[right]at(.05,-1.7){$a^2/b$};
+\draw[axis](0,1)--(0,.1);
+\node[anchor=west]at(3,0){$K_A=(a-b^2/a,0)$};
+\node[anchor=west]at(3,-1){$K_B=(0,b-a^2/b)$};
+
+\end{tikzpicture}
+\caption{以 $a=2b$ 示意两处曲率中心。$K_B$ 可位于椭圆外，曲率圆只描述 $B$ 附近的弯曲。}\label{mp3:fig:l3-p1-s}
+\end{figure}
+
+
+速度的方向为 $(-a\sin q,b\cos q)$，主法线为
+\[
+\vct e_n=\frac{(-b\cos q,-a\sin q)}D.
+\]
+由 $\vct r_K=\vct r_P+\rho\vct e_n$，逐分量代入，
+\[
+\begin{aligned}
+x_K&=a\cos q-\frac{D^2}{a}\cos q
+=\frac{a^2-b^2}{a}\cos^3q,\\
+y_K&=b\sin q-\frac{D^2}{b}\sin q
+=\frac{b^2-a^2}{b}\sin^3q.
+\end{aligned}
+\]
+加速度 $\vct a=-\omega^2(x,y)$ 始终指向 $O$，但 $O$ 一般不等于 $K$。直接计算
+\[
+\vct v\cdot\vct a
+=\omega^3(a^2-b^2)\sin q\cos q,
+\]
+除四个轴端点外，椭圆上的速率随位置改变，因而加速度同时含切向和法向分量。
+
+由曲率中心的坐标还可判断它与椭圆的位置关系。图\ref{mp3:fig:l3-p1-s}中，$K_A$位于椭圆内部；$K_B$的纵坐标为$-(a^2-b^2)/b<0$。当$(a^2-b^2)/b>b$，即$a>\sqrt2b$时，$K_B$位于椭圆外部。曲率中心由局部弯曲决定，并不要求位于封闭轨迹内部。
+\end{solution}
+
+\subsection*{练习\ref{mp3:exercise:l3-p2}}
+\begin{solution}\hypertarget{eda-92}{}
+在给定区间内 $\cos(\varphi/2)>0$。由 $r'=-a\sin\varphi$、$r''=-a\cos\varphi$，
+\[
+\begin{aligned}
+r^2+(r')^2
+&=a^2[(1+\cos\varphi)^2+\sin^2\varphi]
+=4a^2\cos^2\frac\varphi2,\\
+r^2+2(r')^2-rr''
+&=a^2[(1+\cos\varphi)^2+2\sin^2\varphi
++(1+\cos\varphi)\cos\varphi]\\
+&=3a^2(1+\cos\varphi)=6a^2\cos^2\frac\varphi2.
+\end{aligned}
+\]
+所以
+\[
+v=2a\Omega\cos\frac\varphi2,\qquad
+\rho=\frac{4a}{3}\cos\frac\varphi2,
+\]
+\[
+a_t=\dot v=2a\Omega\left(-\frac12\sin\frac\varphi2\right)\Omega
+=-a\Omega^2\sin\frac\varphi2,\qquad
+a_n=\frac{v^2}{\rho}=3a\Omega^2\cos\frac\varphi2.
+\]
+图\ref{mp3:fig:l3-p2-s}在 $A$ 处标出曲率中心：$\varphi=0$ 时 $v=2a\Omega$，主法线向左，$\rho=4a/3$，因此 $x_K=2a-4a/3=2a/3$。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[curve,domain=-180:180,samples=160]plot({1.5*(1+cos(\x))*cos(\x)},{1.5*(1+cos(\x))*sin(\x)});
+\draw[guide](1,0)circle(2);
+\fill(3,0)circle(1.5pt)node[right]{$A$};
+\fill(1,0)circle(1.5pt)node[below]{$K$};
+\draw[axis](3,0)--(1.6,0)node[midway,below]{$\vct e_n$};
+\draw[axis](3,0)--(3,1.2)node[above]{$\vct v$};
+\node[above]at(1,.1){$AK=4a/3$};
+\node[below left]at(0,0){尖点 $O$};
+
+\end{tikzpicture}
+\caption{$A$ 处的曲率圆。圆与心形线只在局部具有相同的二阶几何性质。}\label{mp3:fig:l3-p2-s}
+\end{figure}
+
+
+当 $\varphi\to\pm\pi$，$v,\rho,a_n$ 均趋于零，而 $a_t$ 的两侧极限分别为 $\mp a\Omega^2$。在尖点本身，$\vct r_\varphi=0$，参数不正则，单位速度方向没有连续的双侧定义。参数位置仍可二次求导，笛卡尔加速度保持有限；该处的法向加速度取上面正则段的单侧极限。
+
+\end{solution}
+
+\subsection*{练习\ref{mp3:exercise:l3-p3}}
+\begin{solution}\hypertarget{eda-93}{}
+若接触能够维持，由机械能守恒，
+\[
+v^2=u^2+\frac{gx^2}{p}.
+\]
+记 $q=x/p$。由 $y'=-x/p=-q$、$y''=-1/p$，得 $\rho=(1+y'^2)^{3/2}/|y''|=p(1+q^2)^{3/2}$，
+$\vct e_n=(-q,-1)/\sqrt{1+q^2}$。图\ref{mp3:fig:l3-p3-s}中支持力与 $\vct e_n$ 反向，故
+\[
+\frac{mg}{\sqrt{1+q^2}}-N=\frac{mv^2}{p(1+q^2)^{3/2}},
+\quad
+N=\frac{m(gp-u^2)}{p(1+q^2)^{3/2}}.
+\]
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[curve,domain=-.5:2.2,samples=100]plot(\x,{-.3*\x*\x});
+\coordinate(P)at(1,-.3);\fill(P)circle(2pt)node[right]{$P$};
+\draw[axis](P)--(1,-1.65)node[below]{$mg$};
+\draw[axis](P)--(1.55,.62)node[above]{$N$};
+\draw[axis,guide](P)--(.45,-1.22)node[left]{$\vct e_n$};
+\begin{scope}[shift={(5,0)}]
+\draw[curve,domain=0:2.8,samples=100]plot(\x,{-.22*\x*\x});
+\draw[guide,domain=0:2.8,samples=100]plot(\x,{-.12*\x*\x});
+\fill(0,0)circle(1.3pt)node[above left]{$O$};
+\node[right]at(2.8,-.94){抛物线};
+\node[right]at(2.8,-1.73){轨道};
+\node at(1.4,.65){$u^2>gp$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{接触时的法向受力与超临界初速下的脱离轨迹。右图两条曲线具有相同的初始切线。}\label{mp3:fig:l3-p3-s}
+\end{figure}
+
+
+当 $u^2<gp$，所需 $N$ 始终为正，完整的无限长轨道上可一直保持接触。当 $u^2=gp$，$N=0$，自由抛体轨迹
+$y=-gx^2/(2u^2)$ 恰与轨道重合；这是无压紧力的临界运动，对扰动不具有稳健接触。
+
+当 $u^2>gp$，约束解从顶点开始就要求 $N<0$，轨道无法提供这种拉力，小球立即脱离。实际轨迹为 $y=-gx^2/(2u^2)$，在 $x>0$ 处高于轨道，见右图。实际运动从顶点起转为自由抛体运动，接触力为零。
+
+将脱离后的轨迹与轨道直接相减，可直接求出小球相对轨道的高度：
+\[
+ y_{\text{自由}}-y_{\text{轨道}}
+ =\frac{x^2}{2p}\left(1-\frac{gp}{u^2}\right).
+\]
+当$u^2>gp$，差值为正，与图\ref{mp3:fig:l3-p3-s}右图一致；轨道在小球下方，无法继续施力。当$u^2<gp$，自由轨迹反而会进入轨道内部，实际运动需由正支持力阻止这种穿入。临界值使两条抛物线完全重合，接触关系在整个轨迹上成立。
+\end{solution}
+
+\subsection*{练习\ref{mp3:exercise:l3-p4}}
+\begin{solution}\hypertarget{eda-94}{}
+取$\vct k$垂直纸面向外，题设$u,\omega>0$。在图\ref{mp3:fig:l3-p4-q}所示瞬间，支点加速度为零，杆的角加速度为零，故式\eqref{mp3:eq:l3-rigid-v}、\eqref{mp3:eq:l3-rigid-a}给出
+\[
+ \vct v_B=u\vct i+\omega l\vct j,\qquad
+ \vct a_B=-\omega^2l\vct i.
+\]
+记$S=u^2+\omega^2l^2=v_B^2$。由于
+$|\vct v_B\times\vct a_B|=\omega^3l^2$，曲率半径为
+\[
+ \boxed{\rho_B=\frac{S^{3/2}}{\omega^3l^2}}.
+\]
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\coordinate(A)at(0,0);\coordinate(B)at(3,0);\coordinate(I)at(0,1.4);
+\coordinate(K)at(-.653333,1.704889);
+\draw[physMain,thick](A)--(B);\draw[guide](A)--(I)--(B);
+\draw[guide](I)--(K);
+\fill(K)circle(1.5pt)node[above left]{$K_B$};
+\fill(A)circle(1.5pt)node[below]{$A$};\fill(B)circle(1.5pt)node[below]{$B$};
+\fill(I)circle(1.5pt)node[above]{$I$};
+\draw[axis](B)--(3.55,1.1786)node[above right]{$\vct v_B$};
+\draw[axis,thick](B)--(1.65,0)node[midway,below]{$\vct a_B$};
+\draw[axis](B)--(3.55,0)node[below]{$u\vct i$};
+\draw[axis](B)--(3,1.1786)node[above left]{$\omega l\vct j$};
+\node[left]at(0,.65){$u/\omega$};
+
+\end{tikzpicture}
+\caption{合速度垂直于$IB$，加速度沿杆向左。曲率中心$K_B$在$BI$的延长线上，$BK_B=\rho_B>BI$。}\label{mp3:fig:l3-p4-s}
+\end{figure}
+图\ref{mp3:fig:l3-p4-s}中的瞬心满足
+$\vct v_A+\omega\vct k\times(\vct r_I-\vct r_A)=0$，
+所以$I=(0,u/\omega)$。于是
+$IB=\sqrt{l^2+u^2/\omega^2}=\sqrt S/\omega$，且$v_B=\omega IB$。
+但$\rho_B/IB=S/(\omega^2l^2)>1$，瞬时转动半径与轨迹曲率半径不同。
+
+求曲率中心$K_B$时，先将加速度分成切向、法向两部分。切向投影为
+\[
+ \vct a_\parallel
+ =\frac{\vct a_B\cdot\vct v_B}{S}\vct v_B
+ =-\frac{u\omega^2l}{S}(u\vct i+\omega l\vct j).
+\]
+因此
+\[
+ \vct a_N=\vct a_B-\vct a_\parallel
+ =\frac{\omega^3l^2}{S}(-\omega l\vct i+u\vct j),
+ \qquad |\vct a_N|^2=\frac{\omega^6l^4}{S}.
+\]
+法向加速度沿主法线指向曲率中心，且$|\vct a_N|=v_B^2/\rho_B$，故
+\[
+ \vct r_{K_B}-\vct r_B
+ =\frac{v_B^2}{|\vct a_N|^2}\vct a_N
+ =\boxed{-\frac{S}{\omega^2l}\vct i
+ +\frac{uS}{\omega^3l^2}\vct j}.
+\]
+该位移与合速度垂直，横向为负、竖向为正，因而$K_B$位于$B$的左上方，在图中$BI$的延长线上；$BK_B=\rho_B>BI$。
+\end{solution}
+
+\subsection*{练习\ref{mp3:exercise:l3-p5}}
+\begin{solution}\hypertarget{eda-95}{}
+轮心速度为 $2a\Omega\vct e_\varphi$，而 $\overrightarrow{CI}=-a\vct e_r$。接触速度为零给出
+$2a\Omega-a\omega=0$，故小圆自转角速度 $\omega=2\Omega$。初始 $\overrightarrow{CP}=-a\vct i$，因而在 $\vartheta=\Omega t$ 时
+\[
+x=2a\cos\vartheta-a\cos2\vartheta,\qquad
+y=2a\sin\vartheta-a\sin2\vartheta.
+\]
+图\ref{mp3:fig:l3-p5-s}画出一整周轨迹及 $\vartheta=\pi/2$ 时的位置。此时 $C=(0,2a)$、$P=(a,2a)$，与参数式中的自转项一致。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[axis](-3.4,0)--(2.2,0)node[right]{$x/a$};
+\draw[axis](0,-2.9)--(0,3.1)node[above]{$y/a$};
+\draw[curve,domain=0:360,samples=200]plot({2*cos(\x)-cos(2*\x)},{2*sin(\x)-sin(2*\x)});
+\draw[guide](0,0)circle(1);
+\draw[guide](0,2)circle(1);
+\fill(0,0)circle(1.4pt)node[below left]{$O$};
+\fill(1,0)circle(1.4pt)node[below right]{尖点};
+\fill(0,2)circle(1.4pt)node[left]{$C$};
+\fill(1,2)circle(1.5pt)node[right]{$P$};
+\draw[physMain,thick](0,2)--(1,2);
+\node at(3.3,1.5){$\vartheta=\pi/2$};
+\node at(3.3,.5){$CP=a$};
+
+\end{tikzpicture}
+\caption{外摆线的完整一周。虚线圆分别为固定圆与 $\vartheta=\pi/2$ 时的小圆。}\label{mp3:fig:l3-p5-s}
+\end{figure}
+
+
+对参数式连续求导，得到
+\[
+\begin{aligned}
+\vct v&=2a\Omega(-\sin\vartheta+\sin2\vartheta,\ \cos\vartheta-\cos2\vartheta),\\
+\vct a&=2a\Omega^2(-\cos\vartheta+2\cos2\vartheta,\ {-\sin\vartheta}+2\sin2\vartheta).
+\end{aligned}
+\]
+两分量平方相加时，利用 $\cos\vartheta\cos2\vartheta+\sin\vartheta\sin2\vartheta=\cos\vartheta$，得
+\[
+v^2=4a^2\Omega^2(2-2\cos\vartheta)=8a^2\Omega^2(1-\cos\vartheta),
+\]
+\[
+(\vct v\times\vct a)\cdot\vct k
+=4a^2\Omega^3(3-3\cos\vartheta)
+=12a^2\Omega^3(1-\cos\vartheta).
+\]
+所以在 $0<\vartheta<2\pi$，
+\[
+v=4a\Omega\sin\frac\vartheta2,\qquad
+\rho=\frac{8a}{3}\sin\frac\vartheta2.
+\]
+首尾 $\vartheta=0,2\pi$ 对应同一个尖点 $(a,0)$，其余位置 $v>0$。这一周中，连心线相对地面转过 $2\pi$，材料半径相对地面转过 $4\pi$；两者之差是小圆相对连心线转过的角度。
+
+\end{solution}
+
+\subsection*{练习\ref{mp3:exercise:l3-p6}}
+\begin{solution}\hypertarget{eda-96}{}
+由两端的相对速度 $\omega\vct k\times(l\vct i)=0$ 可得 $\omega=0$。式\eqref{mp3:eq:l3-rigid-a}中的向心项此时为零，但角加速度项仍存在：
+\[
+\vct a_B=\beta l\vct j,\qquad \vct a_A=0.
+\]
+图\ref{mp3:fig:l3-p6-s}显示 $B$ 在该时刻向上弯曲，而 $A$ 的瞬时曲率为零。于是
+\[
+\kappa_A=0,\quad \rho_A\to\infty,\qquad
+\rho_B=\frac{u^2}{\beta l}.
+\]
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[guide](-.5,0)--(4.5,0);
+\draw[physMain,thick](0,0)--(3,0);
+\fill(0,0)circle(1.4pt)node[below]{$A$};\fill(3,0)circle(1.4pt)node[below]{$B$};
+\draw[axis](3,0)--(3,1.4)node[above]{$\beta l\vct j$};
+\draw[curve,domain=-.55:.65,samples=100]plot({3+\x},{1.2*\x*\x});
+\draw[axis](0,0)--(1,0)node[below]{$\vct v_A$};
+\draw[axis](3,0)--(4,0)node[below]{$\vct v_B$};
+\node at(.6,1.1){$\vct a_A=0$};
+\node at(5.4,.8){$B$ 的局部轨迹};
+
+\end{tikzpicture}
+\caption{速度相同只约束轨迹的一阶变化。$B$ 的加速度垂直于速度，曲率有限。}\label{mp3:fig:l3-p6-s}
+\end{figure}
+
+
+以该时刻为 $t=0$，在运动足够光滑时，位置的局部展开为
+\[
+\vct r_A(t)=ut\,\vct i+O(t^3),\qquad
+\vct r_B(t)=(l+ut)\vct i+\frac12\beta l t^2\vct j+O(t^3).
+\]
+相同的一阶项给出相同速度，不同的二阶项给出不同弯曲。由于 $\omega(t)=\beta t+O(t^2)$，杆随即出现转动；一段时间内的平移须要求该时间段内 $\omega$ 始终为零。
+
+用图\ref{mp3:fig:l3-p6-s}中的局部坐标消去$t$，$B$的轨迹在二阶近似下满足
+\[
+ y_B=\frac{\beta l}{2u^2}(x_B-l)^2+O((x_B-l)^3).
+\]
+在所讨论点斜率为零，二阶导数为$\beta l/u^2$，故曲率为$\beta l/u^2$，与自然坐标法一致。$A$的加速度为零，因而此刻曲率为零。轨迹的更高阶项仍可能产生弯曲，尚不足以确定$A$在整个过程中的路径。
+\end{solution}
+
+\subsection*{练习\ref{mp3:exercise:l3-p7}}
+\begin{solution}\hypertarget{eda-97}{}
+位置约束给出 $\dot r=\ddot r=0,\ \dot z=h\dot\varphi,\ \ddot z=h\ddot\varphi$，故
+\[
+\vct a=-a\dot\varphi^2\vct e_r
++a\ddot\varphi\vct e_\varphi+h\ddot\varphi\vct e_z.
+\]
+记 $L=\sqrt{a^2+h^2}$，则 $v=L\dot\varphi$，
+$\vct e_t=(a\vct e_\varphi+h\vct e_z)/L$。如图\ref{mp3:fig:l3-p7-s}，后两项的合矢量恰沿切线，第一项沿主法线。因此
+\[
+a_t=L\ddot\varphi,\qquad a_n=a\dot\varphi^2,\qquad
+\rho=\frac{L^2}{a}.
+\]
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\fill(0,0)circle(1.5pt)node[below]{$P$};
+\draw[axis](0,0)--(1.35,0)node[right]{$a\ddot\varphi\,\vct e_\varphi$};
+\draw[axis](0,0)--(0,1.05)node[above]{$h\ddot\varphi\,\vct e_z$};
+\draw[axis,thick](0,0)--(1.35,1.05)node[above right]{$a_t\vct e_t$};
+\draw[guide](1.35,0)--(1.35,1.05)--(0,1.05);
+\begin{scope}[shift={(5.1,.4)}]
+\fill(0,0)circle(1.5pt)node[below]{$P$};
+\draw[axis](0,0)--(-1.5,0)node[above]{$a_n\vct e_n=-a\dot\varphi^2\vct e_r$};
+\node at(0,-1){$\vct e_n=-\vct e_r$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{左图在水平切向与竖直方向张成的平面内合成切向加速度，取 $\ddot\varphi>0$；右图单列水平径向的法向项。}\label{mp3:fig:l3-p7-s}
+\end{figure}
+
+
+角加速度改变通过轨迹的快慢，不改变轨迹本身，因而不改变 $\rho$ 或 $\tau=h/L^2$。若 $\dot\varphi$ 降至零，$a_n$ 同时为零；该瞬间须由两侧轨迹确定几何曲率，不直接计算 $v^2/a_n$。
+
+曲率也可不经自然分量直接求出。$\vct v=\dot\varphi(a\vct e_\varphi+h\vct e_z)$，而加速度中正比于$\ddot\varphi$的部分与速度平行，不参加叉积。因此
+\[
+ |\vct v\times\vct a|=a\sqrt{a^2+h^2}\,\dot\varphi^3,
+ \qquad
+ \kappa=\frac{|\vct v\times\vct a|}{v^3}
+ =\frac a{a^2+h^2}.
+\]
+图\ref{mp3:fig:l3-p7-s}左图两切向分量合成后与速度同向或反向；右图的法向分量只由角速度平方决定。给定的空间路径保持不变，变速只改变质点沿该路径的运动进程。
+\end{solution}
+
+\subsection*{练习\ref{mp3:exercise:l3-p8}}
+\begin{solution}\hypertarget{eda-98}{}
+将定值坐标代入式\eqref{mp3:eq:l3-spherical-a}，
+\[
+a_r=-a\Omega^2\sin^2\theta_0,\qquad
+a_\theta=-a\Omega^2\sin\theta_0\cos\theta_0,\qquad
+a_\varphi=0.
+\]
+用柱坐标的水平径向单位向量 $\vct e_R$ 表示，有
+$\vct e_R=\sin\theta_0\vct e_r+\cos\theta_0\vct e_\theta$，所以
+\[
+\vct a=-a\Omega^2\sin\theta_0\,\vct e_R.
+\]
+它水平指向纬线圆心 $H$。速率为 $v=a\Omega\sin\theta_0$，故
+\[
+\rho=\frac{v^2}{|\vct a|}=a\sin\theta_0,\qquad K=H.
+\]
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\coordinate(O)at(0,0);\coordinate(P)at(2.1,1.21);\coordinate(H)at(0,1.21);
+\draw[guide](O)--(P);\draw[guide](O)--(H);
+\draw[physMain,thick](H)--(P);\fill(O)circle(1.4pt)node[below]{$O$};
+\fill(H)circle(1.4pt)node[above]{$H=K$};\fill(P)circle(1.4pt)node[right]{$P$};
+\draw[axis](P)--++(-1.1,0)node[midway,above]{$\vct a$};
+\begin{scope}[shift={(5.2,1.5)}]
+\fill(0,0)circle(1.4pt)node[right]{$P$};
+\draw[axis](0,0)--(-1.125,-.6495)node[below]{$a_r\vct e_r$};
+\draw[axis](0,0)--(-.375,.6495)node[above]{$a_\theta\vct e_\theta$};
+\draw[axis,thick](0,0)--(-1.5,0)node[left]{$\vct a$};
+\draw[guide](-1.125,-.6495)--(-1.5,0)--(-.375,.6495);
+\end{scope}
+
+\end{tikzpicture}
+\caption{左图确定纬线的曲率中心；右图取 $\theta_0=60^\circ$，按分量比例合成水平向心加速度。}\label{mp3:fig:l3-p8-s}
+\end{figure}
+
+
+图\ref{mp3:fig:l3-p8-s}中，两个球坐标分量合成后竖直分量相消。主法线沿柱坐标的 $-\vct e_R$ 方向，水平指向纬线圆心。赤道$\theta_0=\pi/2$时，纬线圆心与球心重合，$\rho=a$；其他纬线的曲率半径由所在水平圆确定。
+
+几何上，纬线位于水平面$z=a\cos\theta_0$内，半径为$a\sin\theta_0$。其圆心位置为
+\[
+ \vct r_H=a\cos\theta_0\vct e_z,
+ \qquad
+ \vct r_P-\vct r_H=a\sin\theta_0\vct e_R.
+\]
+图\ref{mp3:fig:l3-p8-s}中的 $PH$ 与 $PO$ 分别是轨迹曲率半径和球面约束半径。纬线是一条平面圆，挠率为零；其他球面曲线则未必位于固定平面内。
+\end{solution}
+
+\subsection*{练习\ref{mp3:exercise:l3-p9}}
+\begin{solution}\hypertarget{eda-99}{}
+记 $S=\Omega^2+\omega^2$。对给定位置先作乘积求导：
+\[
+\begin{aligned}
+\dot x&=-a[\omega\sin\omega t\cos\Omega t+\Omega\cos\omega t\sin\Omega t],\\
+\dot y&=a[-\omega\sin\omega t\sin\Omega t+\Omega\cos\omega t\cos\Omega t],\\
+\dot z&=a\omega\cos\omega t.
+\end{aligned}
+\]
+再次求导，
+\[
+\begin{aligned}
+\ddot x&=-aS\cos\omega t\cos\Omega t+2a\omega\Omega\sin\omega t\sin\Omega t,\\
+\ddot y&=-aS\cos\omega t\sin\Omega t-2a\omega\Omega\sin\omega t\cos\Omega t,\\
+\ddot z&=-a\omega^2\sin\omega t.
+\end{aligned}
+\]
+在 $t=0$ 得
+\[
+\vct r=(a,0,0),\quad
+\vct v=(0,a\Omega,a\omega),\quad
+\vct a=(-aS,0,0).
+\]
+此时速度与加速度垂直，$v^2=a^2S$，故 $\rho=a$，曲率中心恰为 $O$。但这只是一个时刻的结果。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\begin{scope}[x={(.9cm,-.2cm)},y={(.6cm,.3cm)},z={(0cm,1cm)}]
+\coordinate(P)at(2,0,0);
+\draw[guide](0,0,0)--(P);\fill(0,0,0)circle(1.4pt)node[left]{$O=K$};
+\fill(P)circle(1.4pt)node[below]{$P(0)$};
+\draw[axis](P)--++(-1,0,0)node[above]{$\vct e_n$};
+\draw[axis](P)--++(0,.8,.6)node[above right]{$\vct e_t$};
+\draw[axis](P)--++(0,-.6,.8)node[above left]{$\vct e_b$};
+\end{scope}
+\node at(5.2,1.6){$\vct e_t=(0,\Omega,\omega)/\sqrt S$};
+\node at(5.2,.6){$\vct e_n=(-1,0,0)$};
+\node at(5.2,-.4){$\vct e_b=(0,-\omega,\Omega)/\sqrt S$};
+
+\end{tikzpicture}
+\caption{$t=0$ 的自然标架，示意取 $\omega/\Omega=3/4$。副法线随时间转向，密切平面也随之转动。}\label{mp3:fig:l3-p9-s}
+\end{figure}
+
+
+图\ref{mp3:fig:l3-p9-s}给出该时刻的密切平面：它由 $\vct i$ 与 $\Omega\vct j+\omega\vct k$ 张成。对加速度再求导：$x(t)$ 为偶函数，故 $\dddot x(0)=0$；纵向两项分别给出 $\dddot y(0)=-aS\Omega-2a\omega^2\Omega$；竖向为 $\dddot z(0)=-a\omega^3$。所以三阶导数为
+\[
+\vct j=(0,-a\Omega(\Omega^2+3\omega^2),-a\omega^3).
+\]
+于是
+\[
+\vct v\times\vct a=a^2S(0,-\omega,\Omega),\qquad
+|\vct v\times\vct a|^2=a^4S^3.
+\]
+数量三重积为
+\[
+(\vct v\times\vct a)\cdot\vct j
+=a^3S\Omega\omega[(\Omega^2+3\omega^2)-\omega^2]
+=a^3S\Omega\omega(\Omega^2+2\omega^2).
+\]
+将它除以$|\vct v\times\vct a|^2$，得到
+\[
+\tau(0)=
+\frac{\Omega\omega(\Omega^2+2\omega^2)}
+{a(\Omega^2+\omega^2)^2}>0.
+\]
+$\tau(0)>0$ 表明轨迹在 $P(0)$ 附近向当前密切平面的一侧偏出。此刻的 $\rho=a$ 只确定局部的二阶弯曲。
+
+图\ref{mp3:fig:l3-p9-s}中的副法向量为$(0,-\omega,\Omega)/\sqrt S$，$\vct j$在该方向有非零投影，使密切平面开始转动。曲率半径只需要二阶运动信息，挠率还需要第三阶；两条曲线在某点具有相同的速度和加速度，仍可能有不同挠率。
+\end{solution}
+
+\subsection*{练习\ref{mp3:exercise:l3-p10}}
+\begin{solution}\hypertarget{eda-100}{}
+记 $s=L-At^2/2$，$\tau=\Omega t$。相对位置在惯性系中的分量为 $(s,0)$，转至动系得
+\[
+x'=s\cos\tau,\qquad y'=-s\sin\tau.
+\]
+令 $\dot s=-At$、$\ddot s=-A$。对两坐标分别使用乘积法则，
+\[
+\begin{aligned}
+\dot x'&=\dot s\cos\tau-\Omega s\sin\tau,\\
+\dot y'&=-\dot s\sin\tau-\Omega s\cos\tau,\\
+\ddot x'&=(\ddot s-\Omega^2s)\cos\tau-2\Omega\dot s\sin\tau,\\
+\ddot y'&=-(\ddot s-\Omega^2s)\sin\tau-2\Omega\dot s\cos\tau.
+\end{aligned}
+\]
+在 $t=0$ 代入 $s=L$、$\dot s=0$、$\tau=0$，得到
+\[
+\vct v_{\rm rel}(0)=-\Omega L\vct j,\qquad
+\vct a_{\rm rel}(0)=-(A+\Omega^2L)\vct i.
+\]
+图\ref{mp3:fig:l3-p10-s}中，相对初速度向下，因而运动学科里奥利项
+$2\vct\Omega\times\vct v_{\rm rel}=2\Omega^2L\vct i$ 向右。加速度转换式的四个非零项满足
+\[
+0=A\vct i+\vct a_{\rm rel}
++2\Omega^2L\vct i-\Omega^2L\vct i,
+\]
+与直接求导一致。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\fill(0,0)circle(1.5pt)node[above]{$P$};
+\draw[axis](0,0)--(0,-1.4)node[below]{$\vct v_{\rm rel}(0)$};
+\draw[axis](0,.25)--(1.8,.25)node[right]{$2\Omega^2L\vct i$};
+\draw[axis](0,.75)--(-1,.75)node[left]{$-\Omega^2L\vct i$};
+\draw[axis](0,1.25)--(1,1.25)node[right]{$A\vct i$};
+\draw[axis,thick](0,-.45)--(-2,-.45)node[left]{$\vct a_{\rm rel}(0)$};
+\node at(4.7,.8){$\vct a_P=0$};
+\node at(4.7,-.2){$\vct a_{\rm rel}=-(A+\Omega^2L)\vct i$};
+
+\end{tikzpicture}
+\caption{$t=0$ 时的各方向。不同高度的加速度箭头为便于辨认而平移，计算均以同一时刻的矢量相加。}\label{mp3:fig:l3-p10-s}
+\end{figure}
+
+
+动系原点在 $t_c=\sqrt{2L/A}$ 时经过 $P$，此时 $s=0$，所以 $x'=y'=0$。但
+\[
+\begin{pmatrix}\dot x'\\\dot y'\end{pmatrix}_{t_c}
+=-At_c\begin{pmatrix}\cos\Omega t_c\\-\sin\Omega t_c\end{pmatrix}
+\]
+仍有限且非零。笛卡尔动坐标正常通过原点，不存在物理奇点；若改用相对极坐标，极角在此失去定义，问题来自坐标表示。$s<0$ 后上面的笛卡尔解照常有效，这里的 $s$ 始终作为有符号的笛卡尔坐标使用。
+
+\end{solution}
+
+\subsection*{练习\ref{mp3:exercise:l3-p11}}
+\begin{solution}\hypertarget{eda-101}{}
+在东、北、上的右手坐标中，地球角速度为 $\vct\Omega=(0,\Omega\cos\lambda,\Omega\sin\lambda)$。零阶运动满足 $\ddot z=-g$、$z(0)=H$、$\dot z(0)=0$，两次积分得
+\[
+\dot z=\int_0^t(-g)\dd u=[-gu]_0^t=-gt,
+\qquad
+z=H+\int_0^t(-gu)\dd u=H-\frac12gt^2.
+\]
+因此 $\vct v^{(0)}=-gt\vct e_z$。角速度的竖直分量与它平行，叉积为零，只有北向分量 $\Omega\cos\lambda$ 产生一阶科里奥利加速度。计算时将零阶速度代入，得到
+\[
+-2\vct\Omega\times\vct v^{(0)}
+=2\Omega g t\cos\lambda\,\vct e_x.
+\]
+因此
+\[
+\begin{aligned}
+\ddot x&=2\Omega gt\cos\lambda,\\
+\dot x&=2\Omega g\cos\lambda\int_0^t u\dd u
+=2\Omega g\cos\lambda\left[\frac{u^2}{2}\right]_0^t
+=\Omega gt^2\cos\lambda,\\
+x&=\Omega g\cos\lambda\int_0^t u^2\dd u
+=\Omega g\cos\lambda\left[\frac{u^3}{3}\right]_0^t
+=\frac13\Omega gt^3\cos\lambda.
+\end{aligned}
+\]
+图\ref{mp3:fig:l3-p11-s}中，落地偏移位于释放点铅垂线的东侧。到达地面的零阶时间为 $T=\sqrt{2H/g}$，故
+\[
+\Delta x=\frac{2\sqrt2}{3}
+\frac{\Omega H^{3/2}\cos\lambda}{\sqrt g},\qquad
+\Delta y=0\quad\text{（一阶近似）}.
+\]
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\fill(0,0)circle(1.5pt)node[above]{$P$};
+\draw[axis](0,0)--(0,-1.4)node[below]{$\vct v^{(0)}$};
+\draw[axis](0,0)--(1.6,0)node[right]{$-2\vct\Omega\times\vct v^{(0)}$};
+\node at(.4,1){向东};
+\begin{scope}[shift={(5.6,0)}]
+\draw[axis](-.2,-1.7)--(2.4,-1.7)node[right]{$x$};
+\draw[axis](0,-1.7)--(0,1.3)node[above]{$z$};
+\draw[guide](0,-1.7)--(0,.9);
+\draw[curve,domain=0:1,samples=100]plot({1.5*\x*\x*\x},{.9-2.6*\x*\x});
+\fill(0,.9)circle(1.5pt)node[left]{$P_0$};
+\fill(1.5,-1.7)circle(1.5pt)node[above right]{落点};
+\draw[|-|](0,-2.2)--(1.5,-2.2)node[midway,fill=white]{$\Delta x$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{左图确定科里奥利加速度的东向分量；右图用参数 $t/T$ 画出一阶落体轨迹，横向尺度夸大。}\label{mp3:fig:l3-p11-s}
+\end{figure}
+
+
+横向速度本身是一阶小量，再代入科里奥利项只产生二阶修正，故这一阶没有北向偏移。使用当地有效 $g$ 后，不再重复加入静态离心加速度。计算还要求 $H$ 远小于地球半径、$\Omega T\ll1$；在两极 $\cos\lambda=0$，一阶向东偏移为零。右图扩大了水平比例尺，以显示一阶偏移的方向。
+
+图\ref{mp3:fig:l3-p11-s}中的偏移也可按下降距离 $\zeta=H-z$ 表示。用零阶下落关系消去时间，得到
+\[
+ x=\frac{2\sqrt2}{3}\frac{\Omega\cos\lambda}{\sqrt g}\,\zeta^{3/2}.
+\]
+释放点附近$\dd x/\dd\zeta\to0$，轨迹从竖直切线开始偏向东。近似的小量参数为$\Omega\sqrt{2H/g}$。在$x(t)$中代入零阶落地时间，误差属于本题舍去的高阶项。
+\end{solution}
+
+\subsection*{练习\ref{mp3:exercise:l3-p12}}
+\begin{solution}\hypertarget{eda-102}{}
+由式\eqref{mp3:eq:l3-moving-newton}，
+\[
+\ddot x'-2\Omega\dot y'+(\omega_0^2-\Omega^2)x'=0,\qquad
+\ddot y'+2\Omega\dot x'+(\omega_0^2-\Omega^2)y'=0.
+\]
+令 $z'=x'+\mathrm{i} y'$，两式合为
+\[
+\ddot z'+2\mathrm{i}\Omega\dot z'+(\omega_0^2-\Omega^2)z'=0.
+\]
+代入 $z'\propto\ee^{\lambda t}$，特征方程配方为
+\[
+\lambda^2+2\mathrm{i}\Omega\lambda+\omega_0^2-\Omega^2=0,
+\qquad (\lambda+\mathrm{i}\Omega)^2=-\omega_0^2.
+\]
+两根为 $\lambda=-\mathrm{i}\Omega\pm\mathrm{i}\omega_0$，故通解为
+\[
+z'=C_+\ee^{\mathrm{i}(\omega_0-\Omega)t}
++C_-\ee^{-\mathrm{i}(\omega_0+\Omega)t}.
+\]
+两个模态在惯性系中分别以角速度 $+\omega_0,-\omega_0$ 转动，换到动系后均减去 $\Omega$。图\ref{mp3:fig:l3-p12-s}左图表示 $\Omega<\omega_0$ 时的两个相反转向；当 $\Omega>\omega_0$，两模态在动系中都顺时针旋转，幅度仍不增长。
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.95]
+
+\draw[curve](-1.25,0)circle(.85);\draw[curve](1.25,0)circle(.85);
+\draw[axis](-.4,0)arc(0:70:.85);
+\draw[axis](2.1,0)arc(0:-70:.85);
+\node at(-1.25,-1.35){$\omega_0-\Omega$};
+\node at(1.25,-1.35){$-(\omega_0+\Omega)$};
+\node at(0,1.4){$\Omega<\omega_0$};
+\begin{scope}[shift={(5.3,0)}]
+\draw[axis](-1.6,0)--(1.8,0)node[right]{$x'/A$};
+\draw[axis](0,-1.6)--(0,1.8)node[above]{$y'/A$};
+\draw[curve,domain=0:360,samples=250]plot({1.4*cos(2*\x)*cos(\x)},{-1.4*cos(2*\x)*sin(\x)});
+\fill(1.4,0)circle(1.5pt)node[above right]{$P_0$};
+\node[below left]at(0,0){$O$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{左图将两个圆运动模态分开示意；右图由同一初值按动系参数方程作图，取 $\Omega=\omega_0/2$。}\label{mp3:fig:l3-p12-s}
+\end{figure}
+
+
+特征根始终为纯虚数，质点运动有界。$\omega_0^2-\Omega^2$ 与科里奥利耦合项共同决定特征根。它们组合后给出两个实的转动频率，系数本身的正负并不决定振幅是否增长。$\Omega=\omega_0$ 时一个模态在动系中静止，对应质点以相同角速度随观察坐标转动，真实回复力仍提供向心加速度。
+
+初始两系坐标重合，$z'(0)=A$；但动系初速度须扣除坐标转动，$\dot z'(0)=\dot z(0)-\mathrm{i}\Omega z(0)=-\mathrm{i}\Omega A$。代入通解，得到
+\[
+C_++C_-=A,\qquad
+\mathrm{i}(\omega_0-\Omega)C_+-\mathrm{i}(\omega_0+\Omega)C_-=-\mathrm{i}\Omega A.
+\]
+第二式除以 $\mathrm{i}$，再加上第一式的 $\Omega$ 倍，得到 $\omega_0(C_+-C_-)=0$。因 $\omega_0>0$，故 $C_+=C_-=A/2$。于是
+\[
+z'=\frac A2\ee^{-\mathrm{i}\Omega t}(\ee^{\mathrm{i}\omega_0t}+\ee^{-\mathrm{i}\omega_0t})
+=A\cos\omega_0t\,\ee^{-\mathrm{i}\Omega t}.
+\]
+取实部、虚部，
+\[
+x'=A\cos\omega_0t\cos\Omega t,\qquad
+y'=-A\cos\omega_0t\sin\Omega t.
+\]
+转回惯性系即为 $x=A\cos\omega_0t$、$y=0$。初始相对速度为$(0,-\Omega A)$。右图取 $\Omega=\omega_0/2$，在 $0\le t\le4\pi/\omega_0$ 内画出闭合的四瓣轨迹。它在 $O$ 多次穿过，但笛卡尔坐标和速度均连续。
+
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+中心速率与 $R\omega$ 同量纲，纯滚动时两者大小相等。轮顶位于二者同向的位置。若轮整体滚速缩小一半，最右点地面速度的两个垂直分量均随之减半，速度方向原样保留；若改测瞬时轮底，两分量在水平方向互相抵消，读数降至零。
+\end{limitcheck}
+\begin{olympiadext}
+半径 $R$ 的轮在水平面向右滚动，轮上最右点测得地面速度大小 $V$。求轮心速率与该点速度方向。（提示：最右点的相对转动速度向下，与质心速度垂直且等大，以轮向右前进确定转动的实际方向，见图~\ref{edition:variant:6-s119386}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](-1.8,-1)--(2.1,-1);\draw[physMain](0,0)circle(1);\draw[vecKin](0,0)--(1.47,0)node[right]{$v_C$};\fill(0,-1)circle(2pt)node[below]{$P$};\draw[auxLine](0,1)--(0,-1);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:6-s119386}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

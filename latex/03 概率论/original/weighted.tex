@@ -1,0 +1,31 @@
+\section{随机时刻和随机事件如何改变平均}
+\label{edition:sec:9-3}
+\begin{problem}
+为何随机开门的一刻比随机选择一个周期更容易落在长周期内？
+\end{problem}
+\begin{solution}[推导]
+通量按每秒经过的事件记录，瞬时观察则会让持续较长的过程有更多机会被看到。设连续独立的运行周期长度 $L>0$，普通周期的密度为 $f(\ell)$、均值为 $m$。在很长一段平稳运行中随意选时刻，它落入长度在 $[\ell,\ell+\dd\ell]$ 的周期所占时间比例为
+\[
+ \boxed{f_{\rm time}(\ell)\dd\ell=\frac{\ell f(\ell)}{m}\dd\ell} .
+\]
+给定所处周期长为 $\ell$，时刻在该周期中均匀，所以到周期末剩余时间的均值是 $\ell/2$。再对时间样本积分得到 $E R=E L^2/(2EL)$，这里取 $EL^2<\infty$。周期长固定时得到半个周期；若周期服从指数分布，$EL^2=2(EL)^2$，平均剩余时间等于一个完整周期的平均长度。
+
+\begin{statementwithdiagram}
+\begin{example}[荧光间歇的快照与触发记录]\hypertarget{edq-75}{}
+发光中心在连续的明、暗周期中交替。每一段明期按开始事件抽样，历时 $1\rm\ s$ 的占 $3/4$、历时 $5\rm\ s$ 的占 $1/4$。在平稳的长时间内随机拍一张照片并已知拍到明期，求它处在长明期的概率，并求到熄灭的平均剩余时间。快门可视为瞬时。
+\Diagram{fig:weighted-phase-q}{时间轴上的黑段是明期，照片已落在其中一个黑段内}{
+\draw[axis](0,0)--(5.8,0)node[right]{$t$};\foreach \a/\b in {.2/.6,1/1.4,1.9/3.9,4.4/4.8}{\draw[line width=4pt](\a,.55)--(\b,.55);}
+\draw[->](2.8,1.55)--(2.8,.65);\node[above]at(2.8,1.55){拍照};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-75}{}
+图\ref{fig:weighted-phase-q}中只有明期可被条件样本选到，暗期长度在归一化时消去。按开始事件计算，平均明期为 $(3/4)\times1+(1/4)\times5=2\rm\ s$。由于长明期占用 $5/4$ 秒的平均明时间，快照遇到长明期的概率是 $5/8$。图\ref{fig:weighted-phase-a}把所处区间按时刻而非按区间数分类；余下等待在短、长两类内的平均分别为 $1/2$ 秒、$5/2$ 秒，故
+\[
+ ER=\frac38\frac12+\frac58\frac52=\frac74\ \mathrm s.
+\]
+按明期开始时刻抽样再在该段内均匀选点，则长明期概率仍为 $1/4$，得到的平均剩余时间为一秒。描述抽样的两个动作，已决定该用哪一个权重。
+\Diagram{fig:weighted-phase-a}{条形宽度给出四个典型周期中的明时间：三个短段共三秒，一个长段五秒}{
+\draw[fill=gray!10](0,0)rectangle(2.1,.8);\draw[fill=gray!35](2.1,0)rectangle(5.6,.8);
+\node at(1.05,.4){短 $3/8$};\node at(3.85,.4){长 $5/8$};
+\draw[<->](0,-.35)--(5.6,-.35)node[midway,below]{八秒明时间};}
+\end{solution}

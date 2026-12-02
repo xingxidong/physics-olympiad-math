@@ -1,0 +1,89 @@
+\chapter{重复发射中的离散分布}
+\input{original/discrete}
+
+\section{练习}
+\label{edition:sec:2-3}
+\begin{problem}
+计数箱的宽度如何影响稀有计数的空箱率？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[区间粒子计数的涨落]\hypertarget{edq-7}{}
+\FullThirteenBindNextFigure{full:c13:q:pr:05}
+\label{r2ch13:pr:05}
+$10^6$ 个相互独立的粒子，每个落在指定速度区间的概率为0.300。求区间粒子数的平均、方差、标准差和相对均方根涨落。
+
+\FullThirteenCountQ
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[有偏随机游走]\hypertarget{edq-8}{}
+\FullThirteenBindNextFigure{full:c13:q:pr:15}
+\label{r2ch13:pr:15}
+原子在一维晶格中每次独立跳一步，右跳概率0.600、左跳概率0.400，晶格间距2.00 nm。初始位置为零，400步后求平均位置和位置的均方根涨落。
+\chThirteenWalk
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+对恒定率 $r$，$r\Delta t$ 无量纲。窄箱近似下空箱率为 $1-r\Delta t$。当计数率固定而把门宽压得很小时，单计数的概率以门宽的一次方趋零，双计数则以门宽的平方趋零；把箱宽增加到平均间隔的许多倍后，整箱为空的机会很快减小。
+\end{limitcheck}
+\begin{olympiadext}
+取一束稳定的泊松粒子流，电子计数器将连续记录分入等宽且互不重叠的时间箱。把箱宽选成使平均每箱两个事件，空箱与单计数箱的概率比是多少？（提示：比较泊松质量在 $k=0,1$ 的两项，见图~\ref{edition:variant:2-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$r\Delta t$};\draw[axis](0,0)--(0,1.65)node[above]{$P_0$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(exp(-3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:2-4}
+\begin{problem}
+同一束粒子连续穿过两层独立吸收片，怎样合并透过率？
+\end{problem}
+\begin{solution}[]
+\noindent\textbf{练习\ref{r2ch13:pr:05}}\begin{solution}\hypertarget{eda-7}{}
+\FullThirteenBindNextFigure{full:c13:s:pr:05}
+\FullThirteenCountS
+结合题设图~\ref{full:c13:q:pr:05}与解答图~\ref{full:c13:s:pr:05}，题图的分组只记录粒子是否入区间，解答图将其转成零一变量；单粒子方差为进入与不进入概率的乘积，独立性使不同粒子指示变量的协方差为零。
+
+
+令每个粒子的指示变量为 $I_i$，在区间内取1，否则取0。$\langle I_i\rangle=p$，$\operatorname{Var}(I_i)=p(1-p)$，总计数 $N_A=\sum_iI_i$。一般有 $\operatorname{Var}(N_A)=\sum_i\operatorname{Var}(I_i)+2\sum_{i<j}\operatorname{Cov}(I_i,I_j)$。这里各粒子独立，于是
+\[
+ \langle N_A\rangle=Np=300000,\quad
+ \operatorname{Var}(N_A)=Np(1-p)=210000.
+\]
+标准差 $458.258$，相对均方根涨落 $458.258/300000=0.00152753$，即约 $0.153\%$。方差并非标准差，也不应把每次瞬时计数都写成平均数量。
+
+
+\end{solution}
+\noindent\textbf{练习\ref{r2ch13:pr:15}}\begin{solution}\hypertarget{eda-8}{}
+\FullThirteenBindNextFigure{full:c13:s:pr:15}
+\FullThirteenWalkS
+结合题设图~\ref{full:c13:q:pr:15}与解答图~\ref{full:c13:s:pr:15}，题图给定每步向左右的概率和步长，解答图分别标平均漂移与围绕均值的波动范围；标准差不能与包含漂移的原点方均根混淆。
+
+
+单步位移 $Y$ 取 $+a,-a$，故 $\langle Y\rangle=a(p-q)$，$\langle Y^2\rangle=a^2$，方差 $a^2[1-(p-q)^2]=4a^2pq$。400步独立相加：
+\[
+ \langle X\rangle=Na(p-q)=400(2.00)(0.2)=160\,\mathrm{nm},
+\]
+\[
+ \operatorname{Var}(X)=4Na^2pq=1536\,\mathrm{nm^2},\quad
+ \sqrt{\operatorname{Var}(X)}=39.1918\,\mathrm{nm}.
+\]
+位置的方均根还计入平均漂移，其平方等于 $\operatorname{Var}(X)+\langle X\rangle^2$。
+
+
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+两个透过率相乘，结果无量纲。相同薄片层数增大时，未被吸收的比例按几何级数减少。单片很薄时，透过一片的损失接近它的吸收概率；许多相同薄片叠放后总透过率需要连续相乘，单层损失微小而层数足够大时总衰减仍可显著。
+\end{limitcheck}
+\begin{olympiadext}
+三层材料厚度、成分和接收几何都相同，样品只会吸收已到达它的粒子，不产生次级粒子。单层透过率为 $0.8$，给定至少穿过第一层，穿过三层的概率多大？（提示：将第一层作为已发生的条件，见图~\ref{edition:variant:2-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$n$};\draw[axis](0,0)--(0,1.65)node[above]{$P_{\rm pass}$};\draw[auxLine](0.153,0)--(0.153,1.360);\fill[physMain](0.153,1.360)circle(1.55pt);\draw[auxLine](0.663,0)--(0.663,1.088);\fill[physMain](0.663,1.088)circle(1.55pt);\draw[auxLine](1.173,0)--(1.173,0.870);\fill[physMain](1.173,0.870)circle(1.55pt);\draw[auxLine](1.683,0)--(1.683,0.696);\fill[physMain](1.683,0.696)circle(1.55pt);\draw[auxLine](2.193,0)--(2.193,0.557);\fill[physMain](2.193,0.557)circle(1.55pt);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

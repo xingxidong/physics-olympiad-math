@@ -1,0 +1,257 @@
+\chapter{探测器怎样选择事件}
+把同一束粒子送过两台探测器，一台逐个记时，另一台只登记在指定时间段内出现的脉冲。两个本子上的记录会有什么差别？本讲从粒子的到达时刻出发，沿着这两种登记方式计算。时间记为 $t$，到达率 $r$ 的单位为 $\mathrm{s}^{-1}$。全文中一个时间窗都用左闭右开区间表示。
+
+\section{从短时间片到等待时间}
+\label{edition:sec:14-1}
+\begin{problem}
+从一次计数开始计时，何时第一声脉冲最可能已到？
+\end{problem}
+\begin{solution}[推导]
+把长度为 $t$ 的观察期均分成 $m$ 份。稳定的稀疏粒子束在长为 $h=t/m$ 的一片中产生一个脉冲的概率为 $rh+o(h)$，产生两个及以上脉冲的概率为 $o(h)$，互不相交的时间片相互独立。让 $m$ 增大，时间片全部空着的概率趋于
+\[
+ P_0(t)=\lim_{m\to\infty}(1-rt/m+o(1/m))^m=\mathrm{e}^{-rt}.
+\]
+从任意固定时刻开始等，记首个脉冲的等待时间为 $W$。图\ref{det-wait}中阴影段空着正好对应 $W>t$，于是
+\[
+ \boxed{P(W>t)=\mathrm{e}^{-rt},\qquad f_W(t)=re^{-rt}\quad(t>0)}.
+\]
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\fill[highlightFill](0,-.18) rectangle (3.5,.18);
+\draw[->](-.2,0)--(7,0)node[right]{$t'$};
+\foreach \x in {4.5,5.7,6.15}{\draw[physMain,thick](\x,0)--(\x,.72);}
+\draw[physMain](0,.13)--(0,-.13)node[below]{$0$};
+\draw[physMain](3.5,.13)--(3.5,-.13)node[below]{$t$};
+\draw[<->](0,.97)--node[above]{$W$}(4.5,.97);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{det-wait}{\small 图\thefigure\quad 从开始观察的时刻量到第一个脉冲}\end{minipage}
+\end{center}
+
+这个推导还给出一个方便的起点。已空等了 $s$ 再等至少 $t$ 的概率为 $\mathrm{e}^{-r(s+t)}/\mathrm{e}^{-rs}=\mathrm{e}^{-rt}$。仪器重新开放的时刻由以前的计数历史决定时，只要以后的粒子仍按同一独立到达过程入射，就可以从重新开放的时刻重新起算。
+\end{solution}
+\begin{limitcheck}
+计数率乘门宽等于窗内平均计数，指数的自变量无量纲。门宽远小于平均间隔时，一次触发的概率以门宽的一次项起始，两次以上的贡献从二次项起始。若保持计数率为正而无限延长观察时间，始终未见脉冲的概率趋于零。
+\end{limitcheck}
+\begin{olympiadext}
+计数管接收恒定强度的粒子束，从一个已登记的脉冲起重新计时。若要求在计时窗关闭前至少还有一个脉冲的概率达到九成，窗宽应取几个平均到达间隔？（提示：先写整段时间内一个新脉冲也没有的概率，见图~\ref{edition:variant:14-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$rt$};\draw[axis](0,0)--(0,1.65)node[above]{$P_{\ge1}$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1-exp(-3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:14-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{例题一\quad 电子门关闭以后的第一个脉冲}\hypertarget{edq-112}{}
+\label{edition:sec:14-2}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+计数器每登记一个脉冲便关闭固定时间 $d$。关闭期间入射的粒子直接略过，开门时刻照旧。稳定粒子束到达率为 $r$。参见图\ref{det-dead-q}，求相邻两次登记之间的时间分布及长时间平均登记率。若真实到达率为每秒 $6000$ 个，$d=50\,\mu\mathrm{s}$，求漏掉的比例。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(7,0)node[right]{$t$};
+\fill[highlightFill](.5,.08)rectangle(2.8,.55);
+\draw[physMain,thick](.5,0)--(.5,1.1)node[above]{登记};
+\draw[auxLine,dashed](1.65,0)--(1.65,.85);
+\draw[physMain,thick](4.65,0)--(4.65,1.1)node[above]{登记};
+\draw[<->](.5,-.4)--node[below]{$d$}(2.8,-.4);
+\node at(1.65,.32){关门};\node at(3.68,.45){开门};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{det-dead-q}{\small 图\thefigure\quad 登记脉冲触发固定长度的关门时间}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\end{problem}
+\begin{solution}
+以第一次登记的时刻为零。图\ref{det-renew}把下一次登记间隔 $Y$ 分成连续两段。左段长度总是 $d$，右段从开门到第一个入射粒子，服从刚推得的指数分布。因而\hypertarget{eda-112}{}
+\[
+ P(Y>y)=\begin{cases}1,&0\le y<d,\\ \mathrm{e}^{-r(y-d)},&y\ge d.\end{cases}
+\]
+积分可得 $E(Y)=\int_0^\infty P(Y>y)\,dy=d+1/r$。经过 $n$ 个这样的间隔，总时间除以 $n$ 趋近 $E(Y)$。把这个商倒过来，长时间平均登记率就是
+\[
+ \boxed{m=\frac{1}{d+1/r}=\frac{r}{1+rd}}.
+\]
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\fill[highlightFill](0,0)rectangle(2,.55);\draw[physMain](0,0)rectangle(2,.55);
+\draw[physMain](2,0)rectangle(5.6,.55);
+\node at(1,.28){$d$};\node at(3.8,.28){$W$};
+\draw[<->](0,-.38)--node[below]{$Y$}(5.6,-.38);
+\node[above] at(2,.58){开门};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{det-renew}{\small 图\thefigure\quad 一个登记周期中的固定段与随机段}\end{minipage}
+\end{center}
+
+代入得到 $rd=0.30$，漏记份额 $1-m/r=0.30/1.30\simeq23.1\%$。在实验中也可以从登记率反求真率。由 $m+ mrd=r$ 得 $r=m/(1-md)$。当 $m$ 接近 $1/d$ 时，小小的登记率差别会带来很大的入射率差别，仪器的满量程由图中的固定段决定。
+\end{solution}
+\begin{limitcheck}
+每次登记后的固定死时间和重新开启后的平均等待时间都以秒计，二者相加给两次登记之间的平均间隔。入射很弱时，死时间占这个间隔的份额趋零；入射很强时，重新开启后几乎立即触发，登记率趋于死时间的倒数。
+\end{limitcheck}
+\begin{olympiadext}
+计数器每登记一次便关闭一段固定时间，关闭期间到达的粒子不延长关闭时间。测得平均登记率恰好等于饱和登记率的一半，求真实入射率。（提示：把两个相邻登记脉冲之间的时间分成固定关闭段和随机等待段，见图~\ref{edition:variant:14-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$r\tau$};\draw[axis](0,0)--(0,1.65)node[above]{$r_{\rm out}\tau$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(3*\x/(1+3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:14-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{例题二\quad 两路独立脉冲的偶然符合}\hypertarget{edq-113}{}
+\label{edition:sec:14-3}
+\begin{problem}[]
+\begin{statementwithdiagram}
+\noindent\textbf{问题}\quad
+一台装置同时观察两路独立的泊松脉冲 $A,B$，速率分别为 $a,b$。在长为 $T$ 的同一条记录上，满足 $|t_B-t_A|\le w$ 的每一对都记一次符合，$0<w<T$。图\ref{det-two-q}中一个 $A$ 脉冲可对应多个 $B$ 脉冲。求偶然符合对数的期望，并求只记录“该 $A$ 至少配到一个 $B$”时，给定某个 $A$ 的时刻 $t_A$，它入选的概率，并化出远离两端时的结果。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\fill[highlightFill](2,.0) rectangle(4,1.15);
+\foreach \y/\n in {0/B,1/A}{\draw[->](0,\y)--(6.8,\y);\node[left]at(0,\y){$\n$};}
+\foreach \x in {.7,3,5.8}{\draw[physMain,thick](\x,1)--(\x,1.42);}
+\foreach \x in {1,2.3,3.65,5.2}{\draw[physMain,thick](\x,0)--(\x,.42);}
+\draw[<->](2,-.3)--node[below]{$2w$}(4,-.3);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{det-two-q}{\small 图\thefigure\quad 两路记录及一个以 $A$ 为中心的符合窗}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\end{problem}
+\begin{solution}
+把一对时刻画成点 $(t_A,t_B)$。很小的矩形 $\dd t_A\,\dd t_B$ 中，期望对数为 $a\,\dd t_A\,b\,\dd t_B$，这是两路相互独立的直接结果。图\ref{det-band}中的正方形包含整份记录，斜带内的点满足符合条件。两个白三角形各有面积 $(T-w)^2/2$，于是\hypertarget{eda-113}{}
+\[
+ \boxed{E(N_{\rm pair})=ab[T^2-(T-w)^2]=ab(2Tw-w^2)}.
+\]
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\fill[highlightFill](0,0)--(.75,0)--(3.5,2.75)--(3.5,3.5)--(2.75,3.5)--(0,.75)--cycle;
+\draw[physMain](0,0)rectangle(3.5,3.5);
+\draw[physMain](0,.75)--(2.75,3.5) (.75,0)--(3.5,2.75);
+\draw[auxLine,dashed](0,0)--(3.5,3.5);
+\draw[->](0,0)--(4.4,0)node[right]{$t_A$};
+\draw[->](0,0)--(0,4)node[above]{$t_B$};
+\node[below]at(.75,0){$w$};\node[below]at(3.5,0){$T$};
+\node[left]at(0,3.5){$T$};\node[left]at(0,.75){$w$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{det-band}{\small 图\thefigure\quad 时刻平面上的符合带}\end{minipage}
+\end{center}
+
+固定一个横坐标 $t_A$，竖截线在记录内的长度为 $\ell(t_A)=\min(T,t_A+w)-\max(0,t_A-w)$。对应的 $B$ 计数是均值 $b\ell(t_A)$ 的泊松量，入选概率为 $1-\mathrm{e}^{-b\ell(t_A)}$。当 $T\ge2w$ 且 $w\le t_A\le T-w$ 时，截线有完整窗宽 $2w$，入选概率化为 $1-\mathrm{e}^{-2bw}$。低占有率 $bw\ll1$ 时，展开指数便得到 $2bw$ 的一阶近似。前一问可在同一窗中计入几对，后一问只计该窗有无命中，区别直接落在这条竖截线上。
+\end{solution}
+\begin{limitcheck}
+另一通道的计数率乘窗宽给一窗中的平均脉冲数，没有量纲。极窄窗中，同时出现两声的概率比只有一声低一阶，非空窗数接近窗内脉冲总数。窗宽无限增加时，每个触发几乎都有响应，符合窗数最多等于触发次数。
+\end{limitcheck}
+\begin{olympiadext}
+每个甲通道脉冲打开一个计时窗，乙通道以恒定速率独立计数。调节窗宽使每窗平均有一个乙脉冲；十次甲触发平均有几个窗出现乙响应？（提示：同一个窗口即使收到多声，也只登记一次符合，见图~\ref{edition:variant:14-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$r_Bw$};\draw[axis](0,0)--(0,1.65)node[above]{$P_{\rm nonempty}$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1-exp(-3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:14-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:14-4}
+\begin{problem}
+延长门宽与提高效率对零记录产生相同影响吗？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\subsection*{1\quad 两次独立筛选}\hypertarget{edq-114}{}
+泊松粒子束到达率为 $r$。每个粒子独立地进入左、右通道，进左边的概率为 $p$。装置如图\ref{det-splitq}。求长度为 $T$ 的记录中，左右各出现一次的概率。已知两通道合计恰有两个，求它们分居两侧的概率。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](-2,0)--(0,0);\draw[->](0,0)--(2,1)node[right]{$L$};
+\draw[->](0,0)--(2,-1)node[right]{$R$};
+\fill(0,0)circle(1.7pt);\node[above]at(-1,0){$r$};\node[above]at(1,.53){$p$};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{det-splitq}{\small 图\thefigure\quad 入射粒子的两个互斥去向}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+
+
+\begin{statementwithdiagram}
+\subsection*{2\quad 关门能被续长的仪器}\hypertarget{edq-115}{}
+另一台计数器在每一个入射脉冲后都关闭 $d$，关门内又来粒子便从那一刻起重算 $d$。图\ref{det-extendq}给出一段记录。入射脉冲服从率为 $r$ 的齐次泊松过程，求长时间平均登记率及能取得的最大登记率。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\draw[->](0,0)--(7,0)node[right]{$t$};
+\foreach \x in {.4,1.45,4.9}{\draw[physMain,thick](\x,0)--(\x,.85);}
+\draw[|-|](.4,-.3)--(2.4,-.3);\draw[|-|](1.45,-.65)--(3.45,-.65);
+\node[right]at(3.5,-.65){延后开放};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{det-extendq}{\small 图\thefigure\quad 后来的脉冲把重新开放时刻推迟}\end{minipage}
+\end{center}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+探测效率是无量纲概率，乘入射率和窗宽所得的数仍是计数的期望。弱束或窄窗极限下空窗概率趋一。若单独使效率趋零，任意固定时长的窗口都趋于空窗；若同时增大窗宽并保持有效曝光不变，空窗概率保持原值。
+\end{limitcheck}
+\begin{olympiadext}
+粒子逐个独立进入探测器，每个粒子按固定效率登记。将计数窗延长为原来的两倍，同时用衰减片把登记效率减半，求单窗均值与空窗概率的变化。（提示：分别计算改动前后一窗内可登记粒子的平均数，见图~\ref{edition:variant:14-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\eta r w$};\draw[axis](0,0)--(0,1.65)node[above]{$P_0$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(exp(-3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:14-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+\section{练习解答}
+\label{edition:sec:14-5}
+\begin{problem}
+同一脉冲可落入两个门时，两门的计数还能独立吗？
+\end{problem}
+\begin{solution}[]
+\subsection*{1\quad 两次独立筛选}\hypertarget{eda-114}{}
+在图\ref{det-splits}所列的两步中，第一步规定总数 $N=2$，第二步给这两个粒子分配通道。令 $\lambda=rT$。由泊松分布与二项分配，
+\[
+ P(N_L=N_R=1)=\mathrm{e}^{-\lambda}\frac{\lambda^2}{2!}\,2p(1-p).
+\]
+给定总数后，式子中只留下 $2p(1-p)$。也可从每个短片左、右出现脉冲的概率 $pr\,\dd t,(1-p)r\,dt$ 认出，两通道各自的边际计数都是泊松分布。给定时段长度时，它们还能独立；给定总数时，$N_L+N_R$ 为常量，两数随之耦合。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\node(a)at(0,0){$N=2$};\node(l)at(2,1){先 $L$};\node(r)at(2,-1){先 $R$};
+\node(z)at(5,0){各一次};
+\draw[->](a)--node[above]{$p$}(l);\draw[->](a)--node[below]{$1-p$}(r);
+\draw[->](l)--node[above]{$1-p$}(z);\draw[->](r)--node[below]{$p$}(z);
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{det-splits}{\small 图\thefigure\quad 固定总数为二时的两条有利路径}\end{minipage}
+\end{center}
+
+
+\subsection*{2\quad 关门能被续长的仪器}\hypertarget{eda-115}{}
+取图\ref{det-veto}中一个将要入射的脉冲 $P$。向左看长为 $d$ 的区间，只有区间全空，$P$ 才赶在开门时到达。对泊松束，前一个入射间隔服从指数分布；其超过 $d$ 的概率为 $\mathrm{e}^{-rd}$。乘以入射率得
+\[
+ m(r)=re^{-rd},\qquad m'(r)=\mathrm{e}^{-rd}(1-rd).
+\]
+导数在 $r=1/d$ 左正右负，最大登记率为 $1/(ed)$。强束下关门时间一次次续长，开放时刻变少，解释了曲线的下降段。
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[>=stealth,line width=.62pt,font=\small]
+\fill[highlightFill](2,0)rectangle(4.7,.5);
+\draw[->](0,0)--(6,0)node[right]{$t$};\draw[physMain,thick](4.7,0)--(4.7,.9)node[above]{$P$};
+\draw[<->](2,-.32)--node[below]{$d$}(4.7,-.32);\node at(3.35,.27){全空};
+\end{tikzpicture}
+\par\smallskip\refstepcounter{figure}\label{det-veto}{\small 图\thefigure\quad 向脉冲 $P$ 之前寻找一段空窗}\end{minipage}
+\end{center}
+\end{solution}
+\begin{limitcheck}
+两门计数的协方差等于重叠时间乘计数率，具有计数平方的意义，计数本身无量纲。两门分离时没有共同脉冲，协方差为零。两个等宽门完全重合时，每次读数逐个相同，协方差等于单门计数的方差，相关系数为一。
+\end{limitcheck}
+\begin{olympiadext}
+用两个等宽的计时门记录同一束泊松脉冲，第二门比第一门晚开启三分之一门宽。每轮实验均保持束流强度相同，求两门计数的相关系数。（提示：把两个窗口划成三个互不重叠的时间段，单列中间一段的方差，见图~\ref{edition:variant:14-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\Delta t/w$};\draw[axis](0,0)--(0,1.65)node[above]{$\rho$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1-\x)});\draw[thin](2.55,-.035)--(2.55,.035);\node[below] at(2.55,-.035){\scriptsize$1$};\draw[thin](-.035,1.36)--(.035,1.36);\node[left] at(-.035,1.36){\scriptsize$1$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:14-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

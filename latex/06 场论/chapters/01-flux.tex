@@ -1,0 +1,251 @@
+\chapter{从微元测量到场的积分定理}
+\section{一支探针能够测到什么}
+\label{edition:sec:1-1}
+\begin{problem}
+两支定向温度探针怎样拼出温度梯度？
+\end{problem}
+\begin{solution}[推导]
+温度计沿空间中的一条曲线移动，示数 $T$ 随位置和时间变化。先把空间分布固定在同一时刻，取两次测量的位置 $P$、$P+h\vct e$，其中 $\vct e$ 是单位向量。将温差除以沿探针移动方向的距离 $h$ 并取极限，得到
+\[
+ D_{\vct e}T(P)=\lim_{h\to0}\frac{T(P+h\vct e)-T(P)}{h}.
+\]
+若 $T$ 在 $P$ 可微，沿任意位移 $\Delta\vct r$ 的线性部分是
+\[
+ \Delta T =T_x\Delta x+T_y\Delta y+T_z\Delta z+o(|\Delta\vct r|).
+\]
+右端前三项就是 $\nabla T\cdot\Delta\vct r$。这一定义说明方向导数如何随探针转角改变：设 $\alpha$ 为探针与梯度的夹角，则 $\boxed{D_{\vct e}T=|\nabla T|\cos\alpha}$。沿等温面移动一小段，一阶温差为零，所以温度梯度在正则点垂直于等温面。
+\lessonfig{fld:intro:probe}{同一点的两支探针分别沿等温线的切线和法线移动。}{\foreach \x/\v in {0/20,1/22,2/24,3/26}{\draw[physMain](\x,-.75)--(\x+.7,.8) node[above]{$\v$};}\coordinate(P)at(1.35,.02);\fill(P)circle(1.6pt)node[below right]{$P$};\draw[vecKin,->,thick](P)--++(.43,.96)node[above]{$\vct t$};\draw[->,thick](P)--++(1.45,-.65)node[below]{$\nabla T$};}
+图\ref{fld:intro:probe}中，$\vct t$ 与等温线重合；把法向位移换成倾斜位移，给定距离上温差的减小量由投影决定。空间各处 $\nabla T$ 组成一个矢量场。对于导热系数为正常数 $k$ 的各向同性材料，热流密度是 $\vct j_Q=-k\nabla T$，热量沿温度下降最快的方向传递。
+
+\begin{statementwithdiagram}
+\begin{example}[斜杆上的温度计]\label{fld:q:rod}\hypertarget{edq-1}{}
+在水平板上取直角坐标。某时刻 $T=T_0+A x^2+B y$，$A,B>0$。一根细杆通过 $P=(a,0)$，$a>0$，与 $x$ 轴成 $\theta$ 角。求沿杆正向的温升率，以及将杆转至温升率最大时的方向。
+\lessonfig{fld:rod:q}{通过给定点的杆及其正向。}{\draw[axis](-.3,0)--(4,0)node[right]{$x$};\draw[axis](0,-.35)--(0,2.5)node[above]{$y$};\coordinate(P)at(1.5,0);\draw[physMain,thick](1.05,-.35)--(3.5,1.55);\draw[vecKin,->](P)--(2.65,.89)node[above left]{$\vct e$};\draw[physMain](2.15,0)arc(0:38:.65);\node at(2.35,.24){$\theta$};\fill(P)circle(1.5pt)node[below right]{$P(a,0)$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-1}{}
+图\ref{fld:rod:q}中，沿杆前进 $s$ 后到达 $(a+s\cos\theta,s\sin\theta)$。代入温度场并保留一阶项，
+\[
+ T-T(P)=(2Aa\cos\theta+B\sin\theta)s+A s^2\cos^2\theta .
+\]
+故 $D_{\vct e}T=2Aa\cos\theta+B\sin\theta$，单位为 $\mathrm{K/m}$。令 $C=\sqrt{4A^2a^2+B^2}$，定义 $\cos\theta_0=2Aa/C$、$\sin\theta_0=B/C$，便有 $D_{\vct e}T=C\cos(\theta-\theta_0)$。
+\lessonfig{fld:rod:a}{两项测量值构成梯度的直角分量。}{\draw[axis](0,0)--(3.9,0)node[right]{$\partial_xT$};\draw[axis](0,0)--(0,2.7)node[above]{$\partial_yT$};\draw[->,very thick](0,0)--(2.7,1.8)node[above right]{$\nabla T$};\draw[guide](2.7,0)node[below]{$2Aa$}--(2.7,1.8)--(0,1.8)node[left]{$B$};\draw[physMain](.65,0)arc(0:34:.65);\node at(.96,.26){$\theta_0$};}
+图\ref{fld:rod:a}把 $(2Aa,B)$ 合成同一支箭头。令细杆与此箭头同向，温升率便达到 $C$；向反方向移动则以同样的速率降温。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+温度梯度的单位为开尔文每米。探针方向转至等温线的切向时，读到的一阶温差趋于零。改用两倍长的短探针时，一阶温差随之增为两倍，而温差除以探针长度仍给出同样的局部斜率；探针足够短时，有限差商趋向方向导数。
+\end{limitcheck}
+\begin{olympiadext}
+沿 $x$ 轴测得温度斜率 $g$，沿与其成 $60^\circ$ 的方向测得斜率 $g/2$。求梯度的大小及方向。（提示：把第二支探针的读数写为梯度在其方向的投影，把一支沿正横轴放置，让另一支读数含两个直角坐标分量，见图~\ref{edition:variant:1-1}，原图~\ref{fld:rod:q}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.3,0)--(4,0)node[right]{$x$};\draw[axis](0,-.35)--(0,2.5)node[above]{$y$};\coordinate(P)at(1.5,0);\draw[physMain,thick](1.05,-.35)--(3.5,1.55);\draw[vecKin,->](P)--(2.65,.89)node[above left]{$\vct e$};\draw[physMain](2.15,0)arc(0:38:.65);\node at(2.35,.24){$\theta$};\fill(P)circle(1.5pt)node[below right]{$P(a,0)$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-1}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{封闭面的流出量与散度}
+\label{edition:sec:1-2}
+\begin{problem}
+怎样从相对两面的通量差读出体内的源？
+\end{problem}
+\begin{solution}[推导]
+把体积小元固定在流体中，设质量流密度为 $\vct j=\rho\vct v$。从一个平面小孔流出去的质量，是时间 $\dd t$ 内通过孔的斜柱体积乘以密度。柱高为 $\vct v\cdot\vct n\dd t$，从而有 $\dd M=(\vct j\cdot\vct n)\dd S\dd t$。若 $\vct j$ 指向内侧，乘积取负，正好记作流入。
+\lessonfig{fld:flux:box}{相对两面的外法向相反，净流出量包含流密度的差值。}{\draw[physMain,thick](0,0)rectangle(3,1.6);\draw[vecKin,->](0,.8)--(-1,.8)node[left]{$-\vct e_x$};\draw[vecKin,->](3,.8)--(4,.8)node[right]{$\vct e_x$};\draw[<->](0,-.4)--(3,-.4)node[midway,below]{$\Delta x$};\node[above]at(0,1.6){$x$};\node[above]at(3,1.6){$x+\Delta x$};}
+图\ref{fld:flux:box}中，两 $x$ 面每秒的净流出质量近似为
+\[
+ [j_x(x+\Delta x)-j_x(x)]\Delta y\Delta z
+ =\bigl(\partial_x j_x+o(1)\bigr)\Delta V.
+\]
+再加上 $y,z$ 两对面，令小盒各边同时缩小，得到散度 $\nabla\cdot\vct j=\partial_x j_x+\partial_y j_y+\partial_z j_z$。将区域分成许多小盒，内面被相邻两盒以相反法向计算两次，彼此抵消。留下的外表面正是整体的封闭面。对光滑场和分片光滑的区域，由此得到
+\[
+ \boxed{\int_V\nabla\cdot\vct j\,\dd V=\oint_{\partial V}\vct j\cdot\vct n\,\dd S }.
+\]
+没有内部质量源时，固定区域 $V$ 中质量的减少率等于向外流量。把上式代入质量守恒并利用 $V$ 的任意性，得 $\partial_t\rho+\nabla\cdot(\rho\vct v)=0$。若考察速度场的散度，其单位是 $\mathrm{s}^{-1}$，描述单位体积流体的瞬时相对膨胀率。
+\end{solution}
+\begin{limitcheck}
+单位体积的净流出量和通量密度的散度单位相同。均匀流过小盒时，相对两面的有向通量互相抵消。将盒子各边同时减半，若散度在盒中接近常量，净流出量便降至八分之一；通过每个单独面的流率却主要随面积变化，二者的单位均为瓦。
+\end{limitcheck}
+\begin{olympiadext}
+热流密度为 $\boldsymbol j=A x\boldsymbol e_x+B y\boldsymbol e_y$，求任意长方体单位体积的净流出功率。（提示：沿两个坐标方向分别计算出面和入面之差，规定各面的正法线朝外，再比较同一坐标分量在这对面上的符号，见图~\ref{edition:variant:1-2}，原图~\ref{fld:flux:box}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain,thick](0,0)rectangle(3,1.6);\draw[vecKin,->](0,.8)--(-1,.8)node[left]{$-\vct e_x$};\draw[vecKin,->](3,.8)--(4,.8)node[right]{$\vct e_x$};\draw[<->](0,-.4)--(3,-.4)node[midway,below]{$\Delta x$};\node[above]at(0,1.6){$x$};\node[above]at(3,1.6){$x+\Delta x$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-2}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{绕行小回路与旋度}
+\label{edition:sec:1-3}
+\begin{problem}
+微小桨轮的转向怎样由邻近流层确定？
+\end{problem}
+\begin{solution}[推导]
+取平行于 $xy$ 平面的微小矩形，沿从 $+z$ 看去的逆时针方向绕行。从左下角沿底边向右出发，上下两条横边给出的贡献是 $[v_x(y)-v_x(y+\Delta y)]\Delta x$。两条竖边给出 $[v_y(x+\Delta x)-v_y(x)]\Delta y$。两式相加后除以面积，极限为
+\[
+ (\nabla\times\vct v)_z=\partial_xv_y-\partial_yv_x .
+\]
+同样计算另外两组坐标面就得到完整旋度。小片拼成一个有向曲面后，内部公共边的绕行方向相反，环流逐段抵消，因而
+\[
+ \boxed{\oint_{\partial S}\vct v\cdot\dd\vct r
+ =\int_S(\nabla\times\vct v)\cdot\vct n\,\dd S }.
+\]
+图\ref{fld:curl:tiles}中两格的公共竖边，一次向上、一次向下；沿外圈留下的各段首尾相接。
+\lessonfig{fld:curl:tiles}{两个同向面片上的绕行使公共边相消。}{\draw[physMain](0,0)rectangle(2,1.4);\draw[physMain](2,0)rectangle(4,1.4);\draw[->,thick](.4,0)--(1.4,0);\draw[->,thick](2.4,0)--(3.4,0);\draw[->,thick](1.92,.25)--(1.92,1.15);\draw[->,thick](2.08,1.15)--(2.08,.25);\draw[->,thick](3.5,1.4)--(2.5,1.4);\draw[->,thick](1.5,1.4)--(.5,1.4);\node at(1,.75){$S_1$};\node at(3,.75){$S_2$};}
+散度考察穿出的法向分量，旋度考察绕行的切向分量。平面速度场 $\vct v=(-\Omega y,\Omega x)$ 的流线是圆，它处处零散度，却有 $\nabla\times\vct v=2\Omega\vct e_z$。因子 $2$ 来自两组相对边各贡献相同的 $\Omega\Delta x\Delta y$。速度梯度的反对称部分描述微团的局部刚体转动，其角速度等于旋度的一半。下文把读出这部分转动的理想各向同性探针简称为小桨轮。
+\end{solution}
+\begin{limitcheck}
+速度旋度有逆时间量纲。刚体转动时，旋度的轴向分量等于角速度的两倍。把桨轮各段的线速度同时加上相同的平移速度，相对流速保持原有差异，环流与角速度都维持不变；小桨轮的半径趋零时，仍可留下有限转速。
+\end{limitcheck}
+\begin{olympiadext}
+速度为 $(ay,bx)$，取轴沿 $+z$ 的小桨轮，求随流转动的角速度。（提示：沿矩形逆时针积分，再除以面积，最后换成角速度，将刚体转动和对称形变分别与有向环量比较，取桨轮的轴向分量，见图~\ref{edition:variant:1-3}，原图~\ref{fld:curl:tiles}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)rectangle(2,1.4);\draw[physMain](2,0)rectangle(4,1.4);\draw[->,thick](.4,0)--(1.4,0);\draw[->,thick](2.4,0)--(3.4,0);\draw[->,thick](1.92,.25)--(1.92,1.15);\draw[->,thick](2.08,1.15)--(2.08,.25);\draw[->,thick](3.5,1.4)--(2.5,1.4);\draw[->,thick](1.5,1.4)--(.5,1.4);\node at(1,.75){$S_1$};\node at(3,.75){$S_2$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-3}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{奇点、势与多连通区域}
+\label{edition:sec:1-4}
+\begin{problem}
+无旋流绕一圈为什么仍可积出环流？
+\end{problem}
+\begin{solution}[推导]
+已知某区域内 $\nabla\times\vct v=0$，选一点 $P_0$，沿路径积分 $\phi(P)=\int_{P_0}^P\vct v\cdot\dd\vct l$。若任意闭路都能在区域内张成一片曲面，沿两条路径的积分相等，因此这个定义给出单值的速度势。若闭路穿套着贯通物体的细轴，能否选择合适的曲面就成为计算的一部分。
+
+\begin{statementwithdiagram}
+\begin{example}[绕轴的速度势]\label{fld:q:vortex}\hypertarget{edq-2}{}
+在 $r>a$ 的平面环域内有稳定流动 $\vct v=K\vct e_\theta/r$。求沿半径 $R>a$ 的逆时针圆周的环流，给出一支局部速度势，并说明完整绕行一周时势怎样变化。
+\lessonfig{fld:vortex:q}{有孔区域与积分回路。}{\fill[gray!20](0,0)circle(.65);\draw[physMain](0,0)circle(.65);\draw[physMain](0,0)circle(1.5);\draw[->,thick](1.5,0)arc(0:45:1.5);\draw[->](0,0)--(-1.45,.38)node[midway,above]{$R$};\node at(0,0){$a$};\node[right]at(1.5,0){$C$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-2}{}
+图\ref{fld:vortex:q}的圆周 $C$ 上 $\dd\vct l=R\dd\theta\,\vct e_\theta$，故 $\boxed{\oint_C\vct v\cdot\dd\vct l=2\pi K}$。对 $r>a$，极坐标旋度的轴向分量为 $(1/r)\partial_r(rv_\theta)=0$。把环域沿一条射线切开，取 $0<\theta<2\pi$，令 $\phi=K\theta$，则 $(1/r)\partial_\theta\phi=K/r$，$\partial_r\phi=0$。
+\lessonfig{fld:vortex:a}{沿角坐标展开圆周，速度势在一圈上增加 $2\pi K$（图取 $K>0$）。}{\draw[axis](0,0)--(4.7,0)node[right]{$\theta$};\draw[axis](0,0)--(0,2.4)node[above]{$\phi$};\draw[physMain,thick](0,0)--(3.8,1.85);\draw[guide](3.8,0)node[below]{$2\pi$}--(3.8,1.85)--(0,1.85)node[left]{$2\pi K$};}
+图\ref{fld:vortex:a}的两端对应平面中的同一位置。沿回路连续累积的势增加 $2\pi K$，恰好等于环流。若取围绕孔的薄环作积分面，它的内外两圈都属于面片轮廓，按相反绕行方向相加为零，与局部旋度相符。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+点涡环流有长度平方每时间的量纲。把绕孔回路的半径加倍，速度减半，周长加倍。当整条闭路连续收缩且始终不套住孔时，其环流趋于零；若在不同半径上始终保持同一绕数，同一速度势所累积的增量保持原值。
+\end{limitcheck}
+\begin{olympiadext}
+在含一个孔的平面区域，流速为 $K\boldsymbol e_\theta/r$。一条闭路绕孔净顺时针两圈，求沿程的势增量。（提示：先沿一圈把角坐标连续展开，再计入有向绕数，明确顺时针绕行与原极角正方向相反，见图~\ref{edition:variant:1-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)circle(.55);\draw[auxLine](0,0)circle(1.12);\draw[vecKin](24:1.12)arc(24:-78:1.12);\node[right]at(1.4,.15){顺时针两周};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{由散度和旋度重建空间中的场}
+\label{edition:sec:1-5}
+\begin{problem}
+挖去一个偏心球腔为何留下均匀场？
+\end{problem}
+\begin{solution}[推导]
+在整个三维空间内，若光滑矢量场 $\vct F$ 及其一阶导数衰减得足够快，使下文积分收敛、无穷远处分部积分的表面积分为零，那么源强 $s=\nabla\cdot\vct F$ 和旋度 $\vct w=\nabla\times\vct F$ 共同决定场。写 $R=|\vct r-\vct r'|$，定义
+\[
+ U(\vct r)=\frac1{4\pi}\int\frac{s(\vct r')}{R}\dd^3r',\qquad
+ \vct A(\vct r)=\frac1{4\pi}\int\frac{\vct w(\vct r')}{R}\dd^3r'.
+\]
+拉普拉斯算子作用在观察点 $\vct r$ 上。取以 $\vct r'$ 为心的小球，在球外 $\nabla^2(1/R)=0$，而小球面上 $\oint\nabla(1/R)\cdot\vct n\dd S=-4\pi$，故在分布意义下 $-\nabla^2[1/(4\pi R)]=\delta^{(3)}(\vct r-\vct r')$。因此 $-\nabla^2U=s$、$-\nabla^2\vct A=\vct w$。由于 $\nabla(1/R)=-\nabla'(1/R)$，把散度通过分部积分移给 $\vct w$ 可知 $\nabla\cdot\vct A=0$。
+
+由此 $\vct F_0=-\nabla U+\nabla\times\vct A$ 具有所需的散度和旋度。差场 $\vct F-\vct F_0$ 同时无散、无旋；用 $\nabla^2\vct H=\nabla(\nabla\cdot\vct H)-\nabla\times(\nabla\times\vct H)$ 可知其每个分量都调和。全空间内光滑且趋于零的调和函数恒为零，所以 $\vct F=\vct F_0$。在有限区域中，外面源的影响进入边界数据。例如一块无自由电荷的区域仍能处在由远处极板建立的均匀电场中。
+\lessonfig{fld:rebuild}{观察点固定，积分将所有源点的贡献相加。}{\draw[rounded corners=12pt](-2.6,-1.2)rectangle(.7,1.3);\fill(-1.15,.35)circle(1.65pt)node[above]{$\vct r'$};\fill(3.25,1.08)circle(1.65pt)node[above]{$\vct r$};\draw[vecKin,->,thick](-1.05,.36)--(3.1,1.05)node[midway,above]{$\vct r-\vct r'$};\node at(-1.2,-.65){积分区域};}
+在图\ref{fld:rebuild}中，若 $\vct F$ 为引力场 $\vct g$，正质量密度产生向内的通量，故 $s=-4\pi G\rho$。静止源的引力场无旋，取无穷远引力势为零时便得 $\Phi=-G\int\rho(\vct r')\dd^3r'/R$ 及 $\vct g=-\nabla\Phi$。同样的距离核在静电问题中乘以不同的源强，方向差异则由相应的源项符号给出。
+
+\begin{statementwithdiagram}
+\begin{example}[偏心球形空腔中的潮汐场]\label{fld:q:cavity}\hypertarget{edq-3}{}
+半径 $R$、密度 $\rho$ 均匀的实心球中挖去半径 $a$ 的球形空腔，空腔中心 $C$ 相对原球心 $O$ 的位移为 $\vct d$，且 $|\vct d|+a<R$。求空腔内任一点 $P$ 的引力场，并求两个邻近自由质点因这一引力场而产生的相对加速度。
+\lessonfig{fld:cavity:q}{空腔与完整球的中心不同，两个内部位置矢量共用观察点。}{\fill[gray!14](0,0)circle(1.7);\draw[physMain](0,0)circle(1.7);\fill[white](.62,.2)circle(.72);\draw[physMain](.62,.2)circle(.72);\fill(0,0)circle(1.5pt)node[left]{$O$};\fill(.62,.2)circle(1.5pt)node[below right]{$C$};\fill(.86,.62)circle(1.5pt)node[right]{$P$};\draw[->](0,0)--(.56,.18);\node[below]at(.27,-.05){$\vct d$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-3}{}
+图\ref{fld:cavity:q}中的质量分布可写成以 $O$ 为心的密度 $\rho$ 整球，加上以 $C$ 为心的密度 $-\rho$ 辅助球。对均匀正密度球内部，在半径 $r$ 的球面用引力通量方程，得 $4\pi r^2g_r=-4\pi G\cdot4\pi\rho r^3/3$，故 $\vct g_+=-(4\pi G\rho/3)\overrightarrow{OP}$。同理，辅助球在 $P$ 处的场为 $\vct g_-=(4\pi G\rho/3)\overrightarrow{CP}$。把两项相加，
+\[
+ \boxed{\vct g(P)=-\frac{4\pi G\rho}{3}(\overrightarrow{OP}-\overrightarrow{CP})
+ =-\frac{4\pi G\rho}{3}\vct d }.
+\]
+\lessonfig{fld:cavity:a}{两位置矢量的差等于固定偏心矢量。}{\coordinate(O)at(0,0);\coordinate(C)at(3,0);\coordinate(P)at(3.65,1.8);\draw[->,thick](O)--(P)node[midway,above left]{$\overrightarrow{OP}$};\draw[->,thick](C)--(P)node[midway,right]{$\overrightarrow{CP}$};\draw[vecKin,->](O)--(C)node[midway,below]{$\vct d$};\node[left]at(O){$O$};\node[below]at(C){$C$};\node[above]at(P){$P$};}
+图\ref{fld:cavity:a}的底边 $OC$ 与观察点无关，所以空腔内各点具有相同的引力加速度。对两个相邻点，其加速度差 $\delta\vct g=(\nabla\vct g)\delta\vct r$ 为零，潮汐张量的所有分量均消失。空腔处的均匀加速度仍可用相对实验室固定的弹簧秤测出。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+均匀体电荷密度的单位为库仑每立方米，乘挖去的球体积得到缺失的电量；它作为等量反号的球形电荷分布叠加。若第二个球孔在第一个球孔的观测点之外，其新增场随两球心距离的平方反比变化；保持两心距离并缩小第二孔，其贡献随孔半径的立方趋零。
+\end{limitcheck}
+\begin{olympiadext}
+在原均匀带电球内挖去两个互不相交、等大的小球。求第一空腔中心因第二次挖孔而增加的电场。（提示：把第二个负密度小球在其外部的场写成球心点电荷的场，见图~\ref{edition:variant:1-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)circle(1.65);
+\foreach \x/\y/\s in {-.65/-.15/1,.62/.27/2}{\draw[auxLine](\x,\y)circle(.46);\fill(\x,\y)circle(1.5pt)node[below]{$C_\s$};}
+\draw[vecKin](.62,.27)--(-.65,-.15);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:1-6}
+\begin{problem}
+球内热源强度随半径改变时热流怎样分布？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[球形发热体]\label{fld:q:sphereheat}\hypertarget{edq-4}{}
+半径 $a$ 的球体内均匀发热，单位体积每秒发热 $g$，导热系数 $k$ 为常数。球面保持 $T_s$，已达稳态。求中心与表面温差。
+\lessonfig{fld:sphereheat:q}{球形热源与半径 $r$ 的控制面。}{\draw[physMain](0,0)circle(1.65);\draw[auxLine,dashed](0,0)circle(.85);\fill(0,0)circle(1.4pt)node[below left]{$O$};\draw[->](0,0)--(.85,0)node[midway,above]{$r$};\draw[vecKin,->](0,0)--(-1.15,1.18)node[midway,left]{$a$};\node[right]at(1.65,0){$T_s$};}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[角速度与环流]\label{fld:q:shear}\hypertarget{edq-5}{}
+流体在两平行板之间作平面剪切流 $v_x=\gamma y,v_y=0$，$\gamma>0$。求小桨轮的转向和角速度。选长 $l$、宽 $h$ 的矩形直接计算环流。
+\lessonfig{fld:shear:q}{上方相邻流层沿 $x$ 方向运动得更快。}{\foreach\y in{0,.45,.9,1.35}{\draw[->](-.4,\y)--({.2+1.35*\y},\y);}\draw[auxLine,dashed](2.5,.25)rectangle(4.3,1.2);\node[above]at(3.4,1.2){$l$};\node[right]at(4.3,.7){$h$};\node[below]at(1,0){$+x\ \longrightarrow$};}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+热源密度的单位是瓦每立方米，乘球内体积得到发热功率，再除球面面积得到每平方米的热流功率。若发热密度在球心具有有限非零值，热流密度近心按半径一次方趋零；若发热密度从零起随半径正比增加，它便按半径平方趋零。
+\end{limitcheck}
+\begin{olympiadext}
+半径 $a$ 的球中发热密度为 $g_0r/a$，求稳态内部热流密度与表面总放热功率。（提示：先积分半径 $r$ 内各球壳的发热，再除以球面积，先比较内部所有球壳累计的功率，再求面上的局部密度，见图~\ref{edition:variant:1-6}，原图~\ref{fld:sphereheat:q}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)circle(1.65);\draw[auxLine,dashed](0,0)circle(.85);\fill(0,0)circle(1.4pt)node[below left]{$O$};\draw[->](0,0)--(.85,0)node[midway,above]{$r$};\draw[vecKin,->](0,0)--(-1.15,1.18)node[midway,left]{$a$};\node[right]at(1.65,0){$T_s$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-6}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:1-7}
+\begin{problem}
+剪切流的环流怎样反映随高度变化的速度？
+\end{problem}
+\begin{solution}[]
+\noindent\textbf{练习\ref{fld:q:sphereheat}}
+\begin{solution}\hypertarget{eda-4}{}
+图\ref{fld:sphereheat:q}中半径 $r$ 的内球每秒发热 $4\pi r^3g/3$。稳态下它全部穿过半径 $r$ 的球面，因此 $4\pi r^2 j_Q(r)=4\pi r^3g/3$。代入 $j_Q=-k\dd T/\dd r$ 并由 $r$ 积分至 $a$，
+\[
+ T(r)-T_s=\int_r^a \frac{g s}{3k}\dd s=\frac{g(a^2-r^2)}{6k}.
+\]
+\lessonfig{fld:sphereheat:a}{内部热流密度随半径线性增长。}{\draw[axis](0,0)--(4.1,0)node[right]{$r$};\draw[axis](0,0)--(0,2.4)node[above]{$j_Q$};\draw[physMain,thick](0,0)--(3.2,1.8);\draw[guide](3.2,0)node[below]{$a$}--(3.2,1.8)--(0,1.8)node[left]{$ga/3$};}
+图\ref{fld:sphereheat:a}下的三角形面积除以 $k$ 就是从中心到表面的温降，得到 $T(0)-T_s=ga^2/(6k)$。该面积随半径平方增长，体现体热源与导热距离的共同作用。
+\end{solution}
+\noindent\textbf{练习\ref{fld:q:shear}}
+\begin{solution}\hypertarget{eda-5}{}
+图\ref{fld:shear:q}的流速只有 $x$ 分量。沿矩形逆时针绕行，底边贡献 $\gamma y_0 l$，顶边沿 $-x$ 方向，贡献 $-\gamma(y_0+h)l$，两竖边贡献为零。
+\lessonfig{fld:shear:a}{顶边的速度投影取负，底边取正。}{\draw[physMain](0,0)rectangle(3,1.45);\draw[vecKin,->,thick](.7,0)--(2.2,0)node[midway,below]{$+v_{\text{下}}l$};\draw[vecKin,->,thick](2.4,1.45)--(.6,1.45)node[midway,above]{$-v_{\text{上}}l$};\draw[->](1.8,.7)arc(0:-105:.35);\node[right]at(1.95,.7){桨轮};}
+图\ref{fld:shear:a}两项相加得环流 $-\gamma lh$，除以面积便得旋度的 $z$ 分量 $-\gamma$。局部刚性转动的角速度为 $-\gamma\vct e_z/2$，从上方观察桨轮顺时针旋转；水平物质线的瞬时转速为零，原来竖直的物质线以角速度 $-\gamma$ 偏转；两条线转速的平均值就是这里的局部转动角速度。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+速度差乘矩形长边是环流，其单位为平方米每秒。矩形高缩小时，环流与面积的比值趋于局部旋度。若两横边所在位置的速度相等，回路上下边的环量彼此抵消；把矩形平移到速度随高度变化更快的位置，单位面积的环量绝对值随之增大。
+\end{limitcheck}
+\begin{olympiadext}
+取 $u_x=ay^2$，$u_y=0$，求从 $y=b$ 到 $y=b+h$ 的逆时针矩形回路的平均旋度。（提示：先分别算上下横边的积分，再除以长乘高，让上边和下边的积分方向分别沿各自的实际走向，再合成全回路的结果，见图~\ref{edition:variant:1-7}，原图~\ref{fld:shear:a}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,0)rectangle(3,1.45);\draw[vecKin,->,thick](.7,0)--(2.2,0)node[midway,below]{$+v_{\text{下}}l$};\draw[vecKin,->,thick](2.4,1.45)--(.6,1.45)node[midway,above]{$-v_{\text{上}}l$};\draw[->](1.8,.7)arc(0:-105:.35);\node[right]at(1.95,.7){桨轮};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-7}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}

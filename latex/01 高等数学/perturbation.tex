@@ -1,0 +1,41 @@
+\subsection{从展开已知函数到逐级求未知量}
+已知圆弧投影 $x=\ell\sin\theta$ 时，逐项求导可以直接取得 $x$ 的泰勒系数。若题目只给出力平衡或运动方程，未知量也随小参数变化，此时把未知量写成同一参数的级数，再让方程两边每一阶的系数相等。选择哪一项作为零级，应当先由所研究的物理分支决定。
+\begin{statementwithdiagram}
+\begin{example}[逐级求软梁端点的静位移]\label{ex:pertsoft}\hypertarget{edq-6}{}
+用一段弹性梁的静载曲线作单自由度模型，恢复力大小为 $kx+\alpha x^3$，$k,\alpha>0$。在自由端缓慢加上恒载 $F>0$。求位移到非线性强度的二阶，并说明对照线性刻度时修正的方向。
+\CalcFig{fig:pertsoftq}{缓慢加载，端点位移决定恢复力}{\draw[physMain](0,0)--(3.4,0);\draw[auxLine,domain=0:3.4]plot(\x,{-.055*\x*\x});\draw[vecForce](3.4,-.64)--(3.4,-1.45)node[right]{$F$};\draw[<->](3.0,0)--(3.0,-.5)node[midway,left]{$x$};\draw[physMain](0,-.5)--(0,.5);}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-6}{}
+图\ref{fig:pertsoftq}的端点平衡条件为 $kx+\alpha x^3=F$。取线性位移 $x_0=F/k$，令 $u=x/x_0$、$\varepsilon=\alpha x_0^2/k$，则 $u+\varepsilon u^3=1$。设 $u=u_0+\varepsilon u_1+\varepsilon^2u_2+O(\varepsilon^3)$，先展开立方项，再比较系数，
+\[
+ u_0=1,\qquad u_1+u_0^3=0,\qquad u_2+3u_0^2u_1=0.
+\]
+于是 $x=(F/k)[1-\varepsilon+3\varepsilon^2+O(\varepsilon^3)]$。三次恢复力使位移减小；一阶式略低估位移，下一阶给出回升。图\ref{fig:pertsofta}从 $\varepsilon=0$ 的同一截距起画出两条近似。将二阶式代回，无量纲的力差从 $12\varepsilon^3$ 起。光滑关系 $u+\varepsilon u^3=1$ 对 $u$ 的导数在这个根附近接近 1，故位移的余差也从三阶起。若由已知位移反推载荷则直接使用原多项式，顺向和反向测量的展开系数不同。
+\CalcFig{fig:pertsofta}{弱非线性区内的位移，虚线为一阶，实线为二阶}{\draw[axis](0,0)--(4.7,0)node[right]{$\varepsilon$};\draw[axis](0,0)--(0,2.5)node[above]{$u$};\draw[auxLine,domain=0:.12]plot({34*\x},{2-9*\x});\draw[physMain,domain=0:.12]plot({34*\x},{2-9*\x+27*\x*\x});\node[left]at(0,2){$1$};\node[left]at(0,.2){$.8$};\node[below]at(4.08,0){$.12$};}
+\end{solution}
+
+\subsection{平衡点、弱非线性频移与低速动能}
+若 $q$ 是有长度量纲的直线位移，在稳定平衡点 $q_*$ 有 $U'(q_*)=0$、$k=U''(q_*)>0$。以 $\xi=q-q_*$ 展开，首个改变运动的势能项为 $k\xi^2/2$，从而 $\omega_0^2=k/m$。若势关于 $q_*$ 对称，首个非谐项可写为 $\alpha\xi^4/4$。令释放振幅为 $A$，取 $\varepsilon=\alpha A^2/k$，在 $|\varepsilon|\ll1$ 的稳定振幅范围内，位移与频率一起展开。令
+\[
+ \xi=A[X_0(z)+\varepsilon X_1(z)+\cdots],\quad
+ z=\omega t,\quad \omega=\omega_0(1+\varepsilon c_1+\cdots).
+\]
+从右端点静止释放，零级解是 $X_0=\cos z$。将 $m\ddot\xi+k\xi+\alpha\xi^3=0$ 按阶整理，用 $\cos^3z=(3\cos z+\cos3z)/4$，得
+\[
+ X_1''+X_1=(2c_1-3/4)\cos z-\tfrac14\cos3z .
+\]
+右边基频项会给出随 $z$ 增长的 $z\sin z$。要求以 $z$ 量取的波形周期保持 $2\pi$，便有 $c_1=3/8$。初值修正 $X_1(0)=X'_1(0)=0$ 给出 $X_1=(\cos3z-\cos z)/32$。硬化弹簧频率随振幅平方增加，练习~\ref{ex:c1-h8}从一整周的时间积分给出同一修正。
+低速运动的展开变量则是 $\beta^2=(v/c)^2$。将 $(1-\beta^2)^{-1/2}$ 展开到二阶并减去静能，得到 $K=mv^2/2+3mv^4/(8c^2)+O(mv^6/c^4)$；以经典动能为单位，首个相对修正为 $3\beta^2/4$。练习~\ref{ex:c1-h6}的动能曲线在 $\beta\to0$ 时因此从经典抛物线上方靠近。
+\end{solution}
+\begin{limitcheck}
+$\alpha A^2/k$ 无量纲，$A\to0$ 时频率回到 $\sqrt{k/m}$。对称势的最低非谐项是四次势能。三次恢复力系数乘位移平方给出与线性劲度相同的单位，两者的比控制微扰次数；在足够小的振幅内调换释放方向，频移保持原号，因而首项对振幅是偶函数。
+\end{limitcheck}
+\begin{olympiadext}
+使用同一根弹簧和同一个振子，把两次测得的频率都减去极小振幅下的频率再比较。两次释放的振幅相差一倍，首阶相对频移之比是多少？（提示：在两个振幅上分别代入 $3\alpha A^2/(8k)$，见图~\ref{edition:variant:1-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$A$};\draw[axis](0,0)--(0,1.65)node[above]{$\Delta\omega/\omega_0$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x*\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:1-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

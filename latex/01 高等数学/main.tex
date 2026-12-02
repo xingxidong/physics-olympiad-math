@@ -1,0 +1,43 @@
+% !TEX program = xelatex
+\documentclass[11pt,openany,twoside,fontset=fandol]{ctexbook}
+\input{preamble.tex}
+\let\cleardoublepage\clearpage
+% Keep the statement and its diagram together when the pair fits on one printed page.
+\newsavebox{\statementdiagram}
+\newenvironment{statementwithdiagram}{%
+  \par\addvspace{.55\baselineskip}\setbox\statementdiagram=\vbox\bgroup
+  \hsize=\linewidth\relax
+}{%
+  \par\egroup
+  \ifdim\dimexpr\ht\statementdiagram+\dp\statementdiagram\relax>\dimexpr\textheight-\topskip\relax
+    \unvbox\statementdiagram
+  \else
+    \box\statementdiagram
+  \fi\par
+}
+\input{edition-style}
+\AtBeginDocument{\hypersetup{pdftitle={物理竞赛数学讲义·高等数学},pdfsubject={竞赛工程修订版},pdfdisplaydoctitle=true}}
+\begin{document}
+\frontmatter
+\begin{titlepage}\centering\vspace*{31mm}
+{\Large 物理竞赛数学讲义\par}\vspace{9mm}
+{\Huge\bfseries 高等数学\par}\vspace{12mm}
+{\large 运动的局部变化、连续分布与极限过程\par}\vfill
+{\large 二〇二六年\par}
+\end{titlepage}
+\chapter*{怎样使用本书}\addcontentsline{toc}{chapter}{怎样使用本书}
+一根两端贴着导轨的杆，把位置的几何联系变成速度的联系。一粒在圆锥内壁运动的小珠，却要先说明扰动过程中哪个角动量保持不变，才能对势能求二阶导数。这两个模型都要求把函数写对，再开始计算。
+    
+前两讲从一元微积分走到运动方程。第三讲把自变量增至两个以上，分析约束曲面上的极值和场的局部变化。第四讲从分布的微元出发，讨论积分域、变换和频谱。第五讲研究离散过程的极限，第六讲把极值的自变量从一个数推广为整条路径。第七讲从小珠的下滑时间反求轨道，借一次积分换序把前面的建模方法连成同一个反问题。每讲的练习集中在该讲末尾，随后给出推导。读图时先选出自变量，再在图上沿着它的正方向走一小步，观察哪些量随之变化。
+
+本册前四讲由《物理竞赛二轮讲义》的“微积分进阶”重编；量纲分析、数值求根和后三讲为本套讲义增写。课上若从实验入手，可由第一讲线性阻力下的返回时刻开始，接读第五讲的取样积分，再用第七讲的时间曲线反求轨道。编写所据的原稿见\href{https://github.com/xingxidong/physics-olympiad-round2-lectures}{物理竞赛二轮讲义仓库}。
+\par\noindent\textbf{角度与方向}\quad 平面直角坐标中，极角 $\theta$ 从 $+x$ 轴逆时针量起。球坐标的天顶角从 $+z$ 轴量起，方位角由 $+x$ 朝 $+y$ 增大。光线与界面法线的夹角、摆角和装置的转角由各题图规定。\par
+\tableofcontents\mainmatter
+\input{lecture1}
+\input{lecture2}
+\input{lecture3}
+\input{lecture4}
+\input{lecture5}
+\input{lecture6}
+\input{trajectory}
+\end{document}

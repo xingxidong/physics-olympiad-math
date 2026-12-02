@@ -1,0 +1,215 @@
+\chapter{有限重复次数下的不确定度}
+测量某光电门的效率时，同样的成功比例可以来自十次试验或一万次试验；给定比例相同，能排除的真实效率范围却不同。本讲从观测值在假定参数下怎样分布出发，构造随数据移动的区间。一个标称覆盖率 $1-\alpha$ 的方法，是指把整个试验重复许多次，按同一方法构成的区间包含真值的概率至少为 $1-\alpha$（或在连续模型中恰为此值）。
+
+\section{把尾概率反解成参数区间}
+\label{edition:sec:18-1}
+\begin{problem}
+有限计数下的参数区间为什么可能左右不对称？
+\end{problem}
+\begin{solution}[推导]
+固定每次激发得到登记的概率 $p$，独立重复 $n$ 次，登记数 $K$ 服从二项分布。若记录为 $k$，一侧上限 $p_U$ 可从 $P_{p_U}(K\le k)=\alpha$ 反解；$k=n$ 时取 $p_U=1$。当 $p$ 变大时，出现少量登记的机会变小，这使上式给出参数的上端。同理下限由 $P_{p_L}(K\ge k)=\alpha$ 得到，$k=0$ 时取 $p_L=0$。要双侧覆盖率至少 $1-\alpha$，可给两端的失败事件各留 $\alpha/2$。由于计数只取整数，固定参数下通常只能达到高于或等于名义值的覆盖率。
+    
+把同一个推理用于泊松计数，设背景可忽略且在时间 $T$ 内没有看到一次信号。由 $P_\lambda(K=0)=\ee^{-\lambda T}$ 得 $\lambda_U=-\ln\alpha/T$。零个事件时，$\sqrt K$ 的代入值是零，而尾概率仍能给出有限上限。若效率不同或存在已知背景，应在写出所观测事件的概率时另行计入。
+
+\begin{statementwithdiagram}
+\begin{example}[一次也没有漏记说明效率有多高]\hypertarget{edq-127}{}
+用可独立确认到达的触发信号测试一只光电门，连续 $n$ 次全部登记，假设每次漏记机会相同且相互独立。要报告单侧置信度 $95\%$ 的效率下限至少 $0.99$，最少需多少次全成功？若只做 50 次全成功，同样的下限是多少？
+\Diagram{fig:ci-all-q}{每个参考触发在被测通道中检查一次，整行都被登记}{
+\draw[axis](0,0)--(5.7,0)node[right]{触发次序};
+\foreach \x in {.4,1,1.6,2.2,2.8,4.6,5.2}{\draw[physMain,thick](\x,.3)--(\x,1);}\node at(3.75,.6){$\cdots$};\node[above]at(2.6,1.25){$n$ 次均有记录};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-127}{}
+图\ref{fig:ci-all-q}给出的极端事件在真实效率为 $p$ 时概率为 $p^n$。解 $p_L^n=0.05$，图\ref{fig:ci-all-a}的水平线与递增曲线的交点即 $p_L=0.05^{1/n}$。令它至少为 $0.99$，得到
+\[
+ \boxed{n\ge\frac{\ln 0.05}{\ln 0.99}\simeq 298.07} .
+\]
+故需至少 299 次；50 次时下限仅为 $\exp[(\ln0.05)/50]\simeq0.9418$。这里重复方案预先约定为固定 $n$ 次；记录选自同一稳定工作条件。
+\Diagram{fig:ci-all-a}{全成功的概率随真实效率递增，反解尾概率可确定下限；曲线取较小 $n$ 以示形状}{
+\draw[axis](0,0)--(3.8,0)node[right]{$p$};\draw[axis](0,0)--(0,2.6)node[above]{$p^n$};
+\draw[physMain,thick,domain=0:1,samples=100]plot({3.25*\x},{2.2*pow(\x,5)});\draw[auxLine,dashed](0,.11)--(1.785,.11)--(1.785,0);
+\node[left]at(0,.17){$.05$};\node[below]at(1.785,0){$p_L$};\node[below]at(3.25,0){$1$};}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+零事件的概率由入射率和有效曝光时间的乘积决定，这个乘积无量纲。若始终没有本底或记录，曝光时间加倍，相同置信水平的率上限减半。保持曝光不变而使要求的单侧覆盖概率趋近一，上限趋于无穷，空窗仍有有限的统计信息。
+\end{limitcheck}
+\begin{olympiadext}
+在同一段已知有效曝光时间内，零本底实验得到零事件。把单侧上置信限的置信水平由九成提高到百分之九十五，新的率上限是原来的多少倍？（提示：把两种置信水平对应的尾概率各写成一个空窗概率，见图~\ref{edition:variant:18-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$c$};\draw[axis](0,0)--(0,1.65)node[above]{$r_*T$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(-.34*ln(1-.94*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:18-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{独立高斯读数与样本方差}
+\label{edition:sec:18-2}
+\begin{problem}
+从有限的高斯样本估计均值时，未知方差会带来什么变化？
+\end{problem}
+\begin{solution}[推导]
+假设 $X_i=\mu+\sigma Z_i$，其中 $Z_i$ 独立服从标准正态。定义 $\bar X=\sum X_i/n$ 和 $s^2=\sum_i(X_i-\bar X)^2/(n-1)$。把 $n$ 维向量 $\boldsymbol Z$ 在单位向量 $\boldsymbol e=(1,\dots,1)/\sqrt n$ 及其正交补空间分解，有
+\[
+ \sum_{i=1}^n Z_i^2
+ =\underbrace{n\bar Z^2}_{\text{均值方向}}+
+   \underbrace{\sum_{i=1}^n(Z_i-\bar Z)^2}_{\text{残差子空间}} .
+\]
+高斯联合密度只依赖 $\|\boldsymbol Z\|^2$，正交变换保持雅可比为一。由 $\exp[-(u^2+r_1^2+\cdots+r_{n-1}^2)/2]$ 的分解得知 $U=\sqrt n\bar Z$ 与全部残差坐标 $R_j$ 独立，各坐标均为标准正态。因而
+\[
+ W=\frac{(n-1)s^2}{\sigma^2}=\sum_{j=1}^{n-1}R_j^2
+ \quad\hbox{服从 }\chi^2_{n-1}.
+\]
+自由度 $n-1$ 来自去掉了平均所在的一维方向。甚至当 $X_i$ 不服从正态但独立同分布且方差有限时，恒等式
+$\sum(X_i-\bar X)^2=\sum(X_i-\mu)^2-n(\bar X-\mu)^2$
+取期望仍给 $E(s^2)=\sigma^2$。精确的卡方分布和均值与方差的独立性则利用了上述高斯密度的旋转对称。
+
+\subsection{由长度分布求学生分布}
+$\nu$ 个标准高斯坐标的平方和 $W$ 的密度为
+\[
+ f_W(w)=\frac{w^{\nu/2-1}\ee^{-w/2}}{2^{\nu/2}\Gamma(\nu/2)},\qquad w>0.
+\]
+它可从 $\nu$ 维球壳的体积正比于 $r^{\nu-1}\dd r$ 并取 $w=r^2$ 得到。若 $U$ 为与它独立的标准正态，写 $T=U/\sqrt{W/\nu}$。给定 $W=w$ 时，变量变换的雅可比为 $\sqrt{w/\nu}$，于是
+\begin{align*}
+ f_T(t)&=\int_0^\infty \frac1{\sqrt{2\pi}}\ee^{-t^2 w/(2\nu)}
+        \sqrt{\frac w\nu}\,f_W(w)\dd w\\
+ &=\frac{\Gamma[(\nu+1)/2]}{\sqrt{\nu\pi}\,\Gamma(\nu/2)}
+ \left(1+\frac{t^2}{\nu}\right)^{-(\nu+1)/2}.
+\end{align*}
+当 $\nu=n-1$，这一分布正是 $(\bar X-\mu)/(s/\sqrt n)$ 的分布。将真方差用本批样本估计后多出来的不确定性，体现在较厚的尾部。设 $t_{\nu,1-\alpha/2}$ 为该分布的 $1-\alpha/2$ 分位数，真实均值的双侧区间为
+\[
+ \boxed{\bar X\pm t_{n-1,1-\alpha/2}\,s/\sqrt n} .
+\]
+
+\begin{statementwithdiagram}
+\begin{example}[六次周期读数的平均值区间]\hypertarget{edq-128}{}
+用同一稳定装置记录六个独立周期均值（单位为毫秒），得到 $998,1001,999,1002,1000,1000$。把偶然误差视为同一方差的高斯变量，方差未知。求周期的 $95\%$ 双侧置信区间，并解释其半宽与单次读数的标准差之间的关系。已知 $t_{5,0.975}=2.571$。
+\Diagram{fig:ci-period-q}{数字越高表示周期越长，横坐标是本轮测量编号}{
+\draw[axis](0,0)--(5.7,0)node[right]{$i$};\draw[axis](0,0)--(0,2.8)node[above]{读数};
+\draw[auxLine,dashed](0,1.35)--(5.25,1.35);\foreach \i/\v in {1/-2,2/1,3/-1,4/2,5/0,6/0}{\fill(.8*\i,{1.35+.45*\v})circle(2pt);}
+\node[right]at(5.1,1.35){$1000$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-128}{}
+图\ref{fig:ci-period-q}中相对于虚线的残差依次为 $-2,1,-1,2,0,0$，和为零，故均值为 $1000\;\mathrm{ms}$，残差平方和 $10\;\mathrm{ms}^2$。由此 $s^2=2\;\mathrm{ms}^2$，均值标准误为 $s/\sqrt6=1/\sqrt3\;\mathrm{ms}$。图\ref{fig:ci-period-a}的中央面积取 $0.95$，所以半宽是 $2.571/\sqrt3=1.484\;\mathrm{ms}$，区间近似 $[998.52,1001.48]\;\mathrm{ms}$。半宽由“均值的标准误”和“给定覆盖率需要的分位数”相乘得到。若将全部读数共同乘上有误差的计时标尺，还会出现另一个相关的不确定度来源。
+\Diagram{fig:ci-period-a}{学生分布中央的阴影面积决定均值区间的双侧覆盖率}{
+\draw[axis](-3.35,0)--(3.5,0)node[right]{$t$};
+\fill[highlightFill](-2.57,0)plot[domain=-2.57:2.57,samples=100](\x,{1.65/(1+\x*\x/5)^3})--(2.57,0)--cycle;
+\draw[physMain,thick,domain=-3.1:3.1,samples=100]plot(\x,{1.65/(1+\x*\x/5)^3});
+\node at(0,.55){$95\%$};\node[below]at(-2.57,0){$-2.571$};\node[below]at(2.57,0){$2.571$};}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+单次读数的标准差和均值的标准误差均具有原观测量的量纲，学生化统计量是无量纲比值。独立测量次数增多，均值的真实标准差按次数平方根的倒数下降；用样本替代总体标准差所引起的额外波动也随样本增大而减小。
+\end{limitcheck}
+\begin{olympiadext}
+同一仪器先作九次独立读数，再另作三十六次独立读数，仪器的单次高斯噪声保持相同。两批样本均值各自的真实标准差之比是多少？（提示：对独立读数先求总和的方差，再把该方差除以测量次数的平方，见图~\ref{edition:variant:18-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$(N-N_0)/N_0$};\draw[axis](0,0)--(0,1.65)node[above]{$u_{\bar X}/u_0$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1/sqrt(1+3*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:18-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{由最端一个观测推回区间端点}
+\label{edition:sec:18-3}
+\begin{problem}
+均匀样本的最大值为何能决定未知量程端点？
+\end{problem}
+\begin{solution}[推导]
+测量误差不一定是高斯型。若脉冲在扫描仪的一次线性扫描中均匀到达，截止位置 $A$ 未知，各观测 $X_i$ 独立均匀于 $[0,A]$。最大值 $M$ 的分布只依赖比值 $M/A$，
+\[
+ \boxed{P_A(M/A\le r)=r^n,\quad 0\le r\le1} .
+\]
+这种分布与未知参数无关的组合叫作枢轴量。由 $P_A(M/A\ge\alpha^{1/n})=1-\alpha$，得到覆盖率恰为 $1-\alpha$ 的区间 $[M,M/\alpha^{1/n}]$。也可用 $E M=nA/(n+1)$ 得到端点的无偏点估计 $(n+1)M/n$。概率模型规定端点，极大值利用了最靠近端点的那一条观测。
+    
+\begin{statementwithdiagram}
+\begin{example}[匀速狭缝扫描的截止位置]\hypertarget{edq-129}{}
+一只狭缝以恒速从零位置扫描到未知端点 $A$。扫描期间的十个独立闪光时刻在整个扫描时间均匀分布，位置读出可视为精确，记录中最大位置为 $9.4\rm\ mm$。求端点的无偏估计和覆盖率 $90\%$ 的区间，并解释区间为什么不以点估计为中心。
+\Diagram{fig:ci-end-q}{各个闪光给出一条位置记录，最右观测点为 $M$}{
+\draw[axis](0,0)--(5.8,0)node[right]{$x$};\foreach \x in {.14,.7,1.0,1.45,1.8,2.53,3.2,3.5,4.13,4.65}{\draw[physMain,thick](\x,0)--(\x,.43);}
+\node[above]at(4.65,.43){$M$};\draw[auxLine,dashed](5.25,0)--(5.25,.75)node[above]{$A$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-129}{}
+图\ref{fig:ci-end-q}的最右闪光已在装置中发生，因而 $A\ge M$。点估计为 $11M/10=10.34\rm\ mm$。图\ref{fig:ci-end-a}以 $r=M/A$ 为横轴，面积 $0.10$ 的左尾临界比值为 $0.1^{1/10}\simeq0.79433$。于是区间为
+\[
+ [M,M/0.79433]\simeq[9.40,11.83]\ \mathrm{mm}.
+\]
+给定的误差来源是有限个闪光在连续区间中随机落点；每个点都位于端点左边，最大观测也随之具有向下偏差。直接构造 $M/A$ 的区间自然保留了这一不对称性。
+\Diagram{fig:ci-end-a}{最大值与端点比值的密度 $nr^{n-1}$ 集中在一附近，阴影保留左尾}{
+\draw[axis](0,0)--(4,0)node[right]{$r$};\draw[axis](0,0)--(0,2.6)node[above]{密度};
+\fill[highlightFill](0,0)plot[domain=0:.79433,samples=100]({3.5*\x},{2.25*pow(\x,9)})--(2.78,0)--cycle;
+\draw[physMain,thick,domain=0:1,samples=100]plot({3.5*\x},{2.25*pow(\x,9)});\draw[auxLine,dashed](2.78,0)--(2.78,.9);\node[below]at(2.78,0){$.794$};\node[below]at(3.5,0){$1$};}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+最大读数和未知端点之比无量纲，其累积分布在零端取零，在上端取一。只测一次时，最大值就是这一次读数，分布仍为均匀分布。把阈值固定在量程内部，独立测量次数趋于无穷，最大读数始终低于阈值的概率趋于零。
+\end{limitcheck}
+\begin{olympiadext}
+某一读数在零与真实上端点之间均匀分布，各次相互独立，连续读五次后只保留其中最大的一个。求这个记录低于真实上端点八成的概率。（提示：最大读数低于门槛等价于五次读数都落在门槛以下，见图~\ref{edition:variant:18-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$m/A$};\draw[axis](0,0)--(0,1.65)node[above]{$P(M\le m)$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x*\x*\x*\x*\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:18-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:18-4}
+\begin{problem}
+同一置信程序对测量单位的改变是否敏感？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[由小样本估计测量分散程度]\label{ex:ci-variance}\hypertarget{edq-130}{}
+一装置在相同已稳定的温度下，测同一参考量九次，假设各次正态分布且独立，真均值与方差均未知。样本标准差为 $s=0.30\rm\ mV$。利用 $\chi^2_{8,0.025}=2.180$ 与 $\chi^2_{8,0.975}=17.535$，求单次测量标准差的 $95\%$ 双侧置信区间。
+\Diagram{fig:ci-var-q}{九个读数以样本平均为基准，离散程度由各点至平均线的平方距离合计}{
+\draw[axis](0,0)--(5.6,0)node[right]{$i$};\draw[auxLine,dashed](0,1.15)--(5.2,1.15);
+\foreach \x/\h in {.55/1.55,1.05/.85,1.55/1.35,2.05/1,2.55/1.68,3.05/.64,3.55/1.28,4.05/.76,4.55/1.24}{\draw[physMain](\x,1.15)--(\x,\h);\fill(\x,\h)circle(1.5pt);}}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+位置区间的宽度和读数有相同量纲，学生化偏差将均值偏差与标准误差相除，结果无量纲。把长度单位改为原来的十分之一，区间的数字宽度增为十倍。若只将全部读数与参考值平移同一常数，区间宽度和学生化偏差都保持。
+\end{limitcheck}
+\begin{olympiadext}
+用同一批长度读数估计位置参数，先以厘米再以毫米报告结果。比较均值置信区间的数字宽度，并比较相对于同一物理零点的均值偏差与标准误差之比。（提示：改换单位时，使均值和单次标准差同时用新单位表示，见图~\ref{edition:variant:18-4}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\sigma$};\draw[axis](0,0)--(0,1.65)node[above]{$\text{区间宽}$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:18-4}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:18-5}
+\begin{problem}
+怎样判断一个上限随样本量增加贴近得有多快？
+\end{problem}
+\begin{solution}[]
+\noindent\textbf{练习\ref{ex:ci-variance}}
+\begin{solution}\hypertarget{eda-130}{}
+图\ref{fig:ci-var-q}中九条残差和为零，有八个正交的独立高斯方向。对 $W=8s^2/\sigma^2$，中央区间为 $[2.180,17.535]$。图\ref{fig:ci-var-a}显示，固定观测 $s$ 后，$W$ 随 $\sigma$ 减小，反解时两个分位数交换位置，
+\[
+ \sqrt{\frac{8s^2}{17.535}}\le\sigma\le
+ \sqrt{\frac{8s^2}{2.180}},
+ \qquad \sigma\in[0.203,0.575]\ \mathrm{mV}.
+\]
+这里关心单次读数的分散程度，取平方根后量纲与单次读数相同。
+\Diagram{fig:ci-var-a}{固定 $s$ 后的反解关系，横轴左端对应较大的卡方分位数}{
+\draw[axis](0,0)--(4.7,0)node[right]{$\sigma$};\draw[axis](0,0)--(0,2.4)node[above]{$W$};
+\draw[physMain,thick,domain=.8:4.3,samples=100]plot(\x,{1.4/(\x*\x)});\draw[auxLine,dashed](.95,0)--(.95,1.55)--(0,1.55);\draw[auxLine,dashed](2.3,0)--(2.3,.265)--(0,.265);
+\node[below]at(.95,0){下限};\node[below]at(2.3,0){上限};}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+均匀量程上端与最大读数之差具有长度量纲。只取一个样本时，平均缺口等于量程的一半。保持量程不变而增大独立样本数，期望缺口按样本数的倒数缩小；若将量程和所有读数按同一比例放大，期望缺口也按该比例放大。
+\end{limitcheck}
+\begin{olympiadext}
+对同一均匀长度分布，分别进行十次和二十一次独立采样，每批只留下最大读数。第二批的最大读数到真实上端的期望缺口是第一批的几分之几？（提示：将最大值的分布函数从量程下端积到上端，求平均剩余长度，见图~\ref{edition:variant:18-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$N$};\draw[axis](0,0)--(0,1.65)node[above]{$(A-E[M])/A$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(1/(1+6*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:18-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

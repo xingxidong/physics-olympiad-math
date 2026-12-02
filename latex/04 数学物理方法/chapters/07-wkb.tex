@@ -1,0 +1,975 @@
+\chapter{一维本征态与渐近方法}
+弦的端点决定驻波的节线，束缚粒子的两侧条件决定波函数能够保留的能量。将两类问题放入二阶微分方程后，可以用节点、指数衰减和连接条件整理它们的共同结构。先讨论可直接接续的分段势，再研究在一个波长内变化很小的连续势。
+\section{波函数、概率流与氢原子的稳定性}
+\label{edition:sec:9-1}
+\begin{problem}
+传播波的相位与粒子概率流怎样相连？
+\end{problem}
+\begin{solution}[推导]
+\subsection{从演化方程区分态与定态}
+非相对论、单粒子、无自旋时采用
+$\mathrm{i}\hbar\partial_t\psi=(-\hbar^2\nabla^2/2m+V)\psi$。
+波函数的物理归一化是$\int|\psi|^2\,\dd^3r=1$，整体相位不影响概率。
+将方程乘$\psi^*$，再减去共轭方程乘$\psi$，势能为实数时得到
+\[
+ \partial_t|\psi|^2+\nabla\cdot j=0,\qquad
+ \boxed{j=\frac{\hbar}{m}\Im(\psi^*\nabla\psi)}.
+\]
+其中相减后的动能项为
+$-(\hbar^2/2m)(\psi^*\Delta\psi-\psi\Delta\psi^*)$，
+括号恰是$\nabla\cdot(\psi^*\nabla\psi-\psi\nabla\psi^*)$。
+除以$\mathrm{i}\hbar$便得到上式。对区域$\Omega$积分，
+$\dd\int_\Omega|\psi|^2/\dd t=-\oint_{\partial\Omega}j\cdot n\,\dd S$，
+所以边界条件同时决定概率能否流出。无穷远衰减、硬壁或适当自伴边界都应与该守恒式一致。
+\Qfig{t08}{
+\draw[->](-.2,0)--(5.5,0)node[right]{$x$};
+\draw[physMain,DeepBlue]plot[domain=0:5,samples=100](\x,{1.3*exp(-(\x-2.2)^2)});
+\draw[vecForce,->,thick](2.2,1.3)--(3.3,1.3)node[right]{$j$};
+\draw[auxLine,dashed](1,0)--(1,1.5);\draw[auxLine,dashed](4,0)--(4,1.5);
+\node[below]at(2.5,0){区间内概率随边界通量变化};
+}{概率密度与概率流是不同的量；有限区间内的概率不一定守恒。}
+若$V$不随时间变化，分离变量$\psi=\Psi \mathrm{e}^{-iEt/\hbar}$得到$H\Psi=E\Psi$。
+定态的密度不变，但一般态可以是多个能量本征态的叠加，
+$\psi(t)=\sum_nc_ne^{-iE_nt/\hbar}\Psi_n$，仍是合法状态。
+自由粒子的平面波满足$E=p^2/(2m)$、$p=\hbar k$；单个平面波不是可归一化的$L^2$态，
+实际局域粒子应以波包表示。波包由不同能量的定态叠加而成。
+
+\subsection{动能代价如何阻止库仑塌缩}
+在波函数及边界允许分部积分时，
+$\langle T\rangle=\hbar^2\int|\nabla\psi|^2/(2m)\,\dd^3r\ge0$。
+把一个固定形状压缩到尺度$R$，归一化要求振幅按$R^{-3/2}$变化，
+故动能按$R^{-2}$增长，而库仑势能只按$-R^{-1}$降低。
+这给出了局域化能量的有限下界；要把尺度解释变成严格界，应使用变分或平方配方法。
+下面例题先求球内最低动能，再建立整个库仑Hamiltonian的下界。
+
+\begin{statementwithdiagram}
+\begin{example}[球内最低动能与氢原子变分上界]\hypertarget{edq-104}{}
+电子波函数归一化，动能算符$T=-\hbar^2\nabla^2/(2m)$。
+(1)波函数限制在半径$R$球内，硬壁边界$\psi(R)=0$，证明最低动能态满足$T\psi=T_{\min}\psi$。
+(2)求$T_{\min}$与对应波函数，解释局域化代价。
+(3)加入库仑势$-\kappa/r$，$\kappa=e^2/(4\pi\varepsilon_0)$，说明原子不会塌缩。
+(4)用第2问波函数作球半径可变的试探态，求最优半径及能量。
+\Qfig{e07q}{
+\draw[physMain,thick](0,0)circle(1.2);\fill(0,0)circle(2pt)node[below]{$r=0$};
+\draw[->](0,0)--(.85,.85)node[midway,left]{$R$};
+\node at(3,.5){$\psi(R)=0$};\node at(3,-.3){球外$\psi=0$};
+}{硬壁处波函数取零；若允许常数波函数配自由边界，最低动能将不同。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-104}{}
+固定归一化，对泛函$\int[\hbar^2|\nabla\psi|^2/(2m)-\lambda|\psi|^2]\,\dd^3r$
+变分。图\ref{h6:fig:e07q}球面上$\delta\psi=0$使分部积分边界项消失，
+任意内部$\delta\psi^*$给$T\psi=\lambda\psi$，取内积即$\lambda=\langle T\rangle$。
+这先给驻值条件；最低值还要选取Dirichlet Laplacian的最低本征值。
+
+展开球谐函数，每个角动量通道的径向二次型多出
+$\hbar^2l(l+1)/(2mr^2)\ge0$，最低态取$l=0$。
+令$u=r\psi$，有$u(0)=u(R)=0$、$u''+k^2u=0$，
+最低无内部节点解为$u=A\sin(\pi r/R)$。因此
+\[
+ \psi_R(r)=\frac{\sin(\pi r/R)}{\sqrt{2\pi R}\,r}\ (0<r<R),
+ \qquad T_{\min}=\frac{\pi^2\hbar^2}{2mR^2}.
+\]
+在$r=0$取连续极限，球外为零；归一化用
+$4\pi A^2\int_0^R\sin^2(\pi r/R)\,\dd r=1$核查。
+原子被压缩时梯度增大，$R^{-2}$动能增长快于$-R^{-1}$势能降低。
+
+\Qfig{e07s}{
+\draw[->](0,0)--(5.5,0)node[right]{$R$};\draw[->](0,-1.5)--(0,2)node[above]{$E$};
+\draw[physMain,DeepBlue,thick]plot[domain=.55:5,samples=100](\x,{.9/(\x*\x)-1.8/\x});
+\draw[auxLine,dashed](1,-1)--(1,0)node[above]{$R_*$};
+\node at(3,-1.35){$A/R^2-B/R$};
+}{试探态能量在有限半径取极小；它给基态能量上界。}
+更严格的稳定性不应只依赖一个试探族。令$a_B=\hbar^2/(m\kappa)$，
+将平方展开，交叉项为
+\[
+ \frac1{a_B}\int\hat r\cdot\nabla|\psi|^2\,\dd^3r
+ =-\frac2{a_B}\int\frac{|\psi|^2}{r}\,\dd^3r .
+\]
+这里用了$\nabla\cdot\hat r=2/r$和消失的边界项，
+而平方中的最后一项积分为$1/a_B^2$。
+乘$\hbar^2/(2m)$，再用$\hbar^2/(ma_B)=\kappa$，得到
+\[
+ \langle H\rangle=
+ \frac{\hbar^2}{2m}\int\left|\nabla\psi+\frac{\hat r}{a_B}\psi\right|^2\,\dd^3r
+ -\frac{\hbar^2}{2ma_B^2}
+ \ge-\frac{m\kappa^2}{2\hbar^2}.
+\]
+取$\psi\propto \mathrm{e}^{-r/a_B}$等号成立，证明库仑Hamiltonian有有限下界。
+这处理基态稳定性；跃迁辐射速率则需再引入与电磁场的耦合，其值由跃迁矩阵元决定。
+
+第4问计算
+$\langle1/r\rangle=C/R$，
+$C=2\int_0^1\sin^2(\pi u)\,\dd u/u
+=\gamma_{\rm E}+\ln(2\pi)-\operatorname{Ci}(2\pi)\simeq2.437653$。
+这里余弦积分的关系来自
+$2\sin^2(\pi u)=1-\cos(2\pi u)$及
+$\operatorname{Ci}(z)=\gamma_{\rm E}+\ln z+\int_0^z(\cos t-1)\,\dd t/t$。
+所以图\ref{h6:fig:e07s}的$E(R)=\pi^2\hbar^2/(2mR^2)-\kappa C/R$。
+其导数为$-\pi^2\hbar^2/(mR^3)+\kappa C/R^2$；
+令导数为零求$R_*$，再代回能量，得
+\[
+ R_*=\frac{\pi^2a_B}{C}\simeq4.048814a_B,\qquad
+ E_{\rm trial}=-\frac{m\kappa^2C^2}{2\pi^2\hbar^2}
+ =0.6020661E_{\rm H}.
+\]
+其中$E_{\rm H}=-m\kappa^2/(2\hbar^2)$。试探能量较真实基态高，
+约$-8.19$ eV而非$-13.6$ eV，方向符合变分原理；
+紧支撑的球内正弦态并非精确氢原子基态。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+归一化的一维概率密度有逆长度量纲，概率流有逆时间量纲。等幅反向行波叠加时，净流为零。概率流方向由两路反向行波的振幅平方差决定；把两路整体乘同一相位时，密度和流都保持原值。令其中一路消失便回到单向传播情形。
+\end{limitcheck}
+\begin{olympiadext}
+在某匀势段令 $\psi=Ae^{ikx}+2A \mathrm{e}^{-ikx}$，求净概率流及其方向。（提示：把波函数和其导数代入流的虚部表达式，分别拾出向右和向左的概率流，最后按同一坐标正向相加，并以入射波单独产生的流作为比较，见图~\ref{edition:variant:9-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-2.6,0)--(2.6,0)node[right]{$x$};
+\draw[vecKin](-1.2,.35)--(.15,.35)node[midway,above]{$Ae^{ikx}$};
+\draw[vecKin](1.8,-.38)--(-.9,-.38)node[midway,below]{$2Ae^{-ikx}$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+
+
+\section{一维边界条件、隧穿与谐振子}
+\label{edition:sec:9-2}
+\begin{problem}
+有限势垒厚度怎样进入透射率？
+\end{problem}
+\begin{solution}[推导]
+\subsection{先判定区域，再连接波函数}
+定态Schrödinger方程是二阶微分方程。有限、无$\delta$奇点的势能跃变处，
+在同一质量模型中$\psi$与$\psi'$都连续；硬壁则取$\psi=0$。
+把势能作分段后，每段先写通解，再用所有边界确定系数，最后以概率流判断透射。
+透射率取透射概率流与入射概率流之比。
+\Qfig{t09}{
+\draw[->](-1,0)--(5.5,0)node[right]{$x$};
+\draw[physMain,thick](-1,0)--(1,0)--(1,1.5)--(3,1.5)--(3,0)--(5,0);
+\draw[auxLine,dashed](-1,.7)--(5,.7)node[right]{$E$};
+\node at(2,1.85){$V_0$};\node[below]at(1,0){$0$};\node[below]at(3,0){$a$};
+\node at(-.1,1.2){I};\node at(2,.35){II};\node at(4,1.2){III};
+}{允许区的行波与禁阻区的指数函数须在两道边界同时匹配。}
+在图\ref{h6:fig:t09}的禁阻区，局部动量的经典表达式成为虚数，
+波函数具有指数形式，概率密度仍可取正值。有限区间内保留增长、衰减两支，才能同时连接左右区域；
+只有无穷远处才用可积性排除增长支。下面三例分别展示硬壁、开放散射与束缚振动。
+
+\begin{statementwithdiagram}
+\begin{example}[无限深势阱的全套本征态]\hypertarget{edq-105}{}
+粒子质量$m$，$0<x<a$内$V=0$，外部为无限高硬壁。
+证明其能级及归一化本征函数，说明量子数范围、正交性和完备性。
+\Qfig{e08q}{
+\draw[->](-.5,0)--(4.5,0)node[right]{$x$};
+\draw[physMain,very thick](0,2)--(0,0)--(3.5,0)--(3.5,2);
+\node[above]at(0,2){$\infty$};\node[above]at(3.5,2){$\infty$};\node[below]at(3.5,0){$a$};
+}{有限区间内自由运动，两端的波函数严格为零。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-105}{}
+图\ref{h6:fig:e08q}内部$-\hbar^2\psi''/(2m)=E\psi$。
+若$E<0$，双曲函数通解无法同时满足两端为零，除非零解；
+$E=0$的线性解也只有零解。对$E>0$令$k^2=2mE/\hbar^2$，
+$\psi=A\sin kx+B\cos kx$。左端给$B=0$，右端给$\sin ka=0$。
+非零态要求$ka=n\pi,n=1,2,\ldots$，故
+\[
+ E_n=\frac{n^2\pi^2\hbar^2}{2ma^2},\qquad
+ \psi_n(x)=\sqrt{\frac2a}\sin\frac{n\pi x}{a}.
+\]
+$n=0$是零向量，不是零能基态；负$n$只改变整体符号，不产生新态。
+\Qfig{e08s}{
+\draw[->](0,0)--(4.5,0)node[right]{$x$};
+\draw[auxLine,dashed](4,0)--(4,2);
+\draw[physMain,DeepBlue]plot[domain=0:4,samples=100](\x,{.65*sin(45*\x)});
+\draw[physMain,TextGray]plot[domain=0:4,samples=100](\x,{1.2+.5*sin(90*\x)});
+\node[left]at(0,.5){$n=1$};\node[left]at(0,1.3){$n=2$};\node[below]at(4,0){$a$};
+}{两条波形以各自的水平基线为零位，第二条基线上移以便比较内部节点数。}
+对$n\ne m$，积化和差给
+\[
+ \int_0^a\psi_n^*\psi_m\,\dd x
+ =\frac1a\left[
+ \frac{\sin((n-m)\pi x/a)}{(n-m)\pi/a}
+ -\frac{\sin((n+m)\pi x/a)}{(n+m)\pi/a}
+ \right]_0^a=0 .
+\]
+对$n=m$，直接积分$\sin^2(n\pi x/a)=(1-\cos(2n\pi x/a))/2$，
+结果为1，故内积统一为$\delta_{nm}$。
+图\ref{h6:fig:e08s}每增加一阶多一个内部节点。
+任意$L^2(0,a)$函数可按正弦Fourier级数在均方意义展开，故本征系完备。
+初态在Hamiltonian定义域中还须满足边界及相应可微条件；
+$L^2$ 完备性保证均方意义下的展开，逐点满足方程另有光滑性要求。
+系数$c_n=\int_0^a\psi_n^*\psi\,\dd x$，演化时各项乘$\mathrm{e}^{-iE_nt/\hbar}$。
+\end{solution}
+
+
+
+\begin{statementwithdiagram}
+\begin{example}[矩形势垒的透射系数与阈顶极限]\hypertarget{edq-106}{}
+$V=V_0>0$在$0<x<a$，其余为零，质量处处为$m$。
+粒子从左入射，$0<E<V_0$。证明正确的透射系数，
+并求$E\to V_0$及$E>V_0$的延拓结果。
+\Qfig{e09q}{
+\draw[->](-2,0)--(4.5,0)node[right]{$x$};
+\draw[physMain,thick](-2,0)--(0,0)--(0,1.7)--(2,1.7)--(2,0)--(4,0);
+\draw[->,DeepBlue](-1.8,.7)--(-.4,.7)node[midway,above]{入射};
+\draw[->](2.5,.7)--(4,.7)node[midway,above]{透射};
+\node[below]at(0,0){$0$};\node[below]at(2,0){$a$};\node at(1,2){$V_0$};
+}{左右波数相同，所以透射概率等于透射与入射振幅模平方之比。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-106}{}
+按图\ref{h6:fig:e09q}设左区$\psi=\mathrm{e}^{ikx}+r \mathrm{e}^{-ikx}$，
+右区$\psi=t \mathrm{e}^{ik(x-a)}$，
+$k=\sqrt{2mE}/\hbar$；垒内$\kappa=\sqrt{2m(V_0-E)}/\hbar$。
+不必反复解四个系数，先把垒内的二阶方程写成传递式：
+\[
+ \binom{\psi(a)}{\psi'(a)}
+ =\begin{pmatrix}\cosh\kappa a&\sinh(\kappa a)/\kappa\\
+ \kappa\sinh\kappa a&\cosh\kappa a\end{pmatrix}
+ \binom{\psi(0)}{\psi'(0)}.
+\]
+两端连续条件给$(\psi(a),\psi'(a))=(t,ikt)$，
+$(\psi(0),\psi'(0))=(1+r,ik(1-r))$。
+逆传递并作$\psi(0)+\psi'(0)/(ik)=2$，得到
+$t^{-1}=\cosh\kappa a+\frac{i}{2}(\kappa/k-k/\kappa)\sinh\kappa a$。
+\Qfig{e09s}{
+\draw[->](-1.6,0)--(4.5,0)node[right]{$x$};
+\draw[auxLine,dashed](0,-.2)--(0,1.8);\draw[auxLine,dashed](2,-.2)--(2,1.8);
+\draw[physMain,DeepBlue,thick] (-1.4,1.2)--(-0.6,0.7)--(0,1)--(0.7,0.55)--(1.4,0.35)--(2,0.3)--(3,0.3)--(4,0.3);
+\node[below]at(0,0){$0$};\node[below]at(2,0){$a$};\node at(1,1.5){两支指数共同匹配};
+}{垒内并非只保留一根衰减指数；两端匹配才能得到正确前因子。}
+图\ref{h6:fig:e09s}的电流$j=(\hbar/m)\Im(\psi^*\psi')$给$T=|t|^2$，
+利用$\cosh^2-\sinh^2=1$整理得
+\[
+ \boxed{T=\left[1+\frac{V_0^2}{4E(V_0-E)}\sinh^2(\kappa a)\right]^{-1}} .
+\]
+分母中的4不可遗漏；$R+T=1$，$a\to0$时$T\to1$。
+厚垒$\kappa a\gg1$时
+$T\simeq16E(V_0-E)\mathrm{e}^{-2\kappa a}/V_0^2$，前因子来自界面处的完整匹配。
+
+取$\kappa\to0$，$\sinh\kappa a\simeq\kappa a$，得到
+$T(E=V_0)=[1+mV_0a^2/(2\hbar^2)]^{-1}$，有限且连续。
+对$E>V_0$令$q=\sqrt{2m(E-V_0)}/\hbar$，
+延拓$\kappa=iq$后
+$T=[1+V_0^2\sin^2(qa)/(4E(E-V_0))]^{-1}$。
+$qa=\ell\pi$时共振透射$T=1$；这由两界面的相干叠加产生。
+\end{solution}
+
+
+
+\begin{statementwithdiagram}
+\begin{example}[谐振子的能级、归一化与Hermite多项式]\hypertarget{edq-107}{}
+对$H=P^2/(2m)+m\omega^2X^2/2$，
+证明所有束缚能级与归一化波函数，明确无量纲变量及量子数。
+\Qfig{e10q}{
+\draw[->](-2,0)--(2.5,0)node[right]{$x$};\draw[->](0,0)--(0,2.7)node[above]{$V$};
+\draw[physMain,DeepBlue]plot[domain=-1.8:1.8,samples=100](\x,{.65*\x*\x});
+\draw[auxLine,dashed](-1.1,.8)--(1.1,.8);\node[right]at(1.85,.8){$E_0$};
+\draw[auxLine,dashed](-1.6,1.6)--(1.6,1.6);\node[right]at(1.85,1.6){$E_1$};
+}{势能随距离平方增长；最低能量仍高于势能最低点。}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-107}{}
+对图\ref{h6:fig:e10q}的抛物势阱，取$a=\sqrt{m\omega/(2\hbar)}X+iP/\sqrt{2m\hbar\omega}$，
+$[X,P]=\mathrm{i}\hbar$给$[a,a^\dagger]=1$、
+$H=\hbar\omega(a^\dagger a+1/2)$。
+因$\|a\psi\|^2=\langle a^\dagger a\rangle\ge0$，数算符的本征值非负。
+若$N\psi=n\psi$，则$Na\psi=(n-1)a\psi$、
+$\|a\psi\|^2=n\|\psi\|^2$。
+反复下降在基态终止，故$n$是非负整数，
+基态满足$a\psi_0=0$，能级$E_n=(n+1/2)\hbar\omega$。
+
+\Qfig{e10s}{
+\foreach \y/\n in{0/0,.7/1,1.4/2,2.1/3}{\draw[physMain](0,\y)--(2,\y);\node[left]at(0,\y){$|\n\rangle$};}
+\draw[->,DeepBlue](2.5,.1)--(2.5,1.2)node[midway,right]{$a^\dagger$};
+\draw[vecKin,->](3.7,1.3)--(3.7,.2)node[midway,right]{$a$};
+\node at(1,2.55){等间隔$\hbar\omega$};
+}{升降系数的模由范数决定，基态向下作用得到零向量。}
+图\ref{h6:fig:e10s}给
+$a|n\rangle=\sqrt n|n-1\rangle$、
+$a^\dagger|n\rangle=\sqrt{n+1}|n+1\rangle$。
+令$\xi=\sqrt{m\omega/\hbar}\,x$，
+$a=(\xi+\partial_\xi)/\sqrt2$，基态方程得
+$\psi_0=(m\omega/(\pi\hbar))^{1/4}\mathrm{e}^{-\xi^2/2}$。
+归一化升阶关系给$|n\rangle=(a^\dagger)^n|0\rangle/\sqrt{n!}$。
+对任意多项式$F$，直接求导有
+$(\xi-\partial_\xi)(F \mathrm{e}^{-\xi^2/2})=(2\xi F-F')\mathrm{e}^{-\xi^2/2}$。
+从$F=1$反复作用，产生$H_0=1,H_1=2\xi$及递推$H_{n+1}=2\xi H_n-H_n'$；
+这等价于Rodrigues式
+$H_n(\xi)=(-1)^ne^{\xi^2}\dd^ne^{-\xi^2}/\dd\xi^n$。
+每次$a^\dagger$还带$1/\sqrt2$，合并$n!$归一化，便有
+\[
+ \boxed{\psi_n(x)=\frac{(m\omega/(\pi\hbar))^{1/4}}{\sqrt{2^nn!}}\,
+ H_n(\xi)\mathrm{e}^{-\xi^2/2}},\qquad n=0,1,\ldots .
+\]
+Hermite 多项式的自变量是无量纲坐标 $\xi$。
+由升降归一化或积分
+$\int_{\mathbb R}\mathrm{e}^{-\xi^2}H_nH_m\,\dd\xi=\sqrt\pi\,2^nn!\delta_{nm}$
+核查系数；Hermite函数在$L^2(\mathbb R)$完备。
+基态有$\Delta X=\sqrt{\hbar/(2m\omega)}$、
+$\Delta P=\sqrt{m\hbar\omega/2}$，乘积为$\hbar/2$，
+零点能体现了不可同时压低位置与动量涨落。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+隧穿指数中 $\kappa a$ 无量纲。在厚势垒区增加相同的厚度会给透射率乘同一衰减因子。若把宽度保持固定而使势垒增高，衰减常数增大，穿透率指数降低；在能量非常接近势垒顶时，是否还能使用厚垒近似取决于无量纲厚度。
+\end{limitcheck}
+\begin{olympiadext}
+两块同高方势垒的宽度为 $a$ 与 $a+\Delta a$，均满足厚垒条件，同一入射能量下透射率相差十倍，求 $\Delta a$。（提示：比较两次透射的指数因子，提取两个都较小的透射率的比值，再取自然对数，见图~\ref{edition:variant:9-2}，原图~\ref{fig:m4tunnelq}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-1.5,0)--(5,0)node[right]{$x$};\draw[curve](-1.2,0)--(0,0)--(0,2.4)--(3,2.4)--(3,0)--(4.7,0);\draw[guide](-1.2,1)--(4.7,1);\node[right]at(4.7,1){$E$};\node[above]at(1.5,2.4){$V_0$};\node[below]at(3,0){$a$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-2}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+
+
+\section{WKB相位、振幅和量子偏移}
+\label{edition:sec:9-3}
+\begin{problem}
+经典粒子变慢时半经典波振幅如何变化？
+\end{problem}
+\begin{solution}[推导]
+令定态波函数$\varphi=A\ee^{iS/\hbar}$。先求一次导数$\varphi'=(A'+iAS'/\hbar)\ee^{iS/\hbar}$，再对括号与指数分别求导，得到
+\[
+ \varphi''=\left[A''+\frac{2i}{\hbar}A'S'
+ +\frac{i}{\hbar}AS''-\frac1{\hbar^2}A(S')^2\right]\ee^{iS/\hbar}.
+\]
+当$A,S$相对局部波长缓变，领先阶给$(S')^2=2m(E-V)=p^2(x)$；下一阶虚部给$2A'p+Ap'=0$。在$p>0$的一个允许区间内，以$x_0$为参考点分离变量，
+\[
+ \frac{A'}A=-\frac{p'}{2p},\qquad
+ \int_{A(x_0)}^{A(x)}\frac{\dd a}{a}
+ =-\frac12\int_{p(x_0)}^{p(x)}\frac{\dd q}{q},\qquad
+ \ln\frac{A(x)}{A(x_0)}=-\frac12\ln\frac{p(x)}{p(x_0)}.
+\]
+因此$A=C/\sqrt p$，允许区的两支为
+\[
+ \boxed{\varphi_\pm\simeq\frac{C_\pm}{\sqrt{p(x)}}
+ \exp\left[\pm\frac{\mathrm{i}}\hbar\int^x p(q)\dd q\right]}.
+\]
+估算忽略$A''$的条件，还须把振幅代回原方程。对$A=Cp^{-1/2}$连续求导，
+\[
+ A'=-\frac C2p^{-3/2}p',\qquad
+ A''=\frac{3C}{4}p^{-5/2}(p')^2-\frac C2p^{-3/2}p'',
+\]
+故相对于领先项$p^2A$的余项为
+\[
+ \frac{\hbar^2A''}{p^2A}
+ =\hbar^2\left[\frac{3(p')^2}{4p^4}-\frac{p''}{2p^3}\right].
+\]
+一组充分的局部缓变条件是$\hbar|p'|/p^2\ll1$及$\hbar^2|p''|/p^3\ll1$。长区间的累计误差还需结合具体势估计。转点 $p=0$ 附近应另求局部解，再与上述振幅接续。
+
+\subsection{平滑转点的四分之一周期相移}
+取右侧简单转点$x_t$，即$V(x_t)=E$、$F_t=V'(x_t)>0$，允许区在$x<x_t$。局部线性化$V-E\simeq F_t(x-x_t)$，定态方程成为$\varphi''=(2mF_t/\hbar^2)(x-x_t)\varphi$。令$\ell_t=(\hbar^2/(2mF_t))^{1/3}$、$z=(x-x_t)/\ell_t$，则$\varphi''(x)=\ell_t^{-2}\varphi_{zz}$，代入得$\varphi_{zz}-z\varphi=0$。禁区$z>0$选衰减的$\operatorname{Ai}(z)$。利用艾里函数在$z<0$的渐近连接式，允许区的驻波为
+\[
+ \varphi(x)\propto\frac1{\sqrt{p(x)}}
+ \sin\left[\frac1\hbar\int_x^{x_t}p(q)\dd q+\frac\pi4\right].
+\]
+这一相移来自局部线性势；对于突然跳到无限高的硬壁，改由波函数的节点定相位。两个平滑转点各带相同类型修正，闭合相位条件成为$\int_{x_1}^{x_2}p\dd x=(n+1/2)\pi\hbar$，即$J=(n+1/2)h$。
+
+若左端是硬壁$x=0$、右端是平滑转点，将上式连接解代入$\varphi(0)=0$，得到
+\[
+ \frac1\hbar\int_0^{x_t}p\dd x+\frac\pi4=(n+1)\pi,
+\]
+所以$J=2\int_0^{x_t}p\dd x=(n+3/4)h$。这给出重力反弹中的$3/4$。两硬壁之间则直接要求站波节点，$\int_0^Lp\dd x=n\pi\hbar$，$J=nh$，从$n=1$开始。三类边界的量子数起点和偏移不同，比较时须把编号一并说明。
+
+\Diagram{fig:m4boundarytypes}{硬壁节点与平滑转点连接所对应的相位条件不同}{\begin{scope}[xshift=-2.4cm]\draw[axis](0,0)--(2.2,0);\draw[physMain,very thick](0,-.4)--(0,1.7);\draw[curve,domain=0:2,samples=100]plot(\x,{.9*sin(120*\x)});\node[below]at(1,-.7){硬壁节点};\end{scope}\begin{scope}[xshift=1.2cm]\draw[axis](0,0)--(2.5,0);\draw[curve](0,.7)..controls(.5,1.3)and(.7,1.1)..(1,.5)..controls(1.4,.1)and(1.8,.02)..(2.3,0);\draw[guide](1,-.4)--(1,1.7);\node[below]at(1.2,-.7){平滑转点};\end{scope}}
+图\ref{fig:m4boundarytypes}仅区分边界形态。半经典能级公式通常对高量子数较准，因为大部分允许区包含许多波长，转点局部修正占比小。重力反弹可用艾里零点估算误差，谐振子则因二次势的特殊结构使领先WKB能级恰好精确。
+\end{solution}
+\begin{limitcheck}
+局部波数等于动量除以 $\hbar$，有逆长度量纲。动量在一个局部波长内的相对变化很小时，可用行波的半经典振幅。对于给定的概率流，单位长度中的粒子概率随速度的倒数增大；当动量趋向零时，该估计快速增大，转折区的特征长度决定局部近似的适用范围。
+\end{limitcheck}
+\begin{olympiadext}
+缓变势上同一向右传播的波从动量 $p$ 区域进入动量 $p/3$ 区域，估计两处概率密度比。（提示：沿途概率流守恒，局部速度为 $p(x)/m$，在动量较小处比较同一概率通过相同截面所需的时间，见图~\ref{edition:variant:9-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.12,0)--(3.8,0)node[right]{$x$};\draw[physMain](.15,1.2)--(.65,1.2)to[out=0,in=180](2.53,.4)--(3.25,.4);\node[left]at(.12,1.2){$p$};\node[right]at(3.3,.4){$p/3$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{零点能和位置—动量展宽}
+\label{edition:sec:9-4}
+\begin{problem}
+束缚变紧时位置和动量展宽怎样权衡？
+\end{problem}
+\begin{solution}[推导]
+对归一化且边界项消失的波函数，定义$\Delta x^2=\langle(x-\langle x\rangle)^2\rangle$、$\Delta p^2=\langle(p-\langle p\rangle)^2\rangle$。取$f=(x-\langle x\rangle)\psi$、$g=(p-\langle p\rangle)\psi$，柯西不等式给$\Delta x^2\Delta p^2\geq|\langle f,g\rangle|^2$。由算符的厄米性及对易关系，
+\[
+ 2i\,\operatorname{Im}\langle f,g\rangle
+ =\langle f,g\rangle-\langle g,f\rangle
+ =\langle\psi,[x,p]\psi\rangle=\mathrm{i}\hbar.
+\]
+于是$|\langle f,g\rangle|^2\geq(\operatorname{Im}\langle f,g\rangle)^2=\hbar^2/4$，得到
+\[
+ \boxed{\Delta x\Delta p\geq\frac\hbar2}.
+\]
+这里的$\Delta x,\Delta p$是同一量子态的概率标准差。位置分布越窄，动量分布的最小展宽越大；方阱基态的非零动能和谐振子零点能都满足这一约束。
+
+对以平衡点为中心、平均动量为零的谐振子态，能量平均满足
+\[
+ \langle E\rangle=\frac{\Delta p^2}{2m}+\frac{m\omega^2\Delta x^2}2
+ \geq\frac{\hbar^2}{8m\Delta x^2}+\frac{m\omega^2\Delta x^2}2.
+\]
+记$z=\Delta x^2>0$，右侧函数为$f(z)=\hbar^2/(8mz)+m\omega^2z/2$。逐项求导，
+\[
+ f'(z)=-\frac{\hbar^2}{8mz^2}+\frac{m\omega^2}{2},\qquad
+ f''(z)=\frac{\hbar^2}{4mz^3}>0.
+\]
+令$f'=0$，正根为$z=\hbar/(2m\omega)$，代回得$\langle E\rangle\geq\hbar\omega/2$。可取$\varphi=C\ee^{-b x^2/2}$核实等号态。两次求导为$\varphi'=-bx\varphi$、$\varphi''=(-b+b^2x^2)\varphi$，代入定态方程给
+\[
+ E\varphi=\left[\frac{\hbar^2b}{2m}
+ +\left(\frac{m\omega^2}{2}-\frac{\hbar^2b^2}{2m}\right)x^2\right]\varphi.
+\]
+定态能量不依赖$x$，故$b=m\omega/\hbar$（取正根以使无穷远衰减），$E=\hbar\omega/2$。零点项同时由量子展宽下界和满足边界条件的波函数确定。
+\end{solution}
+\begin{limitcheck}
+位置展宽乘动量展宽有作用量量纲。高斯基态达到 $\Delta x\Delta p=\hbar/2$。固定质量而增加回复劲度时，固有角频率增大，位置展宽变小而动量展宽变大；两种展宽的乘积始终由约化普朗克常数给出的作用量尺度决定，与弹簧劲度无关。
+\end{limitcheck}
+\begin{olympiadext}
+谐振子的弹簧常量变为原来的四倍，质量不变，求新基态的位置、动量展宽相对原值的倍数。（提示：用零点能关系或基态高斯宽度联系频率，注意劲度先改变振动角频率，再改变基态宽度，见图~\ref{edition:variant:9-4}，原图~\ref{fig:m4osca}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-2.6,0)--(2.8,0)node[right]{$x$};\draw[axis](0,-1.9)--(0,2.2)node[above]{$p$};\draw[curve](0,0)ellipse(2 and 1.4);\node[below right]at(2,0){$x_m$};\node[above right]at(0,1.4){$p_m$};\draw[->](1.8,.61)--(1.95,.31);
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-4}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{作用量量子化与转折边界}\label{th:m4action}
+\label{edition:sec:9-5}
+\begin{problem}
+一个硬壁与一个平滑转点如何共同确定能级？
+\end{problem}
+\begin{solution}[推导]
+对一维束缚运动，定义一个完整周期的作用量$J=\oint p\dd x$。这是相平面闭合轨道所围面积。圆周运动则$J_\varphi=\int_0^{2\pi}L\dd\varphi=2\pi L$，旧量子条件$J_\varphi=nh$给$L=n\hbar$。
+
+一维波函数在允许区的短波形式含相位$\int p\dd x/\hbar$。边界反射时还会附加相位：两端硬壁使$J=nh$，$n=1,2,\ldots$；两端平滑转折点使$J=(n+1/2)h$，$n=0,1,\ldots$；一硬壁、一平滑转折点使$J=(n+3/4)h$。后两式采用半经典近似，量子数较大时通常更准确。谐振子的二次势有一个特例，同一条件给出的各级能量与定态方程的精确解相同。
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:m4well}\hypertarget{edq-108}{}
+质量$m$的粒子限制在$0<x<L$，外侧无限高势垒，内部势能为零。由驻波与作用量两种方法求能级，并写出归一化波函数。
+\Diagram{fig:m4wellq}{无限深方阱的两个硬边界}{\draw[axis](-.5,0)--(4.8,0)node[right]{$x$};\draw[curve](0,3)--(0,0)--(3.5,0)--(3.5,3);\node[below]at(0,0){$0$};\node[below]at(3.5,0){$L$};\node[above]at(1.75,2.1){$V=0$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-108}{}
+图\ref{fig:m4wellq}的阱内满足$-\hbar^2\psi''/(2m)=E\psi$。令$k=\sqrt{2mE}/\hbar$，通解为$A\sin kx+B\cos kx$。左壁$\psi(0)=0$给$B=0$；右壁$\psi(L)=0$要求$kL=n\pi$，$n=1,2,\ldots$。$n=0$只给处处为零的函数，不能归一化，故不属于允许态。
+\[
+ \boxed{E_n=\frac{\hbar^2k_n^2}{2m}=\frac{n^2h^2}{8mL^2}}.
+\]
+\Diagram{fig:m4wella}{方阱相轨道为两条水平动量支，面积为$2pL$}{\draw[axis](-.3,0)--(4.6,0)node[right]{$x$};\draw[axis](0,-1.8)--(0,2)node[above]{$p$};\draw[very thick,->](0,1.2)--(3.5,1.2);\draw[very thick,->](3.5,-1.2)--(0,-1.2);\draw[guide](0,1.2)--(0,-1.2);\draw[guide](3.5,1.2)--(3.5,-1.2);\node[right]at(3.5,1.2){$p_n$};}
+归一化积分逐步为
+\[
+ 1=|A|^2\int_0^L\frac{1-\cos(2n\pi x/L)}2\dd x
+ =|A|^2\left[\frac x2-\frac{L}{4n\pi}\sin\frac{2n\pi x}{L}\right]_0^L
+ =|A|^2L/2,
+\]
+故可取$\psi_n=\sqrt{2/L}\sin(n\pi x/L)$。图\ref{fig:m4wella}的相轨道上，向右支$p=p_n$、$\dd x>0$；向左支$p=-p_n$、$\dd x<0$，因此两支贡献都为正：
+\[
+ J=\int_0^L p_n\dd x+\int_L^0(-p_n)\dd x
+ =[p_nx]_0^L+[-p_nx]_L^0=2p_nL.
+\]
+用两个硬壁条件$J=nh$同样得到$p_n=nh/(2L)$。竖直碰壁段满足$\dd x=0$，不增加作用量。在阱内，正弦驻波可以分解为等振幅的两个反向指数波，故概率流为零。由动能本征方程得 $\langle p^2\rangle=2mE_n=p_n^2$。若突然撤去两壁，初态只在 $0<x<L$ 有振幅。此后在全直线上测量动量，其振幅是
+\[
+ \widetilde\psi_n(p)=\frac{\sqrt{2/L}}{\sqrt{2\pi\hbar}}
+ \int_0^L\sin\!\left(\frac{n\pi x}{L}\right)\ee^{-\ii px/\hbar}\,\dd x .
+\]
+有限区间积分给出随 $p$ 连续的分布。初态为实函数，两侧概率密度相等，故 $\langle p\rangle=0$。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:m4osc}\hypertarget{edq-109}{}
+一维谐振子势$V(x)=m\omega^2x^2/2$。用相平面面积求半经典能级，并比较直接使用$J=nh$会遗漏什么。
+\Diagram{fig:m4oscq}{谐振子的两个平滑转折点}{\draw[axis](-2.3,0)--(2.5,0)node[right]{$x$};\draw[axis](0,0)--(0,3)node[above]{$V$};\draw[curve,domain=-1.9:1.9,samples=100]plot(\x,{.65*\x*\x});\draw[guide](-1.7,1.88)--(1.7,1.88);\node[right]at(1.7,1.88){$E$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-109}{}
+图\ref{fig:m4oscq}的势为$V=m\omega^2x^2/2$。固定能量的相轨道满足
+\[
+ \frac{x^2}{2E/(m\omega^2)}+\frac{p^2}{2mE}=1,
+\]
+故两半轴$x_m=\sqrt{2E/(m\omega^2)}$、$p_m=\sqrt{2mE}$。作用量是顺运动方向的闭合积分，上下两支都给正面积贡献。
+\Diagram{fig:m4osca}{椭圆所围面积$J=\pi x_mp_m$}{\draw[axis](-2.6,0)--(2.8,0)node[right]{$x$};\draw[axis](0,-1.9)--(0,2.2)node[above]{$p$};\draw[curve](0,0)ellipse(2 and 1.4);\node[below right]at(2,0){$x_m$};\node[above right]at(0,1.4){$p_m$};\draw[->](1.8,.61)--(1.95,.31);}
+图\ref{fig:m4osca}的椭圆面积直接给$J=\pi x_mp_m=2\pi E/\omega$。也可令$x=x_m\sin\varphi$作积分：
+\[
+ J=4p_mx_m\int_0^{\pi/2}\cos^2\varphi\dd\varphi
+ =4p_mx_m\left[\frac\varphi2+\frac{\sin2\varphi}{4}\right]_0^{\pi/2}
+ =\pi p_mx_m.
+\]
+两个转点平滑，取$J=(n+1/2)h$，$n=0,1,\ldots$，于是$E_n=\hbar\omega(n+1/2)$，相邻能级间隔为$\hbar\omega$。其中 $n=0$ 时，两个平滑转点的相位偏移给出零点能 $\hbar\omega/2$。
+
+若用$J=nh$并允许$n=0$，便给出$E=0$、$x=p=0$，与量子态不能同时具有确定位置和动量的要求不符。零点项来自转点相位，并非任意选取能量零点；给定势最低点为零后，基态相对最低点仍有$\hbar\omega/2$。由$\dd J/\dd E=2\pi/\omega$还恢复能量无关的经典周期。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:m4bounce}\hypertarget{edq-110}{}
+粒子在$x\geq0$受重力势$V=mgx$，$x<0$为无限高硬壁。用一硬一软的量子条件求能级近似，并说明其量纲与随量子数的变化。
+\Diagram{fig:m4bounceq}{底部硬壁与上方重力转折点}{\draw[axis](-.4,0)--(4.5,0)node[right]{$x$};\draw[axis](0,0)--(0,3.2)node[above]{$V$};\draw[physMain,very thick](0,0)--(0,3);\draw[curve](0,0)--(3.8,2.8);\draw[guide](0,2)--(2.714,2);\node[right]at(2.8,2){$x_t=E/(mg)$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-110}{}
+图\ref{fig:m4bounceq}中的允许区是$0\leq x\leq E/(mg)$，动量大小$p(x)=\sqrt{2m(E-mgx)}$。完整往返作用量
+\begin{align*}
+ J&=2\int_0^{E/(mg)}\sqrt{2m(E-mgx)}\dd x\\
+ &=-\frac{2\sqrt{2m}}{mg}\int_E^0 q^{1/2}\dd q
+ =\frac{2\sqrt{2m}}{mg}\left[\frac23q^{3/2}\right]_0^E
+ =\frac{4\sqrt2}{3g\sqrt m}E^{3/2}.
+\end{align*}
+这里取$q=E-mgx$，故$\dd x=-\dd q/(mg)$，空间上下限$0,E/(mg)$依次变为$E,0$。
+\Diagram{fig:m4bouncea}{相轨道的上支向右、下支向左，$x_t$ 处平滑回转}{
+ \draw[axis](-.3,0)--(4.5,0)node[right]{$x$};\draw[axis](0,-2)--(0,2.1)node[above]{$p$};
+ \draw[curve,->,domain=1:.72,samples=100]plot({3.5*(1-(\x)^2)},{1.6*\x});
+ \draw[curve,domain=.72:0,samples=100]plot({3.5*(1-(\x)^2)},{1.6*\x});
+ \draw[curve,->,domain=0:-.72,samples=100]plot({3.5*(1-(\x)^2)},{1.6*\x});
+ \draw[curve,domain=-.72:-1,samples=100]plot({3.5*(1-(\x)^2)},{1.6*\x});
+ \draw[very thick,->](0,-1.6)--(0,1.6);\fill(3.5,0)circle(1.4pt)node[below right]{$x_t$};
+ \node[left]at(0,1.6){$p_0$};\node[left]at(0,-1.6){$-p_0$};
+}
+图~\ref{fig:m4bouncea}的 $p_0=\sqrt{2mE}$。粒子在 $x=0$ 撞上硬壁，动量由 $-p_0$ 变为 $p_0$。上行到 $x_t$ 时动量连续过零，随即沿下支返回。一硬一软的反射条件给 $J=(n+3/4)h$，代入上式得到
+\[
+ E_n=\left[\frac{3hg\sqrt m}{4\sqrt2}\left(n+\frac34\right)\right]^{2/3},\quad n=0,1,\ldots.
+\]
+括号内量纲为能量的$3/2$次方。能量随$n^{2/3}$增长，所以高能级的相邻间隔减小。$3/4$ 来自一硬一软两个端点的半经典相位。精确能级由定态方程的艾里函数解确定，硬壁处波函数为零。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+两转点间 $p\,dx$ 有作用量量纲。高量子数时，固定的端点相位在总相位中占比下降。重力势中动量以质量乘动能再开平方来定标，从地面到转点的长度则以能量除以重力定标；在同一编号下，改变重力要保持作用量不变。
+\end{limitcheck}
+\begin{olympiadext}
+在硬壁上方的重力势中，把常数 $g$ 变为 $2g$，求相同编号的半经典能量及转点高度的变化倍数。（提示：在从壁面到转点的作用量中以 $x_t=E/(mg)$ 换元，把转点移动与允许区内动量改变一并计入，见图~\ref{edition:variant:9-5}，原图~\ref{fig:m4bouncea}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+
+ \draw[axis](-.3,0)--(4.5,0)node[right]{$x$};\draw[axis](0,-2)--(0,2.1)node[above]{$p$};
+ \draw[curve,->,domain=1:.72,samples=100]plot({3.5*(1-(\x)^2)},{1.6*\x});
+ \draw[curve,domain=.72:0,samples=100]plot({3.5*(1-(\x)^2)},{1.6*\x});
+ \draw[curve,->,domain=0:-.72,samples=100]plot({3.5*(1-(\x)^2)},{1.6*\x});
+ \draw[curve,domain=-.72:-1,samples=100]plot({3.5*(1-(\x)^2)},{1.6*\x});
+ \draw[very thick,->](0,-1.6)--(0,1.6);\fill(3.5,0)circle(1.4pt)node[below right]{$x_t$};
+ \node[left]at(0,1.6){$p_0$};\node[left]at(0,-1.6){$-p_0$};
+
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-5}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+\section{能级间隔、周期与边界相位}
+\label{edition:sec:9-6}
+\begin{problem}
+经典周期能给出哪一个量子能级间距？
+\end{problem}
+\begin{solution}[推导]
+对一维哈密顿量$H=p^2/(2m)+V(x)$，在允许区$\partial p/\partial E=m/p=1/\dot x$。对闭合轨道作用量求能量导数，转点处$p=0$使端点贡献为零，得到
+\begin{equation}\label{eq:m4period}
+ \frac{\dd J}{\dd E}=\oint\frac{\dd x}{\dot x}=T(E).
+\end{equation}
+相邻半经典能级$\Delta J=h$，所以大量子数时$\Delta E\simeq h/T(E)$，即跃迁频率趋于经典周期频率。周期变化与能级疏密由同一个相空间面积导数决定。
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:m4period}\hypertarget{edq-111}{}
+由作用量求重力反弹粒子的经典周期，并用它估计高能级间距，再与能级公式的导数比较。
+\Diagram{fig:m4periodq}{粒子由地面反弹到$x_t$后返回}{\draw[axis](0,0)--(0,3.7)node[above]{$x$};\draw[physMain,very thick](-1,0)--(1,0);\draw[->](-.4,.3)--(-.4,2.7);\draw[->](.4,2.7)--(.4,.3);\draw[guide](-1,2.7)--(1,2.7);\node[right]at(1,2.7){$x_t=E/(mg)$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-111}{}
+图\ref{fig:m4periodq}的重力反弹轨道作用量为$J(E)=4\sqrt2E^{3/2}/(3g\sqrt m)$，对能量求导得到
+\[
+ T(E)=\frac{\dd J}{\dd E}
+ =\frac{4\sqrt2}{3g\sqrt m}\frac32E^{1/2}
+ =\frac{2\sqrt2}{g\sqrt m}\sqrt E
+ =\frac{2v_0}g,\qquad v_0=\sqrt{2E/m}.
+\]
+这与粒子从硬壁起跳、到最高点、再回到硬壁的时间一致。硬壁瞬时反弹不增加有限飞行时间。
+\Diagram{fig:m4perioda}{周期随能量增大，半经典相邻能级间距减小}{\draw[axis](0,0)--(4.5,0)node[right]{$E$};\draw[axis](0,0)--(0,3)node[above]{$T$};\draw[curve,domain=0:4,samples=100]plot(\x,{1.2*sqrt(\x)});}
+图\ref{fig:m4perioda}中周期随能量增大。半经典条件$J(E_n)=h(n+3/4)$相邻相减，若$n$足够大，可将$J(E_{n+1})-J(E_n)$展开为$T(E_n)\Delta E+O(\Delta E^2)$，所以
+\[
+ \boxed{\Delta E\simeq\frac h{T(E)}}=\frac{hg\sqrt m}{2\sqrt{2E}}.
+\]
+直接从$E_n=C(n+3/4)^{2/3}$求导，
+\[
+ \frac{\dd E}{\dd n}=\frac23C(n+3/4)^{-1/3}
+ =\frac{2C^{3/2}}{3\sqrt E}.
+\]
+再用$C^{3/2}=3hg\sqrt m/(4\sqrt2)$，恰得同一表达式。这里$h/T$估计相邻高能级间距。最低几个能级应保留有限差分，并与完整能级式或精确艾里函数根比较。经典周期越长，对应的相位随能量变化越快，达到下一个量子相位所需的能量增量越小。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:m4correspondence}\hypertarget{edq-112}{}
+非相对论玻尔氢样原子中，比较$n\to n-1$跃迁频率和第$n$条圆轨道的转动频率，求大$n$极限下两者之比。
+\Diagram{fig:m4correspondenceq}{相邻高量子数轨道间的跃迁}{\draw[curve](0,0)circle(1.6);\draw[curve](0,0)circle(1.2);\draw[->](1.6,0)--(1.2,0);\node[right]at(1.7,.3){$n$};\node[right]at(1.1,-.6){$n-1$};\fill(0,0)circle(2pt);}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-112}{}
+令$C=mc^2(Z\alpha)^2/2$，玻尔能级为$E_n=-C/n^2$。图\ref{fig:m4correspondenceq}中$n\to n-1$释放的光子能量为
+\[
+ h\nu_{n,n-1}=C\left[\frac1{(n-1)^2}-\frac1{n^2}\right]
+ =C\frac{2n-1}{n^2(n-1)^2},\quad n\geq2.
+\]
+第$n$条圆轨道的$v_n=Z\alpha c/n$、$r_n=\hbar n^2/(mZ\alpha c)$，所以转动频率为
+\[
+ \nu_{\rm orb}=\frac{v_n}{2\pi r_n}=\frac{2C}{hn^3}.
+\]
+\Diagram{fig:m4correspondencea}{高能级局部斜率给出跃迁频率的领先项}{\draw[axis](0,0)--(4.8,0)node[right]{$n$};\draw[axis](0,-2.7)--(0,.5)node[above]{$E_n$};\draw[curve,domain=1:4.2,samples=100]plot(\x,{-2.3/(\x*\x)});\foreach\x in{1,2,3,4}{\fill(\x,{-2.3/(\x*\x)})circle(1.5pt);}}
+两者之比可不经近似直接写为
+\[
+ \frac{\nu_{n,n-1}}{\nu_{\rm orb}}
+ =\frac{n(2n-1)}{2(n-1)^2}
+ =1+\frac{3}{2n}+\frac{2}{n^2}+O(n^{-3}).
+\]
+图\ref{fig:m4correspondencea}中的两条频率在大$n$处相近，极限比值为1。展开时用$(1-1/n)^{-2}=1+2/n+3/n^2+\cdots$，再乘$1-1/(2n)$，才能保留正确的一阶修正。对固定整数$k\ll n$，$n\to n-k$的跃迁频率近于$k\nu_{\rm orb}$，对应经典周期运动的第$k$次谐波；有限 $n$ 时谱线频率由两个定态的能差决定。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:m4finitebarrier}\hypertarget{edq-113}{}
+粒子在$0<x<L$势能为零，两侧势垒均为$V_0>E$。求束缚态的相位量子条件，并说明无限深方阱是怎样的极限。只推导允许能量的方程，不要求逐根求值。
+\Diagram{fig:m4finiteq}{有限深方阱在壁外有指数尾部}{\draw[axis](-1.6,0)--(5,0)node[right]{$x$};\draw[curve](-1.3,2.4)--(0,2.4)--(0,0)--(3,0)--(3,2.4)--(4.5,2.4);\draw[guide](-1.3,.35147)--(4.5,.35147);\node[right]at(4.5,.48){$E$};\node[left]at(-1.3,2.4){$V_0$};\node[below]at(0,0){$0$};\node[below]at(3,0){$L$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-113}{}
+图\ref{fig:m4finiteq}中令$k=\sqrt{2mE}/\hbar$、$\kappa=\sqrt{2m(V_0-E)}/\hbar$。左侧选$A\ee^{\kappa x}$，排除$x\to-\infty$增长的支；阱内取$B\sin(kx+\phi)$。在$x=0$连续匹配波函数及导数：
+\[
+ A=B\sin\phi,\qquad \kappa A=kB\cos\phi.
+\]
+两式相除得$k\cot\phi=\kappa$，可选$0<\phi<\pi/2$，故$\phi=\arctan(k/\kappa)$。
+\Diagram{fig:m4finitea}{有限势阱边界处波函数非零，壁外有连续衰减尾部}{\draw[axis](-1.3,0)--(4.6,0)node[right]{$x$};\draw[guide](0,-.4)--(0,2.3);\draw[guide](3,-.4)--(3,2.3);\draw[curve,domain=-1:0,samples=100]plot(\x,{1.8*cos(67.5)*exp(1.896119*\x)});\draw[curve,domain=0:3,samples=100]plot(\x,{1.8*cos(45*(\x-1.5))});\draw[curve,domain=3:4,samples=100]plot(\x,{1.8*cos(67.5)*exp(-1.896119*(\x-3))});}
+图\ref{fig:m4finitea}画出一个无内部节点的基态。其阱内相位跨度 $kL=3\pi/4$，左端相位 $\phi=\pi/8$，相应地，题图中的能级取 $E/V_0=k^2/(k^2+\kappa^2)=\sin^2(\pi/8)$。对一般的束缚态，右尾取$D\ee^{-\kappa(x-L)}$。在$x=L$，$D=B\sin(kL+\phi)$、$-\kappa D=kB\cos(kL+\phi)$，所以
+\[
+ \cot(kL+\phi)=-\cot\phi,
+ \quad kL+\phi=n\pi-\phi,
+\]
+得到允许能量方程
+\[
+ kL+2\arctan(k/\kappa)=n\pi,
+ \qquad 0<E<V_0,\quad n=1,2,\ldots.
+\]
+求根须同时代入$k(E)$和$\kappa(E)$，二者通过同一 $E$ 联系。左端随$E$从0单调增至$L\sqrt{2mV_0}/\hbar+\pi$的开端点；只有严格低于这个上限的$n\pi$才有束缚态根，因此根的数目有限。$V_0\to\infty$时$\kappa\to\infty$、附加相位趋零，恢复无限深阱。有限势垒允许波函数渗出，等效约束较弱，同一编号的能量低于无限深阱相应能量。
+\end{solution}
+
+\begin{statementwithdiagram}
+\begin{example}\label{ex:m4triangular}\hypertarget{edq-114}{}
+一维势$V(x)=F|x|$，$F>0$，无硬壁。求半经典能级；与只保留$x\geq0$并在原点设置硬壁的模型比较相位偏移和作用量。
+\Diagram{fig:m4triq}{对称线性势具有两端软转点，原点不是硬壁}{\draw[axis](-2.7,0)--(2.9,0)node[right]{$x$};\draw[axis](0,0)--(0,3.2)node[above]{$V$};\draw[curve](-2.4,2.7)--(0,0)--(2.4,2.7);\draw[guide](-1.8,2.025)--(1.8,2.025);\node[right]at(1.8,2.025){$E$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-114}{}
+图\ref{fig:m4triq}的转点为$\pm E/F$。完整作用量的四倍因子计入左右两半区及往返两支。取$q=E-Fx$，$\dd x=-\dd q/F$，有
+\begin{align*}
+ J&=4\int_0^{E/F}\sqrt{2m(E-Fx)}\dd x
+ =-\frac{4\sqrt{2m}}F\int_E^0q^{1/2}\dd q\\
+ &=\frac{4\sqrt{2m}}F\left[\frac23q^{3/2}\right]_0^E
+ =\frac{8\sqrt{2m}}{3F}E^{3/2}.
+\end{align*}
+取两个软转点条件，
+\[
+ E_n\simeq\left[\frac{3Fh}{8\sqrt{2m}}(n+1/2)\right]^{2/3}.
+\]
+\Diagram{fig:m4tria}{对称势相轨道跨越原点；硬壁模型只保留右半边}{\draw[axis](-2.6,0)--(2.8,0)node[right]{$x$};\draw[axis](0,-2)--(0,2.2)node[above]{$p$};\draw[curve,domain=-2:2,samples=100]plot(\x,{1.6*sqrt(1-abs(\x)/2)});\draw[curve,domain=-2:2,samples=100]plot(\x,{-1.6*sqrt(1-abs(\x)/2)});}
+若原点改硬壁，图\ref{fig:m4tria}只留右半区，相轨道面积减半，且条件变为$(n+3/4)h$，能级为$[3Fh(n+3/4)/(4\sqrt{2m})]^{2/3}$。这对应对称势的奇宇称能级子集的半经典极限，相应的作用量积分也要采用半轴区域。原点势的尖点不是反射硬壁，波函数可以穿过。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+作用量对能量求导具有时间量纲。高量子数时，邻级间隔由 $2\pi\hbar/T(E)$ 近似给出。取能量微小改变量时，相邻相轨道之间的面积差正比于能量改变量；系数是经典周期。对于相同作用量差，周期越短，对应能量间距越大。
+\end{limitcheck}
+\begin{olympiadext}
+对一维四次势 $V=kx^4$，求能量增大十六倍时经典周期与局部能级间距的变化倍数。（提示：先求转点随能量的幂次，再缩放经典行程时间积分，在初末两种能量下各用相同编号间距的一阶近似，见图~\ref{edition:variant:9-6}，原图~\ref{fig:m4powerq}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-2,0)--(2.3,0)node[right]{$x$};\draw[axis](0,0)--(0,3)node[above]{$V$};\draw[curve,domain=-1.7:1.7,samples=100]plot(\x,{.5*abs(\x)^3});\draw[guide](-1.5,1.6875)--(1.5,1.6875);\node[right]at(1.5,1.6875){$E$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-6}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+
+\section{有限束缚边界与势阱的时间改变}
+\label{edition:sec:9-7}
+\begin{problem}
+慢慢移动阱壁时能量与粒子态怎样变化？
+\end{problem}
+\begin{solution}[推导]
+\subsection{允许能量、归一化和边界外概率}
+有限势阱的束缚态在禁阻区保留指数尾部。边界处波函数及其导数的连续性决定允许能级，完整波函数的归一化再决定阱内、阱外概率。这两步应使用同一套分段解。
+
+取对称阱 $|x|<a/2$ 内 $V=0$，外侧 $V=V_0$。束缚态满足 $0<E<V_0$，定义 $k=\sqrt{2mE}/\hbar$、$\kappa=\sqrt{2m(V_0-E)}/\hbar$，并记 $z=ka/2$。阱内方程为 $\psi''=-k^2\psi$，偶态取 $A\cos kx$，奇态取 $D\sin kx$。在右侧阱外，方程为 $\psi''=\kappa^2\psi$，可归一化的解正比于 $\ee^{-\kappa(x-a/2)}$。
+
+先对偶态将右侧尾部的系数记作 $B$。在 $x=a/2$ 连续接续函数和一阶导数，分别得到
+\[
+ B=A\cos z,\qquad -\kappa B=-Ak\sin z.
+\]
+用第一式消去 $B$，得 $k\tan z=\kappa$。左侧尾部由偶对称给出，因此在 $|x|\ge a/2$ 有 $\psi(x)=A\cos z\,\ee^{-\kappa(|x|-a/2)}$。
+
+奇态的右侧尾部系数记作 $G$。同样在右边界有
+\[
+ G=D\sin z,\qquad -\kappa G=Dk\cos z.
+\]
+代入 $G$ 并除以 $D\sin z$，得 $-k\cot z=\kappa$。阱外解可合写为
+\[
+ \psi(x)=\operatorname{sgn}(x)D\sin z\,\ee^{-\kappa(|x|-a/2)},\qquad |x|\ge a/2.
+\]
+令 $z_0=a\sqrt{2mV_0}/(2\hbar)$，则 $\kappa a/2=\sqrt{z_0^2-z^2}$。沿正切和余切的各个分支，在 $0<z<z_0$ 内寻找交点。能量达到 $V_0$ 时，阱外解为常数或直线，平方可积要求它恒为零。边界于是给出 $\psi(a/2)=\psi'(a/2)=0$，接入阱内也只得到零函数。
+
+偶态的归一化包含阱内余弦段和两个尾部。尾部取$s=|x|-a/2$，各自的上下限为$0,\infty$，于是
+\begin{align*}
+ A^{-2}&=\int_{-a/2}^{a/2}\cos^2kx\dd x
+ +2\cos^2(ka/2)\int_0^\infty\ee^{-2\kappa s}\dd s\\
+ &=\left[\frac x2+\frac{\sin2kx}{4k}\right]_{-a/2}^{a/2}
+ +2\cos^2(ka/2)\left[-\frac{\ee^{-2\kappa s}}{2\kappa}\right]_0^\infty\\
+ &=\frac a2+\frac{\sin ka}{2k}+\frac{\cos^2(ka/2)}\kappa.
+\end{align*}
+最后一项正是禁阻区概率的未归一化权重。$V_0$很大时$\kappa$很大，尾部减小；靠近上沿的束缚态$\kappa$很小，延伸长度$1/\kappa$可能很长，阱内外两区共同决定波函数范围。
+
+\begin{statementwithdiagram}
+\begin{example}一个能精确计算尾部概率的有限阱\hypertarget{edq-115}{}
+上述对称阱的基态满足$k=\kappa$。求所需$V_0$、基态能量、归一化常数及粒子处于阱外的概率。
+\ExpansionDiagram{fig:dep-m4-well-q}{有限方势阱的宽度与基态能级，阱内势取零}{
+\draw[->](-3,0)--(3.2,0)node[right]{$x$};\draw[physMain,thick](-3,2)--(-1,2)--(-1,0)--(1,0)--(1,2)--(3,2);\draw[auxLine,dashed](-2.8,1)--(2.8,1)node[right]{$E$};\node[above]at(2,2){$V_0$};\node[below]at(-1,0){$-a/2$};\node[below]at(1,0){$a/2$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-115}{}
+基态没有内部节点，$0<ka/2<\pi/2$。由$k\tan(ka/2)=\kappa=k$，得$ka/2=\pi/4$，所以$k=\kappa=\pi/(2a)$。于是
+\[
+ E=\frac{\pi^2\hbar^2}{8ma^2},\qquad
+ V_0-E=E,\qquad V_0=\frac{\pi^2\hbar^2}{4ma^2}.
+\]
+图~\ref{fig:dep-m4-well-q}的能级位于阱深的一半。由 $ka/2=\pi/4$ 得 $\sin ka=1$、$\cos^2(ka/2)=1/2$，代入分段波函数的归一化式，得
+\[
+ A^{-2}=\frac a2+\frac a\pi+\frac a\pi
+ =\frac{a(\pi+4)}{2\pi},\qquad
+ A=\sqrt{\frac{2\pi}{a(\pi+4)}}.
+\]
+\ExpansionDiagram{fig:dep-m4-well-a}{波函数的余弦段与指数尾部在边界平滑接续}{
+\draw[->](-3,0)--(3.2,0)node[right]{$x/(a/2)$};\draw[physMain,thick,domain=-1:1,samples=100]plot(\x,{1.8*cos(45*\x)});\draw[physMain,thick,domain=1:3,samples=100]plot(\x,{1.8/sqrt(2)*exp(-pi*(\x-1)/4)});\draw[physMain,thick,domain=-3:-1,samples=100]plot(\x,{1.8/sqrt(2)*exp(pi*(\x+1)/4)});\draw[auxLine,dashed](-1,0)--(-1,2);\draw[auxLine,dashed](1,0)--(1,2);\draw[->](-3,0)--(-3,2.4)node[above]{$\psi/A$};\draw[physMain](-3.06,1.8)--(-2.94,1.8);\node[left]at(-3,1.8){$1$};\foreach \x in{-1,0,1}{\draw[physMain](\x,-.04)--(\x,.04);\node[below]at(\x,0){$\x$};}}
+由图\ref{fig:dep-m4-well-a}两侧尾部积分，
+\[
+ \boxed{P_{\rm out}=A^2\frac{\cos^2(ka/2)}\kappa
+ =\frac{2}{\pi+4}\simeq0.2800}.
+\]
+约有 $28\%$ 的概率分布在 $E-V_0<0$ 的经典禁阻区。在阱外，波函数的衰减长度为 $1/\kappa$，概率密度的衰减长度为其一半。图\ref{fig:dep-m4-well-a}的实线给的是波函数，因而求这 $28\%$ 时积分的是曲线高度的平方。
+\end{solution}
+
+\subsection{突然改变与缓慢改变使用不同的接续条件}
+势阱宽度缓慢改变时，满足绝热条件的非简并本征态沿同一能级分支演化；突然改变时，波函数来不及改变，应把原波函数投影到新本征态。两者都需要初态和改变方式，能量由相应过程产生的末态决定。
+
+\begin{statementwithdiagram}
+\begin{example}无限深阱突然加宽为两倍\hypertarget{edq-116}{}
+粒子最初处于$0<x<L$无限深阱基态。右壁瞬间移到$2L$，左壁不动。求改变后各能级的概率、能量期望，并与缓慢加宽的结果比较。取瞬间改变为理想极限，外部势在新增区间中直接降为零。
+\ExpansionDiagram{fig:dep-m4-sudden-q}{右壁移开的一瞬间，原波函数在新增区间仍为零}{
+\draw[->](0,0)--(6,0)node[right]{$x$};\draw[physMain,very thick](.5,0)--(.5,2);\draw[auxLine,dashed,very thick](3,0)--(3,2);\draw[physMain,very thick](5.5,0)--(5.5,2);\draw[physMain,thick,domain=.5:3,samples=100]plot(\x,{1.5*sin(180*(\x-.5)/2.5)});\draw[physMain,thick](3,0)--(5.5,0);\node[below]at(3,0){$L$};\node[below]at(5.5,0){$2L$};\draw[->](3,2.3)--(5.5,2.3);}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-116}{}
+图\ref{fig:dep-m4-sudden-q}给定瞬间波函数：$\psi=\sqrt{2/L}\sin(\pi x/L)$于$0<x<L$，在$L<x<2L$为零。新阱归一化本征函数为$\phi_k=L^{-1/2}\sin(k\pi x/(2L))$，能级为$E_k'=k^2\pi^2\hbar^2/(8mL^2)$。系数
+\[
+ c_k=\frac{\sqrt2}{L}\int_0^L\sin\frac{\pi x}{L}
+ \sin\frac{k\pi x}{2L}\dd x.
+\]
+对$k\ne2$，先使用$\sin a\sin b=[\cos(a-b)-\cos(a+b)]/2$，再分别积分：
+\begin{align*}
+ c_k&=\frac{\sqrt2}{2L}\int_0^L
+ \left[\cos\frac{(2-k)\pi x}{2L}-\cos\frac{(2+k)\pi x}{2L}\right]\dd x\\
+ &=\frac{\sqrt2}{\pi}
+ \left[\frac{\sin((2-k)\pi x/(2L))}{2-k}
+ -\frac{\sin((2+k)\pi x/(2L))}{2+k}\right]_0^L\\
+ &=\frac{\sqrt2}{\pi}\sin\frac{k\pi}{2}
+ \left(\frac1{2-k}+\frac1{2+k}\right).
+\end{align*}
+这里用了$\sin(\pi-k\pi/2)=\sin(k\pi/2)$、$\sin(\pi+k\pi/2)=-\sin(k\pi/2)$，下端点两项均为零。因此
+\[
+ c_k=\frac{4\sqrt2\sin(k\pi/2)}{\pi(4-k^2)}.
+\]
+$k=2$时应直接积分两个相同的正弦函数：
+\[
+ c_2=\frac{\sqrt2}{L}\int_0^L\sin^2\frac{\pi x}{L}\dd x
+ =\frac{\sqrt2}{L}\left[\frac x2-\frac{L}{4\pi}\sin\frac{2\pi x}{L}\right]_0^L
+ =\frac1{\sqrt2}.
+\]
+其余偶数$k$的系数为零，奇数$k$则
+\[
+ P_k=|c_k|^2=\frac{32}{\pi^2(4-k^2)^2},
+ \qquad P_2=\frac12.
+\]
+\ExpansionDiagram{fig:dep-m4-sudden-a}{突然加宽后能量测量分布在多个新能级上}{
+\draw[->](0,0)--(7,0)node[right]{$k$};\draw[->](0,0)--(0,3.5)node[above]{$P_k$};\draw[physMain,very thick](1,0)--(1,2.16);\draw[physMain,very thick](2,0)--(2,3);\draw[physMain,very thick](3,0)--(3,.78);\draw[physMain,very thick](5,0)--(5,.044);\draw[auxLine,dashed](0,3)--(2,3);\node[left]at(0,3){$1/2$};\node[below]at(1,0){1};\node[below]at(2,0){2};\node[below]at(3,0){3};\node[below]at(5,0){5};}
+图\ref{fig:dep-m4-sudden-a}以同一纵向比例画前几个概率，其中$P_1=32/(9\pi^2)\simeq0.3603$、$P_3=32/(25\pi^2)\simeq0.1297$。其总和为1，由新本征函数的完备性和初态归一化保证。
+
+能量期望可直接用动能二次型，无需逐项硬求级数：
+\begin{align*}
+ \langle E'\rangle&=\frac{\hbar^2}{2m}\int_0^{2L}|\psi'(x)|^2\dd x
+ =\frac{\pi^2\hbar^2}{mL^3}\int_0^L\cos^2\frac{\pi x}{L}\dd x\\
+ &=\frac{\pi^2\hbar^2}{mL^3}
+ \left[\frac x2+\frac{L}{4\pi}\sin\frac{2\pi x}{L}\right]_0^L\\
+ &=\frac{\pi^2\hbar^2}{2mL^2}=E_{1,\rm old}.
+\end{align*}
+瞬间移去远侧势垒没有改变原波函数的动能期望；之后波包由多个新定态叠加演化。若缓慢加宽且保持基态分支，末态只有$k=1$，能量为原来的$1/4$，能量差由移动壁面的做功带走。突然加宽后的测量结果虽然包含低能级，也包含更高能级，平均能量由全部能级按概率加权求和。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+无穷深方阱的能量尺度为 $\hbar^2/(mL^2)$。在绝热变化中量子编号保留，阱越宽能级越低。若在同一量子态编号下将阱宽均匀扩大，动量尺度以宽度倒数下降，能量尺度以宽度平方倒数下降；反过来压缩时，外界对粒子做正功。
+\end{limitcheck}
+\begin{olympiadext}
+基态方阱缓慢扩宽到原来的 $3/2$，求粒子对壁所做的功占初能量的比例。（提示：以初末同一量子编号的能级差写功，在缓慢移动硬壁的过程中粒子对外做功取正，见图~\ref{edition:variant:9-7}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[physMain](0,1.1)--(0,0)--(2,0)--(2,1.1);\draw[auxLine](2,0)--(3,0)--(3,1.1);\draw[vecKin](2,.54)--(2.92,.54);\node[below]at(2,0){$L$};\node[below]at(3,0){$3L/2$};
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-7}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{练习}
+\label{edition:sec:9-8}
+\begin{problem}
+外场如何改变束缚振子的基态位置？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:m4tunnel}\hypertarget{edq-117}{}
+质量$m$的粒子以能量$0<E<V_0$从左射向$0<x<a$的矩形势垒，势垒外$V=0$。求透射率，并给出厚势垒极限，解释它与束缚态边界的联系。
+\Diagram{fig:m4tunnelq}{有限禁区两侧都是传播区}{\draw[axis](-1.5,0)--(5,0)node[right]{$x$};\draw[curve](-1.2,0)--(0,0)--(0,2.4)--(3,2.4)--(3,0)--(4.7,0);\draw[guide](-1.2,1)--(4.7,1);\node[right]at(4.7,1){$E$};\node[above]at(1.5,2.4){$V_0$};\node[below]at(3,0){$a$};}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:m4fieldemission}\hypertarget{edq-118}{}
+金属表面外的电子势垒近似为$V(x)=W-eFx$，$0<x<W/(eF)$，其中$F>0$是外加电场大小。以表面内电子能量为零，求半经典穿透概率的主要指数，解释增大电场的作用。
+\Diagram{fig:m4emissionq}{外场使表面势垒成为有限宽三角形}{\draw[axis](-.6,0)--(4.9,0)node[right]{$x$};\draw[axis](0,0)--(0,3.2)node[above]{$V$};\draw[curve](0,2.6)--(3.8,0);\node[left]at(0,2.6){$W$};\node[below]at(3.8,0){$W/(eF)$};\draw[->](-.5,.3)--(-.05,.3);}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:m4welltransition}\hypertarget{edq-119}{}
+无限深方阱宽度缓慢从$L$变为$2L$，粒子始终留在同一量子数$n$的定态分支。求能量与典型动量的变化，并用作用量解释“缓慢”的意义。
+\Diagram{fig:m4expandq}{缓慢移动硬壁使阱宽加倍}{\draw[curve](0,2)--(0,0)--(2,0)--(2,2);\draw[guide](4,0)--(4,2);\draw[->](2.2,1)--(3.8,1);\node[below]at(2,-.4){$L\to2L$};}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:m4oscforce}\hypertarget{edq-120}{}
+谐振子势中加入恒定力$F$，势为$m\omega^2x^2/2-Fx$。求能级、平衡位置和能级间隔，说明零点项是否改变。
+\Diagram{fig:m4forceq}{恒力使抛物势横移并下移}{\draw[axis](-2.2,0)--(3.4,0)node[right]{$x$};\draw[axis](0,-1)--(0,3)node[above]{$V$};\draw[guide,domain=-1.8:1.8,samples=100]plot(\x,{.7*\x*\x});\draw[curve,domain=-1:2.8,samples=100]plot(\x,{.7*(\x-.9)^2-.567});}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:m4powerwell}\hypertarget{edq-121}{}
+粒子在一维势$V(x)=A|x|^s$中运动，$A>0,s>0$。用两平滑转点条件给出能级对量子数的幂次关系，并比较$s=2$与$s\to\infty$的极限。
+\Diagram{fig:m4powerq}{幂次束缚势的对称转点}{\draw[axis](-2,0)--(2.3,0)node[right]{$x$};\draw[axis](0,0)--(0,3)node[above]{$V$};\draw[curve,domain=-1.7:1.7,samples=100]plot(\x,{.5*abs(\x)^3});\draw[guide](-1.5,1.6875)--(1.5,1.6875);\node[right]at(1.5,1.6875){$E$};}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}\label{ex:m4gravityscale}\hypertarget{edq-122}{}
+定义重力反弹模型的特征长度$\ell=(\hbar^2/(2m^2g))^{1/3}$。把其薛定谔方程化为无量纲形式，说明精确能量由何种边界条件确定，并比较半经典结果。
+\Diagram{fig:m4gravityq}{硬壁处波函数为零，高处波函数衰减}{\draw[axis](-.3,0)--(4.7,0)node[right]{$x$};\node[above]at(0,1.6){$V$};\draw[physMain,very thick](0,0)--(0,1.4);\draw[curve](0,0)--(4,1.3);\draw[guide](0,.9)--(4.3,.9);\node[right]at(4.3,.9){$E$};}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+恒力除以劲度系数是长度。恒力趋零时，平衡点移回原点，谱线间距维持原值。平衡点偏移很小时，附加势能以偏移平方趋零；固定弹簧劲度把恒力加倍，平移量增为两倍，而相对于原势最低能级的平均激发能增为四倍。
+\end{limitcheck}
+\begin{olympiadext}
+给谐振子缓慢施加恒力 $F$，再突然撤去。求撤力后质心振幅及高出原基态的平均能量。（提示：在撤力瞬间沿用平移后的高斯态计算原势的能量，比较撤去恒力前后同一波包在两个势中的平均能量，见图~\ref{edition:variant:9-8}，原图~\ref{fig:m4forceq}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-2.2,0)--(3.4,0)node[right]{$x$};\draw[axis](0,-1)--(0,3)node[above]{$V$};\draw[guide,domain=-1.8:1.8,samples=100]plot(\x,{.7*\x*\x});\draw[curve,domain=-1:2.8,samples=100]plot(\x,{.7*(\x-.9)^2-.567});
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-8}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:9-9}
+\begin{problem}
+量子反弹模型中质量怎样影响转点高度？
+\end{problem}
+\begin{solution}[]
+\begin{solution}\hypertarget{eda-117}{}
+\textbf{练习\ref{ex:m4tunnel}}\quad
+图\ref{fig:m4tunnelq}取$k=\sqrt{2mE}/\hbar$、$\kappa=\sqrt{2m(V_0-E)}/\hbar$。三段波函数分别为$\ee^{ikx}+r\ee^{-ikx}$、$A\ee^{\kappa x}+B\ee^{-\kappa x}$、$t\ee^{ikx}$。右界面两连续条件给
+\[
+ A\ee^{\kappa a}=\frac{t\ee^{ika}}2(1+ik/\kappa),\quad
+ B\ee^{-\kappa a}=\frac{t\ee^{ika}}2(1-ik/\kappa).
+\]
+代回左界面，先算出
+\begin{align*}
+ A+B&=t\ee^{ika}[\cosh\kappa a-i(k/\kappa)\sinh\kappa a],\\
+ \kappa(A-B)&=t\ee^{ika}[-\kappa\sinh\kappa a+ik\cosh\kappa a].
+\end{align*}
+左界面条件为$1+r=A+B$、$ik(1-r)=\kappa(A-B)$。第二式除以$ik$，再与第一式相加，消去$r$，得
+\[
+ t\ee^{ika}=\left[\cosh\kappa a+
+ i\frac{\kappa^2-k^2}{2k\kappa}\sinh\kappa a\right]^{-1}.
+\]
+\Diagram{fig:m4tunnela}{有限禁区需要两指数支，透射侧只保留向右传播波}{\draw[axis](-1.5,0)--(5,0)node[right]{$x$};\draw[guide](0,-.6)--(0,2.3);\draw[guide](3,-.6)--(3,2.3);\draw[curve,domain=0:3,samples=100]plot(\x,{1.8*exp(-.65*\x)});\draw[->](3.4,.6)--(4.7,.6)node[above]{透射};\node[above]at(1.5,2.4){振幅包络示意};}
+两侧传播介质相同，$T=|t|^2$。分母的模平方为
+\begin{align*}
+ T^{-1}&=\cosh^2\kappa a+
+ \frac{(\kappa^2-k^2)^2}{4k^2\kappa^2}\sinh^2\kappa a\\
+ &=1+\frac{(\kappa^2+k^2)^2}{4k^2\kappa^2}\sinh^2\kappa a.
+\end{align*}
+使用$\kappa^2+k^2=2mV_0/\hbar^2$和$k^2\kappa^2=4m^2E(V_0-E)/\hbar^4$，得到
+\[
+ T=\left[1+\frac{V_0^2\sinh^2\kappa a}{4E(V_0-E)}\right]^{-1}.
+\]
+图\ref{fig:m4tunnela}的厚垒极限$\kappa a\gg1$给$T\simeq16E(V_0-E)\ee^{-2\kappa a}/V_0^2$。有限禁区内同时保留指数增长和衰减两支；它与衰减支一起满足两端匹配，正如有限光隙中的受抑全反射。
+\end{solution}
+\begin{solution}\hypertarget{eda-118}{}
+\textbf{练习\ref{ex:m4fieldemission}}\quad
+图\ref{fig:m4emissionq}禁区局部虚动量大小$|p|=\sqrt{2m(W-eFx)}$。先计算禁区积分，取$q=W-eFx$，$\dd x=-\dd q/(eF)$，空间上下限对应$q=W,0$：
+\begin{align*}
+ \int_0^{W/(eF)}|p|\dd x
+ &=-\frac{\sqrt{2m}}{eF}\int_W^0q^{1/2}\dd q\\
+ &=\frac{\sqrt{2m}}{eF}\left[\frac23q^{3/2}\right]_0^W
+ =\frac{2\sqrt{2m}W^{3/2}}{3eF}.
+\end{align*}
+WKB振幅的衰减因子为$\exp[-\int|p|\dd x/\hbar]$；概率需平方，故
+\[
+ \mathcal T\propto\exp\left[-\frac2\hbar\int_0^{W/(eF)}|p|\dd x\right]
+ =\exp\left[-\frac{4\sqrt{2m}W^{3/2}}{3e\hbar F}\right].
+\]
+\Diagram{fig:m4emissiona}{电场增大使势垒变窄，指数抑制减弱}{\draw[axis](0,0)--(4.8,0)node[right]{$x$};\draw[axis](0,0)--(0,3.2)node[above]{$V$};\draw[curve](0,2.6)--(4,0);\draw[guide](0,2.6)--(2,0);\node[right]at(3,1.2){较弱场};\node[left]at(-.4,1.4){较强场};\draw[guide](-.3,1.4)--(.8,1.56);}
+图\ref{fig:m4emissiona}中势垒高度仍为$W$，宽度却随$1/F$减小，所以穿透概率随电场迅速上升。若画$\ln\mathcal T$对$1/F$，领先指数给负斜率直线；实际电流还含电子供给与前因子，给出绝对电流还需这些参数。这个过程不要求入射光子能量超过功函数，和经典过垒光电逃逸属于不同模型。
+\end{solution}
+\begin{solution}\hypertarget{eda-119}{}
+\textbf{练习\ref{ex:m4welltransition}}\quad
+图\ref{fig:m4expandq}的定态能量$E_n=n^2h^2/(8mL^2)$，所以阱宽加倍，能量减为$1/4$，动量大小$p_n=nh/(2L)$减为$1/2$。定态内平均动量为0，但$\langle p^2\rangle^{1/2}=p_n$，不要把典型动量大小等同于平均动量。
+\Diagram{fig:m4expanda}{相轨道长宽反比变化，面积$2pL=nh$保持}{\draw[axis](0,0)--(5,0)node[right]{$x$};\draw[axis](0,-1.8)--(0,2)node[above]{$p$};\draw[curve](0,-1.3)rectangle(2,1.3);\draw[guide](0,-.65)rectangle(4,.65);}
+图\ref{fig:m4expanda}说明缓变过程中作用量$J=2pL$近似保持，量子上要求壁运动足够慢，避免显著跃迁到别的$n$。若壁突然移动，原波函数不再是新阱单一定态，需要展开为新本征态之和，末态能量应对新谱按概率加权。
+\end{solution}
+\begin{solution}\hypertarget{eda-120}{}
+\textbf{练习\ref{ex:m4oscforce}}\quad
+逐项求导得$V'(x)=m\omega^2x-F$，令其为零，平衡位置为$x_0=F/(m\omega^2)$；再求导得$V''=m\omega^2>0$，故这是稳定平衡。配方得$V=\tfrac12m\omega^2(x-x_0)^2-F^2/(2m\omega^2)$。图\ref{fig:m4forceq}中的势曲率不变，运动频率仍为$\omega$，能级为$E_n=\hbar\omega(n+1/2)-F^2/(2m\omega^2)$。
+\Diagram{fig:m4forcea}{所有能级整体平移，间隔$\hbar\omega$保持}{\foreach\y in{0,.7,1.4,2.1}{\draw[curve](-2,\y)--(-.3,\y);\draw[curve](1,{\y-.5})--(2.7,{\y-.5});}\draw[->](0,1.4)--(.7,.9);\node[above]at(1.8,2.3){有恒力};}
+图~\ref{fig:m4forcea}中，原能量零点固定，势阱最低点和各级能量共同下移。以新阱底为基准，零点能仍为 $\hbar\omega/2$，振动频率和激发能差也保持原值。两个转点仍平滑，作用量中的偏移为 $1/2$。
+\end{solution}
+\begin{solution}\hypertarget{eda-121}{}
+\textbf{练习\ref{ex:m4powerwell}}\quad
+图\ref{fig:m4powerq}中转点为$\pm x_t$，$x_t=(E/A)^{1/s}$。利用势的偶对称，作用量写为
+\[
+ J=4\int_0^{x_t}\sqrt{2m(E-Ax^s)}\dd x.
+\]
+令$y=x/x_t$，有$\dd x=x_t\dd y$、$Ax^s=Ey^s$，所以
+\[
+ J=4\sqrt{2m}A^{-1/s}E^{(s+2)/(2s)}C_s,\quad
+ C_s=\int_0^1\sqrt{1-y^s}\dd y.
+\]
+\Diagram{fig:m4powera}{作用量积分换成固定区间的无量纲面积}{\begin{scope}[yscale=.45]\draw[axis](0,0)--(3.9,0)node[right]{$y$};\draw[axis](0,0)--(0,2.5)node[above]{$\sqrt{1-y^s}$};\draw[curve,domain=0:1,samples=100]plot({3*\x},{2*sqrt(1-\x^3)});\node[below]at(3,0){$1$};\end{scope}}
+图\ref{fig:m4powera}的无量纲面积与$E$无关。两软转点条件给出
+\[
+ E_n\simeq\left[\frac{hA^{1/s}}{4\sqrt{2m}C_s}
+ (n+1/2)\right]^{2s/(s+2)}.
+\]
+因此$s<2$时高能级间距减小，$s=2$时等间隔，$s>2$时增大。取$s=2$，$C_2=\pi/4$；再令$A=m\omega^2/2$，系数化为$\hbar\omega$，恢复谐振子结果。
+
+讨论$s\to\infty$时应先固定长度尺度，写$V=V_*|x/L_*|^s$。对有限$E$，转点趋$L_*$、$C_s\to1$，作用量趋$4L_*\sqrt{2mE}$，与宽$2L_*$的方阱相同，能量的高量子数标度为$n^2$。但端点在极限中变为硬壁，量子数偏移须重新匹配，硬壁的最低能级由节点条件确定。原点在$s\leq1$时不光滑，转点仍平滑；相关半经典式主要用于高能级，低能级须另解边界问题。
+\end{solution}
+\begin{solution}\hypertarget{eda-122}{}
+\textbf{练习\ref{ex:m4gravityscale}}\quad
+图\ref{fig:m4gravityq}对应$-\hbar^2\psi''/(2m)+mgx\psi=E\psi$。令$\xi=x/\ell$、$\epsilon=E/(mg\ell)$，则链式法则给$\dd\psi/\dd x=\ell^{-1}\dd\psi/\dd\xi$、$\dd^2\psi/\dd x^2=\ell^{-2}\dd^2\psi/\dd\xi^2$。代入并除以$mg\ell$，用$\hbar^2/(2m\ell^2)=mg\ell$，化为
+\[
+ -\frac{\dd^2\psi}{\dd\xi^2}+\xi\psi=\epsilon\psi.
+\]
+\Diagram{fig:m4gravitya}{无量纲重力反弹基态在硬壁为零，在高处衰减}{\begin{scope}[yscale=.65]\draw[axis](0,0)--(7.5,0)node[right]{$\xi$};\draw[axis](0,-.4)--(0,2.1)node[above]{$\psi$};\editiontablecurve{curve}{curves/gravity.dat}\node[below left]at(0,0){$\psi(0)=0$};\node[above]at(4.6,.6){$\operatorname{Ai}(\xi-\epsilon_0)$};\end{scope}}
+令$z=\xi-\epsilon$，方程为$\psi''=z\psi$，通解为$A\operatorname{Ai}(z)+B\operatorname{Bi}(z)$。正无穷处$\operatorname{Bi}$增长，归一化要求$B=0$；$A\ne0$再由归一化确定。图\ref{fig:m4gravitya}的硬壁$x=0$对应$z=-\epsilon$，要求$\operatorname{Ai}(-\epsilon)=0$，所以精确能量由其负零点确定。半经典近似给$\epsilon_n\simeq[\tfrac{3\pi}2(n+\tfrac34)]^{2/3}$。无量纲化把质量和重力全部收进尺度$mg\ell$，可用于比较不同粒子而不重复解微分方程。
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+重力束缚的天然长度由 $\hbar^2/(m^2g)$ 的立方根给出。质量增大时同编号态的空间尺度减小。在重力固定时，动能和势能在这一长度上给出同一能量单位；两粒子若质量相同，同编号态的全部竖直坐标尺度相同，经典转点高度之比为一。
+\end{limitcheck}
+\begin{olympiadext}
+在同一重力场中比较质量之比为八的两粒子，求相同编号能级的经典转点高度比。（提示：先将定态方程的动能项与线性势项配成同一尺度，仅比较同一量子编号，并将转点能量换成重力势能，见图~\ref{edition:variant:9-9}，原图~\ref{fig:m4gravityq}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+{\setbox0=\hbox{\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](-.3,0)--(4.7,0)node[right]{$x$};\node[above]at(0,1.6){$V$};\draw[physMain,very thick](0,0)--(0,1.4);\draw[curve](0,0)--(4,1.3);\draw[guide](0,.9)--(4.3,.9);\node[right]at(4.3,.9){$E$};
+\end{tikzpicture}}\ifdim\wd0>.80\linewidth\resizebox{.80\linewidth}{!}{\box0}\else\box0\fi}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:9-9}{\small 图~\thefigure\quad 变式沿用的装置或作图关系}\end{minipage}\par
+\end{olympiadext}

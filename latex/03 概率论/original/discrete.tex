@@ -1,0 +1,125 @@
+\section{二值记录和二项分布}
+\label{edition:sec:2-1}
+\begin{problem}
+固定粒子数经过效率为 $p$ 的薄屏后，计数波动多大？
+\end{problem}
+\begin{solution}[推导]
+一束粒子逐个射向分束器，令第 $i$ 次进入右通道的指标为 $X_i$。用 $0$ 和 $1$ 表示两种结果后，有 $X_i^2=X_i$，因而 $\langle X_i\rangle=p$、$\operatorname{Var}X_i=p(1-p)$。累计次数 $K=X_1+\dots+X_N$ 对应 $N$ 个有顺序的观察。给定 $K=k$ 时，右通道出现的位置可任选 $k$ 个。若每次实验独立且概率相同，
+\[
+ \boxed{P(K=k)=\binom Nk p^k(1-p)^{N-k}},\quad
+ \langle K\rangle=Np,\quad \operatorname{Var}K=Np(1-p).
+\]
+期望相加只用线性性；后一个方差公式还用到不同入射事件的协方差为零。出现不同探测效率 $p_i$ 时，成功次数仍为指标之和，此时生成函数变为 $\prod_i(1-p_i+p_i z)$。
+
+\subsection{连续的门与固定名额的样本}
+对于整数值非负的计数，令 $G(z)=\langle z^K\rangle$。合并独立计数时，$z^{K+L}=z^Kz^L$，所以生成函数相乘。求导后令 $z=1$，得到阶乘矩 $G'(1)=\langle K\rangle$、$G''(1)=\langle K(K-1)\rangle$。方差由这两个量给出，
+\[
+ \operatorname{Var}K=G''(1)+G'(1)-G'(1)^2.
+\]
+若固定总体 $N$ 中有 $M$ 个带标记，不放回地取出 $n$ 个，则 $k$ 标记的样本数为 $\binom Mk\binom{N-M}{n-k}$。总样本数为 $\binom Nn$，得到超几何分布。相邻抽取之间的关联修正了方差。写 $p=M/N$，
+\[
+ \langle X_iX_j\rangle=\frac{M(M-1)}{N(N-1)},\quad
+ \operatorname{Cov}(X_i,X_j)=-\frac{p(1-p)}{N-1}\quad(i\ne j).
+\]
+代回 $n$ 个方差与 $n(n-1)$ 个有序协方差之和，得
+\[
+ \operatorname{Var}K=np(1-p)\frac{N-n}{N-1}.
+\]
+最后一个分数称有限总体修正。当 $n=N$ 时，已把全部带标记者数出，涨落归零。
+
+\begin{statementwithdiagram}
+\begin{example}[从有限数量的已标记颗粒中抽样]\hypertarget{edq-5}{}
+一密闭小盒中有 24 个等质量的颗粒，其中 6 个在荧光照明下发亮。充分混合后一次取出 8 个，不放回。求荧光个数 $K$ 的均值、标准差和恰有两个发亮颗粒的概率，并与每次放回重取的实验比较。
+\Diagram{fig:disc-mark-q}{在总体中给定六个标记，观察一次取出的八个颗粒}{
+\draw[physMain,thick](0,0)rectangle(3.1,1.8);
+\foreach \i in {0,...,5}{\foreach \j in {0,...,3}{\draw[fill=white](.32+.48*\i,.26+.4*\j)circle(.08);}\fill(.32+.48*\i,1.46)circle(.08);}
+\draw[->](3.3,.9)--(4.2,.9);\node[right]at(4.2,.9){样本大小 $8$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-5}{}
+图\ref{fig:disc-mark-q}中发亮比例 $p=1/4$，每个样本位置发亮的平均贡献均为 $1/4$，故 $\langle K\rangle=2$。标准差为
+\[
+ \sqrt{8(1/4)(3/4)(16/23)}=\sqrt{24/23}.
+\]
+图\ref{fig:disc-mark-a}把所取的两个发亮和六个不发亮分别从两组中选出，概率
+\[
+ P(K=2)=\frac{\binom62\binom{18}6}{\binom{24}8}.
+\]
+放回时每一位都可独立选择，均值仍为 2，标准差为 $\sqrt{3/2}$，相应概率为 $\binom82(1/4)^2(3/4)^6$。不放回实验的左侧名额每占一个，余下的荧光比例就会下降，方差比放回实验小。
+\Diagram{fig:disc-mark-a}{两个来源的样本名额相加等于八}{
+\node[draw](a)at(0,1){亮：六个取二};\node[draw](b)at(0,-.2){暗：十八个取六};\node[draw](c)at(3.6,.4){同一组八颗};\draw[->](a)--(c);\draw[->](b)--(c);}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+固定入射数时，单个粒子的命中读数为零或一，计数方差和命中概率同为无量纲量。把探测效率调到接近零或接近一时，重复测量趋于给出同一个结果。保持束团粒子数不变，调到两种结果等可能，计数的方差达到最大。
+\end{limitcheck}
+\begin{olympiadext}
+同一束团在两次实验中各以相同的粒子数 $N$ 照射屏幕，各粒子独立登记。只改变屏幕的工作电压并把单粒子效率由 $1/4$ 调到 $1/2$，求登记计数方差的倍率。（提示：比较两处的 $p(1-p)$，见图~\ref{edition:variant:2-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$p$};\draw[axis](0,0)--(0,1.65)node[above]{$\operatorname{Var}(K)/N$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(4*\x*(1-\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{几何等待与稀有计数}
+\label{edition:sec:2-2}
+\begin{problem}
+低效率探测器需要等待几次入射才第一次响应？
+\end{problem}
+\begin{solution}[推导]
+每个周期有概率 $p$ 成功时，把首次成功所在的周期记作 $J$。前 $j-1$ 个周期全失败而第 $j$ 个成功，故
+\[
+ P(J=j)=(1-p)^{j-1}p,\quad P(J>j)=(1-p)^j,\quad
+ \langle J\rangle=\sum_{j=0}^\infty P(J>j)=1/p.
+\]
+期望的尾和公式来自 $J=\sum_{j\ge0}\boldsymbol 1_{J>j}$。对于第 $r$ 次成功的周期 $T_r$，可先指定前 $n-1$ 次中的 $r-1$ 次成功，再要求第 $n$ 次成功，于是
+\[
+ P(T_r=n)=\binom{n-1}{r-1}p^r(1-p)^{n-r},\qquad n\ge r .
+\]
+$T_r$ 也是 $r$ 个独立几何等待的和，故 $\langle T_r\rangle=r/p$。把 $G_J(z)=pz/[1-(1-p)z]$ 求两次导数可得 $\operatorname{Var}T_r=r(1-p)/p^2$。
+
+\subsection{稀有计数的极限}
+在固定观测时间内，将窗口等分成 $N$ 段，每段命中概率 $p=\lambda/N$，事件独立。对固定 $k$，
+\begin{align*}
+ \binom Nk(\lambda/N)^k(1-\lambda/N)^{N-k}
+ &=\frac{\lambda^k}{k!}\prod_{j=0}^{k-1}\left(1-\frac jN\right)
+ \frac{(1-\lambda/N)^N}{(1-\lambda/N)^k}
+ \longrightarrow \ee^{-\lambda}\frac{\lambda^k}{k!}.
+\end{align*}
+$\lambda$ 是整窗期望次数。泊松生成函数 $G(z)=\exp[\lambda(z-1)]$ 给出均值和方差均为 $\lambda$。计数的相对标准差为 $\lambda^{-1/2}$。平均事件率 $r$ 恒定时 $\lambda=rt$。首事件在 $t$ 后出现等于前 $t$ 内计数为零，故生存概率为 $\ee^{-rt}$、等待密度为 $r\ee^{-rt}$。第 $m$ 个事件在 $t$ 至 $t+\dd t$ 到达，需要此前有 $m-1$ 个事件且此短段内再出现一个，这给出
+\[
+ \boxed{f_m(t)=\frac{r^m t^{m-1}\ee^{-rt}}{(m-1)!},\quad t>0} .
+\]
+
+\begin{statementwithdiagram}
+\begin{example}[荧光信号与暗计数相加]\hypertarget{edq-6}{}
+信号和暗计数来自独立的泊松过程，在一个门宽内的均值分别为 $s$、$b$，且 $s+b>0$。仪器只给出总计数 $K$。已知 $K=k$，求其中真正的信号事件个数 $J$ 的分布、均值及方差。
+\Diagram{fig:disc-sum-q}{信号和暗计数进入同一个读数通道}{
+\node[draw](a)at(0,1.15){信号，$s$};\node[draw](b)at(0,-.1){暗计数，$b$};\node[draw](c)at(3.4,.55){总数 $K$};\draw[->](a)--(c);\draw[->](b)--(c);}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-6}{}
+图\ref{fig:disc-sum-q}的两条支路独立，$J=j,K=k$ 对应暗计数恰为 $k-j$。因此未归一化权重为 $\ee^{-(s+b)}s^j b^{k-j}/[j!(k-j)!]$。对 $j$ 从零加到 $k$，利用二项式定理，分母事件的概率为 $\ee^{-(s+b)}(s+b)^k/k!$。于是
+\[
+ P(J=j\mid K=k)=\binom kj\left(\frac{s}{s+b}\right)^j
+                 \left(\frac b{s+b}\right)^{k-j}.
+\]
+图\ref{fig:disc-sum-a}中固定总数意味着每增加一个信号名额就要减少一个暗计数名额。条件均值是 $ks/(s+b)$，条件方差是 $ksb/(s+b)^2$。
+\Diagram{fig:disc-sum-a}{固定总数后，可能的整数对沿对角线排列，图中取 $k=4$}{
+\draw[axis](0,0)--(4.2,0)node[right]{$J$};\draw[axis](0,0)--(0,3.8)node[above]{$K-J$};
+\draw[auxLine,dashed](0,3.2)--(3.2,0);\foreach \i in {0,...,4}{\fill(.8*\i,{3.2-.8*\i})circle(2pt);}
+\node[right]at(2.5,2.6){$J+(K-J)=4$};}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+等待次数的均值为 $1/p$。稀有极限中，按平均间隔缩放的等待尾概率趋于指数。如果用秒来量等待，须再乘上相邻入射的固定时间间隔；当效率逐渐趋一，第一次入射就终止等待的概率趋一，等待次数的分布集中在一次。
+\end{limitcheck}
+\begin{olympiadext}
+在每次记录到一次独立的入射后，计数器只留下探测器是否响应的信息，从第一颗开始依次编号。每次效率为 $1/5$，第六次才首次响应的概率怎样写？（提示：前五次都漏掉，第六次命中，见图~\ref{edition:variant:2-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$n$};\draw[axis](0,0)--(0,1.65)node[above]{$P(K>n)$};\draw[auxLine](0.127,0)--(0.127,1.360);\fill[physMain](0.127,1.360)circle(1.55pt);\draw[auxLine](0.552,0)--(0.552,1.088);\fill[physMain](0.552,1.088)circle(1.55pt);\draw[auxLine](0.977,0)--(0.977,0.870);\fill[physMain](0.977,0.870)circle(1.55pt);\draw[auxLine](1.402,0)--(1.402,0.696);\fill[physMain](1.402,0.696)circle(1.55pt);\draw[auxLine](1.827,0)--(1.827,0.557);\fill[physMain](1.827,0.557)circle(1.55pt);\draw[auxLine](2.252,0)--(2.252,0.446);\fill[physMain](2.252,0.446)circle(1.55pt);
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:2-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}

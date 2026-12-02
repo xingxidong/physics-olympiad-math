@@ -1,0 +1,229 @@
+\chapter{从离散过程到极限}
+球一次一次地弹起，光一次一次地穿过玻璃片，电子在一段段导线上重新分配。观察整个过程，往往只需在每次碰撞、透射或接通后读出一个数。能把第 $n+1$ 次和第 $n$ 次读数联系起来，就有了递推关系。这个关系也说明哪些取样点属于同一阶段。
+
+\section{逐次相加与逐次相乘}
+\label{edition:sec:5-1}
+\begin{problem}
+一次反射后的强度是逐次相加还是逐次相乘？
+\end{problem}
+\begin{solution}[推导]
+设每次经过一个厚度为 $h$ 的薄层，光强都减少原来的 $p$，其中 $0<p<1$。经过第 $j$ 层后的强度满足
+\[
+ I_{j+1}=(1-p)I_j,\qquad I_j=I_0(1-p)^j.
+\]
+第 $j+1$ 层吸收 $pI_j$，对前 $n$ 层求和得到 $I_0[1-(1-p)^n]$。和式之所以简单，是因为 $pI_j=I_j-I_{j+1}$，相邻项消去。若各层透射率不同，则 $I_n/I_0=\prod_{j=1}^n(1-p_j)$，而吸收量之和仍等于首末强度之差。
+\CalcFig{fig:sequence-layer}{相邻两面之间的光强差落在同一薄层内}{
+\foreach \x/\t in {0/0,1/1,2/2,3/3}{\draw[physMain](\x,0)--(\x,1.45);\node[below] at (\x,0){$x_{\t}$};}
+\draw[vecForce,->,thick](-1.1,.75)--(-.15,.75)node[midway,above]{$I_0$};
+\draw[vecForce,->](1.12,.75)--(1.88,.75)node[midway,above]{$I_1$};
+\draw[vecForce,->](3.1,.75)--(4,.75)node[midway,above]{$I_3$};
+\draw[<->](1,-.65)--(2,-.65)node[midway,below]{$h$};}
+在图\ref{fig:sequence-layer}中固定总厚度 $L$，把每层厚度减半，单层吸收率也随之改变。均匀介质取 $p=\alpha h+O(h^2)$、$n=L/h$，于是
+\[
+ \ln\frac{I_n}{I_0}=\frac Lh\ln[1-\alpha h+O(h^2)]
+ =-\alpha L+O(h).
+\]
+极限给出 $I(L)=I_0\exp(-\alpha L)$。当吸收系数变化时，乘积取对数形成和，得到 $\ln[I(L)/I_0]=-\int_0^L\alpha(x)\dd x$。这也给出微分方程 $I'=-\alpha I$ 的有限厚度解释。
+
+\begin{statementwithdiagram}
+\begin{example}[脉冲加热与周期末的温度]\hypertarget{edq-122}{}
+一块小金属片每隔 $T$ 吸收能量 $Q$，热容 $C$ 可视为常数。两次脉冲之间温度超出环境的部分 $u$ 满足 $\dot u=-u/\tau$。初温等于环境温度。求第 $n$ 个脉冲后的温升、周期稳定后的最高和最低温升，再求一个周期的平均温升。
+\CalcFig{fig:seq-heat-q}{瞬时吸热和一段冷却构成一个周期}{
+\draw[axis](0,0)--(5.2,0)node[right]{$t$};\foreach \x/\t in {.5/0,2.5/T,4.5/2T}{\draw[->,thick](\x,0)--(\x,1.35);\node[below]at(\x,0){$\t$};}
+\node at(2.5,1.8){每个脉冲传入 $Q$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-122}{}
+图\ref{fig:seq-heat-q}的箭头后取样。令 $a=\ee^{-T/\tau}$、$b=Q/C$，第一个脉冲后 $u_1=b$。由第 $n$ 次脉冲后走到下一次，先冷却再升温，故 $u_{n+1}=a u_n+b$。反复代入得到
+\[
+ u_n=b\sum_{j=0}^{n-1}a^j=b\frac{1-a^n}{1-a}.
+\]
+由于 $0<a<1$，最高温升趋于 $u_+=b/(1-a)$，下一次加热前最低温升为 $u_-=a u_+$。图\ref{fig:seq-heat-a}中两虚线之间的差始终为 $Q/C$。稳定周期的平均值从曲线下面积取得，
+\[
+ \bar u=\frac{u_+}T\int_0^T\ee^{-s/\tau}\dd s
+ =\frac{Q\tau}{CT}.
+\]
+这个温升对应的平均散热率 $C\bar u/\tau$ 恰好等于平均输入功率 $Q/T$。
+\CalcFig{fig:seq-heat-a}{稳定循环中，从上侧端点沿指数曲线走到下侧端点}{
+\draw[axis](0,0)--(5.4,0)node[right]{$t$};\draw[axis](0,0)--(0,2.45)node[above]{$u$};
+\foreach \a in {.3,2.65}{\draw[physMain,thick,domain=0:2.35,samples=100]plot({\a+\x},{2*exp(-.42*\x)});}
+\draw[auxLine,dashed](0,2)--(5,2) (0,.745)--(5,.745);\draw[->](2.65,.745)--(2.65,2);\node[left]at(0,2){$u_+$};\node[left]at(0,.745){$u_-$};\node[below]at(2.65,0){$T$};
+}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+反射率无量纲。只要每次保留下来的比例小于一，晚到的回波能量依次趋零。相邻两次回波之比是能量之比，若装置无其他吸收，所有已泄出的能量与尚留在装置内的能量之和应始终等于初始能量；保留比趋一时单次泄出趋零。
+\end{limitcheck}
+\begin{olympiadext}
+一开始只向腔内输入一份脉冲；每次反射泄出的能量都单独收集，设备外没有别的能量通道。每次往返保留能量 $3/4$，首三次泄出的能量占起初多少？（提示：取尚存能量的补数，见图~\ref{edition:variant:5-1}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$n$};\draw[axis](0,0)--(0,1.65)node[above]{$E_n/E_0$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(exp(3*ln(.75)*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:5-1}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{由迭代极限找出可观测量}
+\label{edition:sec:5-2}
+\begin{problem}
+由一列碰撞记录怎样定义有限的总停留时间？
+\end{problem}
+\begin{solution}[推导]
+若递推 $u_{n+1}=F(u_n)$ 的序列趋于有限值 $u_*$，且 $F$ 在该点连续，则 $F(u_*)=u_*$。求出方程的根后还要看迭代怎样接近它。写 $u_n=u_*+e_n$，若 $F$ 可微，则
+\[
+ e_{n+1}=F'(u_*)e_n+o(e_n).
+\]
+在以固定点为中心的某个区间内 $|F'(u)|\le q<1$ 时，由中值定理有 $|e_{n+1}|\le q|e_n|$。从区间内出发，每一步都更近，且 $|e_n|\le q^n|e_0|$。斜率为负时误差通常交替变号；斜率为正时在同一侧收敛。斜率的绝对值恰为一时要看更高阶项，如 $F(u)=u-u^3$ 在小 $u$ 下仍会缓慢靠近零。
+
+\begin{statementwithdiagram}
+\begin{example}[电阻梯的端口电阻]\hypertarget{edq-123}{}
+把一个串联电阻 $r$ 和其后的一支并联电阻 $R$ 作为一节。将相同的节接在原电路左侧，最右端初始接短路，求 $n$ 节的端口电阻趋于什么值，并给出取有限节数时的误差估计。设 $r,R>0$。
+\CalcFig{fig:seq-ladder-q}{新的一节接在端口和已有电路之间}{
+\draw[physMain](0,1.7)--(.6,1.7) (.6,1.48)rectangle(1.55,1.92) (1.55,1.7)--(3.55,1.7) (0,0)--(3.55,0);
+\draw[physMain](2,1.7)--(2,1.25) (1.82,.52)rectangle(2.18,1.25) (2,.52)--(2,0);
+\draw[physMain](3.55,1.7)--(3.55,1.3) (3.05,.45)rectangle(4.05,1.3) (3.55,.45)--(3.55,0);
+\node at(1.08,2.18){$r$};\node[right]at(2.2,.9){$R$};\node at(3.55,.88){$u_n$};}
+\end{example}
+\end{statementwithdiagram}
+\begin{solution}\hypertarget{eda-123}{}
+图\ref{fig:seq-ladder-q}右侧二支路并联，等效电阻为 $R u_n/(R+u_n)$。于是
+\[
+ u_0=0,\qquad u_{n+1}=F(u_n)=r+\frac{R u_n}{R+u_n}.
+\]
+图\ref{fig:seq-ladder-a}的曲线与对角线相交。解 $u^2-ru-rR=0$，正根是 $u_*=(r+\sqrt{r^2+4rR})/2$。因 $F$ 递增且 $F(0)>0$、$F(u_*)=u_*$，归纳得到 $u_n$ 单调增加且有上界 $u_*$。对 $n\ge1$，$u_n\ge r$，所以
+\[
+ 0<u_*-u_n\le (u_*-r)
+ \left(\frac R{R+r}\right)^{2(n-1)}.
+\]
+具体装置给出的 $r/R$ 既决定端口极限也决定用多少节才接近它；$r/R$ 很小时这个统一上界较宽。
+\CalcFig{fig:seq-ladder-a}{以 $r=R$ 为例，沿竖直线到曲线，再水平走到对角线即可再迭代一次}{
+\draw[axis](0,0)--(3,0)node[right]{$u_n/R$};\draw[axis](0,0)--(0,2.7)node[above]{$u_{n+1}/R$};
+\draw[auxLine,dashed](0,0)--(2.5,2.5);\draw[physMain,thick,domain=0:2.65,samples=100]plot(\x,{1+\x/(1+\x)});
+\draw[->](0,0)--(0,1)--(1,1)--(1,1.5)--(1.5,1.5)--(1.5,1.6);
+\fill(1.618,1.618)circle(1.5pt);\node[above left]at(1.68,1.7){$u_*/R$};}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+固定初次飞行时间，反弹时间比无量纲。当反弹比趋于一时，理想碰撞序列的总时间发散。相似弹跳的最高点高度按恢复系数的平方缩小，而飞行时长按恢复系数一次幂缩小；当恢复系数趋零，只剩最初一段显著飞行，后续各段合计也趋零。
+\end{limitcheck}
+\begin{olympiadext}
+把第一次由地面向上弹出至再次触地作为第一整段，剩余时间从一段结束的碰撞时刻量起。恢复系数 $e=1/2$，何时还剩总飞行时间的八分之一？（提示：第 $n$ 次往返后的总余量与 $e^n$ 成正比，见图~\ref{edition:variant:5-2}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$n$};\draw[axis](0,0)--(0,1.65)node[above]{$T_{\rm rem}/T$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(exp(-3*ln(2)*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:5-2}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\section{有穷和怎样趋近积分}
+\label{edition:sec:5-3}
+\begin{problem}
+将连续线电荷离散时，为什么每项应带段长？
+\end{problem}
+\begin{solution}[推导]
+把 $[a,b]$ 等分成 $n$ 段，每段宽度 $h$。矩形面积相加得到 $L_n=h\sum_{j=0}^{n-1}f(a+jh)$。在一小段内写 $f(x)-f(x_j)=\int_{x_j}^xf'(u)\dd u$，若 $|f'|\le M_1$，便有
+\[
+ \left|\int_{x_j}^{x_{j+1}}f(x)\dd x-hf(x_j)\right|\le\frac{M_1h^2}2,
+ \qquad |I-L_n|\le\tfrac12(b-a)M_1h.
+\]
+在每段用直线连接两端点，得到梯形法；斜率所给出的一阶变化被完整保留。设 $|f''|\le M_2$，线性插值的余项为 $\tfrac12 f''(\xi)(x-x_j)(x-x_{j+1})$，故
+\[
+ |I-T_n|\le\frac{(b-a)M_2h^2}{12}.
+\]
+对于凸函数，弦位于曲线上方，$T_n$ 是上估计；中点矩形则给下估计。误差的符号和大小可以在称量、力学图线或实验逐点积分时配合使用。
+\end{solution}
+\begin{limitcheck}
+线密度乘长度才给出电量。分段越细，一个固定小段代表的电量越小。在相同杆长和电荷密度函数下，中点和两端点近似的差含有薄层宽度；若密度在整个薄层是线性的，正负两半相对于中点值的偏差正好抵消。
+\end{limitcheck}
+\begin{olympiadext}
+右端为最大密度，左端密度恰好为零，按整个细杆的轴向坐标划分小段。非均匀杆 $\lambda(x)=kx$ 用等长小段的中点求总电量，分成多少段会给出精确值？（提示：在每段比较梯形面积和中点矩形面积，见图~\ref{edition:variant:5-3}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$x$};\draw[axis](0,0)--(0,1.65)node[above]{$\lambda$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:5-3}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+
+\input{series}
+\section{练习}
+\label{edition:sec:5-5}
+\begin{problem}
+离散的匀加速运动用哪种取样点计算位移？
+\end{problem}
+\begin{solution}[]
+\begin{statementwithdiagram}
+\begin{exercise}[光腔内的多次透射]\label{ex:seq-mirror}\hypertarget{edq-125}{}
+两片完全相同的平面镜，强度反射率为 $R$、透射率为 $1-R$，其中 $0<R<1$，腔内无吸收。一窄光脉冲从左侧入射，依次到达右侧探测器的脉冲彼此分开。求右侧记录的总能量占比，以及前 $n$ 个透射脉冲之后尚未到达右侧的那部分透射能量占比。
+\CalcFig{fig:seq-mirror-q}{先穿过左镜，每次回到右镜又有一部分能量透出}{
+\draw[physMain,thick](1,0)--(1,2.1) (3,0)--(3,2.1);\draw[->](-.2,1.8)--(.95,1.8);
+\draw[->](1,1.8)--(3,1.4);\draw[->](3,1.4)--(1,1);\draw[->](1,1)--(3,.6);
+\draw[->](3,1.4)--(4,1.2);\draw[->](3,.6)--(4,.4);\node[below]at(1,0){左镜};\node[below]at(3,0){右镜};}
+\end{exercise}
+\end{statementwithdiagram}
+\begin{statementwithdiagram}
+\begin{exercise}[等距测速记录的位移]\label{ex:seq-speed}\hypertarget{edq-126}{}
+小车在 $0\le t\le T$ 内的速度是 $v(t)=v_0+at+bt^2$，$b>0$。每隔 $h=T/n$ 记录一次速度，连接相邻记录点，用梯形面积和作为位移。求估计值超过真实位移多少，并利用两种采样间隔消去这项误差。
+\CalcFig{fig:seq-speed-q}{虚线逐段连接测速点。它和实线之间的阴影是梯形公式多计的位移}{
+\draw[axis](0,0)--(4.3,0)node[right]{$t$};\draw[axis](0,0)--(0,2.7)node[above]{$v$};
+\foreach \a in {0,1.2,2.4}{\pgfmathsetmacro{\b}{\a+1.2}
+\fill[highlightFill](\a,{.35+.15*\a+.12*\a*\a})--(\b,{.35+.15*\b+.12*\b*\b})--plot[domain=\b:\a,samples=100](\x,{.35+.15*\x+.12*\x*\x})--cycle;}
+\draw[physMain,thick,domain=0:3.6,samples=100]plot(\x,{.35+.15*\x+.12*\x*\x});
+\draw[auxLine,densely dashed](0,.35)--(1.2,.7028)--(2.4,1.4012)--(3.6,2.4452);
+\foreach \x in {0,1.2,2.4,3.6}{\fill(\x,{.35+.15*\x+.12*\x*\x})circle(1.7pt);\draw[auxLine,dashed](\x,0)--(\x,{.35+.15*\x+.12*\x*\x});}
+\node[below]at(1.2,0){$h$};\node[below]at(3.6,0){$T$};}
+\end{exercise}
+\end{statementwithdiagram}
+\end{solution}
+\begin{limitcheck}
+每项 $v\Delta t$ 都是长度。均匀分段趋细时，两端点近似所得之差趋零。两个端点的近似之差等于首末速度差乘时间步长，单位仍是长度；加速度固定时，分段数加倍会使每一个三角误差缩至四分之一，全部误差则减半。
+\end{limitcheck}
+\begin{olympiadext}
+设车从静止向前加速，整个观测时段固定，两次计算分别用原步长和一半的步长。同一匀加速段用右端速度求和，误差符号与时间步长有何关系？（提示：逐段用直角三角形面积估计，见图~\ref{edition:variant:5-5}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$\Delta t$};\draw[axis](0,0)--(0,1.65)node[above]{$|\Delta x|$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(\x)});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:5-5}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
+\section{练习解答}
+\label{edition:sec:5-6}
+\begin{problem}
+强度逐次衰减能否与振幅逐次衰减用同一个公比？
+\end{problem}
+\begin{solution}[]
+\noindent\textbf{练习\ref{ex:seq-mirror}}
+\begin{solution}\hypertarget{eda-125}{}
+图\ref{fig:seq-mirror-q}中走最短路径的那束光透过两镜各一次，能量份额为 $(1-R)^2$。再多往返一次，光在腔内增加两次反射，下一束相对上一束的能量比为 $R^2$。图\ref{fig:seq-mirror-a}把前 $n$ 束和余下的束分开。对于归一化入射能量，
+\[
+ E_{\rm right}=\sum_{j=0}^\infty(1-R)^2R^{2j}=\frac{1-R}{1+R},\qquad
+ E_{\rm tail}=E_{\rm right}R^{2n}.
+\]
+若以右侧最终记录的能量为单位，尾部比例便是 $R^{2n}$。脉冲时刻分开，使探测器可以逐束累加能量。
+\CalcFig{fig:seq-mirror-a}{透射脉冲的高度成几何数列，虚线之后是尾和}{
+\draw[axis](0,0)--(5.3,0)node[right]{束次};\foreach \x/\h in {.45/2,1.35/1.25,2.25/.78,3.15/.49,4.05/.31,4.95/.19}{\draw[physMain,thick](\x,0)--(\x,\h);}
+\draw[auxLine,dashed](2.7,-.15)--(2.7,1.8);\node[right]at(2.8,1.5){余下各束};}
+\end{solution}
+\noindent\textbf{练习\ref{ex:seq-speed}}
+\begin{solution}\hypertarget{eda-126}{}
+在图\ref{fig:seq-speed-q}的一段 $[t_j,t_j+h]$，以 $s=t-t_j$ 计时。线性项与两端连线重合，弦高于曲线的量只来自二次项，
+\[
+ [v(t_j)+s(v(t_j+h)-v(t_j))/h]-v(t_j+s)=bs(h-s).
+\]
+图\ref{fig:seq-speed-a}中阴影面积为 $bh^3/6$。因此 $T_h-I=bTh^2/6$；把步长减半，误差变成四分之一。联立这两式得到 $I=(4T_{h/2}-T_h)/3$。位移的误差具有长度量纲，且当 $b=0$ 时严格为零。
+\CalcFig{fig:seq-speed-a}{一个小区间内弦与速度曲线的差，两端为零}{
+\draw[axis](0,0)--(3.8,0)node[right]{$s$};\draw[axis](0,0)--(0,1.9)node[above]{速度差};
+\fill[highlightFill](0,0) plot[domain=0:3](\x,{.6*\x*(3-\x)})--cycle;
+\draw[physMain,thick,domain=0:3]plot(\x,{.6*\x*(3-\x)});\node[below]at(3,0){$h$};\node at(1.5,.53){$bs(h-s)$};}
+\end{solution}
+\end{solution}
+\begin{limitcheck}
+强度正比于振幅平方。振幅传递比趋于零时，后续各次回波能量均趋零。当各回波在时间上分开，探测器累加的是每一段的能量，能量以振幅的平方作权；若单次振幅比例接近一，能量公比也接近一，多次反射仍有显著贡献。
+\end{limitcheck}
+\begin{olympiadext}
+以第一个被接收回波的能量为单位，后两个回波的持续时间与第一个完全相同。单次振幅反射率为 $1/2$，前三个相互分离的回波总能量如何叠加？（提示：先平方振幅比，再求有限几何和，见图~\ref{edition:variant:5-6}。）
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[axis](0,0)--(2.95,0)node[below right]{$n$};\draw[axis](0,0)--(0,1.65)node[above]{$E_n/E_0$};\draw[physMain,domain=0:1,samples=100] plot({2.55*\x},{1.36*(exp(-3*ln(4)*\x))});
+\end{tikzpicture}
+\par\nobreak\smallskip\refstepcounter{figure}\label{edition:variant:5-6}{\small 图~\thefigure\quad 变式的条件与观测量}\end{minipage}\par
+\end{olympiadext}
